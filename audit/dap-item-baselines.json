@@ -1,0 +1,139 @@
+{
+  "checked": "2026-12-04T01:02:13.571Z",
+  "scope": "Seven registered charge/use-entity callbacks, seeded server charge age; retained legacy and held-fish-candidate installable NeoForge 26.2 mods",
+  "variants": {
+    "candidate": {
+      "variant": "candidate",
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+        "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+        "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+        "bytes": 15175165
+      },
+      "artifactSha512": "d18d0b79ef563163875fe0e4259fb075c3dfbcd8844a8f37a735aec8704e3824c5a622098276f009919249fd969a2daf26d59548248f80ba64a2661b4fa35700",
+      "palSha512": "6ddb2a1cfd71a5022210c68fcc0524ab4ddd08538b7a5892fa51395fcdbb70ab43ab1d8acad2300ab02065fc068616537b710d4e2ce1576943dc15e208cc4853",
+      "cases": 7,
+      "failures": [
+        "coopmoves_tests:dap_item_preconfirm_source_nonfish_swap",
+        "coopmoves_tests:dap_item_preconfirm_target_fish_unready",
+        "coopmoves_tests:dap_item_preconfirm_target_stick",
+        "coopmoves_tests:dap_item_release_nonfish_swap"
+      ],
+      "controls": [
+        "coopmoves_tests:dap_item_preconfirm_empty_control",
+        "coopmoves_tests:dap_item_reject_source_fish_swap",
+        "coopmoves_tests:dap_item_reject_target_fish_charge"
+      ],
+      "installableBaseline": true,
+      "developmentMainAndPalRemoved": true,
+      "registeredCallbacks": true,
+      "chargeAgeSeeded": true,
+      "localStorageProbeOptIn": true,
+      "result": {
+        "path": "build/dap-item-baseline/candidate/result.json",
+        "storedPath": ".audit-cache/objects/de57619a02fad71b69802470ccccdd1a66270cdb5d4d711e72031954852c9fc9.json",
+        "sha256": "de57619a02fad71b69802470ccccdd1a66270cdb5d4d711e72031954852c9fc9",
+        "bytes": 1017
+      },
+      "log": {
+        "path": "build/dap-item-baseline/candidate/baseline.log",
+        "storedPath": ".audit-cache/objects/36b88d1a3fc3438353625faa95d51ff301a36371686713427d5aed168a845617.log",
+        "sha256": "36b88d1a3fc3438353625faa95d51ff301a36371686713427d5aed168a845617",
+        "bytes": 10576
+      },
+      "xml": {
+        "path": "build/dap-item-baseline/candidate/results.xml",
+        "storedPath": ".audit-cache/objects/815edaaefe4ebfdd58f2e53beaa982338d69006e041f9c4941e9f6eef3425efb.xml",
+        "sha256": "815edaaefe4ebfdd58f2e53beaa982338d69006e041f9c4941e9f6eef3425efb",
+        "bytes": 1516
+      },
+      "installedArtifact": {
+        "path": "build/dap-item-baseline/candidate/mods/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+        "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+        "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+        "bytes": 15175165
+      }
+    },
+    "legacy": {
+      "variant": "legacy",
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+        "bytes": 15172962
+      },
+      "artifactSha512": "222caa21445869c1b2775c44860bed781de4a09f87c7c292a167952b4aac23f97ae3519c9e26411dbadef8781bb5aa595283c7c6f16b8eded67115a4f860068b",
+      "palSha512": "6ddb2a1cfd71a5022210c68fcc0524ab4ddd08538b7a5892fa51395fcdbb70ab43ab1d8acad2300ab02065fc068616537b710d4e2ce1576943dc15e208cc4853",
+      "cases": 7,
+      "failures": [
+        "coopmoves_tests:dap_item_reject_source_fish_swap",
+        "coopmoves_tests:dap_item_reject_target_fish_charge"
+      ],
+      "controls": [
+        "coopmoves_tests:dap_item_preconfirm_empty_control",
+        "coopmoves_tests:dap_item_preconfirm_source_nonfish_swap",
+        "coopmoves_tests:dap_item_preconfirm_target_fish_unready",
+        "coopmoves_tests:dap_item_preconfirm_target_stick",
+        "coopmoves_tests:dap_item_release_nonfish_swap"
+      ],
+      "installableBaseline": true,
+      "developmentMainAndPalRemoved": true,
+      "registeredCallbacks": true,
+      "chargeAgeSeeded": true,
+      "localStorageProbeOptIn": true,
+      "result": {
+        "path": "build/dap-item-baseline/legacy/result.json",
+        "storedPath": ".audit-cache/objects/62fae855a30a278aad6ca8e88f1c2639638c3771a452691018e1169dc307eafa.json",
+        "sha256": "62fae855a30a278aad6ca8e88f1c2639638c3771a452691018e1169dc307eafa",
+        "bytes": 1014
+      },
+      "log": {
+        "path": "build/dap-item-baseline/legacy/baseline.log",
+        "storedPath": ".audit-cache/objects/4f06f8b0497d9487955314655d7c055651598eb63ecb9059f84f13cdc8ab9635.log",
+        "sha256": "4f06f8b0497d9487955314655d7c055651598eb63ecb9059f84f13cdc8ab9635",
+        "bytes": 10203
+      },
+      "xml": {
+        "path": "build/dap-item-baseline/legacy/results.xml",
+        "storedPath": ".audit-cache/objects/543d0ceffb58d660f250e38d993603094e320a7f16f13aa6cb5c1f0656ce59d3.xml",
+        "sha256": "543d0ceffb58d660f250e38d993603094e320a7f16f13aa6cb5c1f0656ce59d3",
+        "bytes": 1249
+      },
+      "installedArtifact": {
+        "path": "build/dap-item-baseline/legacy/mods/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+        "bytes": 15172962
+      }
+    }
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/DapItemBoundaryTests.java",
+    "storedPath": ".audit-cache/objects/f1b1f62702521a4a2b7c1229de4df7e3440328bbb0fc8f1d468a8e5ef45fd815.java",
+    "sha256": "f1b1f62702521a4a2b7c1229de4df7e3440328bbb0fc8f1d468a8e5ef45fd815",
+    "bytes": 4309
+  },
+  "preFixHandler": {
+    "path": "src/main/java/com/cooptest/ChargedDapHandler.java",
+    "storedPath": ".audit-cache/objects/262851a35c24e80b3283f9093488feae968690da2d10915f32ddc15eab732ce8.java",
+    "sha256": "262851a35c24e80b3283f9093488feae968690da2d10915f32ddc15eab732ce8",
+    "bytes": 185793
+  },
+  "driver": {
+    "path": "scripts/verify-dap-item-baseline.gradle",
+    "storedPath": ".audit-cache/objects/07e52c7ff1a8d75bf46cdb52d0acdf647b66f42e8b0ef69d4c00e5383b78887e.gradle",
+    "sha256": "07e52c7ff1a8d75bf46cdb52d0acdf647b66f42e8b0ef69d4c00e5383b78887e",
+    "bytes": 6480
+  },
+  "candidateCheckpoint": {
+    "path": "audit/slap-input-current-matrix.json",
+    "storedPath": ".audit-cache/objects/04f904fe69cb46206422cedc77d03d5285921590839e3a38acfb11ae3a126d12.json",
+    "sha256": "04f904fe69cb46206422cedc77d03d5285921590839e3a38acfb11ae3a126d12",
+    "bytes": 82018
+  },
+  "nativeClientInputCertified": false,
+  "limitations": [
+    "Four candidate regressions represent two overly broad guards, not four independently classified bugs.",
+    "The legacy artifact intentionally fails the two fish-charge pairing exclusions; those exclusions must remain after the correction."
+  ]
+}

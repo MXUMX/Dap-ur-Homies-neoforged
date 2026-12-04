@@ -1,0 +1,1584 @@
+{
+  "checked": "2026-12-04T00:47:26.944Z",
+  "sourceSha256": "21e3e8d935a382a48cb67a6cf2a32c4b0d273c4cd376c9e766e3afb710626c4e",
+  "scope": "Changed held-fish input JARs: explicitly selected full packaged server, client and 132-phase network reruns; no fresh separate reconnect certification",
+  "requestedVersions": [
+    "26.1.2",
+    "26.2",
+    "26.3"
+  ],
+  "focusedEvidence": {
+    "path": "audit/slap-input-progress.json",
+    "storedPath": ".audit-cache/objects/0d2603b64c13ad39bf7f9bcad38aebd12fed4068ab98ee7f03960b33c7c6ee91.json",
+    "sha256": "0d2603b64c13ad39bf7f9bcad38aebd12fed4068ab98ee7f03960b33c7c6ee91",
+    "bytes": 92382
+  },
+  "previousFullCheckpoint": {
+    "path": "audit/ordinary-slap-current-matrix.json",
+    "storedPath": ".audit-cache/objects/171abd983b9f8de6f4c94a972850354d2940cde3b3b625c6cb89438297d2b22b.json",
+    "sha256": "171abd983b9f8de6f4c94a972850354d2940cde3b3b625c6cb89438297d2b22b",
+    "bytes": 219982
+  },
+  "retainedFabricStartupWait": {
+    "path": "audit/slap-input-fabric-startup-wait.json",
+    "storedPath": ".audit-cache/objects/be1dc1917189635c1103a39553dd6ff26bdad16a61863ecd42b5f7588ec13d4c.json",
+    "sha256": "be1dc1917189635c1103a39553dd6ff26bdad16a61863ecd42b5f7588ec13d4c",
+    "bytes": 3659
+  },
+  "aerialEpochVerification": {
+    "path": "audit/aerial-slap-epoch-verification.json",
+    "storedPath": ".audit-cache/objects/07955d06ab0c9cbb036e6b4a609ee361ec8a51893ef4a6ec2c030d4216fca777.json",
+    "sha256": "07955d06ab0c9cbb036e6b4a609ee361ec8a51893ef4a6ec2c030d4216fca777",
+    "bytes": 12946
+  },
+  "precedingSelectedProfileSnapshot": {
+    "path": "audit/slap-input-packaged-progress.json",
+    "storedPath": ".audit-cache/objects/c59bdf7bbcaa04e6ed6634a08415f4d7e2bfda93fd4c7a2af8896e712bf10d28.json",
+    "sha256": "c59bdf7bbcaa04e6ed6634a08415f4d7e2bfda93fd4c7a2af8896e712bf10d28",
+    "bytes": 28420
+  },
+  "visualSpotCheck": {
+    "path": "audit/slap-input-263-visual-spot-check.json",
+    "storedPath": ".audit-cache/objects/8f7c11bdc5a2dfd795358534602993d653746dd1e6d34bd16034e458e5f75c30.json",
+    "sha256": "8f7c11bdc5a2dfd795358534602993d653746dd1e6d34bd16034e458e5f75c30",
+    "bytes": 6535
+  },
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "afb2f2570b213bddf0ac04abac3b57fd6a6bdcbe3053fde78853d6cf4b5aebf82b95d1d4fd5dbc7218021776e6bcb62008a8f4822e5ccfdae5a0cc7b22be221b",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+        "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+        "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+        "bytes": 15175622
+      },
+      "requiredTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "networkPhases": 132,
+      "disabledGates": 15,
+      "independentQteTests": 8,
+      "separateReconnectRerun": false,
+      "installations": {
+        "GameTestServer": {
+          "root": "build/versions/26.1.2/packaged-audit/GameTestServer",
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/GameTestServer/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+            "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+            "bytes": 15175622
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/GameTestServer/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "ProtocolDisabled": {
+          "root": "build/versions/26.1.2/packaged-audit/ProtocolDisabled",
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+            "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+            "bytes": 15175622
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "QteIndependent": {
+          "root": "build/versions/26.1.2/packaged-audit/QteIndependent",
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/QteIndependent/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+            "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+            "bytes": 15175622
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/QteIndependent/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "ClientVerification": {
+          "root": "build/versions/26.1.2/packaged-audit/ClientVerification",
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/ClientVerification/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+            "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+            "bytes": 15175622
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/ClientVerification/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "NetworkHost": {
+          "root": "build/versions/26.1.2/packaged-audit/NetworkHost",
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/NetworkHost/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+            "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+            "bytes": 15175622
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/NetworkHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "NetworkGuest": {
+          "root": "build/versions/26.1.2/packaged-audit/NetworkGuest",
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/NetworkGuest/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+            "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+            "bytes": 15175622
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/NetworkGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        }
+      },
+      "evidence": {
+        "serverResult": {
+          "path": "build/versions/26.1.2/packaged-audit/server-result.json",
+          "storedPath": ".audit-cache/objects/43a350b0b9dc8b3b36d53169c8dc551d286d0b2205889d04544c2bd8ae101477.json",
+          "sha256": "43a350b0b9dc8b3b36d53169c8dc551d286d0b2205889d04544c2bd8ae101477",
+          "bytes": 582
+        },
+        "server": {
+          "enabled": {
+            "xml": {
+              "path": "build/versions/26.1.2/packaged-audit/GameTestServer/results.xml",
+              "storedPath": ".audit-cache/objects/59b96927c29893f103e377ca4dfa6fbdb99952d0fd44825d1f8b686fa37c4e6e.xml",
+              "sha256": "59b96927c29893f103e377ca4dfa6fbdb99952d0fd44825d1f8b686fa37c4e6e",
+              "bytes": 33676
+            },
+            "log": {
+              "path": "build/versions/26.1.2/packaged-audit/GameTestServer.log",
+              "storedPath": ".audit-cache/objects/627c08f24342c23667ba77bf9bec894bafb20422e803ddf67f4b28ba687587d7.log",
+              "sha256": "627c08f24342c23667ba77bf9bec894bafb20422e803ddf67f4b28ba687587d7",
+              "bytes": 629512
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": true,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0
+          },
+          "disabled": {
+            "xml": {
+              "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled/results.xml",
+              "storedPath": ".audit-cache/objects/a7f31bc686b624018c8dfd42cad69933f5449e57ebbbf3752f82cd533bdc926a.xml",
+              "sha256": "a7f31bc686b624018c8dfd42cad69933f5449e57ebbbf3752f82cd533bdc926a",
+              "bytes": 246
+            },
+            "log": {
+              "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled.log",
+              "storedPath": ".audit-cache/objects/4f2e075a52c147f93a26d24895acdf3ef62d3808fb9302c60f8417002b10e63c.log",
+              "sha256": "4f2e075a52c147f93a26d24895acdf3ef62d3808fb9302c60f8417002b10e63c",
+              "bytes": 13385
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+              "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+              "bytes": 5057
+            }
+          },
+          "qte": {
+            "xml": {
+              "path": "build/versions/26.1.2/packaged-audit/QteIndependent/results.xml",
+              "storedPath": ".audit-cache/objects/f8cb26ae5f63445091d8117ac3bfab0afbfc3ecfa0d19c00e3e8f986072d4fac.xml",
+              "sha256": "f8cb26ae5f63445091d8117ac3bfab0afbfc3ecfa0d19c00e3e8f986072d4fac",
+              "bytes": 976
+            },
+            "log": {
+              "path": "build/versions/26.1.2/packaged-audit/QteIndependent.log",
+              "storedPath": ".audit-cache/objects/3dd25edc9fe64a872147d97ceb58033ac4f715399670c5d30744d51a04fde19e.log",
+              "sha256": "3dd25edc9fe64a872147d97ceb58033ac4f715399670c5d30744d51a04fde19e",
+              "bytes": 9347
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/versions/26.1.2/packaged-audit/QteIndependent/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            }
+          }
+        },
+        "result": {
+          "path": "build/versions/26.1.2/packaged-audit/result.json",
+          "storedPath": ".audit-cache/objects/dab211dc0a306b857b41354a49e5045d962b3c580d7d3c63687b10b851296daf.json",
+          "sha256": "dab211dc0a306b857b41354a49e5045d962b3c580d7d3c63687b10b851296daf",
+          "bytes": 916
+        },
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkHost.log",
+          "storedPath": ".audit-cache/objects/3c5f000d453f5738c27aaadb8cf45ebe2e08e03996486e141c2281239d41807a.log",
+          "sha256": "3c5f000d453f5738c27aaadb8cf45ebe2e08e03996486e141c2281239d41807a",
+          "bytes": 135009
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkGuest.log",
+          "storedPath": ".audit-cache/objects/bbba24e1e2be814c1aa9bddebd33c5398d07755cdedc19231162184448f92b23.log",
+          "sha256": "bbba24e1e2be814c1aa9bddebd33c5398d07755cdedc19231162184448f92b23",
+          "bytes": 31585
+        },
+        "client": {
+          "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+          "storedPath": ".audit-cache/objects/d2bf5bc9058503943f7cda25115e55c8e64fa8d2df7a5642f811cf977ee4a919.log",
+          "sha256": "d2bf5bc9058503943f7cda25115e55c8e64fa8d2df7a5642f811cf977ee4a919",
+          "bytes": 28634
+        },
+        "runtimeOptions": {
+          "client": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "host": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "guest": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          }
+        }
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "30c5a1702f2aa8fe3dc433392961bd14bb6c5674daf2d49a62e92a62eaa69eae43e90ac605342ec4204fa1545f9595a977b16ee2e1aea4e40cd25308eb57c637",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+        "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+        "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+        "bytes": 15187993
+      },
+      "requiredTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "networkPhases": 132,
+      "disabledGates": 15,
+      "independentQteTests": 8,
+      "separateReconnectRerun": false,
+      "installations": {
+        "enabled": {
+          "root": "build/fabric/26.1.2/packaged-server-audit/enabled",
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/enabled/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+            "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+            "bytes": 15187993
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/enabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "disabled": {
+          "root": "build/fabric/26.1.2/packaged-server-audit/disabled",
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/disabled/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+            "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+            "bytes": 15187993
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/disabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "qte-independent": {
+          "root": "build/fabric/26.1.2/packaged-server-audit/qte-independent",
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+            "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+            "bytes": 15187993
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "client": {
+          "root": "build/fabric/26.1.2/packaged-audit/client",
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-audit/client/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+            "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+            "bytes": 15187993
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-audit/client/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "network-host": {
+          "root": "build/fabric/26.1.2/packaged-audit/network-host",
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-audit/network-host/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+            "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+            "bytes": 15187993
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-audit/network-host/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        },
+        "network-guest": {
+          "root": "build/fabric/26.1.2/packaged-audit/network-guest",
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-audit/network-guest/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+            "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+            "bytes": 15187993
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-audit/network-guest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "bytes": 420035
+          }
+        }
+      },
+      "evidence": {
+        "serverResult": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/result.json",
+          "storedPath": ".audit-cache/objects/50508b72750430b404fd6b5d7822b1ad0a95f9e7729198a7d5ebe077620296aa.json",
+          "sha256": "50508b72750430b404fd6b5d7822b1ad0a95f9e7729198a7d5ebe077620296aa",
+          "bytes": 924
+        },
+        "server": {
+          "enabled": {
+            "xml": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/enabled/reports/results.xml",
+              "storedPath": ".audit-cache/objects/4eaac974c9dcff677231f4eb8edb31d1691654f0bed30dde8de7476f051a50a8.xml",
+              "sha256": "4eaac974c9dcff677231f4eb8edb31d1691654f0bed30dde8de7476f051a50a8",
+              "bytes": 33678
+            },
+            "log": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/enabled.log",
+              "storedPath": ".audit-cache/objects/b983690f569c6e3a0823f49d099da0dbb60c3b4e7b20f26b8d96d0ad17f6faee.log",
+              "sha256": "b983690f569c6e3a0823f49d099da0dbb60c3b4e7b20f26b8d96d0ad17f6faee",
+              "bytes": 606998
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0
+          },
+          "disabled": {
+            "xml": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/disabled/reports/results.xml",
+              "storedPath": ".audit-cache/objects/db66b1c17a21eb180694d22d08cb7235dde2b132a718b80b0b2c6d3fe1321119.xml",
+              "sha256": "db66b1c17a21eb180694d22d08cb7235dde2b132a718b80b0b2c6d3fe1321119",
+              "bytes": 248
+            },
+            "log": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/disabled.log",
+              "storedPath": ".audit-cache/objects/cf1ed0540106fbb59bbca58d07e941b5c6df9acb4cfb7a36e7fe773c2e498a1b.log",
+              "sha256": "cf1ed0540106fbb59bbca58d07e941b5c6df9acb4cfb7a36e7fe773c2e498a1b",
+              "bytes": 10166
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/disabled/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+              "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+              "bytes": 5057
+            }
+          },
+          "qte": {
+            "xml": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/reports/results.xml",
+              "storedPath": ".audit-cache/objects/df923168b12063f7262cf0a1653f9f80927edf09cd339d352a3bca07509a6149.xml",
+              "sha256": "df923168b12063f7262cf0a1653f9f80927edf09cd339d352a3bca07509a6149",
+              "bytes": 978
+            },
+            "log": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent.log",
+              "storedPath": ".audit-cache/objects/4e71dd241ae0d99c9079a233fd887d6f8f998f4c6404a481086669ad64f742e7.log",
+              "sha256": "4e71dd241ae0d99c9079a233fd887d6f8f998f4c6404a481086669ad64f742e7",
+              "bytes": 8135
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            }
+          }
+        },
+        "result": {
+          "path": "build/fabric/26.1.2/packaged-audit/result.json",
+          "storedPath": ".audit-cache/objects/2c290592e71d84868949a0332418b7520a626ede68ec283bd5106bd3a42c02f2.json",
+          "sha256": "2c290592e71d84868949a0332418b7520a626ede68ec283bd5106bd3a42c02f2",
+          "bytes": 753
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-host.log",
+          "storedPath": ".audit-cache/objects/df2da9dfbb76d0d1c888c1c1ea843218b541921fc3ea5e3920bdecce2e515f44.log",
+          "sha256": "df2da9dfbb76d0d1c888c1c1ea843218b541921fc3ea5e3920bdecce2e515f44",
+          "bytes": 150035
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-guest.log",
+          "storedPath": ".audit-cache/objects/ced596d9488bd42562060c7f8389b1d4827898a7808398b8888179d36b37c1d5.log",
+          "sha256": "ced596d9488bd42562060c7f8389b1d4827898a7808398b8888179d36b37c1d5",
+          "bytes": 26108
+        },
+        "client": {
+          "path": "build/fabric/26.1.2/packaged-audit/client.log",
+          "storedPath": ".audit-cache/objects/634d768c41f6249fcfc7bf8fac4326b9da2a0eca29c3da08c786768f6d1d708b.log",
+          "sha256": "634d768c41f6249fcfc7bf8fac4326b9da2a0eca29c3da08c786768f6d1d708b",
+          "bytes": 32553
+        },
+        "runtimeOptions": {
+          "client": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "host": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "guest": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          }
+        }
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "d18d0b79ef563163875fe0e4259fb075c3dfbcd8844a8f37a735aec8704e3824c5a622098276f009919249fd969a2daf26d59548248f80ba64a2661b4fa35700",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+        "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+        "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+        "bytes": 15175165
+      },
+      "requiredTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "networkPhases": 132,
+      "disabledGates": 15,
+      "independentQteTests": 8,
+      "separateReconnectRerun": false,
+      "installations": {
+        "GameTestServer": {
+          "root": "build/packaged-audit/GameTestServer",
+          "mod": {
+            "path": "build/packaged-audit/GameTestServer/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+            "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+            "bytes": 15175165
+          },
+          "pal": {
+            "path": "build/packaged-audit/GameTestServer/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "ProtocolDisabled": {
+          "root": "build/packaged-audit/ProtocolDisabled",
+          "mod": {
+            "path": "build/packaged-audit/ProtocolDisabled/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+            "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+            "bytes": 15175165
+          },
+          "pal": {
+            "path": "build/packaged-audit/ProtocolDisabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "QteIndependent": {
+          "root": "build/packaged-audit/QteIndependent",
+          "mod": {
+            "path": "build/packaged-audit/QteIndependent/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+            "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+            "bytes": 15175165
+          },
+          "pal": {
+            "path": "build/packaged-audit/QteIndependent/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "ClientVerification": {
+          "root": "build/packaged-audit/ClientVerification",
+          "mod": {
+            "path": "build/packaged-audit/ClientVerification/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+            "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+            "bytes": 15175165
+          },
+          "pal": {
+            "path": "build/packaged-audit/ClientVerification/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "NetworkHost": {
+          "root": "build/packaged-audit/NetworkHost",
+          "mod": {
+            "path": "build/packaged-audit/NetworkHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+            "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+            "bytes": 15175165
+          },
+          "pal": {
+            "path": "build/packaged-audit/NetworkHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "NetworkGuest": {
+          "root": "build/packaged-audit/NetworkGuest",
+          "mod": {
+            "path": "build/packaged-audit/NetworkGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+            "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+            "bytes": 15175165
+          },
+          "pal": {
+            "path": "build/packaged-audit/NetworkGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        }
+      },
+      "evidence": {
+        "serverResult": {
+          "path": "build/packaged-audit/server-result.json",
+          "storedPath": ".audit-cache/objects/014f776249f7a2d66d90938cb8f933da68880ad4cf947dece72b2149ab578b0c.json",
+          "sha256": "014f776249f7a2d66d90938cb8f933da68880ad4cf947dece72b2149ab578b0c",
+          "bytes": 580
+        },
+        "server": {
+          "enabled": {
+            "xml": {
+              "path": "build/packaged-audit/GameTestServer/results.xml",
+              "storedPath": ".audit-cache/objects/b216a1cb07a166ceab72165453488b8958804c4f114a0482522c39690105f1cb.xml",
+              "sha256": "b216a1cb07a166ceab72165453488b8958804c4f114a0482522c39690105f1cb",
+              "bytes": 33680
+            },
+            "log": {
+              "path": "build/packaged-audit/GameTestServer.log",
+              "storedPath": ".audit-cache/objects/8037381d4ec1676028c3a3ebc02fcbfdbaa655ea4df182a69781359afe925443.log",
+              "sha256": "8037381d4ec1676028c3a3ebc02fcbfdbaa655ea4df182a69781359afe925443",
+              "bytes": 635740
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": true,
+            "aerialTimingTraceEnabled": true,
+            "measuredAerialStallNs": 501022000
+          },
+          "disabled": {
+            "xml": {
+              "path": "build/packaged-audit/ProtocolDisabled/results.xml",
+              "storedPath": ".audit-cache/objects/5dc2fcab5312f55c7cb91ea4accd438cfd5904648f32af3f1018d67b615d7bf5.xml",
+              "sha256": "5dc2fcab5312f55c7cb91ea4accd438cfd5904648f32af3f1018d67b615d7bf5",
+              "bytes": 248
+            },
+            "log": {
+              "path": "build/packaged-audit/ProtocolDisabled.log",
+              "storedPath": ".audit-cache/objects/533b6c727be8ab528857539f247dcc335ad8eb0bbb8901a64800671c42d9565e.log",
+              "sha256": "533b6c727be8ab528857539f247dcc335ad8eb0bbb8901a64800671c42d9565e",
+              "bytes": 14085
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/packaged-audit/ProtocolDisabled/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+              "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+              "bytes": 5057
+            }
+          },
+          "qte": {
+            "xml": {
+              "path": "build/packaged-audit/QteIndependent/results.xml",
+              "storedPath": ".audit-cache/objects/b2787c31200c0340f9df60564a46d7671f474b69d92296516dfddd50c5e6ea71.xml",
+              "sha256": "b2787c31200c0340f9df60564a46d7671f474b69d92296516dfddd50c5e6ea71",
+              "bytes": 979
+            },
+            "log": {
+              "path": "build/packaged-audit/QteIndependent.log",
+              "storedPath": ".audit-cache/objects/201c8e3097d301ccebea3f7f6a64515956f68b79e605010552c56c9284e3b158.log",
+              "sha256": "201c8e3097d301ccebea3f7f6a64515956f68b79e605010552c56c9284e3b158",
+              "bytes": 11444
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/packaged-audit/QteIndependent/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            }
+          }
+        },
+        "result": {
+          "path": "build/packaged-audit/result.json",
+          "storedPath": ".audit-cache/objects/b9e80ae7536f31a8f772ef58d2833facb492ae0e7cb985d54e1215882f1e9cac.json",
+          "sha256": "b9e80ae7536f31a8f772ef58d2833facb492ae0e7cb985d54e1215882f1e9cac",
+          "bytes": 896
+        },
+        "host": {
+          "path": "build/packaged-audit/NetworkHost.log",
+          "storedPath": ".audit-cache/objects/40a4c0b71fbdb0dde0fb8398ff3830a4d4dea21a5ff132a923ca2f8c691c95b6.log",
+          "sha256": "40a4c0b71fbdb0dde0fb8398ff3830a4d4dea21a5ff132a923ca2f8c691c95b6",
+          "bytes": 133891
+        },
+        "guest": {
+          "path": "build/packaged-audit/NetworkGuest.log",
+          "storedPath": ".audit-cache/objects/b8b5d289547d70fa05936cf69b4c0b5df3242bf747b09209d39993b109007be8.log",
+          "sha256": "b8b5d289547d70fa05936cf69b4c0b5df3242bf747b09209d39993b109007be8",
+          "bytes": 24580
+        },
+        "client": {
+          "path": "build/packaged-audit/ClientVerification.log",
+          "storedPath": ".audit-cache/objects/676d5daa5d1f07d779c0a23157ed81430d9e299ad6dbeb50ead645cec6c9fb40.log",
+          "sha256": "676d5daa5d1f07d779c0a23157ed81430d9e299ad6dbeb50ead645cec6c9fb40",
+          "bytes": 27238
+        },
+        "runtimeOptions": {
+          "client": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          },
+          "host": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          },
+          "guest": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          }
+        }
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "d3c35c5c16e54705ad1d2cbb18511fac325fdcb0a02d9633f91a9276f622065c70a4bf5582c8baa1e9fbe05646d8072e5d74d6e1a8445ec6b5a77cfb8d85c0ba",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+        "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+        "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+        "bytes": 15186352
+      },
+      "requiredTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "networkPhases": 132,
+      "disabledGates": 15,
+      "independentQteTests": 8,
+      "separateReconnectRerun": false,
+      "installations": {
+        "enabled": {
+          "root": "build/fabric/26.2/packaged-server-audit/enabled",
+          "mod": {
+            "path": "build/fabric/26.2/packaged-server-audit/enabled/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+            "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+            "bytes": 15186352
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-server-audit/enabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "disabled": {
+          "root": "build/fabric/26.2/packaged-server-audit/disabled",
+          "mod": {
+            "path": "build/fabric/26.2/packaged-server-audit/disabled/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+            "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+            "bytes": 15186352
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-server-audit/disabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "qte-independent": {
+          "root": "build/fabric/26.2/packaged-server-audit/qte-independent",
+          "mod": {
+            "path": "build/fabric/26.2/packaged-server-audit/qte-independent/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+            "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+            "bytes": 15186352
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-server-audit/qte-independent/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "client": {
+          "root": "build/fabric/26.2/packaged-audit/client",
+          "mod": {
+            "path": "build/fabric/26.2/packaged-audit/client/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+            "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+            "bytes": 15186352
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-audit/client/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "network-host": {
+          "root": "build/fabric/26.2/packaged-audit/network-host",
+          "mod": {
+            "path": "build/fabric/26.2/packaged-audit/network-host/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+            "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+            "bytes": 15186352
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-audit/network-host/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        },
+        "network-guest": {
+          "root": "build/fabric/26.2/packaged-audit/network-guest",
+          "mod": {
+            "path": "build/fabric/26.2/packaged-audit/network-guest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+            "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+            "bytes": 15186352
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-audit/network-guest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "bytes": 420246
+          }
+        }
+      },
+      "evidence": {
+        "serverResult": {
+          "path": "build/fabric/26.2/packaged-server-audit/result.json",
+          "storedPath": ".audit-cache/objects/9201056d511b1b20c1407835f612a7960b37201ae512133450bbdf99b0aabb54.json",
+          "sha256": "9201056d511b1b20c1407835f612a7960b37201ae512133450bbdf99b0aabb54",
+          "bytes": 918
+        },
+        "server": {
+          "enabled": {
+            "xml": {
+              "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+              "storedPath": ".audit-cache/objects/6d53f194422357d4a6105ac73133f6aae015d1aec34eb0a3a354d838fbb70cc5.xml",
+              "sha256": "6d53f194422357d4a6105ac73133f6aae015d1aec34eb0a3a354d838fbb70cc5",
+              "bytes": 33677
+            },
+            "log": {
+              "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+              "storedPath": ".audit-cache/objects/8979dd103cd1977bc58a18fba1163b740936c7de3d4f5fb934d911794e30104a.log",
+              "sha256": "8979dd103cd1977bc58a18fba1163b740936c7de3d4f5fb934d911794e30104a",
+              "bytes": 610424
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0
+          },
+          "disabled": {
+            "xml": {
+              "path": "build/fabric/26.2/packaged-server-audit/disabled/reports/results.xml",
+              "storedPath": ".audit-cache/objects/f1a15306b2f9c43c6395a23a43233a15d32373587dd1b0bb880363cef9a16cd2.xml",
+              "sha256": "f1a15306b2f9c43c6395a23a43233a15d32373587dd1b0bb880363cef9a16cd2",
+              "bytes": 248
+            },
+            "log": {
+              "path": "build/fabric/26.2/packaged-server-audit/disabled.log",
+              "storedPath": ".audit-cache/objects/da88f40333e2fbcc02cdb5f2231acbf420735b6b03110357a75357355ef5f12d.log",
+              "sha256": "da88f40333e2fbcc02cdb5f2231acbf420735b6b03110357a75357355ef5f12d",
+              "bytes": 7744
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/fabric/26.2/packaged-server-audit/disabled/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+              "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+              "bytes": 5057
+            }
+          },
+          "qte": {
+            "xml": {
+              "path": "build/fabric/26.2/packaged-server-audit/qte-independent/reports/results.xml",
+              "storedPath": ".audit-cache/objects/a9117eee2b15c1d33b9c1950a032bb670cb1e438192b0cd1ceea58b511274b2f.xml",
+              "sha256": "a9117eee2b15c1d33b9c1950a032bb670cb1e438192b0cd1ceea58b511274b2f",
+              "bytes": 979
+            },
+            "log": {
+              "path": "build/fabric/26.2/packaged-server-audit/qte-independent.log",
+              "storedPath": ".audit-cache/objects/3ad75c96b860c76acc046e02d39f259fc737c998fb53c884b240f3e9977a642e.log",
+              "sha256": "3ad75c96b860c76acc046e02d39f259fc737c998fb53c884b240f3e9977a642e",
+              "bytes": 8477
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/fabric/26.2/packaged-server-audit/qte-independent/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            }
+          }
+        },
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/result.json",
+          "storedPath": ".audit-cache/objects/8faee3535b7d8b13d07f8a94f6dafe15fd7451800b4373eb81bfa4b19174f0dd.json",
+          "sha256": "8faee3535b7d8b13d07f8a94f6dafe15fd7451800b4373eb81bfa4b19174f0dd",
+          "bytes": 747
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/network-host.log",
+          "storedPath": ".audit-cache/objects/e6caa20a2fc6134b48e4d268edf5902a19d36f5d6fc8bda1df2f299671e5aa6c.log",
+          "sha256": "e6caa20a2fc6134b48e4d268edf5902a19d36f5d6fc8bda1df2f299671e5aa6c",
+          "bytes": 150288
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+          "storedPath": ".audit-cache/objects/1ce64160ce745db97fc19fb0ccc6820de96feb92ce99e4d57b05bc6331115ae7.log",
+          "sha256": "1ce64160ce745db97fc19fb0ccc6820de96feb92ce99e4d57b05bc6331115ae7",
+          "bytes": 25058
+        },
+        "client": {
+          "path": "build/fabric/26.2/packaged-audit/client.log",
+          "storedPath": ".audit-cache/objects/3824e81ea8b78f8af9933c790d6f45f619a3d5a44307b1b500fc8f07fb7f70ae.log",
+          "sha256": "3824e81ea8b78f8af9933c790d6f45f619a3d5a44307b1b500fc8f07fb7f70ae",
+          "bytes": 32122
+        },
+        "runtimeOptions": {
+          "client": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          },
+          "host": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          },
+          "guest": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          }
+        }
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "0ae074fe51f3887d60b201960062ba99c4d1f01f0b2663dba8acf40ab86417f7da893fde93d72f6c294022df84e3755ee1e4fe6ff466a93683eb19f56dd8cf5a",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+        "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+        "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+        "bytes": 15176807
+      },
+      "requiredTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "networkPhases": 132,
+      "disabledGates": 15,
+      "independentQteTests": 8,
+      "separateReconnectRerun": false,
+      "installations": {
+        "GameTestServer": {
+          "root": "build/versions/26.3/packaged-audit/GameTestServer",
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/GameTestServer/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+            "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+            "bytes": 15176807
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/GameTestServer/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "ProtocolDisabled": {
+          "root": "build/versions/26.3/packaged-audit/ProtocolDisabled",
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/ProtocolDisabled/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+            "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+            "bytes": 15176807
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/ProtocolDisabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "QteIndependent": {
+          "root": "build/versions/26.3/packaged-audit/QteIndependent",
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/QteIndependent/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+            "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+            "bytes": 15176807
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/QteIndependent/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "ClientVerification": {
+          "root": "build/versions/26.3/packaged-audit/ClientVerification",
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/ClientVerification/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+            "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+            "bytes": 15176807
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/ClientVerification/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "NetworkHost": {
+          "root": "build/versions/26.3/packaged-audit/NetworkHost",
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/NetworkHost/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+            "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+            "bytes": 15176807
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/NetworkHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "NetworkGuest": {
+          "root": "build/versions/26.3/packaged-audit/NetworkGuest",
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/NetworkGuest/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+            "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+            "bytes": 15176807
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/NetworkGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        }
+      },
+      "evidence": {
+        "serverResult": {
+          "path": "build/versions/26.3/packaged-audit/server-result.json",
+          "storedPath": ".audit-cache/objects/109af371f03e23f9c3df50427ef4eb57107cf5d1cda8d9760017835f26589032.json",
+          "sha256": "109af371f03e23f9c3df50427ef4eb57107cf5d1cda8d9760017835f26589032",
+          "bytes": 580
+        },
+        "server": {
+          "enabled": {
+            "xml": {
+              "path": "build/versions/26.3/packaged-audit/GameTestServer/results.xml",
+              "storedPath": ".audit-cache/objects/75aeb8f086bddd30eba8e9751586540afc38b86b1afbbcc6ac50d369b889cff5.xml",
+              "sha256": "75aeb8f086bddd30eba8e9751586540afc38b86b1afbbcc6ac50d369b889cff5",
+              "bytes": 33680
+            },
+            "log": {
+              "path": "build/versions/26.3/packaged-audit/GameTestServer.log",
+              "storedPath": ".audit-cache/objects/da67637ba7f0624c816e423991dbee198935ca996fa282e89bff130a07ca0bce.log",
+              "sha256": "da67637ba7f0624c816e423991dbee198935ca996fa282e89bff130a07ca0bce",
+              "bytes": 630162
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": true,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0
+          },
+          "disabled": {
+            "xml": {
+              "path": "build/versions/26.3/packaged-audit/ProtocolDisabled/results.xml",
+              "storedPath": ".audit-cache/objects/9c087fb1f76becb895641a69e7fdc8b70f4651453715f2cc23025b4190eea2a4.xml",
+              "sha256": "9c087fb1f76becb895641a69e7fdc8b70f4651453715f2cc23025b4190eea2a4",
+              "bytes": 248
+            },
+            "log": {
+              "path": "build/versions/26.3/packaged-audit/ProtocolDisabled.log",
+              "storedPath": ".audit-cache/objects/f8b9ffb48b035e336fae4cd0cc8e0847ee62dced19ae590ba4853da387708123.log",
+              "sha256": "f8b9ffb48b035e336fae4cd0cc8e0847ee62dced19ae590ba4853da387708123",
+              "bytes": 24529
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/versions/26.3/packaged-audit/ProtocolDisabled/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+              "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+              "bytes": 5057
+            }
+          },
+          "qte": {
+            "xml": {
+              "path": "build/versions/26.3/packaged-audit/QteIndependent/results.xml",
+              "storedPath": ".audit-cache/objects/f148bf66ca3b0d111f3463029c495fb4c333661c32b53d3f66f49508b2722d9f.xml",
+              "sha256": "f148bf66ca3b0d111f3463029c495fb4c333661c32b53d3f66f49508b2722d9f",
+              "bytes": 977
+            },
+            "log": {
+              "path": "build/versions/26.3/packaged-audit/QteIndependent.log",
+              "storedPath": ".audit-cache/objects/c8b1cf76b797549469fb2d65681e8ffe5443fd4ecd80f06607214f1315301e1e.log",
+              "sha256": "c8b1cf76b797549469fb2d65681e8ffe5443fd4ecd80f06607214f1315301e1e",
+              "bytes": 21766
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": false,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/versions/26.3/packaged-audit/QteIndependent/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            }
+          }
+        },
+        "result": {
+          "path": "build/versions/26.3/packaged-audit/result.json",
+          "storedPath": ".audit-cache/objects/da0966e304695effb7f191549a1e7b37d96a473328ebb6cb74592cdd768e2200.json",
+          "sha256": "da0966e304695effb7f191549a1e7b37d96a473328ebb6cb74592cdd768e2200",
+          "bytes": 910
+        },
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/NetworkHost.log",
+          "storedPath": ".audit-cache/objects/eca452a2efaa36c7ddeecc788ca6af2e599938803f5d643071ddf9e8387c9063.log",
+          "sha256": "eca452a2efaa36c7ddeecc788ca6af2e599938803f5d643071ddf9e8387c9063",
+          "bytes": 142332
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/NetworkGuest.log",
+          "storedPath": ".audit-cache/objects/b25efdd43b4d5545755214b11fc63020dd4eb2745371bc21252ee2b1a7a23a7b.log",
+          "sha256": "b25efdd43b4d5545755214b11fc63020dd4eb2745371bc21252ee2b1a7a23a7b",
+          "bytes": 33624
+        },
+        "client": {
+          "path": "build/versions/26.3/packaged-audit/ClientVerification.log",
+          "storedPath": ".audit-cache/objects/93b4008c2f2c60b0e8826c87df080bb708c256749332667de7928e3a1b76c082.log",
+          "sha256": "93b4008c2f2c60b0e8826c87df080bb708c256749332667de7928e3a1b76c082",
+          "bytes": 35373
+        },
+        "runtimeOptions": {
+          "client": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "host": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "guest": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          }
+        }
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "1ce3336e0bb0e7f27776cfbce18b83bae5b18a780be1a601c033289a2506d2d8bcfa6b1cad95d35bc0b3baa9d8347bcea896de35fde8b843c592f731442a1fee",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+        "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+        "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+        "bytes": 15188025
+      },
+      "requiredTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "networkPhases": 132,
+      "disabledGates": 15,
+      "independentQteTests": 8,
+      "separateReconnectRerun": false,
+      "installations": {
+        "enabled": {
+          "root": "build/fabric/26.3/packaged-server-audit/enabled",
+          "mod": {
+            "path": "build/fabric/26.3/packaged-server-audit/enabled/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+            "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+            "bytes": 15188025
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-server-audit/enabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "disabled": {
+          "root": "build/fabric/26.3/packaged-server-audit/disabled",
+          "mod": {
+            "path": "build/fabric/26.3/packaged-server-audit/disabled/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+            "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+            "bytes": 15188025
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-server-audit/disabled/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "qte-independent": {
+          "root": "build/fabric/26.3/packaged-server-audit/qte-independent",
+          "mod": {
+            "path": "build/fabric/26.3/packaged-server-audit/qte-independent/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+            "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+            "bytes": 15188025
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-server-audit/qte-independent/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "client": {
+          "root": "build/fabric/26.3/packaged-audit/client",
+          "mod": {
+            "path": "build/fabric/26.3/packaged-audit/client/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+            "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+            "bytes": 15188025
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-audit/client/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "network-host": {
+          "root": "build/fabric/26.3/packaged-audit/network-host",
+          "mod": {
+            "path": "build/fabric/26.3/packaged-audit/network-host/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+            "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+            "bytes": 15188025
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-audit/network-host/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        },
+        "network-guest": {
+          "root": "build/fabric/26.3/packaged-audit/network-guest",
+          "mod": {
+            "path": "build/fabric/26.3/packaged-audit/network-guest/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+            "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+            "bytes": 15188025
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-audit/network-guest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "bytes": 406793
+          }
+        }
+      },
+      "evidence": {
+        "serverResult": {
+          "path": "build/fabric/26.3/packaged-server-audit/result.json",
+          "storedPath": ".audit-cache/objects/6bcdc01f74b1b56e69e0fa8b2532c486711119f1ca3c29e3a5c2fd2c908e9e0d.json",
+          "sha256": "6bcdc01f74b1b56e69e0fa8b2532c486711119f1ca3c29e3a5c2fd2c908e9e0d",
+          "bytes": 918
+        },
+        "server": {
+          "enabled": {
+            "xml": {
+              "path": "build/fabric/26.3/packaged-server-audit/enabled/reports/results.xml",
+              "storedPath": ".audit-cache/objects/e2e5556bd5270a7fb8402a0e4d6acd412482e69a731b89e5b4e4b920db9863f9.xml",
+              "sha256": "e2e5556bd5270a7fb8402a0e4d6acd412482e69a731b89e5b4e4b920db9863f9",
+              "bytes": 33686
+            },
+            "log": {
+              "path": "build/fabric/26.3/packaged-server-audit/enabled.log",
+              "storedPath": ".audit-cache/objects/f6ea1bd4b088766906c83b346125927135f1df3ebefedd8d02d6e70c49ff8813.log",
+              "sha256": "f6ea1bd4b088766906c83b346125927135f1df3ebefedd8d02d6e70c49ff8813",
+              "bytes": 645041
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0
+          },
+          "disabled": {
+            "xml": {
+              "path": "build/fabric/26.3/packaged-server-audit/disabled/reports/results.xml",
+              "storedPath": ".audit-cache/objects/b7fb5e2389e18f3c2a71543db06980d099b89ce6910620f2a8b532307b16d76a.xml",
+              "sha256": "b7fb5e2389e18f3c2a71543db06980d099b89ce6910620f2a8b532307b16d76a",
+              "bytes": 247
+            },
+            "log": {
+              "path": "build/fabric/26.3/packaged-server-audit/disabled.log",
+              "storedPath": ".audit-cache/objects/0be705b3c5ab3d8c4a40e35fd9c79587106d4873033f3531f11645a7548710ac.log",
+              "sha256": "0be705b3c5ab3d8c4a40e35fd9c79587106d4873033f3531f11645a7548710ac",
+              "bytes": 18962
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/fabric/26.3/packaged-server-audit/disabled/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+              "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+              "bytes": 5057
+            }
+          },
+          "qte": {
+            "xml": {
+              "path": "build/fabric/26.3/packaged-server-audit/qte-independent/reports/results.xml",
+              "storedPath": ".audit-cache/objects/29e60e183febe73b823951ad74886cacd3f2a08f4ae05c742704c98ab9d6c758.xml",
+              "sha256": "29e60e183febe73b823951ad74886cacd3f2a08f4ae05c742704c98ab9d6c758",
+              "bytes": 976
+            },
+            "log": {
+              "path": "build/fabric/26.3/packaged-server-audit/qte-independent.log",
+              "storedPath": ".audit-cache/objects/c17a1c679efae9f3a9878379359ebe3988404862ef3a4ba7d5627e8c82448aa8.log",
+              "sha256": "c17a1c679efae9f3a9878379359ebe3988404862ef3a4ba7d5627e8c82448aa8",
+              "bytes": 8399
+            },
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false,
+            "aerialTimingTraceEnabled": false,
+            "measuredAerialStallNs": 0,
+            "config": {
+              "path": "build/fabric/26.3/packaged-server-audit/qte-independent/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            }
+          }
+        },
+        "result": {
+          "path": "build/fabric/26.3/packaged-audit/result.json",
+          "storedPath": ".audit-cache/objects/08cf84451ac034d84a3d713f6e3671e492b7c2d5e80e48e0c3f63aced1615d61.json",
+          "sha256": "08cf84451ac034d84a3d713f6e3671e492b7c2d5e80e48e0c3f63aced1615d61",
+          "bytes": 747
+        },
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/network-host.log",
+          "storedPath": ".audit-cache/objects/3474124442e57fd48bfe2b3f71b14ee3e606513dc36fcea05836a84ab186aca1.log",
+          "sha256": "3474124442e57fd48bfe2b3f71b14ee3e606513dc36fcea05836a84ab186aca1",
+          "bytes": 157633
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/network-guest.log",
+          "storedPath": ".audit-cache/objects/006f167acfed626813180236b75a9a5cb45aac80bfb9ed68fa3f9c419308ecc2.log",
+          "sha256": "006f167acfed626813180236b75a9a5cb45aac80bfb9ed68fa3f9c419308ecc2",
+          "bytes": 33365
+        },
+        "client": {
+          "path": "build/fabric/26.3/packaged-audit/client.log",
+          "storedPath": ".audit-cache/objects/c598a6bcfe14e6dd8ea25a489ee020904c88895faffa3a48a87e5ecf32240aed.log",
+          "sha256": "c598a6bcfe14e6dd8ea25a489ee020904c88895faffa3a48a87e5ecf32240aed",
+          "bytes": 42121
+        },
+        "runtimeOptions": {
+          "client": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "host": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": true
+          },
+          "guest": {
+            "testOnlyGlobalStorageDiagnosticsSkipped": true,
+            "testOnlyWorldLocalUsableSpaceObserved": false
+          }
+        }
+      }
+    }
+  },
+  "workflow": {
+    "phases": {
+      "108": "strong_flow_idle",
+      "109": "strong_flow_charge",
+      "110": "strong_flow_stage_0",
+      "111": "strong_flow_stage_1",
+      "112": "strong_flow_stage_2",
+      "113": "strong_flow_stage_3",
+      "114": "strong_flow_stage_4",
+      "115": "strong_flow_stage_5",
+      "116": "strong_flow_hit",
+      "117": "strong_flow_status",
+      "118": "strong_flow_recovered",
+      "119": "strong_flow_resisted",
+      "120": "strong_flow_cured"
+    },
+    "checks": {
+      "neoforge-26.1.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": false,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          101,
+          104,
+          102,
+          102,
+          102,
+          102
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "fabric-26.1.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": false,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          103,
+          105,
+          103,
+          105,
+          102,
+          101
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "neoforge-26.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": false,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          101,
+          138,
+          102,
+          102,
+          111,
+          102
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "fabric-26.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": false,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          103,
+          101,
+          102,
+          102,
+          130,
+          134
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "neoforge-26.3": {
+        "productionJarUnchangedSinceStrongCheckpoint": false,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          103,
+          104,
+          137,
+          165,
+          102,
+          101
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "fabric-26.3": {
+        "productionJarUnchangedSinceStrongCheckpoint": false,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          104,
+          104,
+          111,
+          102,
+          104,
+          106
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      }
+    },
+    "source": {
+      "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+      "storedPath": ".audit-cache/objects/38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386.java",
+      "sha256": "38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386",
+      "bytes": 16340
+    },
+    "healthOnlyFixtureCorrection": {
+      "path": "audit/strong-workflow-resistance-red.json",
+      "storedPath": ".audit-cache/objects/849d9c69364d82c1d0ddbcc151e8e3aef8d647c65d23fb6f3e760a079a92e69d.json",
+      "sha256": "849d9c69364d82c1d0ddbcc151e8e3aef8d647c65d23fb6f3e760a079a92e69d",
+      "bytes": 5006
+    },
+    "nativeSavedPlayerDataReparsed": true,
+    "limitations": [
+      "Programmatic bound-key/command/item inputs, not a physical keyboard or Prism installer playthrough.",
+      "Options are checked per sound category; acoustic output is not measured. Upstream cure occurs on use, not after food-consumption completion.",
+      "Full-duration expiry/rejoin, enchanted apple, packet-loss/flooding and third-observer workflows are not covered here."
+    ]
+  },
+  "newFullSixTarget132PhaseMatrixRerun": true,
+  "newSeparateReconnectMatrixRerun": false,
+  "fullGameplayParityCertified": false,
+  "historicalCollectorsReplayed": false,
+  "limitations": [
+    "Only the explicitly requested profiles are included; a two-target report must not be described as a six-target packaged checkpoint.",
+    "The separate earned three-minute status/reconnect scenario has not been rerun against these changed JARs.",
+    "The first Fabric dedicated-server startup timed out inside vanilla getfsstat storage enumeration before gameplay. Its complete dump/logs are retained. Per-profile logs record the existing opt-in test-only storage workaround; no release code or system mount was changed.",
+    "Held-item preconfirmation with an unready target and legacy non-fish item swaps remain source-review leads for dedicated registered-handler/native-input checks; these full scenarios do not certify those branches.",
+    "Programmatic native keys and loopback clients are not physical-input, Prism, acoustic, cross-loader, third-observer, optional-addon or every-ability certification."
+  ]
+}

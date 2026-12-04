@@ -1,0 +1,152 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.18'
+    id 'maven-publish'
+}
+
+def root = projectDir.parentFile
+def properties = new Properties()
+root.toPath().resolve('gradle.properties').withInputStream { properties.load(it) }
+def target = providers.gradleProperty('target_minecraft').getOrElse(properties.minecraft_version)
+def targets = [
+    '26.1.2': [api: '0.155.2+26.1.2', pal: '1.2.8+mc.26.1'],
+    '26.2': [api: '0.161.0+26.2', pal: '1.2.8+mc.26.2'],
+    '26.3': [api: '0.167.0+26.3', pal: '1.2.8+mc.26.3']
+]
+if (!targets.containsKey(target)) throw new GradleException("Unsupported Minecraft target: ${target}")
+version = "${properties.mod_version}+mc${target}"
+group = properties.maven_group
+base.archivesName = 'coopmod-fabric'
+layout.buildDirectory = file("../build/fabric/${target}")
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.redlance.org/public' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${target}"
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation "net.fabricmc.fabric-api:fabric-api:${targets[target].api}"
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibFabric:${targets[target].pal}") {
+        exclude group: 'org.slf4j'
+        exclude group: 'it.unimi.dsi'
+        exclude group: 'io.netty'
+        exclude group: 'org.joml'
+        exclude group: 'com.google.code.gson'
+    }
+}
+
+def common = new File(root, 'src/main/java').toPath()
+def version = new File(root, "src/versions/${target}/java").toPath()
+def overlays = file('src/main/java').toPath()
+def loaderVersion = file("src/versions/${target}/java").toPath()
+def loaderVersionOverrides = fileTree(loaderVersion).matching { include '**/*.java' }.files.collect {
+    loaderVersion.relativize(it.toPath()).toString()
+}.toSet()
+def loaderOverrides = fileTree(overlays).matching { include '**/*.java' }.files.collect {
+    overlays.relativize(it.toPath()).toString()
+}.toSet()
+def versionOverrides = fileTree(version).matching { include '**/*.java' }.files.collect {
+    version.relativize(it.toPath()).toString()
+}.toSet()
+sourceSets.main.java {
+    setSrcDirs([common, version, overlays, loaderVersion])
+    exclude { entry ->
+        if (entry.isDirectory()) return false
+        def file = entry.file.toPath()
+        if (file.startsWith(loaderVersion)) return false
+        if (file.startsWith(overlays)) return loaderVersionOverrides.contains(overlays.relativize(file).toString())
+        def path = file.startsWith(common) ? common.relativize(file).toString() : version.relativize(file).toString()
+        path == 'com/cooptest/neoforge/CoopMovesNeoForge.java' || path.startsWith('com/cooptest/platform/PlatformNeoForge') ||
+                path == 'com/cooptest/client/render/EntitySnapshots.java' ||
+                loaderVersionOverrides.contains(path) || loaderOverrides.contains(path) || file.startsWith(common) && versionOverrides.contains(path)
+    }
+}
+def sharedResources = new File(root, 'src/main/resources').toPath()
+def versionResources = new File(root, "src/versions/${target}/resources").toPath()
+def resourceOverrides = fileTree(versionResources).files.collect { versionResources.relativize(it.toPath()).toString() }.toSet()
+def loaderVersionResources = file("src/versions/${target}/resources").toPath()
+def loaderResourceOverrides = fileTree(loaderVersionResources).files.collect { loaderVersionResources.relativize(it.toPath()).toString() }.toSet()
+sourceSets.main.resources {
+    srcDirs sharedResources, versionResources, loaderVersionResources
+    exclude 'META-INF/neoforge.mods.toml', 'assets/testcoop/sounds/pefectdap.MP3'
+    exclude { entry ->
+        if (entry.isDirectory()) return false
+        def file = entry.file.toPath()
+        if (file.startsWith(loaderVersionResources)) return false
+        def source = [sharedResources, versionResources, project.file('src/main/resources').toPath()].find { file.startsWith(it) }
+        source != null && (loaderResourceOverrides.contains(source.relativize(file).toString()) ||
+                source == sharedResources && resourceOverrides.contains(source.relativize(file).toString()))
+    }
+}
+
+loom {
+    accessWidenerPath = loaderResourceOverrides.contains('coopmoves.classtweaker') ?
+            loaderVersionResources.resolve('coopmoves.classtweaker').toFile() : file('src/main/resources/coopmoves.classtweaker')
+    runs {
+        client { runDir "../build/fabric/${target}/run/client" }
+        server { runDir "../build/fabric/${target}/run/server" }
+    }
+}
+
+fabricApi.configureTests {
+    createSourceSet = true
+    modId = 'coopmoves_fabric_tests'
+    enableGameTests = true
+    enableClientGameTests = true
+    clearRunDirectory = false
+}
+sourceSets.gametest.java.srcDir(new File(root, 'src/gameTest/java'))
+sourceSets.gametest.java.exclude { entry ->
+    !entry.isDirectory() && entry.file.toPath().startsWith(new File(root, 'src/gameTest/java').toPath()) &&
+            entry.name in ['NeoForgeGameTestBootstrap.java', 'GameTestPlatform.java']
+}
+sourceSets.gametest.resources.srcDir(new File(root, 'src/gameTest/resources'))
+sourceSets.gametest.resources.exclude 'META-INF/neoforge.mods.toml'
+loom.runs.clientGameTest {
+    runDir "../build/fabric/${target}/run/client-gametest"
+    vmArg '-Dcoopmoves.fixtureKeepsClient=true'
+}
+loom.runs.gameTest {
+    runDir "../build/fabric/${target}/run/server-gametest"
+    vmArg '-Dfabric-api.gametest.report-file=reports/server-results.xml'
+}
+loom.runs {
+    networkHost {
+        client()
+        source sourceSets.gametest
+        runDir "../build/fabric/${target}/run/network-host"
+        vmArg '-Dcoopmoves.networkAudit=host'
+        vmArg '-Dcoopmoves.networkAuditPort=25580'
+        programArgs '--username', 'AuditHost', '--quickPlaySingleplayer', 'AuditWorld'
+    }
+    networkGuest {
+        client()
+        source sourceSets.gametest
+        runDir "../build/fabric/${target}/run/network-guest"
+        vmArg '-Dcoopmoves.networkAudit=guest'
+        vmArg '-Dcoopmoves.networkAuditPort=25580'
+        programArgs '--username', 'AuditGuest', '--quickPlayMultiplayer', '127.0.0.1:25580'
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft', target
+    inputs.property 'fabricApi', targets[target].api
+    inputs.property 'pal', targets[target].pal
+    filesMatching('fabric.mod.json') {
+        expand version: project.version, minecraft: target, fabricApi: targets[target].api, pal: targets[target].pal
+    }
+}
+
+java {
+    withSourcesJar()
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+jar { from(new File(root, 'LICENSE')) { rename { 'LICENSE_coopmoves' } } }

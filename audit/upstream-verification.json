@@ -1,0 +1,32 @@
+{
+  "checked": "2026-11-29",
+  "artifact": "build/libs/coopmod-1.0.1+mc26.2.jar",
+  "sha512": "55f0e6499fd573aed43806306d264d8826113ab32ec91ece36fa526cad774040c0446dc24e2897aa0ab062086606c4424b8cf035bf89c6e0fb5a42358e918f33",
+  "minecraft": "26.2",
+  "neoforge": "26.2.0.93",
+  "pal": "1.2.8+mc.26.2",
+  "java": 25,
+  "tests": {
+    "total": 28,
+    "mod": 27,
+    "builtIn": 1,
+    "passed": 28,
+    "codecRoundTrips": 88,
+    "disabledFeatureProtocolRoundTrips": 88,
+    "disabledSwitches": 15
+  },
+  "packaging": {
+    "testModExcluded": true,
+    "fabricLoaderMetadataAbsent": true
+  },
+  "fullUpstreamParity": false,
+  "otherTargets": {
+    "26.1.2": "not yet ported or verified",
+    "26.3": "not yet ported or verified"
+  },
+  "limitations": [
+    "No two-client playthrough or delivery/negotiation verification",
+    "Lifecycle event callback tests are not full death/respawn/dimension travel tests",
+    "Existing resource/no-grief/unimplemented-setting findings remain open"
+  ]
+}

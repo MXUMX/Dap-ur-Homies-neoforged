@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:dap_timeline_stale_session",
+  "environment": "minecraft:default",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 240
+}

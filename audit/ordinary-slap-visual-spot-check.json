@@ -1,0 +1,97 @@
+{
+  "checked": "2026-12-03T12:09:49.435Z",
+  "scope": "Manual visual spot-check of three captured images from two completed 26.1.2 packaged client scenes",
+  "profiles": {
+    "neoforge-26.1.2": {
+      "artifactSha512": "75b7da5f23bde6aaed658082220d00b248f15e136141525a16e42a03fc7ce4ced73539c5a7ebe1a5265c5483485c39456277ec5094decefb120db0df11ef1a3c",
+      "artifact": {
+        "path": "build/versions/26.1.2/packaged-audit/ClientVerification/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+        "storedPath": ".audit-cache/objects/3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f.jar",
+        "sha256": "3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f",
+        "bytes": 15173419
+      },
+      "result": {
+        "path": "build/versions/26.1.2/packaged-audit/result.json",
+        "storedPath": ".audit-cache/objects/8d45ea56444ac3d2d8a6d9c94ecb558677ecf04408d90a006a678c4a2e6b58d7.json",
+        "sha256": "8d45ea56444ac3d2d8a6d9c94ecb558677ecf04408d90a006a678c4a2e6b58d7",
+        "bytes": 916
+      },
+      "clientLog": {
+        "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+        "storedPath": ".audit-cache/objects/3c4a43a70f36d173768616453ddf54839a5be3d96242c159c9167a22b7fbe77f.log",
+        "sha256": "3c4a43a70f36d173768616453ddf54839a5be3d96242c159c9167a22b7fbe77f",
+        "bytes": 28824
+      }
+    },
+    "fabric-26.1.2": {
+      "artifactSha512": "15f3d17529c22dbada2c068c05dc583bc4864eee507e6bf9943aad9d0b2a3ab0f552042573f726974b7e939f9aea1906463ada19e5341e8f6850f01580810a39",
+      "artifact": {
+        "path": "build/fabric/26.1.2/packaged-audit/client/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+        "storedPath": ".audit-cache/objects/6e1ba0a088d7728ab12c5262c350ab1f07e695a81d163e0206538ce3122b4085.jar",
+        "sha256": "6e1ba0a088d7728ab12c5262c350ab1f07e695a81d163e0206538ce3122b4085",
+        "bytes": 15185778
+      },
+      "result": {
+        "path": "build/fabric/26.1.2/packaged-audit/result.json",
+        "storedPath": ".audit-cache/objects/d059d6c2feab2fecdb566abf73bc61b95e53dc0845ac6499c4aa5ff2a3c5c3e4.json",
+        "sha256": "d059d6c2feab2fecdb566abf73bc61b95e53dc0845ac6499c4aa5ff2a3c5c3e4",
+        "bytes": 753
+      },
+      "clientLog": {
+        "path": "build/fabric/26.1.2/packaged-audit/client.log",
+        "storedPath": ".audit-cache/objects/b6778794aa1fe02c97c6041e44a7ef933f4d9d7ab28d3c72efbf3020f46f18b3.log",
+        "sha256": "b6778794aa1fe02c97c6041e44a7ef933f4d9d7ab28d3c72efbf3020f46f18b3",
+        "bytes": 31738
+      }
+    }
+  },
+  "images": [
+    {
+      "profile": "neoforge-26.1.2",
+      "scene": "creative_inventory",
+      "width": 854,
+      "height": 480,
+      "image": {
+        "path": "build/versions/26.1.2/packaged-audit/ClientVerification/screenshots/creative_inventory.png",
+        "storedPath": ".audit-cache/objects/5a1739d72e5439b0c92df2527909d424a3949d30ce15bc7d508e5e092bf88ef9.png",
+        "sha256": "5a1739d72e5439b0c92df2527909d424a3949d30ce15bc7d508e5e092bf88ef9",
+        "bytes": 196724
+      },
+      "visuallyInspected": true
+    },
+    {
+      "profile": "fabric-26.1.2",
+      "scene": "creative_inventory",
+      "width": 854,
+      "height": 480,
+      "image": {
+        "path": "build/fabric/26.1.2/packaged-audit/client/screenshots/creative_inventory.png",
+        "storedPath": ".audit-cache/objects/f0c9c0077d861efa1f541f186e5ed05fcffa5d9a8c5da7edeb56fc96d8f79979.png",
+        "sha256": "f0c9c0077d861efa1f541f186e5ed05fcffa5d9a8c5da7edeb56fc96d8f79979",
+        "bytes": 172414
+      },
+      "visuallyInspected": true
+    },
+    {
+      "profile": "fabric-26.1.2",
+      "scene": "handshake_hud",
+      "width": 854,
+      "height": 480,
+      "image": {
+        "path": "build/fabric/26.1.2/packaged-audit/client/screenshots/handshake_hud.png",
+        "storedPath": ".audit-cache/objects/d39b1dc1736bf32481a7b60d25bfe6d62e18de7a4b52e8daa036becc338b593c.png",
+        "sha256": "d39b1dc1736bf32481a7b60d25bfe6d62e18de7a4b52e8daa036becc338b593c",
+        "bytes": 227864
+      },
+      "visuallyInspected": true
+    }
+  ],
+  "observations": [
+    "Creative inventory is present and rendered on NeoForge and Fabric.",
+    "Fabric handshake capture shows the animated player and directional-key HUD."
+  ],
+  "fullGameplayParityCertified": false,
+  "limitations": [
+    "Only these three images were visually inspected. This is not a six-target pixel-level audit, every inventory tab, ordinary-slap impact frames, acoustic output, or every animation frame."
+  ]
+}

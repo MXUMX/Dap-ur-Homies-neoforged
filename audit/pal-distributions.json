@@ -1,0 +1,86 @@
+{
+  "checked": "2026-11-30T02:55:41.243Z",
+  "releases": {
+    "26.1.2": {
+      "id": "QmAdOGjK",
+      "filename": "PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+      "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/QmAdOGjK/PlayerAnimationLibMerged-1.2.8%2Bmc.26.1.jar",
+      "sha512": "5e259e531dd667ec58eca115d52b828411309112db5d1aa9331a8ead905a613a3f80cb3eec6d0fddabf2e59eadcef3f0dd6aab45012866af8388456feefc4e8c",
+      "page": "https://modrinth.com/mod/player-animation-library/version/QmAdOGjK",
+      "coreBundled": true,
+      "nestedDependencies": [
+        {
+          "group": "org.redlance.common-utils",
+          "artifact": "services"
+        },
+        {
+          "group": "com.zigythebird",
+          "artifact": "mochafloats"
+        }
+      ],
+      "runtimeTestedAsDistribution": true,
+      "runtimeAudit": {
+        "loader": "neoforge",
+        "evidence": "build/versions/26.1.2/packaged-audit/result.json",
+        "artifactSha512": "35dadc83c65232beaf7e6a5c0bf7a1ed2d1e82bb8278ab29c042ad8088b8ca2a203ef71803daf647b6582bb9da480fc90c187d003ac0a55e74d25f1598e1ad63"
+      }
+    },
+    "26.2": {
+      "id": "ZMIJpO9T",
+      "filename": "PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+      "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/ZMIJpO9T/PlayerAnimationLibMerged-1.2.8%2Bmc.26.2.jar",
+      "sha512": "6ddb2a1cfd71a5022210c68fcc0524ab4ddd08538b7a5892fa51395fcdbb70ab43ab1d8acad2300ab02065fc068616537b710d4e2ce1576943dc15e208cc4853",
+      "page": "https://modrinth.com/mod/player-animation-library/version/ZMIJpO9T",
+      "coreBundled": true,
+      "nestedDependencies": [
+        {
+          "group": "org.redlance.common-utils",
+          "artifact": "services"
+        },
+        {
+          "group": "com.zigythebird",
+          "artifact": "mochafloats"
+        }
+      ],
+      "runtimeTestedAsDistribution": true,
+      "runtimeAudit": {
+        "loader": "neoforge",
+        "evidence": "build/packaged-audit/result.json",
+        "artifactSha512": "58fb4ee335ae7269d4d50da7e8831c1603b254e7dee7d0c7ee7753b336df9fc9c255bca286d6b00875a07644505133b07609b249f8bd35bfa9a4682c9ace42bb"
+      }
+    },
+    "26.3": {
+      "id": "xJ30QmpE",
+      "filename": "PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+      "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/xJ30QmpE/PlayerAnimationLibMerged-1.2.8%2Bmc.26.3.jar",
+      "sha512": "d6870759e2f5f83c6a74b2d02aeabab937d6d8da8c46245566646bc6e8efaeeb06c978edc43a50b57a0de2d015b341c284382bc5d4ae2e450d1b6aa5f8e2e97e",
+      "page": "https://modrinth.com/mod/player-animation-library/version/xJ30QmpE",
+      "coreBundled": true,
+      "nestedDependencies": [
+        {
+          "group": "org.redlance.common-utils",
+          "artifact": "services"
+        },
+        {
+          "group": "org.redlance.mochafloats",
+          "artifact": "parser"
+        },
+        {
+          "group": "org.redlance.mochafloats",
+          "artifact": "lexer"
+        },
+        {
+          "group": "org.redlance.mochafloats",
+          "artifact": "runtime"
+        }
+      ],
+      "runtimeTestedAsDistribution": true,
+      "runtimeAudit": {
+        "loader": "neoforge",
+        "evidence": "build/versions/26.3/packaged-audit/result.json",
+        "artifactSha512": "6564a72680c102c15d724fb747d61d71409d3b91e65bfbcf755b7f7944182ca686540fa076c3253e2da3828e41d1099f5f42955ed1e7f2afe8fefc60a6e40d48"
+      }
+    }
+  },
+  "note": "Install the merged release, not the thin Maven development JAR. Runtime evidence is included only when a separate packaged audit passes and its artifact/PAL hashes still match; archive inspection alone is not a runtime test."
+}

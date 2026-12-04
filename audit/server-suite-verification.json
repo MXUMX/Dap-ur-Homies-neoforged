@@ -1,0 +1,384 @@
+{
+  "checked": "2026-11-30T03:22:18.245Z",
+  "sourceSha256": "1653989245cfa8d709025964f70ff48bdc165300dd63ee798c435e15e8c5ad45",
+  "priorClientCheckpoint": {
+    "path": "audit/modern-variant-verification.json",
+    "sha256": "3d2c6ae5e14ada757cb09a61bd828950acefef96ef0931bf748048c546203a69"
+  },
+  "expectedModCases": [
+    "coopmoves_tests:blackflash_roll",
+    "coopmoves_tests:bros_cleanup",
+    "coopmoves_tests:canceled_death",
+    "coopmoves_tests:creative_tabs",
+    "coopmoves_tests:daphold_cleanup",
+    "coopmoves_tests:disabled_mahito",
+    "coopmoves_tests:disabled_throw",
+    "coopmoves_tests:drop_escape",
+    "coopmoves_tests:flair_barrier",
+    "coopmoves_tests:fusion_cancel",
+    "coopmoves_tests:grab_dismount",
+    "coopmoves_tests:handshake_arm",
+    "coopmoves_tests:handshake_clashes",
+    "coopmoves_tests:handshake_cleanup",
+    "coopmoves_tests:handshake_combos",
+    "coopmoves_tests:handshake_inputs",
+    "coopmoves_tests:handshake_invalid_input",
+    "coopmoves_tests:handshake_reentry",
+    "coopmoves_tests:handshake_watchdog",
+    "coopmoves_tests:handspin_cleanup",
+    "coopmoves_tests:highfive_cleanup",
+    "coopmoves_tests:holder_death",
+    "coopmoves_tests:holder_dimension",
+    "coopmoves_tests:holder_logout",
+    "coopmoves_tests:huddle_cleanup",
+    "coopmoves_tests:hype_streak",
+    "coopmoves_tests:invalid_throw",
+    "coopmoves_tests:mahito_crafting",
+    "coopmoves_tests:mahito_transfer",
+    "coopmoves_tests:meteor_cleanup",
+    "coopmoves_tests:no_grief",
+    "coopmoves_tests:packet_codecs",
+    "coopmoves_tests:pact_cleanup",
+    "coopmoves_tests:pact_config",
+    "coopmoves_tests:pass_cleanup",
+    "coopmoves_tests:pending_throw_logout",
+    "coopmoves_tests:qte_success",
+    "coopmoves_tests:qte_timeout",
+    "coopmoves_tests:readyfive_arm",
+    "coopmoves_tests:readyhug_cleanup",
+    "coopmoves_tests:rider_death",
+    "coopmoves_tests:rider_dimension",
+    "coopmoves_tests:rider_logout",
+    "coopmoves_tests:shield_death",
+    "coopmoves_tests:shield_roundtrip",
+    "coopmoves_tests:slap_bury_cleanup",
+    "coopmoves_tests:slap_bury_disabled",
+    "coopmoves_tests:slap_bury_ground",
+    "coopmoves_tests:slap_bury_jump",
+    "coopmoves_tests:slap_bury_mining",
+    "coopmoves_tests:slap_bury_movement",
+    "coopmoves_tests:slap_bury_targets",
+    "coopmoves_tests:slap_bury_timeout",
+    "coopmoves_tests:slow_login",
+    "coopmoves_tests:spin_yeet_cleanup",
+    "coopmoves_tests:throw",
+    "coopmoves_tests:todo_slide"
+  ],
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "35dadc83c65232beaf7e6a5c0bf7a1ed2d1e82bb8278ab29c042ad8088b8ca2a203ef71803daf647b6582bb9da480fc90c187d003ac0a55e74d25f1598e1ad63",
+      "productionIdenticalToPriorClientCheckpoint": true,
+      "requiredTests": 58,
+      "modTests": 57,
+      "builtInTests": 1,
+      "codecRoundTrips": 175,
+      "nativeHeadlessServer": true,
+      "packagedMainAndPalServer": true,
+      "disabledFeatureProfile": {
+        "disabledGates": 15,
+        "codecRoundTrips": 175,
+        "packaged": false
+      },
+      "clientHarnessRecheckedAfterTestRefactor": false,
+      "evidence": {
+        "client": {
+          "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+          "sha256": "d9d069ee2391ef44a33d770b757bf6103fca16a0c029724dd6b66ee69b396e3b"
+        },
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkHost.log",
+          "sha256": "2f3ed73e99eddcc7661c9b36200b2d4ab14dee399f6e1fe174cb21bec4c566de"
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkGuest.log",
+          "sha256": "9d46ef132aa8de63538b9f2ad8006c642d7c64c9ed253b735975cb995b9a7ec7"
+        },
+        "server": {
+          "packaged": {
+            "path": "build/versions/26.1.2/packaged-audit/GameTestServer.log",
+            "sha256": "17439eca6da3fdb73ecccafb67bee0a3a94b9c9b03bff660b03720f8353d323b"
+          },
+          "refactoredBootstrapRegression": {
+            "path": "/private/tmp/dap-shared-server-neo2612-regression1.log",
+            "sha256": "2730531163858367333b01b09ce1cd89bf6ee7436ae6e1c2d26eae0887e6524e"
+          },
+          "disabled": {
+            "path": "/private/tmp/dap-shared-bootstrap-neo2612-disabled.log",
+            "sha256": "9e930c04ea355cf8b92b4e335388b8723f8a68bfdceba41449806ea893b17942"
+          }
+        }
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "a49f3b7e73da5a7dfebdced8d9910423041efb6957fb5eb0a7eebad2ef1793f0b8d3cc47ab0197e420b788b5033d26a38d8a00b456ef12db15bb7173d71dc229",
+      "productionIdenticalToPriorClientCheckpoint": true,
+      "requiredTests": 58,
+      "modTests": 57,
+      "builtInTests": 1,
+      "codecRoundTrips": 175,
+      "nativeHeadlessServer": true,
+      "packagedMainAndPalServer": true,
+      "disabledFeatureProfile": {
+        "disabledGates": 15,
+        "codecRoundTrips": 175,
+        "packaged": true
+      },
+      "clientHarnessRecheckedAfterTestRefactor": false,
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.1.2/packaged-audit/client.log",
+          "sha256": "fbf6399beca8fc36616fe4d592ee642e4fd0c5d3bd6bb71d89be02f4aeed391c"
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-host.log",
+          "sha256": "fdf8d05cc0944a0bdc5820c024c9f4464c535ed76d5f621775a5405679f4894e"
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-guest.log",
+          "sha256": "061d75425e2d9d25c9cb6fe028b672e859ded14a0a8d2f2330f3d52bae7e7be8"
+        },
+        "server": {
+          "result": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/result.json",
+            "sha256": "d65adcd3c49c00acd791371c4660d88574813be3c668682aa6dbd3da8004d1b4"
+          },
+          "enabled": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/enabled.log",
+            "sha256": "9cc743d297c5b8cebb652bf916663af3ca9c2d88f6fef002fb7dc16eb77b6259"
+          },
+          "disabled": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/disabled.log",
+            "sha256": "dd5a57e457352fe4d0724d8d27b2c0d147d085d14320d1820d585c51bc1b4548"
+          },
+          "enabledXml": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/enabled/reports/results.xml",
+            "sha256": "3a25b95508a499f60e189d83542cc9d42fe340333b55f234a21fb56f42bf32d1",
+            "exactCaseSetVerified": true,
+            "cases": 58
+          },
+          "disabledXml": {
+            "path": "build/fabric/26.1.2/packaged-server-audit/disabled/reports/results.xml",
+            "sha256": "bd792efd5dbdf110bb21860f22dc3937d5b1c0cc5c09e172c0df94b6faff4108",
+            "exactCaseSetVerified": true,
+            "cases": 1
+          }
+        }
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "58fb4ee335ae7269d4d50da7e8831c1603b254e7dee7d0c7ee7753b336df9fc9c255bca286d6b00875a07644505133b07609b249f8bd35bfa9a4682c9ace42bb",
+      "productionIdenticalToPriorClientCheckpoint": true,
+      "requiredTests": 58,
+      "modTests": 57,
+      "builtInTests": 1,
+      "codecRoundTrips": 175,
+      "nativeHeadlessServer": true,
+      "packagedMainAndPalServer": true,
+      "disabledFeatureProfile": {
+        "disabledGates": 15,
+        "codecRoundTrips": 175,
+        "packaged": false
+      },
+      "clientHarnessRecheckedAfterTestRefactor": true,
+      "evidence": {
+        "client": {
+          "path": "build/packaged-audit/ClientVerification.log",
+          "sha256": "1cacb1a1794992521b94e93167388e050b07369b81e8e1281fb09e7704e51d49"
+        },
+        "host": {
+          "path": "build/packaged-audit/NetworkHost.log",
+          "sha256": "f86f24e263b606399856ce2057a604c23664d3c268d649126e1343802e9979bc"
+        },
+        "guest": {
+          "path": "build/packaged-audit/NetworkGuest.log",
+          "sha256": "256d03723d443e7352b90affc157541323a63833159202ec2f445eaa2f0f5812"
+        },
+        "server": {
+          "packaged": {
+            "path": "build/packaged-audit/GameTestServer.log",
+            "sha256": "60672f4010e4ac3384d37baad102bb870ebf9568f40d9a2f5e3eaee3f0f2df13"
+          },
+          "refactoredBootstrapRegression": {
+            "path": "/private/tmp/dap-shared-server-neo262-regression2.log",
+            "sha256": "2d2b8806a036039b81f0789d505bb1f7505204634470bff0fa7a1091830a47fa"
+          },
+          "disabled": {
+            "path": "/private/tmp/dap-shared-bootstrap-neo262-disabled.log",
+            "sha256": "4d20aaa8531520a3e491d73cd6e6d15590d9a56dde798e07895bee29e80211cc"
+          }
+        }
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "a72bba6b0f743abb4b7d0b570be7bdb2b3a4d64a59c7ae3331729cfca52adcc5f31442be543ab06d3e3d0348d33de1f04ef41f9936b0fa0010d3bedfb5336a15",
+      "productionIdenticalToPriorClientCheckpoint": true,
+      "requiredTests": 58,
+      "modTests": 57,
+      "builtInTests": 1,
+      "codecRoundTrips": 175,
+      "nativeHeadlessServer": true,
+      "packagedMainAndPalServer": true,
+      "disabledFeatureProfile": {
+        "disabledGates": 15,
+        "codecRoundTrips": 175,
+        "packaged": true
+      },
+      "clientHarnessRecheckedAfterTestRefactor": true,
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.2/packaged-audit/client.log",
+          "sha256": "f8df486e703ddd49be42819213dc235b645e71114390ffefa0b29765d4763b7b"
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/network-host.log",
+          "sha256": "d04aa759da7889c7cfac9b52c94c92c3fdfde50b6414f165a8d0174594d977e5"
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+          "sha256": "cfa93d413ff561b90e9ff61c23270a057673ba1ec41f21aaeeec33383a0ecbfd"
+        },
+        "server": {
+          "result": {
+            "path": "build/fabric/26.2/packaged-server-audit/result.json",
+            "sha256": "dc17e3fcc584c61ef231d4a12c3e4beb8807cd2757991034bbba5e78645c09cc"
+          },
+          "enabled": {
+            "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+            "sha256": "ca42c14ebbe5b32d412ef1c936aafd07c1ee4d65cedf2375b70b865ade01ac2a"
+          },
+          "disabled": {
+            "path": "build/fabric/26.2/packaged-server-audit/disabled.log",
+            "sha256": "6a4b078d370064a6197373f6c9ba307ba3e756095f0c026a93a6fb890c0b684d"
+          },
+          "enabledXml": {
+            "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+            "sha256": "9d749eb13702173ee5c486a1008ced9e094d66147e550b091024562b73876d14",
+            "exactCaseSetVerified": true,
+            "cases": 58
+          },
+          "disabledXml": {
+            "path": "build/fabric/26.2/packaged-server-audit/disabled/reports/results.xml",
+            "sha256": "604f217549cfa2b036ad4f329abdb8eb59be9d42cf97b35458756d9623a3b21c",
+            "exactCaseSetVerified": true,
+            "cases": 1
+          }
+        }
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "6564a72680c102c15d724fb747d61d71409d3b91e65bfbcf755b7f7944182ca686540fa076c3253e2da3828e41d1099f5f42955ed1e7f2afe8fefc60a6e40d48",
+      "productionIdenticalToPriorClientCheckpoint": true,
+      "requiredTests": 58,
+      "modTests": 57,
+      "builtInTests": 1,
+      "codecRoundTrips": 175,
+      "nativeHeadlessServer": true,
+      "packagedMainAndPalServer": true,
+      "disabledFeatureProfile": {
+        "disabledGates": 15,
+        "codecRoundTrips": 175,
+        "packaged": false
+      },
+      "clientHarnessRecheckedAfterTestRefactor": false,
+      "evidence": {
+        "client": {
+          "path": "build/versions/26.3/packaged-audit/ClientVerification.log",
+          "sha256": "1490a5d2c1a6cd7514e962325e607309b726d8cacd97afc3996897c1628f8b9a"
+        },
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/NetworkHost.log",
+          "sha256": "23362536b554e8596d903327c5b8fdd54179ebe99f9398c79ddfce5ce6a360d2"
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/NetworkGuest.log",
+          "sha256": "8b422d6d6f006bca4950e4eb13433fd2948f11edc05d1ffa2710af5bd5979ce7"
+        },
+        "server": {
+          "packaged": {
+            "path": "build/versions/26.3/packaged-audit/GameTestServer.log",
+            "sha256": "9c619a3473833917095dc13396de9f117d9c519aaf014cabc83ed75f0ffcac55"
+          },
+          "refactoredBootstrapRegression": {
+            "path": "/private/tmp/dap-shared-server-neo263-regression1.log",
+            "sha256": "646f025ab8d034cd0a18f9cba1dafefb99ee58ab16e6ff6e1df272c291f7f50b"
+          },
+          "disabled": {
+            "path": "/private/tmp/dap-shared-bootstrap-neo263-disabled.log",
+            "sha256": "42a5decb84610e1bc81aed90beb61859326ffac43fc4a450e675b878c5e14972"
+          }
+        }
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "2c94bd544c71a8462975832497c202029e2cba897e48adea6520fd36a85d204fb4e9ae471c514c25de1a65ea9a4eca1889143f33148dd6c75899194b8543c34c",
+      "productionIdenticalToPriorClientCheckpoint": true,
+      "requiredTests": 58,
+      "modTests": 57,
+      "builtInTests": 1,
+      "codecRoundTrips": 175,
+      "nativeHeadlessServer": true,
+      "packagedMainAndPalServer": true,
+      "disabledFeatureProfile": {
+        "disabledGates": 15,
+        "codecRoundTrips": 175,
+        "packaged": true
+      },
+      "clientHarnessRecheckedAfterTestRefactor": false,
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.3/packaged-audit/client.log",
+          "sha256": "9beb0b39e7fd71e1631bb2da7b805db2963ae9ecf88d6c44e55ae536ca06aa07"
+        },
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/network-host.log",
+          "sha256": "149c9bd8dbfcba9ce7d39436c973c8bc8c4b8351ca031e9438ae0b313cb6c2ec"
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/network-guest.log",
+          "sha256": "15d27ca8c815520a77d8fd59d44d5b76cc35f4580a30b54ce7ff2b52e7573db6"
+        },
+        "server": {
+          "result": {
+            "path": "build/fabric/26.3/packaged-server-audit/result.json",
+            "sha256": "5f5a9b414976d282c1dd6d9d27a8ec5ab77d454b38283da5df9ab00ec01752f4"
+          },
+          "enabled": {
+            "path": "build/fabric/26.3/packaged-server-audit/enabled.log",
+            "sha256": "6634d0f5b56fa51476a16c6aaf846185480ce24ec75c05d2ad8e8ea7c0b34bcf"
+          },
+          "disabled": {
+            "path": "build/fabric/26.3/packaged-server-audit/disabled.log",
+            "sha256": "585f73d6d0aa943125b04052193555d27b4193c4238ad452f841bacc0b25120f"
+          },
+          "enabledXml": {
+            "path": "build/fabric/26.3/packaged-server-audit/enabled/reports/results.xml",
+            "sha256": "1c92c6db42cb285bc72d125b0fe7ce3daa80172bdc8232f15ef404b330e25a1c",
+            "exactCaseSetVerified": true,
+            "cases": 58
+          },
+          "disabledXml": {
+            "path": "build/fabric/26.3/packaged-server-audit/disabled/reports/results.xml",
+            "sha256": "9b97a369f16278e770a0ec5ba2bb360e04bba0102422292e8081918ac5ec3338",
+            "exactCaseSetVerified": true,
+            "cases": 1
+          }
+        }
+      }
+    }
+  },
+  "fullGameplayParityCertified": false,
+  "limitations": [
+    "The same mod/PAL jars were loaded through development loader launchers; a production Prism installer was not tested",
+    "Server player fixtures retain native entity behavior but discard outbound transport",
+    "Lifecycle tests post native NeoForge events or invoke native Fabric events, not full travel/death/respawn/reconnect playthroughs",
+    "NeoForge packaged evidence on 26.1.2/26.3 is retained for production-identical jars; the refactored bootstrap also passed fresh development server runs",
+    "Client/network harnesses were rerun on 26.2 after the test-only refactor; the other four profiles retain their artifact-matched checkpoint evidence",
+    "Remaining gameplay branches, physical input, full audio, third observers, cross-loader multiplayer and optional add-ons still need verification"
+  ]
+}

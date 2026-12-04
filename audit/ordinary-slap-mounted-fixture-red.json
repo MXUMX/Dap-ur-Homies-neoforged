@@ -1,0 +1,28 @@
+{
+  "checked": "2026-12-02T02:15:29.038Z",
+  "scope": "Development 300-case runs with one mounted-victim entry-fixture failure each; gameplay cause not established",
+  "gameplayDefectEstablished": false,
+  "evidence": {
+    "neoforgeLog": {
+      "path": "build/run-26.2/gametest/logs/latest.log",
+      "sha256": "eaf1dfc37f4997d76f0502f4b9711acd7c95eb14081e4b6e6b9eea20eb93bc38",
+      "storedPath": ".audit-cache/objects/eaf1dfc37f4997d76f0502f4b9711acd7c95eb14081e4b6e6b9eea20eb93bc38.log"
+    },
+    "fabricLog": {
+      "path": "build/fabric/26.2/run/server-gametest/logs/latest.log",
+      "sha256": "bbcaa6dd64ed0f99293ae677cb0fd3d71eed710b4b93e3d1e9e21cdfb8933d26",
+      "storedPath": ".audit-cache/objects/bbcaa6dd64ed0f99293ae677cb0fd3d71eed710b4b93e3d1e9e21cdfb8933d26.log"
+    },
+    "fabricXml": {
+      "path": "build/fabric/26.2/run/server-gametest/reports/server-results.xml",
+      "sha256": "016687118556b7a6ab44e600925efe0a8d9e335e7d1729778be4c04faa0cc297",
+      "storedPath": ".audit-cache/objects/016687118556b7a6ab44e600925efe0a8d9e335e7d1729778be4c04faa0cc297.xml"
+    },
+    "fixture": {
+      "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapBoundaryTests.java",
+      "sha256": "bd4ae0867dac854ed0047b3c2533ba01885294cc0ab0f4d96c8769b535dbdfc3",
+      "storedPath": ".audit-cache/objects/bd4ae0867dac854ed0047b3c2533ba01885294cc0ab0f4d96c8769b535dbdfc3.java"
+    }
+  },
+  "limitation": "No NeoForge native XML was requested in this development run; its Minecraft failure log is retained instead."
+}

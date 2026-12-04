@@ -1,0 +1,48 @@
+{
+  "checked": "2026-12-04T00:05:41.218Z",
+  "scope": "Installable Fabric 26.2 dedicated server, opt-in test storage workaround, 321 tests: one aerial-completion assertion failure and 320 passing controls",
+  "artifactSha512": "d3c35c5c16e54705ad1d2cbb18511fac325fdcb0a02d9633f91a9276f622065c70a4bf5582c8baa1e9fbe05646d8072e5d74d6e1a8445ec6b5a77cfb8d85c0ba",
+  "artifact": {
+    "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+    "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+    "bytes": 15186352
+  },
+  "installedArtifact": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+    "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+    "bytes": 15186352
+  },
+  "xml": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+    "storedPath": ".audit-cache/objects/9a301914f3ea2e03971c4b82f644213f7505d33e9aeceb54e1e0ad5ad30f00dd.xml",
+    "sha256": "9a301914f3ea2e03971c4b82f644213f7505d33e9aeceb54e1e0ad5ad30f00dd",
+    "bytes": 33810
+  },
+  "log": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+    "storedPath": ".audit-cache/objects/a31620f5a65ec9d1ebb83367debeb5d757b2a2afc45a78e9ab3be3b53731a6f0.log",
+    "sha256": "a31620f5a65ec9d1ebb83367debeb5d757b2a2afc45a78e9ab3be3b53731a6f0",
+    "bytes": 580318
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapTests.java",
+    "storedPath": ".audit-cache/objects/98751b5713edc91e9d6dac2e1921386cd08e8ba56bfe6b28583e0805a12dea86.java",
+    "sha256": "98751b5713edc91e9d6dac2e1921386cd08e8ba56bfe6b28583e0805a12dea86",
+    "bytes": 8687
+  },
+  "driver": {
+    "path": "scripts/verify-fabric-server.gradle",
+    "storedPath": ".audit-cache/objects/f515ca5c9886f6c2f4985073e067bfd426aaaf2fb34f010c2266106990081c68.gradle",
+    "sha256": "f515ca5c9886f6c2f4985073e067bfd426aaaf2fb34f010c2266106990081c68",
+    "bytes": 8206
+  },
+  "causeEstablished": false,
+  "gameplayDefectEstablished": false,
+  "failedCase": "coopmoves_tests:ordinary_slap_aerial_complete",
+  "limitations": [
+    "This original run did not record native impact/lock-release timestamps; an epoch mismatch is an investigation lead, not an established cause.",
+    "The passing native client/network scenarios do not erase this dedicated-server assertion failure."
+  ]
+}

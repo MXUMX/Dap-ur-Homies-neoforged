@@ -1,0 +1,214 @@
+{
+  "checked": "2026-11-29T20:21:04.743Z",
+  "sourceSha256": "2bc68b7e04ab4d1b0da4e4f8a77ca1552805237fd75d3cf6399701133975deb1",
+  "java": 25,
+  "upstream": "audit/upstream-releases.json",
+  "targets": {
+    "26.2": {
+      "artifact": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "0daf7fff13e42e0d0b57e855ee2d1f57a6515f9a5f7cbdacfe9b8d941f509f264b031b53ad66daa8a95430c524162e732a3204883f223468612d04823deba3b5",
+      "pal": "1.2.8+mc.26.2",
+      "gameTests": {
+        "passed": 42,
+        "mod": 41,
+        "builtIn": 1,
+        "codecRoundTrips": 164
+      },
+      "disabledFeatureCodecRoundTrips": 164,
+      "declaredClientReceivers": 109,
+      "sustainedHandSpinAndStandaloneSit": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "hand spin"
+      ],
+      "gpu": [
+        "creative inventory",
+        "native pose snapshot",
+        "Black Flash animation",
+        "impact silhouettes",
+        "chrome",
+        "grade",
+        "chroma",
+        "radial blur",
+        "lightning",
+        "Todo slide/aura/cancellation",
+        "concurrent hand-spin observer state/expiry"
+      ],
+      "releaseChecks": [
+        "No Fabric loader/API adapter classes, test mod or invalid asset paths",
+        "Exact Minecraft/PAL metadata and expanded mod version",
+        "New upstream feature implementations packaged",
+        "Selected version's entity/input/shader adapters packaged",
+        "Post effects and modern item model packaged"
+      ],
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-mc262-final-audit3.log",
+          "sha256": "91ff497b1ea7a1ce6911695a3b1e469f8f8c9acc5db22e0dd2ec10e0f8c45c47"
+        },
+        "sustainedRegression": {
+          "path": "/private/tmp/dap-mc262-longspin-sit.log",
+          "sha256": "36e7ea37c2e1d75f99b5f75c4fbc485b3cb9e2f1c8463671efbdb6879786268d"
+        },
+        "disabledProtocol": {
+          "path": "/private/tmp/dap-mc262-release.log",
+          "sha256": "134be897cc36d8ad569b496f02753fb8ca4a71c2d95b770327ecdd6fb31793f7"
+        },
+        "host": {
+          "path": "build/network-audit/host.log",
+          "sha256": "09647ebf0a67f7f0daee7b7051513e83012284ed9703e461669a7ebf0fd64f44"
+        },
+        "guest": {
+          "path": "build/network-audit/guest.log",
+          "sha256": "d554aa3b7b155468e43ab97744935fb2f07a31ef0b5ab168015db754e2af9f84"
+        }
+      }
+    },
+    "26.1.2": {
+      "artifact": "build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "2f726c4459ba6a436f1aaa9e47992ccca7cb37e303fd733f65198e9f6200c3f09c1a85d6ef81dccb9432971ca8a3a649f449325f3fb4bac1618b435d6a6add47",
+      "pal": "1.2.8+mc.26.1",
+      "gameTests": {
+        "passed": 42,
+        "mod": 41,
+        "builtIn": 1,
+        "codecRoundTrips": 164
+      },
+      "disabledFeatureCodecRoundTrips": 164,
+      "declaredClientReceivers": 109,
+      "sustainedHandSpinAndStandaloneSit": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "hand spin"
+      ],
+      "gpu": [
+        "creative inventory",
+        "native pose snapshot",
+        "Black Flash animation",
+        "impact silhouettes",
+        "chrome",
+        "grade",
+        "chroma",
+        "radial blur",
+        "lightning",
+        "Todo slide/aura/cancellation",
+        "concurrent hand-spin observer state/expiry"
+      ],
+      "releaseChecks": [
+        "No Fabric loader/API adapter classes, test mod or invalid asset paths",
+        "Exact Minecraft/PAL metadata and expanded mod version",
+        "New upstream feature implementations packaged",
+        "Selected version's entity/input/shader adapters packaged",
+        "Post effects and modern item model packaged"
+      ],
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-mc2612-final-audit1.log",
+          "sha256": "c57b7309cd8794d686765eb3ae1774dd10deba637a483772b6d7cbb3bef1fb77"
+        },
+        "sustainedRegression": {
+          "path": "/private/tmp/dap-mc2612-longspin-sit.log",
+          "sha256": "20b95ba588cdfea014837254abadb5957a269d9397fe20c55afc9883c9ec9954"
+        },
+        "disabledProtocol": {
+          "path": "/private/tmp/dap-mc2612-release.log",
+          "sha256": "e34cbd1145065d1e670d9e2157ed396ef28b0348417d9bffc210cc402941f361"
+        },
+        "host": {
+          "path": "build/versions/26.1.2/network-audit/host.log",
+          "sha256": "8b5cf52b55220893be23e549f723365b586a4a388c1a5a08563cb99f8c52cda6"
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/network-audit/guest.log",
+          "sha256": "4e965d0d40349e96c3098bec2a88d0c584d9f438f17c14f34201101386ccf1d5"
+        }
+      }
+    },
+    "26.3": {
+      "artifact": "build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "57b6d7d3769716dcbd7f502fb9319e825808a45b60f75c35b216fbfc17cf6eb4edf83dca5364d224b8a541e2a287cee894ad1ea9cefbbff9c6c2cb5c2e7d688e",
+      "pal": "1.2.8+mc.26.3",
+      "gameTests": {
+        "passed": 42,
+        "mod": 41,
+        "builtIn": 1,
+        "codecRoundTrips": 164
+      },
+      "disabledFeatureCodecRoundTrips": 164,
+      "declaredClientReceivers": 109,
+      "sustainedHandSpinAndStandaloneSit": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "hand spin"
+      ],
+      "gpu": [
+        "creative inventory",
+        "native pose snapshot",
+        "Black Flash animation",
+        "impact silhouettes",
+        "chrome",
+        "grade",
+        "chroma",
+        "radial blur",
+        "lightning",
+        "Todo slide/aura/cancellation",
+        "concurrent hand-spin observer state/expiry"
+      ],
+      "releaseChecks": [
+        "No Fabric loader/API adapter classes, test mod or invalid asset paths",
+        "Exact Minecraft/PAL metadata and expanded mod version",
+        "New upstream feature implementations packaged",
+        "Selected version's entity/input/shader adapters packaged",
+        "Post effects and modern item model packaged"
+      ],
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-mc263-final-audit1.log",
+          "sha256": "0242395a7db5db49033850a66b285a8923a35d74a08c4314794879b4571a7652"
+        },
+        "sustainedRegression": {
+          "path": "/private/tmp/dap-mc263-longspin-sit.log",
+          "sha256": "32a88f4d984dec0ea4db2ead31de484d51263db55f31f65bd0cc704f2156c0ee"
+        },
+        "disabledProtocol": {
+          "path": "/private/tmp/dap-mc263-release.log",
+          "sha256": "7bdfa5da6318081e519516009effb9cd66f2eae318b48ee23a3fb8616d90b92a"
+        },
+        "host": {
+          "path": "build/versions/26.3/network-audit/host.log",
+          "sha256": "94cf71fdb0cf58c8eb8982c1faaf8a82ae607b79a4525c3e1970b63636efaa99"
+        },
+        "guest": {
+          "path": "build/versions/26.3/network-audit/guest.log",
+          "sha256": "d97920a88b4760954f88552069cfadb1ebb1ca3635bcb7cebbd35bb7f2050522"
+        }
+      }
+    }
+  },
+  "fullGameplayParityCertified": false,
+  "limitations": [
+    "Remaining feature branches listed in FEATURE_VERIFICATION.md",
+    "No physical-keybinding, third-observer or complete visual/audio playthrough",
+    "Optional Punchy/MCA/EMF/shaderpack integrations not installed",
+    "Posted lifecycle events are not full travel/respawn/reconnect sessions",
+    "Malformed/flooded/lagged/lost packets not covered"
+  ]
+}

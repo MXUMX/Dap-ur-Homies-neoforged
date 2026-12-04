@@ -1,0 +1,82 @@
+{
+  "checked": "2026-12-02T02:37:18.682Z",
+  "scope": "Actual bound-G front slap reaches native impact and then strands local first-person mode and both clients animation state",
+  "developmentOnly": true,
+  "installableBaseline": false,
+  "naturalChargeAndImpactClocks": true,
+  "attackerFirstPersonRetained": true,
+  "bothClientsSlapFrontRetained": true,
+  "nativePalPlaybackAlreadyEnded": true,
+  "evidence": {
+    "host": {
+      "path": "build/network-audit/host.log",
+      "storedPath": ".audit-cache/objects/e3985dc12bd987ee5261c50326927c655006971062331bb7bbe1142af6188c6d.log",
+      "sha256": "e3985dc12bd987ee5261c50326927c655006971062331bb7bbe1142af6188c6d",
+      "bytes": 53906
+    },
+    "guest": {
+      "path": "build/network-audit/guest.log",
+      "storedPath": ".audit-cache/objects/b6502f64dc0dd84775ba2ed5fe87a62f87f586d8a580a1670c3e96981f58508d.log",
+      "sha256": "b6502f64dc0dd84775ba2ed5fe87a62f87f586d8a580a1670c3e96981f58508d",
+      "bytes": 35417
+    },
+    "hostCrash": {
+      "path": "build/run-26.2/network-host/crash-reports/crash-2026-12-01_21.36.21-client.txt",
+      "storedPath": ".audit-cache/objects/05260f102cdfe6f2608412016c8d4f386d10775fb306e4bda697919f39f1accd.txt",
+      "sha256": "05260f102cdfe6f2608412016c8d4f386d10775fb306e4bda697919f39f1accd",
+      "bytes": 12154
+    },
+    "guestCrash": {
+      "path": "build/run-26.2/network-guest/crash-reports/crash-2026-12-01_21.36.21-client.txt",
+      "storedPath": ".audit-cache/objects/d84901ceda2a473833bdede0ba34436c0fca3581ff8731927a8e86afb24f23e2.txt",
+      "sha256": "d84901ceda2a473833bdede0ba34436c0fca3581ff8731927a8e86afb24f23e2",
+      "bytes": 11334
+    },
+    "fixture": {
+      "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapNetworkAudit.java",
+      "storedPath": ".audit-cache/objects/7043cb3178451eeeab6f2d05a2663499624719b943e2cdbe7d371574e46ff933.java",
+      "sha256": "7043cb3178451eeeab6f2d05a2663499624719b943e2cdbe7d371574e46ff933",
+      "bytes": 10086
+    },
+    "router": {
+      "path": "src/gameTest/java/com/cooptest/gametest/NetworkVerification.java",
+      "storedPath": ".audit-cache/objects/0dc9f196ca23a4de34cd3dad547814becf24de3ca1ac899a128ee5dbdf2a6683.java",
+      "sha256": "0dc9f196ca23a4de34cd3dad547814becf24de3ca1ac899a128ee5dbdf2a6683",
+      "bytes": 38568
+    },
+    "preFixClient": {
+      "path": "src/main/java/com/cooptest/client/CoopAnimationHandler.java",
+      "storedPath": ".audit-cache/objects/113f37838dc456c60f21ef523a6b59f27692ece2aa32a9af469adde529fcf509.java",
+      "sha256": "113f37838dc456c60f21ef523a6b59f27692ece2aa32a9af469adde529fcf509",
+      "bytes": 158930
+    },
+    "preFixBytecode": {
+      "path": "build/classes/java/main/com/cooptest/client/CoopAnimationHandler.class",
+      "storedPath": ".audit-cache/objects/613f86072482f6b51c6c30dcd54646db1a49fc9eba0a44a40a75d9c06506c749.class",
+      "sha256": "613f86072482f6b51c6c30dcd54646db1a49fc9eba0a44a40a75d9c06506c749",
+      "bytes": 54426
+    },
+    "animation": {
+      "path": "src/main/resources/assets/testcoop/player_animations/slap_front.json",
+      "storedPath": ".audit-cache/objects/fc7b21cd934277f2c58c8913a97e28989a300cb8fc09ad645de2879e1bd7cf52.json",
+      "sha256": "fc7b21cd934277f2c58c8913a97e28989a300cb8fc09ad645de2879e1bd7cf52",
+      "bytes": 2840
+    },
+    "officialNeo": {
+      "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/client/CoopAnimationHandler.java",
+      "storedPath": ".audit-cache/objects/4a674f59110f8f0e308506764ed820eaabc18e96527d2ed3b87a5113e6e19274.java",
+      "sha256": "4a674f59110f8f0e308506764ed820eaabc18e96527d2ed3b87a5113e6e19274",
+      "bytes": 149689
+    },
+    "officialFabric": {
+      "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/client/CoopAnimationHandler.java",
+      "storedPath": ".audit-cache/objects/e4f4dc283c10ccf3a0a8146477a0e9730558901d8b8f4c4f9005d9ebe037d691.java",
+      "sha256": "e4f4dc283c10ccf3a0a8146477a0e9730558901d8b8f4c4f9005d9ebe037d691",
+      "bytes": 149422
+    }
+  },
+  "limitations": [
+    "NeoForge 26.2 development clients/Maven PAL, not installable JAR provenance or all-six certification.",
+    "The weak branch passed before this front recovery assertion; fish entry was not reached."
+  ]
+}

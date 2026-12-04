@@ -1,0 +1,54 @@
+// Current timeline tests against the exact previous packaged NeoForge 26.2 release, not edited sources.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyTimelineBaseline') {
+        dependsOn 'gameTestClasses', 'prepareGameTestServerRun'
+        doLast {
+            def previous = new groovy.json.JsonSlurper().parse(project.file('audit/qte-routing-verification.json'))
+            def artifact = project.file(project.property('baseline_artifact'))
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (digest(artifact) != previous.matrix['neoforge-26.2'].sha512) throw new GradleException('Baseline does not match the previous checkpoint')
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = new File('/private/tmp/dap-pal-distribution-26.2.jar')
+            if (digest(pal) != release.sha512) throw new GradleException('PAL checksum mismatch')
+            def directory = project.layout.buildDirectory.dir('timeline-baseline').get().asFile
+            directory.mkdirs()
+            project.sync { spec ->
+                spec.from(artifact); spec.from(pal) { rename { release.filename } }; spec.into(new File(directory, 'mods'))
+            }
+            def run = project.tasks.getByName('runGameTestServer')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file ->
+                !loose.contains(file.absolutePath) && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/',
+                    '/org.redlance.mochafloats/', '/org.redlance.common-utils/services/'].any { file.path.contains(it) }
+            }
+            def log = new File(directory, 'baseline.log')
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm +
+                ['-cp', cp.asPath, run.mainClass.get()] + run.args + run.argumentProviders.collectMany { it.asArguments() } +
+                ['--tests', 'coopmoves_tests:dap_timeline_*']
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(2, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Baseline timed out: ${log}")
+                def failed = ['cleanup_tier0', 'cleanup_tier1', 'cleanup_tier2', 'reentry', 'superseded_animation',
+                    'missing_player', 'dead', 'spectator', 'dimension', 'stale_session', 'stale_before_tick', 'reentrant_position', 'invalid_pair', 'position_timeout',
+                    'partner_handoff', 'charge_handoff']
+                def markers = ['[Packaged Audit] Origins verified', '16 required tests failed'] +
+                    failed.collect { "coopmoves_tests:dap_timeline_${it} failed" } +
+                    (0..2).collect { "[Dap Timeline Audit] complete_tier${it} passed" }
+                if (process.exitValue() != 16 || markers.any { !log.text.contains(it) }) throw new GradleException("Unexpected baseline outcome: ${log}")
+                new File(directory, 'result.json').text = groovy.json.JsonOutput.toJson([
+                    artifact: artifact.absolutePath, artifactSha512: digest(artifact), palSha512: digest(pal),
+                    reproducedCases: failed, requiredFailures: 16, positiveControls: 3,
+                    installableBaseline: true, developmentMainAndPalRemoved: true, log: log.absolutePath]) + '\n'
+                logger.lifecycle("Reproduced 16 timeline/session failures with three passing ordinary-dap controls: ${log}")
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

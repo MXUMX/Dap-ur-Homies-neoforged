@@ -1,0 +1,93 @@
+{
+  "checked": "2026-12-02T02:50:54.072Z",
+  "scope": "First 132-phase packaged runs reached the new weak-slap step with a victim one block below the prepared Y=81 pair after earlier mining rescue",
+  "gameplayDefectEstablished": false,
+  "profiles": {
+    "neoforge": {
+      "host": {
+        "path": "build/packaged-audit/NetworkHost.log",
+        "storedPath": ".audit-cache/objects/f573e6b370159a55d394e1054e81aec1f9892746a03189c470c84a7f442c56c8.log",
+        "sha256": "f573e6b370159a55d394e1054e81aec1f9892746a03189c470c84a7f442c56c8",
+        "bytes": 143278
+      },
+      "guest": {
+        "path": "build/packaged-audit/NetworkGuest.log",
+        "storedPath": ".audit-cache/objects/340b194623ff7523a9d9f2b3788fbfec76e5b4cf981dd6c6b194da0c4475422b.log",
+        "sha256": "340b194623ff7523a9d9f2b3788fbfec76e5b4cf981dd6c6b194da0c4475422b",
+        "bytes": 38961
+      },
+      "artifact": {
+        "path": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+        "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+        "bytes": 15172962
+      },
+      "artifactSha512": "222caa21445869c1b2775c44860bed781de4a09f87c7c292a167952b4aac23f97ae3519c9e26411dbadef8781bb5aa595283c7c6f16b8eded67115a4f860068b",
+      "installed": {
+        "NetworkHost": {
+          "path": "build/packaged-audit/NetworkHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+          "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+          "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+          "bytes": 15172962
+        },
+        "NetworkGuest": {
+          "path": "build/packaged-audit/NetworkGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+          "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+          "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+          "bytes": 15172962
+        }
+      }
+    },
+    "fabric": {
+      "host": {
+        "path": "build/fabric/26.2/packaged-audit/network-host.log",
+        "storedPath": ".audit-cache/objects/648a0c00862d479ac8aa10c0a7b5f644ed3c8eea63831f8ef02ed20c699ee400.log",
+        "sha256": "648a0c00862d479ac8aa10c0a7b5f644ed3c8eea63831f8ef02ed20c699ee400",
+        "bytes": 157097
+      },
+      "guest": {
+        "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+        "storedPath": ".audit-cache/objects/284f32ca67b086c78560caef9e27a97a3a85fc9ac72f004af4313179c82381ff.log",
+        "sha256": "284f32ca67b086c78560caef9e27a97a3a85fc9ac72f004af4313179c82381ff",
+        "bytes": 39723
+      },
+      "artifact": {
+        "path": "build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+        "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+        "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295",
+        "bytes": 15184137
+      },
+      "artifactSha512": "e389549c8eeb2f2002eb1ce8f352abb29662f7d64748bce8fa22f5f6393ee13e84ca4b8910de5efe1f0a6a1b1bdda4120e62ef52bf3474e12e43dd3f042dc7d9",
+      "installed": {
+        "network-host": {
+          "path": "build/fabric/26.2/packaged-audit/network-host/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+          "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+          "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295",
+          "bytes": 15184137
+        },
+        "network-guest": {
+          "path": "build/fabric/26.2/packaged-audit/network-guest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+          "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+          "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295",
+          "bytes": 15184137
+        }
+      }
+    }
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapNetworkAudit.java",
+    "storedPath": ".audit-cache/objects/e3170ec39d5467ec405e5b2b1f3dd43509e2e73b50d8f7d83dcb5929c592cf98.java",
+    "sha256": "e3170ec39d5467ec405e5b2b1f3dd43509e2e73b50d8f7d83dcb5929c592cf98",
+    "bytes": 10310
+  },
+  "router": {
+    "path": "src/gameTest/java/com/cooptest/gametest/NetworkVerification.java",
+    "storedPath": ".audit-cache/objects/0dc9f196ca23a4de34cd3dad547814becf24de3ca1ac899a128ee5dbdf2a6683.java",
+    "sha256": "0dc9f196ca23a4de34cd3dad547814becf24de3ca1ac899a128ee5dbdf2a6683",
+    "bytes": 38568
+  },
+  "limitations": [
+    "Both original failure logs and actual installable mod archives are retained; client assertions did not reach ordinary impact.",
+    "Earlier native bury_rescued acknowledgements assert air at (1,80,0); the new preparation did not restore that ground. A test-only ground repair and equal-height readiness check require rerun confirmation."
+  ]
+}

@@ -1,0 +1,69 @@
+// New ordinary-slap fixtures against the retained disconnect-checkpoint installable mod.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyOrdinarySlapBaseline') {
+        dependsOn 'gameTestClasses', 'prepareGameTestServerRun'
+        doLast {
+            boolean boundary = project.hasProperty('slap_boundary_baseline')
+            def prefix = boundary ? 'slap_boundary_' : 'ordinary_slap_'
+            def previous = new groovy.json.JsonSlurper().parse(project.file('audit/strong-disconnect-current-matrix.json'))
+            def checkpoint = previous.matrix['neoforge-26.2']
+            def artifact = project.file(checkpoint.retainedArtifact.storedPath)
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (digest(artifact) != checkpoint.sha512) throw new GradleException('Incorrect pre-ordinary-slap artifact')
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = project.file(".audit-cache/dependencies/${release.filename}")
+            if (digest(pal) != release.sha512) throw new GradleException('PAL checksum mismatch')
+            def directory = project.layout.buildDirectory.dir(boundary ? 'ordinary-slap-boundary-baseline' : 'ordinary-slap-baseline').get().asFile
+            directory.mkdirs()
+            project.sync { spec -> spec.from(artifact); spec.from(pal) { rename { release.filename } }; spec.into(new File(directory, 'mods')) }
+            def run = project.tasks.getByName('runGameTestServer')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file ->
+                !loose.contains(file.absolutePath) && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/',
+                    '/org.redlance.mochafloats/', '/org.redlance.common-utils/services/'].any { file.path.contains(it) }
+            }
+            def log = new File(directory, 'baseline.log'), report = new File(directory, 'results.xml')
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm +
+                ['-cp', cp.asPath, run.mainClass.get()] + run.args + run.argumentProviders.collectMany { it.asArguments() } +
+                ['--tests', "coopmoves_tests:${prefix}*", '--report', report.absolutePath]
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(2, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Ordinary slap baseline timed out: ${log}")
+                if (!log.text.contains('[Packaged Audit] Origins verified')) throw new GradleException("Missing baseline installable origins: ${log}")
+                def document = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+                def tests = document.getElementsByTagName('testcase'), actual = [:]
+                for (int i = 0; i < tests.length; i++) {
+                    def test = tests.item(i), name = test.getAttribute('name')
+                    if (actual.containsKey(name) || test.getElementsByTagName('error').length != 0 || test.getElementsByTagName('skipped').length != 0)
+                        throw new GradleException('Unexpected ordinary slap baseline XML')
+                    actual[name] = test.getElementsByTagName('failure').length
+                }
+                def expectedIds = project.fileTree('src/gameTest/resources/data/coopmoves_tests/test_instance')
+                    .matching { include "${prefix}*.json" }.files.collect { 'coopmoves_tests:' + it.name.substring(0, it.name.length() - 5) }.toSet()
+                if (actual.keySet() != expectedIds || actual.values().any { it < 0 || it > 1 }) throw new GradleException('Incorrect baseline case inventory')
+                def failures = actual.findAll { key, value -> value == 1 }.keySet().sort()
+                def controls = actual.findAll { key, value -> value == 0 }.keySet().sort()
+                if (process.exitValue() != failures.size()) throw new GradleException('Incorrect native baseline failure exit')
+                def expectedControls = (boundary ? ['mounted_victim'] : ['weak_complete', 'front_complete', 'fish_complete', 'aerial_complete', 'missing_victim'])
+                    .collect { "coopmoves_tests:${prefix}${it}".toString() }.sort()
+                if (controls != expectedControls || failures.size() != (boundary ? 6 : 21)
+                        || !boundary && !log.text.contains('loadedBefore=false; loadedAfter=true; pvp=true'))
+                    throw new GradleException('Incorrect fixed ordinary slap failure/control oracle')
+                new File(directory, 'result.json').text = groovy.json.JsonOutput.toJson([
+                    artifact: artifact.absolutePath, artifactSha512: digest(artifact), palSha512: digest(pal),
+                    reproducedCases: failures, positiveControls: controls, exit: process.exitValue(),
+                    fixedFailureOracle: true, exactXmlCaseSetVerified: true,
+                    installableBaseline: true, developmentMainAndPalRemoved: true, log: log.absolutePath]) + '\n'
+                logger.lifecycle("Reproduced ${failures.size()} ordinary slap failures with ${controls.size()} positive controls: ${log}")
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

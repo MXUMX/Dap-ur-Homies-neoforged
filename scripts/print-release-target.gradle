@@ -1,0 +1,10 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.tasks.register('printReleaseTarget') {
+        doLast {
+            logger.lifecycle(groovy.json.JsonOutput.toJson([
+                version: project.version.toString(),
+                artifact: project.tasks.named('jar').get().archiveFile.get().asFile.name
+            ]))
+        }
+    }
+}

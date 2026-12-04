@@ -3,71 +3,94 @@ package com.cooptest.client;
 import com.cooptest.GrabInputHandler;
 import com.cooptest.PoseNetworking;
 import com.cooptest.PoseState;
+import com.cooptest.platform.WorldRenderContext;
+import com.cooptest.platform.WorldRenderEvents;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import org.joml.Matrix4f;
 
-public final class TrajectoryRenderer {
-    private record Preview(Vec3[] points, float charge) {}
-    private static final ContextKey<Preview> PREVIEW =
-            new ContextKey<>(Identifier.fromNamespaceAndPath("coopmoves", "trajectory"));
+public class TrajectoryRenderer {
+   private static final int TRAJECTORY_POINTS = 30;
+   private static final float TIME_STEP = 0.1F;
+   private static final float GRAVITY = 0.08F;
+   private static final float DRAG = 0.02F;
+   private static final float DOT_SIZE = 0.08F;
+   private static final float MIN_POWER_MULT = 1.5F;
+   private static final float MAX_POWER_MULT = 3.5F;
 
-    public static void register() {
-        NeoForge.EVENT_BUS.addListener(TrajectoryRenderer::extract);
-        NeoForge.EVENT_BUS.addListener(TrajectoryRenderer::submit);
-    }
+   public static void register() {
+      WorldRenderEvents.AFTER_TRANSLUCENT.register(TrajectoryRenderer::render);
+   }
 
-    private static void extract(ExtractLevelRenderStateEvent event) {
-        event.getRenderState().setRenderData(PREVIEW, null);
-        var player = Minecraft.getInstance().player;
-        if (player == null || PoseNetworking.poseStates.getOrDefault(player.getUUID(), PoseState.NONE)
-                != PoseState.GRAB_HOLDING) return;
-        float charge = GrabInputHandler.getThrowChargeProgress();
-        if (charge <= 0) return;
-        Vec3 velocity = player.getViewVector(event.getDeltaTracker().getGameTimeDeltaPartialTick(true))
-                .scale(1.5f + 2.0f * charge);
-        Vec3 pos = player.getEyePosition().add(0, 0.5, 0);
-        Vec3[] points = new Vec3[30];
-        for (int i = 0; i < points.length; i++) {
-            points[i] = pos;
-            velocity = velocity.add(0, -0.08, 0).scale(0.98);
-            pos = pos.add(velocity);
-            if (pos.y < player.getY() - 10) break;
-        }
-        event.getRenderState().setRenderData(PREVIEW, new Preview(points, charge));
-    }
+   private static void render(WorldRenderContext context) {
+      Minecraft client = Minecraft.getInstance();
+      if (client.player != null && client.level != null) {
+         PoseState pose = PoseNetworking.poseStates.getOrDefault(client.player.getUUID(), PoseState.NONE);
+         if (pose == PoseState.GRAB_HOLDING) {
+            float chargeProgress = GrabInputHandler.getThrowChargeProgress();
+            if (!(chargeProgress <= 0.0F)) {
+               float power = 1.5F + 2.0F * chargeProgress;
+               Vec3 lookVec = client.player.getViewVector(context.tickCounter().getGameTimeDeltaPartialTick(true));
+               Vec3 startPos = client.player.getEyePosition().add(0.0, 0.5, 0.0);
+               Vec3 velocity = lookVec.scale(power);
+               Vec3[] points = new Vec3[30];
+               Vec3 pos = startPos;
+               Vec3 vel = velocity;
 
-    private static void submit(SubmitCustomGeometryEvent event) {
-        Preview preview = event.getLevelRenderState().getRenderData(PREVIEW);
-        if (preview == null) return;
-        Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
-        event.getSubmitNodeCollector().submitCustomGeometry(event.getPoseStack(), RenderTypes.debugQuads(),
-                (pose, buffer) -> {
-                    for (int i = 0; i < preview.points.length && preview.points[i] != null; i++) {
-                        Vec3 point = preview.points[i].subtract(camera);
-                        float size = 0.08f * (1 - (float) i / 60);
-                        int alpha = (int) (200 * (1 - (float) i / 30));
-                        int red = (int) (255 * preview.charge);
-                        int green = 255 - red;
-                        float x = (float) point.x, y = (float) point.y, z = (float) point.z;
-                        buffer.addVertex(pose, x-size, y-size, z+size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x+size, y-size, z+size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x+size, y+size, z+size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x-size, y+size, z+size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x+size, y-size, z-size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x-size, y-size, z-size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x-size, y+size, z-size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x+size, y+size, z-size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x-size, y+size, z-size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x-size, y+size, z+size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x+size, y+size, z+size).setColor(red, green, 50, alpha);
-                        buffer.addVertex(pose, x+size, y+size, z-size).setColor(red, green, 50, alpha);
-                    }
-                });
-    }
+               for (int i = 0; i < 30; i++) {
+                  points[i] = pos;
+                  Vec3 var12 = vel.add(0.0, -0.08F, 0.0);
+                  vel = var12.scale(0.9800000004470348);
+                  pos = pos.add(vel);
+                  if (pos.y < client.player.getY() - 10.0) {
+                     break;
+                  }
+               }
+
+               renderTrajectoryDots(context, points, chargeProgress);
+            }
+         }
+      }
+   }
+
+   private static void renderTrajectoryDots(WorldRenderContext context, Vec3[] points, float charge) {
+      Minecraft client = Minecraft.getInstance();
+      Camera camera = context.camera();
+      Vec3 camPos = camera.position();
+      PoseStack matrices = context.matrixStack();
+      matrices.pushPose();
+      matrices.translate(-camPos.x, -camPos.y, -camPos.z);
+      var buffer = com.cooptest.client.render.WorldGeometry.current().getBuffer(com.cooptest.client.render.EffectRenderTypes.CORE);
+      Matrix4f matrix = matrices.last().pose();
+      int r = (int)(charge * 255.0F);
+      int g = (int)((1.0F - charge) * 255.0F);
+      int b = 50;
+      int alpha = 200;
+
+      for (int i = 0; i < points.length && points[i] != null; i++) {
+         Vec3 point = points[i];
+         float fadeAlpha = alpha * (1.0F - (float)i / points.length);
+         float size = 0.08F * (1.0F - (float)i / points.length * 0.5F);
+         float x = (float)point.x;
+         float y = (float)point.y;
+         float z = (float)point.z;
+         buffer.addVertex(matrix, x - size, y - size, z + size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x + size, y - size, z + size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x + size, y + size, z + size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x - size, y + size, z + size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x + size, y - size, z - size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x - size, y - size, z - size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x - size, y + size, z - size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x + size, y + size, z - size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x - size, y + size, z - size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x - size, y + size, z + size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x + size, y + size, z + size).setColor(r, g, b, (int)fadeAlpha);
+         buffer.addVertex(matrix, x + size, y + size, z - size).setColor(r, g, b, (int)fadeAlpha);
+      }
+
+      com.cooptest.client.render.WorldGeometry.current().endBatch(com.cooptest.client.render.EffectRenderTypes.CORE);
+      matrices.popPose();
+   }
 }

@@ -3,3 +3,5 @@ license = "MIT"
 modId = "coopmoves_tests"
 version = "1.0"
 displayName = "Coop Moves Development Tests"
+[[mixins]]
+config = "coopmoves.tests.storage.mixins.json"

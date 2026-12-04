@@ -1,0 +1,6 @@
+// Explicit audit-only opt-in; release JARs contain neither these storage mixins nor this flag.
+gradle.projectsEvaluated {
+    gradle.rootProject.tasks.withType(JavaExec).configureEach {
+        if (name.startsWith('run')) jvmArgs '-Dcoopmoves.auditLocalStorageProbe=true'
+    }
+}

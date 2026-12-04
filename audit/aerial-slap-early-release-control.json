@@ -1,0 +1,37 @@
+{
+  "checked": "2026-12-04T00:14:39.043Z",
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapTests.java",
+    "storedPath": ".audit-cache/objects/d23c7e320bc3e4e75b972b47288bf7ee13ce1fbe3a4f0fff487f8a82ec37076a.java",
+    "sha256": "d23c7e320bc3e4e75b972b47288bf7ee13ce1fbe3a4f0fff487f8a82ec37076a",
+    "bytes": 11997
+  },
+  "timingDriver": {
+    "path": "scripts/verify-aerial-slap-timing.gradle",
+    "storedPath": ".audit-cache/objects/d58d9b93402bab522db6053336c08ca0b71f9e8c66f3f30084d958c2131d1005.gradle",
+    "sha256": "d58d9b93402bab522db6053336c08ca0b71f9e8c66f3f30084d958c2131d1005",
+    "bytes": 547
+  },
+  "scope": "NeoForge 26.2 development-server intentional early post-impact cleanup; corrected completion oracle rejects the roughly 2ms hold; a separate flair handoff case also failed",
+  "log": {
+    "path": "build/reports/ordinary-slap-server.log",
+    "storedPath": ".audit-cache/objects/9f7a5fc390f0399e12ca025b5128b1c2a5b4ccbada9e70c4d239a4bf47bc0092.log",
+    "sha256": "9f7a5fc390f0399e12ca025b5128b1c2a5b4ccbada9e70c4d239a4bf47bc0092",
+    "bytes": 468809
+  },
+  "xml": {
+    "path": "build/reports/ordinary-slap-server.xml",
+    "storedPath": ".audit-cache/objects/ae396a2aa6087d5fea86fb4077d88b127a1bae57b22ce4bd9f8d4ec3656c738b.xml",
+    "sha256": "ae396a2aa6087d5fea86fb4077d88b127a1bae57b22ce4bd9f8d4ec3656c738b",
+    "bytes": 33929
+  },
+  "assertionState": "[Aerial Timing Audit] Before impact-aligned completion assertion; entryAgeNs=176384333; locked=1; released=1; remainingNs=-9223372036854775808; observedHoldNs=2044459",
+  "expectedEarlyReleaseFailure": true,
+  "unrelatedFailure": "coopmoves_tests:flair_window_partner_handoff",
+  "unrelatedFailureCauseEstablished": false,
+  "installableServer": false,
+  "fullSuitePassed": false,
+  "limitations": [
+    "The flair failure is retained, not attributed to the early-cleanup control or claimed fixed by a later passing suite."
+  ]
+}

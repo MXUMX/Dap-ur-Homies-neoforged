@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:slap_boundary_charge_handoff",
+  "environment": "coopmoves_tests:ordinary_slap_boundary_configuration",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000
+}

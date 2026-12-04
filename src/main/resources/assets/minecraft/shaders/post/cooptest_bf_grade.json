@@ -1,0 +1,7 @@
+{
+  "targets": [ "swap" ],
+  "passes": [
+    { "name": "blit", "intarget": "minecraft:main", "outtarget": "swap", "uniforms": [] },
+    { "name": "cooptest_bf_grade", "intarget": "swap", "outtarget": "minecraft:main" }
+  ]
+}

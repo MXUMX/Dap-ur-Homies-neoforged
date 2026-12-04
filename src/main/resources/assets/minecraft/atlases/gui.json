@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/strength",
+      "sprite": "testcoop:mob_effect/todo"
+    }
+  ]
+}

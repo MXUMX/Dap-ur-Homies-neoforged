@@ -1,0 +1,63 @@
+// Current strong-slap fixtures against the retained, preceding normal-facing checkpoint.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyStrongSlapBaseline') {
+        dependsOn 'gameTestClasses', 'prepareGameTestServerRun'
+        doLast {
+            def previous = new groovy.json.JsonSlurper().parse(project.file('audit/normal-facing-current-matrix.json'))
+            def checkpoint = previous.matrix['neoforge-26.2']
+            def artifact = project.file(checkpoint.retainedArtifact.storedPath)
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (digest(artifact) != checkpoint.sha512) throw new GradleException('Incorrect pre-strong-slap artifact')
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = project.file(".audit-cache/dependencies/${release.filename}")
+            if (digest(pal) != release.sha512) throw new GradleException('PAL checksum mismatch')
+            def directory = project.layout.buildDirectory.dir('strong-slap-baseline').get().asFile
+            directory.mkdirs()
+            project.sync { spec -> spec.from(artifact); spec.from(pal) { rename { release.filename } }; spec.into(new File(directory, 'mods')) }
+            def run = project.tasks.getByName('runGameTestServer')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file ->
+                !loose.contains(file.absolutePath) && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/',
+                    '/org.redlance.mochafloats/', '/org.redlance.common-utils/services/'].any { file.path.contains(it) }
+            }
+            def log = new File(directory, 'baseline.log'), report = new File(directory, 'results.xml')
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm +
+                ['-cp', cp.asPath, run.mainClass.get()] + run.args + run.argumentProviders.collectMany { it.asArguments() } +
+                ['--tests', 'coopmoves_tests:strong_slap_*', '--report', report.absolutePath]
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(2, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Strong-slap baseline timed out: ${log}")
+                def failures = ['attacker_leave', 'victim_leave', 'attacker_lifecycle', 'victim_lifecycle', 'missing_attacker', 'missing_victim',
+                    'dead_attacker', 'dead_victim', 'spectator', 'stale_actor', 'dimension', 'mount_cancel']
+                def controls = ['short_charge', 'front_gate', 'start', 'wrong_button']
+                def markers = ['[Packaged Audit] Origins verified', '12 required tests failed'] +
+                    failures.collect { "- coopmoves_tests:strong_slap_${it}:" } + controls.collect { "[Strong Slap Audit] ${it} passed" }
+                if (process.exitValue() != 12 || markers.any { !log.text.contains(it) }) throw new GradleException("Unexpected strong-slap baseline: ${log}")
+                def document = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+                def tests = document.getElementsByTagName('testcase'), actual = [:], expected = [:]
+                for (int i = 0; i < tests.length; i++) {
+                    def test = tests.item(i), name = test.getAttribute('name')
+                    if (actual.containsKey(name) || test.getElementsByTagName('error').length != 0 || test.getElementsByTagName('skipped').length != 0)
+                        throw new GradleException('Unexpected strong-slap baseline XML')
+                    actual[name] = test.getElementsByTagName('failure').length
+                }
+                failures.each { expected["coopmoves_tests:strong_slap_${it}".toString()] = 1 }
+                controls.each { expected["coopmoves_tests:strong_slap_${it}".toString()] = 0 }
+                if (actual != expected) throw new GradleException("Incorrect strong-slap baseline cases: ${actual}")
+                new File(directory, 'result.json').text = groovy.json.JsonOutput.toJson([
+                    artifact: artifact.absolutePath, artifactSha512: digest(artifact), palSha512: digest(pal),
+                    reproducedCases: failures, requiredFailures: failures.size(), positiveControls: controls,
+                    exactXmlCaseSetVerified: true, installableBaseline: true, developmentMainAndPalRemoved: true, log: log.absolutePath]) + '\n'
+                logger.lifecycle("Reproduced twelve strong-slap failures with four positive controls: ${log}")
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

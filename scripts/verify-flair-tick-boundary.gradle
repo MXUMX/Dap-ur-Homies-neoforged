@@ -1,0 +1,12 @@
+// Force expiry across the test/maintenance tick boundary without changing gameplay clocks.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def directory = project.layout.buildDirectory.dir('flair-tick-boundary').get().asFile
+    def run = project.neoForge.runs.gameTestServer
+    run.gameDirectory = directory
+    run.systemProperty 'coopmoves.flairBoundaryAudit', 'true'
+    run.programArgument '--tests'
+    run.programArgument 'coopmoves_tests:flair_window_tier1'
+    run.programArgument '--report'
+    run.programArgument new File(directory, 'results.xml').absolutePath
+}

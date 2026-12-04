@@ -4,7 +4,16 @@ plugins {
     id "maven-publish"
 }
 
-version = project.mod_version
+def minecraftTarget = providers.gradleProperty('target_minecraft').getOrElse(project.minecraft_version)
+def targets = [
+        '26.1.2': [neoForge: '26.1.2.130', pal: '1.2.8+mc.26.1', neoForgeUpper: '26.2'],
+        '26.2': [neoForge: '26.2.0.93', pal: '1.2.8+mc.26.2', neoForgeUpper: '26.3'],
+        '26.3': [neoForge: '26.3.0.118', pal: '1.2.8+mc.26.3', neoForgeUpper: '26.4']
+]
+if (!targets.containsKey(minecraftTarget)) throw new GradleException("Unsupported Minecraft target: ${minecraftTarget}")
+def target = targets[minecraftTarget]
+if (minecraftTarget != '26.2') layout.buildDirectory = file("build/versions/${minecraftTarget}")
+version = "${project.mod_version}+mc${minecraftTarget}"
 group = project.maven_group
 
 base {
@@ -16,6 +25,26 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+}
+def versionSources = file("src/versions/${minecraftTarget}/java")
+def commonSources = file('src/main/java').toPath()
+def replacements = fileTree(versionSources).matching { include '**/*.java' }.files.collect {
+    versionSources.toPath().relativize(it.toPath()).toString()
+}.toSet()
+sourceSets.main.java {
+    srcDir versionSources
+    exclude { details -> details.file.toPath().startsWith(commonSources)
+            && replacements.contains(commonSources.relativize(details.file.toPath()).toString()) }
+}
+def versionResources = file("src/versions/${minecraftTarget}/resources")
+def commonResources = file('src/main/resources').toPath()
+def resourceReplacements = fileTree(versionResources).files.collect {
+    versionResources.toPath().relativize(it.toPath()).toString()
+}.toSet()
+sourceSets.main.resources {
+    srcDir versionResources
+    exclude { details -> details.file.toPath().startsWith(commonResources)
+            && resourceReplacements.contains(commonResources.relativize(details.file.toPath()).toString()) }
 }
 configurations.gameTestImplementation.extendsFrom configurations.implementation
 configurations.gameTestRuntimeOnly.extendsFrom configurations.runtimeOnly
@@ -33,7 +62,7 @@ repositories {
 }
 
 neoForge {
-    version = project.neoforge_version
+    version = target.neoForge
     addModdingDependenciesTo(sourceSets.gameTest)
     mods {
         coopmoves {
@@ -46,25 +75,52 @@ neoForge {
     runs {
         client {
             client()
-            gameDirectory = file('build/run-26.2/client')
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/client").get().asFile
             loadedMods = [mods.coopmoves]
         }
         server {
             server()
             programArgument "--nogui"
-            gameDirectory = file('build/run-26.2/server')
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/server").get().asFile
             loadedMods = [mods.coopmoves]
         }
         gameTestServer {
             type = 'gameTestServer'
-            gameDirectory = file('build/run-26.2/gametest')
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/gametest").get().asFile
             systemProperty 'neoforge.enabledGameTestNamespaces', 'coopmoves_tests'
+        }
+        smokeServer {
+            type = 'gameTestServer'
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/smoke").get().asFile
+            loadedMods = [mods.coopmoves]
+        }
+        clientVerification {
+            client()
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/client-verification").get().asFile
+            loadedMods = [mods.coopmoves, mods.coopmoves_tests]
+            programArgument '--quickPlaySingleplayer'
+            programArgument 'port-verification'
+            systemProperty 'coopmoves.visualAudit', 'true'
+        }
+        networkHost {
+            client()
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/network-host").get().asFile
+            loadedMods = [mods.coopmoves, mods.coopmoves_tests]
+            programArguments.addAll('--username', 'AuditHost', '--quickPlaySingleplayer', 'port-verification')
+            systemProperty 'coopmoves.networkAudit', 'host'
+        }
+        networkGuest {
+            client()
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/network-guest").get().asFile
+            loadedMods = [mods.coopmoves, mods.coopmoves_tests]
+            programArguments.addAll('--username', 'AuditGuest', '--quickPlayMultiplayer', '127.0.0.1:25579')
+            systemProperty 'coopmoves.networkAudit', 'guest'
         }
     }
 }
 
 dependencies {
-    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${project.pal_version}") {
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${target.pal}") {
         // These libraries are supplied and version-locked by Minecraft.
         exclude group: 'org.slf4j'
         exclude group: 'it.unimi.dsi'
@@ -74,22 +130,120 @@ dependencies {
     }
 }
 
+['clientVerification', 'networkHost', 'networkGuest'].each { runName ->
+tasks.named("prepare${runName.capitalize()}Run").configure {
+    outputs.upToDateWhen { false }
+    doFirst {
+        def directory = neoForge.runs.getByName(runName).gameDirectory.get().asFile
+        def fixture = new File(directory, 'saves/port-verification')
+        if (runName != 'networkGuest') {
+        def source = layout.buildDirectory.dir("run-${minecraftTarget}/gametest/gametestserver/gametestworld").get().asFile
+        if (!new File(source, 'level.dat').exists()) {
+            throw new GradleException('Run runGameTestServer for this target before runClientVerification to create its isolated fixture world.')
+        }
+        project.sync { spec -> spec.from(source); spec.into(fixture) }
+        }
+        def options = new File(directory, 'options.txt')
+        if (!options.exists()) {
+            options.parentFile.mkdirs()
+            options.text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
+        }
+    }
+}
+}
+
 processResources {
+    exclude 'assets/testcoop/sounds/pefectdap.MP3'
     inputs.property "version", project.version
+    inputs.property "minecraftTarget", minecraftTarget
+    inputs.property "neoForgeVersion", target.neoForge
+    inputs.property "palVersion", target.pal
 
     filesMatching("META-INF/neoforge.mods.toml") {
-        expand "version": project.version
+        expand version: project.version, minecraftTarget: minecraftTarget,
+                neoForgeVersion: target.neoForge, neoForgeUpper: target.neoForgeUpper, palVersion: target.pal
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
+    options.compilerArgs += ['-Xmaxerrs', '1000']
     options.release = 25
 }
 
 java {
     withSourcesJar()
     toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.register('compileGeometryHarness', JavaCompile) {
+    source = sourceSets.main.java.matching {
+        include 'com/cooptest/client/render/WorldGeometry.java', 'com/cooptest/client/render/EffectRenderTypes.java'
+    } + files('src/verification/java/com/cooptest/verification/GeometryHarness.java')
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('geometry-harness')
+}
+
+tasks.register('verifyGeometry', JavaExec) {
+    dependsOn 'compileGeometryHarness'
+    classpath = files(layout.buildDirectory.dir('geometry-harness')) + sourceSets.main.compileClasspath
+    mainClass = 'com.cooptest.verification.GeometryHarness'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.register('compileMixinHarness', JavaCompile) {
+    source = files('src/verification/java/com/cooptest/verification/MixinTargetsHarness.java')
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('mixin-harness')
+}
+
+tasks.register('verifyMixinTargets', JavaExec) {
+    dependsOn 'compileJava', 'compileMixinHarness'
+    classpath = files(layout.buildDirectory.dir('mixin-harness')) + sourceSets.main.compileClasspath
+    mainClass = 'com.cooptest.verification.MixinTargetsHarness'
+    args sourceSets.main.output.classesDirs.singleFile.absolutePath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.register('compilePostEffectHarness', JavaCompile) {
+    source = files('src/verification/java/com/cooptest/verification/PostEffectHarness.java')
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('post-effect-harness')
+}
+
+tasks.register('compileAnimationHarness', JavaCompile) {
+    source = files('src/verification/java/com/cooptest/verification/AnimationHarness.java')
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('animation-harness')
+}
+
+tasks.register('verifyAnimations', JavaExec) {
+    dependsOn 'compileAnimationHarness'
+    classpath = files(layout.buildDirectory.dir('animation-harness')) + sourceSets.main.compileClasspath
+    mainClass = 'com.cooptest.verification.AnimationHarness'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.register('verifyPostEffects', JavaExec) {
+    dependsOn 'compilePostEffectHarness'
+    classpath = files(layout.buildDirectory.dir('post-effect-harness')) + sourceSets.main.compileClasspath
+    mainClass = 'com.cooptest.verification.PostEffectHarness'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.register('compileReleaseHarness', JavaCompile) {
+    source = files('src/verification/java/com/cooptest/verification/ReleaseHarness.java')
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('release-harness')
+}
+
+tasks.register('verifyRelease', JavaExec) {
+    dependsOn 'jar', 'compileReleaseHarness'
+    classpath = files(layout.buildDirectory.dir('release-harness')) + sourceSets.main.compileClasspath
+    mainClass = 'com.cooptest.verification.ReleaseHarness'
+    args tasks.named('jar').get().archiveFile.get().asFile.absolutePath, minecraftTarget, target.pal,
+            layout.buildDirectory.file('reports/release-audit.json').get().asFile.absolutePath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
 }
 
 jar {

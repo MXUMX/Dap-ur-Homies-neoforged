@@ -1,0 +1,42 @@
+{
+  "checked": "2026-12-03T12:47:11.415Z",
+  "scope": "Corrected test oracle still rejects actual missed native green window after a 500ms pre-input stall",
+  "expectedFailure": true,
+  "genuineNativeMissRejected": true,
+  "host": {
+    "path": "build/packaged-audit/StrongTimingMissControlHost.log",
+    "storedPath": ".audit-cache/objects/f1e48c4e54527f2f53feef2a863fb0c525b189c3c5f5e78878b75bbe3d69cafc.log",
+    "sha256": "f1e48c4e54527f2f53feef2a863fb0c525b189c3c5f5e78878b75bbe3d69cafc"
+  },
+  "guest": {
+    "path": "build/packaged-audit/StrongTimingMissControlGuest.log",
+    "storedPath": ".audit-cache/objects/08bc38fa0b9db735f20193331b6da753e4a2eaf39dfa159e994c53cde6f4dfd7.log",
+    "sha256": "08bc38fa0b9db735f20193331b6da753e4a2eaf39dfa159e994c53cde6f4dfd7"
+  },
+  "crash": {
+    "path": "build/packaged-audit/StrongTimingMissControlHost/crash-reports/crash-2026-12-03_07.45.14-client.txt",
+    "storedPath": ".audit-cache/objects/5982112b7fbe611f720e0d01f60311e3ba64b1788ab124cae728b3e72a26642a.txt",
+    "sha256": "5982112b7fbe611f720e0d01f60311e3ba64b1788ab124cae728b3e72a26642a"
+  },
+  "artifact": {
+    "path": "build/packaged-audit/StrongTimingMissControlHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+    "storedPath": ".audit-cache/objects/38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386.java",
+    "sha256": "38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386"
+  },
+  "observer": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongQteTimingAudit.java",
+    "storedPath": ".audit-cache/objects/7d987a7e5e512bfee09baadd445b24437ba8603b77538dac3800a06b11f4e600.java",
+    "sha256": "7d987a7e5e512bfee09baadd445b24437ba8603b77538dac3800a06b11f4e600"
+  },
+  "beforeInputStallMs": 500,
+  "postAcceptedStallMs": 0,
+  "originalQteClocksChanged": false,
+  "limitations": [
+    "Controlled missed input in an isolated packaged NeoForge 26.2 probe, not a spontaneous gameplay bug or the earlier Fabric failure."
+  ]
+}

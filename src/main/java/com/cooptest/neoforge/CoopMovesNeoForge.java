@@ -4,109 +4,40 @@ import com.cooptest.MahitoItems;
 import com.cooptest.ModEffects;
 import com.cooptest.ModSounds;
 import com.cooptest.TestCoop;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
-import net.fabricmc.fabric.api.event.player.UseEntityCallback;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.networking.v1.NeoForgePayloadBridge;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.phys.EntityHitResult;
-import net.neoforged.bus.api.ICancellableEvent;
+import com.cooptest.TestCoopClient;
+import com.cooptest.platform.PlatformNeoForge;
+import com.cooptest.platform.PlatformNeoForgeClient;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 @Mod("coopmoves")
 public final class CoopMovesNeoForge {
-    public CoopMovesNeoForge(IEventBus modEventBus) {
-        ModSounds.registerNeoForge(modEventBus);
-        ModEffects.registerNeoForge(modEventBus);
-        MahitoItems.registerNeoForge(modEventBus);
+   public CoopMovesNeoForge(IEventBus modBus) {
+      PlatformNeoForge.init(modBus);
+      modBus.addListener((net.neoforged.neoforge.registries.RegisterEvent e) -> {
+         if (e.getRegistryKey().equals(Registries.SOUND_EVENT)) {
+            ModSounds.register();
+         } else if (e.getRegistryKey().equals(Registries.MOB_EFFECT)) {
+            ModEffects.register();
+         } else if (e.getRegistryKey().equals(Registries.ITEM)) {
+            MahitoItems.registerItems();
+         } else if (e.getRegistryKey().equals(Registries.POTION)) {
+            MahitoItems.register();
+         }
+      });
+      new TestCoop().onInitialize();
+      if (FMLEnvironment.getDist() == Dist.CLIENT) {
+         CoopMovesNeoForge.ClientInit.init(modBus);
+      }
+   }
 
-        new TestCoop().onInitialize();
-
-        modEventBus.addListener(NeoForgePayloadBridge::registerPayloads);
-        modEventBus.addListener(this::onBuildCreativeTab);
-
-        NeoForge.EVENT_BUS.addListener(this::onServerTick);
-        NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
-        NeoForge.EVENT_BUS.addListener(this::onEntityInteract);
-        NeoForge.EVENT_BUS.addListener(this::onAttackEntity);
-        NeoForge.EVENT_BUS.addListener(this::onLivingDamage);
-        NeoForge.EVENT_BUS.addListener(this::onPlayerLogout);
-
-        if (FMLEnvironment.getDist() == Dist.CLIENT) {
-            CoopMovesClient.init(modEventBus);
-        }
-    }
-
-    private void onServerTick(ServerTickEvent.Post event) {
-        ServerTickEvents.END_SERVER_TICK.invoke(event.getServer());
-    }
-
-    private void onRegisterCommands(RegisterCommandsEvent event) {
-        CommandRegistrationCallback.EVENT.invoke(event);
-    }
-
-    private void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        InteractionResult result = UseEntityCallback.EVENT.invoke(
-                event.getEntity(),
-                event.getLevel(),
-                event.getHand(),
-                event.getTarget(),
-                new EntityHitResult(event.getTarget()));
-        applyActionResult(event, result);
-    }
-
-    private void onAttackEntity(AttackEntityEvent event) {
-        InteractionResult result = AttackEntityCallback.EVENT.invoke(
-                event.getEntity(),
-                event.getEntity().level(),
-                InteractionHand.MAIN_HAND,
-                event.getTarget(),
-                new EntityHitResult(event.getTarget()));
-        applyActionResult(event, result);
-    }
-
-    private void onLivingDamage(LivingDamageEvent.Pre event) {
-        LivingEntity entity = event.getEntity();
-        if (!ServerLivingEntityEvents.ALLOW_DAMAGE.invoke(entity, event.getSource(), event.getOriginalDamage())) {
-            event.setNewDamage(0);
-        }
-    }
-
-    private void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && player.level().getServer() != null) {
-            ServerPlayConnectionEvents.DISCONNECT.invoke(player.connection, player.level().getServer());
-        }
-    }
-
-    private void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        ItemGroupEvents.apply(event);
-    }
-
-    private static void applyActionResult(Object event, InteractionResult result) {
-        if (result == InteractionResult.PASS) {
-            return;
-        }
-        if (event instanceof ICancellableEvent cancellableEvent) {
-            cancellableEvent.setCanceled(true);
-        }
-    }
-
+   private static final class ClientInit {
+      static void init(IEventBus modBus) {
+         PlatformNeoForgeClient.init(modBus);
+         new TestCoopClient().onInitializeClient();
+      }
+   }
 }

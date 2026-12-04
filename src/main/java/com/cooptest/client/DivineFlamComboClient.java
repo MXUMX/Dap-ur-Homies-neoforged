@@ -1,51 +1,34 @@
 package com.cooptest.client;
 
 import com.cooptest.DivineFlamCombo;
-import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import com.cooptest.platform.ClientPlayNetworking;
+import com.cooptest.platform.ClientTickEvents;
+import com.cooptest.platform.KeyBindingHelper;
+import com.mojang.blaze3d.platform.InputConstants.Type;
 import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
-
 
 public class DivineFlamComboClient {
+   private static KeyMapping divineFlameKey;
+   private static long divineFlameEndTime = 0L;
 
-    private static KeyMapping divineFlameKey;
-    private static long divineFlameEndTime = 0;
+   public static void register() {
+      divineFlameKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.cooptest.divine_flame", com.cooptest.platform.ClientInputs.KEYBOARD, com.mojang.blaze3d.platform.InputConstants.KEY_J, com.cooptest.platform.KeyBindingHelper.CATEGORY));
+      ClientTickEvents.END_CLIENT_TICK.register(client -> {
+         if (divineFlameKey.consumeClick()) {
+            ClientPlayNetworking.send(new DivineFlamCombo.DivineJPressPayload());
+            divineFlameEndTime = System.currentTimeMillis() + 3000L;
+         }
+      });
+      ClientPlayNetworking.registerGlobalReceiver(
+         DivineFlamCombo.DivineStartPayload.ID, (payload, context) -> context.client().execute(() -> divineFlameEndTime = System.currentTimeMillis() + 1460L)
+      );
+   }
 
-    public static void register() {
-        divineFlameKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.cooptest.divine_flame",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_J,
-                net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.CATEGORY
-        ));
+   public static boolean isLocalPlayerInCombo() {
+      return System.currentTimeMillis() < divineFlameEndTime;
+   }
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (divineFlameKey.consumeClick()) {
-                ClientPlayNetworking.send(new DivineFlamCombo.DivineJPressPayload());
-                divineFlameEndTime = System.currentTimeMillis() + 3000;
-            }
-        });
-
-        ClientPlayNetworking.registerGlobalReceiver(
-                DivineFlamCombo.DivineStartPayload.ID,
-                (payload, context) -> {
-                    context.client().execute(() -> {
-                        divineFlameEndTime = System.currentTimeMillis() + 1460;
-                    });
-                }
-        );
-
-    }
-
-
-    public static boolean isLocalPlayerInCombo() {
-        return System.currentTimeMillis() < divineFlameEndTime;
-    }
-
-    public static boolean onHighFivePress() {
-        return false;
-    }
+   public static boolean onHighFivePress() {
+      return false;
+   }
 }

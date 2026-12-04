@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:perfect_dap_stale_actor",
+  "environment": "minecraft:default",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000
+}

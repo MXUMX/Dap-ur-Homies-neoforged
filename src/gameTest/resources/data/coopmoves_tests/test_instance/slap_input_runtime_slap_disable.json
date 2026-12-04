@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:slap_input_runtime_slap_disable",
+  "environment": "coopmoves_tests:slap_input_runtime_slap_disable_configuration",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000,
+  "setup_ticks": 0,
+  "required": true
+}

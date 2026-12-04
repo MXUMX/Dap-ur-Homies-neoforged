@@ -1,0 +1,1161 @@
+# Full 3.1.1 Port Progress
+
+Updated 2026-12-04. Versioned 26.x source handoff; full feature certification remains open.
+
+## Delivery Handoff
+
+The requested 26.x handoff is documented in `RELEASE_NOTES_26X.md` and `CURSEFORGE_UPLOAD.md`.
+The immutable six-target 321-test/132-phase checkpoint is `audit/slap-input-current-matrix.json`.
+It precedes the final item-boundary correction and must not be regenerated against the expanded
+328-case tree. New legacy/candidate installable comparisons in `audit/dap-item-baselines.json`
+prove four over-broad-guard regressions while retaining the two active-fish exclusions.
+The narrowed guard restores those legacy paths without changing client packets or animations.
+Final artifacts and their exact test scope are recorded separately in `release-manifest.json`
+and `audit/dap-item-handoff.json`; they do not claim a new six-target full reconnect/playthrough audit.
+Historical details below retain the counts and limits from their original checkpoint.
+
+**Modern-variant addendum:** the official Fabric **1.21.11 3.1.0** archive was checksum-verified,
+remapped and decompiled. Its directional handshake and slap-bury systems are now integrated.
+The earlier 58-test/175-codec suite, clothing fixes, official recordings and cooperative input
+locks passed a packaged matrix run. That server-suite addendum is recorded in
+`audit/server-suite-verification.json`, alongside the earlier full client checkpoint in
+`audit/modern-variant-verification.json`. The test-only refactor left all six production JARs
+byte-identical. Earlier reports, including the handshake-only and
+42-test checkpoints, are historical snapshots; later runs replace logs under `build/`.
+Full feature certification remains open.
+
+**Earlier charged-dap addendum:** 20 additional shared cases exercise the registered server input
+path, watched outbound result packets, tier 0-3 session entry, triple entry and pending-pair
+interruption. Twelve cases reproduced failures before the fixes. Released charge/fire now stay
+fixed at release; repeat packets cannot reset the gesture or extend its window; expired releases
+cannot match before maintenance; partner cleanup clears inverse waiters; pending pairs cannot
+be stolen; spectator/mounted/claimed handshake players are excluded; null cancellation is safe.
+That 78-test/175-codec checkpoint is `audit/charged-dap-verification.json`. Production JARs
+changed for this work, so all six packaged server/client/network profiles were rerun rather than
+reusing the older client evidence. Complete delayed animations/effects and live charged-dap
+client-input/cancellation paths are not certified by these server cases.
+
+**Live-charge addendum:** `audit/live-charge-verification.json` records 80 server tests
+(79 mod cases, including 22 charged-dap cases, plus one built-in case), 175 codecs and the
+expanded 32-phase two-client scenario across all six fresh packaged profiles. Actual bound-key
+charging and PAL charge/hit playback now lead through pending-partner cancellation while G
+remains held, server-only rejection, unrelated-result isolation, tier-1 result and native
+first-person/movement recovery. Only charge clocks are seeded; it is not a default-window or
+physical-keyboard timing test. Five successive live failure checkpoints led to scoped result
+cleanup, complete charge cancellation, explicit rejection acknowledgement, stale visual-packet
+blocking, and clearing PAL's retained trigger. Network NONE also releases first-person mode.
+The two charge receivers remain registered when daps are disabled, solely to reject safely;
+gameplay setup/maintenance is still gated. Disabled-startup and runtime-disable tests cover this.
+
+**Generic pose-packet hardening:** eleven additional server cases cover the four generic
+pose/progress/throw/animation C2S payloads. Requests now require the sender's UUID and current
+player instance; pose/animation ordinals are bounded before indexing or relay; progress must
+be the `-1` cancellation sentinel or a finite value in `[0,1]`. Disabled grab/push readiness is
+rejected while existing occupied-hand/blocking gates remain intact. Client callbacks validate
+the same domains and dispatch mutations through the client executor. Animation helpers only
+send C2S updates for the local player, not on behalf of remote players.
+Nine server cases failed before these fixes, and the rendered client reproduced an invalid
+pose-ordinal crash. A fenced native-transport probe now checks client rejection; the two-client
+scenario adds invalid-request isolation followed by valid visual relay and cancellation.
+`audit/pose-packet-verification.json` records the earlier six-profile packaged rerun: 91 required
+server tests (90 mod cases plus one built-in), 175 codecs and 36 two-client phases per profile.
+The earlier live-charge report remains a historical 80-test/32-phase checkpoint.
+The passing stale-sender fixture replaces the lookup entry with a new same-UUID player; this
+does not simulate a full reconnect/respawn or prove every integrated-server concurrency case.
+
+**Shared QTE routing:** registration and generic QTE maintenance are no longer owned by
+the dap enable switch. The three shared payload types and their receiver live in `QTEManager`;
+the dispatcher preserves the original priority, honors the relevant dap/slap/high-five gates,
+accepts only `G`, `H` and `FAIL`, and checks the current player instance before dispatch.
+Six runtime regression cases and the missing receiver in both disabled/independent startup
+profiles reproduced before the fix. Eight new cases exercise paired three-stage completion,
+solo completion, timeout, strong-slap/huddle routes, disabled routes, malformed input and a
+superseded sender. Strong slap uses its actual back-facing start with seeded QTE windows;
+huddle uses an existing-session fixture, not a full entry sequence.
+Two socket clients additionally drive the real bound G/H handlers inside their displayed
+windows, using default QTE delay/window clocks, then observe native clear packets after success
+and timeout with daps disabled at runtime. Expected buttons are seeded for deterministic binding
+coverage; these are programmatic key pulses, not physical key events or full ability sequences.
+`audit/qte-routing-verification.json` records the earlier six-profile checkpoint: 99 required
+server tests (98 mod cases plus one built-in), 175 codecs and 43 two-client phases. Eight QTE
+cases also pass in separate startup profiles with daps disabled and slap/high-five enabled.
+Those profiles use installable mod/PAL jars on Fabric and development classes on NeoForge.
+
+**Ordinary dap timelines and positioning:** tiers 0-2 now share a pair-owned, server-thread cue
+queue rather than six detached timers. The original 710ms impact and 1667ms reset delays use
+monotonic real time, not a fixed tick conversion. Cleanup, a new accepted charge/session,
+invalid participants or a replacement server animation invalidate old cues. Ordinary result
+particles join that queue when a valid ordinary sequence owns the pair.
+Shared positioning now rejects invalid pairs/distances, cancels missing/dead/spectator/
+cross-world participants, binds internal callers' actual player instances before the first tick,
+and retains a replacement session created inside an old completion callback. The 100-tick
+fallback reaches completion instead of discarding its callback one tick too soon.
+Nineteen server cases exercise these paths, including partner/charge handoffs that clear the
+abandoned partner without resetting participants who started a new action. Against the
+checksum-pinned previous packaged NeoForge 26.2 JAR, sixteen fail and three normal tier-completion
+controls pass. Current fixtures
+wait actual wall time and capture vanilla impact-sound plus custom animation-reset packets.
+The headless runner is intentionally unthrottled by vanilla, so only the test mod adds a 1ms
+tick gate during these checks; it never alters production or integrated-client tick behavior.
+A two-client interruption scenario also exposed server-pose application echoing C2S animation
+updates. Network-applied poses now update local visuals without that echo and clear PAL's
+retained trigger on NONE. The passing loopback scenario seeds ordinary tier-1 entry, cleans
+one participant, retains a replacement SHIELD visual beyond the old timer, then recovers both
+clients' PAL/first-person state. This is not an actual shield-mechanic activation.
+`audit/ordinary-dap-timeline-verification.json` records the earlier six-profile checkpoint:
+118 required server tests (117 mod cases plus one built-in), 175 codecs and 47 two-client phases.
+Both startup configuration profiles were rerun too. The earlier 116-case packaged run preceded
+the handoff refinement; that report requires all nineteen timeline cases and final hashes.
+
+The modern active chrome/grade shaders and parameter values match our migrated resources after
+namespace/uniform-block renaming (`audit/modern-blackflash-comparison.json`). Extra staged and
+duotone files are not referenced by the inspected active Java and are not advertised as new
+working effects. The native 26.x PIP capture pipeline still needs broader visual coverage.
+
+The active source contains the official NeoForge 3.1.1 migration, not selected backports.
+Both NeoForge and Fabric are now targets for 26.1.2, 26.2 and 26.3. Shared gameplay/assets
+are compiled with native loader adapters; Fabric code is kept out of the NeoForge build.
+The previous source/build is preserved under `build/pre-upstream-311/`; `.upstream-port/`
+is historical staging, not the current source of truth. The 1.21.1 branch was left untouched.
+
+## Last Completed Packaged Matrix
+
+### NeoForge
+
+| Minecraft | NeoForge | PAL | Verified Runtime |
+| --- | --- | --- | --- |
+| 26.2 | 26.2.0.93 | 1.2.8+mc.26.2 | 300 packaged server tests; disabled/independent-QTE profiles; 132-phase two-client flow; creative inventory, GPU/clothing/control scene; packaging/protocol checks |
+| 26.1.2 | 26.1.2.130 | 1.2.8+mc.26.1 | 300 packaged server tests; disabled/independent-QTE profiles; 132-phase two-client flow; creative inventory, GPU/clothing/control scene; packaging/protocol checks |
+| 26.3 | 26.3.0.118 | 1.2.8+mc.26.3 | 300 packaged server tests; disabled/independent-QTE profiles; 132-phase two-client flow; creative inventory, GPU/clothing/control scene; packaging/protocol checks |
+
+The shared two-client fixture passes on all six profiles, including directional handshake,
+aerial slap burial, bound jump escape, creative mining rescue, and Bros/hand-spin/handshake
+movement-lock recovery on both independent clients.
+Every build uses Java 25 and exact Minecraft/PAL dependency metadata. Newer NeoForge is
+bounded to the matching Minecraft release series, not an unrestricted future-version promise.
+The preceding complete retained checkpoint is `audit/ordinary-slap-current-matrix.json`. Every target
+also passes a separate 15-phase actual reconnect/full-expiry probe; this is not one combined
+147-phase playthrough. The later held-fish changes below have focused verification, not a
+fresh full packaged matrix. Full gameplay parity remains explicitly uncertified.
+
+### Fabric
+
+| Minecraft | Loader | Fabric API | Runtime Evidence |
+| --- | --- | --- | --- |
+| 26.1.2 | 0.20.1 | 0.155.2+26.1.2 | 300 packaged server tests; disabled/independent-QTE profiles; native commands, GPU scene and 132-phase two-client flow passed |
+| 26.2 | 0.20.1 | 0.161.0+26.2 | 300 packaged server tests; disabled/independent-QTE profiles; native commands, GPU scene and 132-phase two-client flow passed |
+| 26.3 | 0.20.1 | 0.167.0+26.3 | 300 packaged server tests; disabled/independent-QTE profiles; native commands, GPU scene and 132-phase two-client flow passed |
+
+Fabric uses the same exact PAL release per Minecraft version as NeoForge. All three Fabric
+release JARs pass metadata/mixin/resource inspection and contain no NeoForge binary references
+or test classes. The 26.1.2 extraction/PIP factories and 26.3 camera descriptor/RenderPearl
+access rules have native adapters. Screenshot capture is after rendering, not before the frame.
+An intermediate Fabric test-runner shutdown deadlock was diagnosed and terminated; subsequent
+runs with the revised render hook exited normally. This was not counted as a passing run.
+
+The same test bodies now run on Fabric's native headless GameTestServer. Test-only adapters
+exercise native lifecycle/creative-tab events and the registered receiver tables on each loader.
+Packaged Fabric server runs strip loose main/PAL components, verify code origins, and parse
+the native XML report to require the exact enabled and disabled case sets with no failures/skips.
+The NeoForge bootstrap refactor passed fresh server regressions on all three versions; both
+loaders' 26.2 packaged client/network harnesses were also rerun at that checkpoint. No production
+code changed during that earlier test-only refactor; the charged-dap addendum is a later change.
+
+## Flair Window Ownership
+
+The official NeoForge 3.1.1 and modern Fabric 3.1.0 flair implementations use a detached
+timeout that resolves whichever window is currently stored under the original UUIDs. A
+checksum-pinned copy of the preceding port reproduces nine failures: replacement consumption,
+partner handoff, missing prompt cleanup, stale sender/actor instances, and invalid participants
+(missing, dead, spectator or another dimension). Fourteen controls pass against that same JAR.
+`scripts/verify-flair-baseline.gradle` runs the 23 flair cases against that saved archive,
+with loose main/PAL classes excluded. Its expected Minecraft exit is nine failures.
+
+Flair expiry now runs on the server thread and owns its original pair, player instances,
+world and position. Replacement and cleanup remove only that window and explicitly clear
+abandoned prompts. Maintenance/receiver registration is independent of dap startup, but input
+and entry still honor the dap switch. Fabric's strict payload registration caught an ordering
+mistake in the initial implementation; registration now follows the payload declarations.
+
+The 23 new cases cover tier 1-5 success/shake values, clean/perfect/run effect amplifiers and
+durations, absent/one-sided/duplicate/early/wrong input, replacement, partner handoff and
+participant invalidation. Run rewards preserve the official short Speed V burst, rather than
+mistaking the earlier base speed effect for the final effect. Real wall-clock deadlines are
+used, with the same headless-only clock gate as the ordinary-dap tests.
+
+The two-client extension observes native flair armed/prompt clock state, cancellation on both
+clients, replacement retention past the original deadline, and actual perfect-flair buff
+delivery. Its entry/impact delay is seeded and input uses the real C2S flair payload, not raw
+GLFW keyboard events. This is not full dap-run entry, pixel-level HUD/shake inspection, blast
+damage/knockback validation, or ownership coverage for the unchanged post-success shockwave
+particle thread. `audit/flair-window-verification.json` records all six fresh packaged
+server/client/network results: 141 required tests (140 mod plus one built-in), 175 codecs and
+53 socket phases. Both startup profiles also pass on every target. Fabric's existing packaged
+server results remain valid across the final test-only client-fence change because its release
+JAR hashes and server cases are unchanged; client/network checks were rerun.
+
+The packaged NeoForge 26.1.2 scene also failed its pre-existing burial-state check, which
+assumed ten client ticks were enough for a queued server send. That failure log is retained.
+Both burial transitions now append an ordered native packet fence; the test waits at most
+ten wall-clock seconds for delivery before making the original state, movement and native
+push-out assertions. This is a test-only synchronization change, not a burial gameplay fix.
+Final client evidence includes both delivery-fence markers on every target.
+
+## Clean Mid-Tier Ownership
+
+Both inspected official variants retain detached 210ms clean-tier impact and 880ms unfreeze
+threads. A checksum-pinned copy of the preceding port reproduces twelve failures across
+cleanup, reentry, partner/ordinary handoff, invalid participants, replacement animation,
+a newer extender freeze and a newer flair window. Five controls pass against that same JAR:
+normal completion, no-session fallback, positioning cancellation/completion and normal extender
+completion. `scripts/verify-clean-baseline.gradle` selects those seventeen cases and verifies
+the old mod/PAL JAR origins; native XML records the exact twelve failures/five controls.
+
+The existing ordinary-dap timeline now also owns clean-tier cues. It captures the actual
+pair/world, validates positioning and current players, and drains real-time deadlines on the
+server thread. Clean freeze entries carry their sequence owner, so releasing an old sequence
+cannot remove a newer freeze. Blocking release is similarly scoped to the recorded deadline.
+Cancellation clears both owned freezes and only the flair window opened by that sequence;
+it preserves a newer window and replacement visuals. The generic delayed result particles
+also join the clean sequence when one exists. Legacy perfect/extended entries retain their
+prior behavior with no clean owner; their own deferred callbacks still need ownership work.
+
+The original sound/particle/blast calls, 210ms impact, shake amount 1.05 for 490ms, 880ms freeze,
+flair timing and 33-tick animation duration remain intact. Server fixtures wait real wall time
+for cues and capture native sound/freeze/shake packets. Positioning's pre-completion probe
+ticks its own session synchronously, avoiding the unthrottled runner's clock and other fixtures'
+global manager ticks. Sound checks use the original impact position and native quantization.
+
+A separate two-client probe reproduced a natural-end first-person bug after movement and PAL
+playback had already stopped: both clients reported `fp=true` with no active animation, charge
+or key. Both official variants omit first-person shutdown in the same MID_DAP_HIT end branch.
+That branch now clears PAL's retained trigger and releases local first-person mode. The focused
+two-client rerun passes normal completion and paired interruption/replacement recovery.
+
+Socket entry uses actual bound-G handlers and packets, but charge/release clocks are controlled
+and the perfect window is set to zero to select the non-perfect clean branch. Impact/freeze
+durations are not altered. Its cancellation entry is seeded through the tier method and uses
+a SHIELD visual, not a real shield ability. Replacement retention waits 1200 wall-clock ms,
+beyond the retired 880ms deadline. Full damage/audio/particles, default release timing, real
+reconnect/respawn/dimension travel, extender QTE entry and later tiers remain unverified.
+`audit/clean-dap-verification.json` records the completed six-profile packaged rerun: 158
+required tests (157 mod plus one built-in), 175 codecs and 62 socket phases per target. Both
+startup configurations were rerun on every target. The report checks exact baseline XML,
+current installed mod/PAL hashes, all clean markers and acknowledgements from both clients.
+The older flair report remains a historical 141-test/53-phase checkpoint.
+
+## Facing Perfect-Dap Ownership
+
+The inspected official NeoForge 3.1.1 and modern Fabric 3.1.0 variants store facing sessions
+by UUID, send freezes outside the server freeze map, and do not retire this handler from
+central player cleanup. Their approach also skips its final target when a tick crosses 420ms;
+coincident actors normalize a zero direction. The preceding checksum-pinned port reproduces
+seventeen failures with four controls passing. `scripts/verify-facing-baseline.gradle` runs
+only those twenty-one cases against the old installable mod and pinned PAL, without loose
+main/PAL classes; exact native XML records the failures and controls.
+
+Facing lifetime now joins the existing pair-owned timeline, captures the original player
+instances/world, and leases both freezes to that generation. Cleanup, missing/replaced/dead/
+spectating actors, world mismatch, mounting, replacement animations and runtime disable retire
+both roles without touching a newer freeze or interaction. Timeline retirement conditionally
+removes only its own facing session. Charge start is rejected while a facing pair is active.
+The approach clamps once to 1.3 blocks, including a fallback direction for coincident actors.
+The original 2.5-block entry, 420ms approach, 670ms particle impact, 750ms impact payload/sound,
+3500ms aura end and 4083ms completion remain unchanged.
+
+The focused development checks pass 179 server tests and socket phases 63-72. Two clients
+enter through programmatic bound G, observe both PAL roles and the actual impact timestamp,
+reject native charge-reentry packets and recover movement/PAL/first-person state. A second
+entry is seeded through public `start`, cancelled through partner cleanup, and replaced with
+SHIELD visuals retained for 4300 wall-clock ms beyond the retired 4083ms completion. Charge/
+release clocks and Black Flash chances are controlled; animation/effect clocks are unchanged.
+Role checks follow the actual releaser-assigned roles rather than assuming host equals role 1.
+The headless runtime-disable test ticks only its own session while the global flag is changed,
+so concurrent completion controls are not cancelled by the fixture itself.
+
+`audit/facing-dap-verification.json` records the completed six-profile packaged rerun: 179
+required tests (178 mod plus one built-in), 175 codecs and 72 socket phases per target. Both
+startup profiles were rerun on every version. The collector checks exact enabled XML case
+sets on both loaders, exact baseline failures/controls, installed mod/PAL hashes, both clients'
+acknowledgements and movement probes, official archive/source hashes and fresh release metadata.
+The clean checkpoint remains historical at 158 tests/62 phases. The normal-facing loop/confirm system,
+legacy non-facing perfect/extender timers, actual reconnect/travel, every particle/frame,
+default charge timing and optional add-ons remain outside this milestone's certification.
+
+## Ready Pose And Charge Boundaries
+
+The upstream charge-start handler intentionally rejects grab-ready because `FallCatchHandler`
+uses that same pose as catch-ready. That exclusion is preserved. An early test draft wrongly
+expected grab-ready to hand off; only the finalized thirteen-case baseline supports the claims
+below. Push-ready, unlike grab/catch-ready, can enter charge in the original handler. This port
+must retire that readiness before its owned dap timeline will accept the later sequence.
+
+The preceding checksum-pinned facing checkpoint reproduces nine failures with four controls:
+normal completion, grab/catch-ready rejection, item rejection and cooldown rejection. The latter
+two retain an armed push-ready stance. `scripts/verify-ready-charge-baseline.gradle` runs the
+thirteen cases against the old installable mod and pinned PAL, with no loose main/PAL classes;
+native XML records the exact failures and passing controls.
+
+Accepted push-ready entry now clears only its own arming/ready maps and pose/animation before
+acknowledging charge. Unrelated push immunity, jump history and cooldowns survive. Active push
+actions cannot enter charge. Both charge receivers reject superseded player instances, and
+late grab/push-ready pose packets are corrected only to their sender while charging or waiting
+for a partner. Grab/catch-ready continues to reject G and preserve its current readiness.
+
+The server handoff exposed a local playback gap in two real clients: the initiating client
+remained charging with no active PAL animation or first-person playback after the old pose was
+cleared. The initial zero-charge/zero-fire acknowledgement now restores playback only when the local optimistic charge
+is still active, its current animation is NONE and its pose is NONE. It does not turn a cancelled
+or rejected charge back on. The focused flow then passes actual PAL charge/hit playback, tier-1
+completion. Restricting recovery to the initial acknowledgement exposed a second issue in
+packaged NeoForge/Fabric 26.2: duplicate NONE ready-pose corrections stopped an already accepted
+charge after that acknowledgement. The client now treats duplicate NONE corrections as
+idempotent only for tracked charge animations. Real cancellation still clears charge tracking
+and the animation. The separate packaged failure log and checksum-pinned intermediate JAR are
+retained as evidence, distinct from the preceding release's server baseline. The flow checks
+completion, late-pose rejection and movement/first-person recovery. Programmatic bound R/G also
+exercise grab-ready rejection and its existing visual recovery; no additional rejection-path
+rewrite was needed. Push arming and charge clocks are seeded; the 710ms impact/1667ms reset stay
+unchanged. Completion fixtures count only this pair's quantized native impact sound and its
+post-entry reset, not another nearby fixture's sound or the entry handoff's earlier reset.
+Native control probes verify movement is not stranded by either transition.
+
+The packaged Fabric 26.2 server run also exposed a test-harness timing race: a wall-clock
+expiry assertion could run after the last maintenance callback of a long tick, before the
+next callback had a chance to expire the flair. An opt-in test-only 900ms post-maintenance
+stall reproduces the failure. Only the three post-expiry assertion helpers now wait one
+additional tick; pre-expiry input windows and the gameplay implementation are unchanged.
+The forced-stall regression passes and the stall is off in all normal packaged profiles.
+
+An earlier packaged Fabric 26.1.2 socket run timed out its H-key QTE after succeeding at G.
+Test-only diagnostics were added without changing gameplay or test clocks/key-pulse behavior;
+the rerun completed G/H with both participants pressed near the start of their default windows.
+The earlier logs are retained. Their cause remains unconfirmed and is not claimed fixed.
+
+`audit/ready-charge-verification.json` records the completed six-profile packaged checkpoint:
+192 required server tests (191 mod plus one built-in), 175 codecs and 82 socket phases per
+target. Both disabled-feature and independent-QTE startup configurations now use installable
+mod/PAL JARs on both loaders, with exact XML/configuration checks. The collector checks both
+clients' readiness acknowledgements and inactive PAL playback after recovery, plus the old
+baseline, separate client failures and test-harness refinement evidence. Full push-launch physics, the default push-arm input/hold,
+actual catch execution, high-five readiness overlaps, real reconnect/travel and physical input
+remain separate work, not implied by this readiness/charge boundary coverage.
+
+## Non-Facing Perfect Dap Follow-Up
+
+The separate non-facing perfect branch is reachable with overlapping hand reach points outside
+the stricter facing-perfect angle. In both decompiled official variants it stores UUID-only
+per-player clocks, queues an uncancelled impact and optional sparks, and turns players from
+background threads. The old extender starter has no direct production calls in either inspected
+source inventory; this follow-up does not invent an entry point for that dormant private method.
+
+Fourteen finalized native server cases against the preceding installable ready-charge JAR
+reproduce eleven failures with three controls: normal completion, charge rejection during the
+existing block, and selection of the facing branch. They cover cleanup, cancelled positioning,
+reentry, invalid/replaced players, mounts and preservation of newer animations/freezes. Optional
+spark chance is forced to one. An initial draft wrongly expected charge handoff during the block;
+that assumption was corrected before the packaged baseline and is not counted as a defect.
+
+The reachable branch now uses pair-owned, server-tick cues and original player/world instances.
+Its 150ms effect, 260ms optional sparks and second 290ms impact remain separate; the second
+impact no longer depends on hitting a 20ms polling slot. Movement still releases at 812ms,
+while the distinct blocking lease and end-release window wait until 1210ms. The animation resets
+at 1625ms and the release window ends at 2410ms. These clocks now begin after positioning.
+Perfect-owned turning/slides/windows retire with the pair; newer release windows and freezes
+are not removed by an old owner. Other unowned positioning callers remain separate work.
+
+Five additional boundary cases check those distinct clocks, early/valid/stale release input,
+cancelled turning and a newer release-window handoff. The 211-test development server suite
+passes. Focused socket phases 83-92 pass bound-G selection, both PAL/first-person tracks,
+native impact delivery, movement recovery and seeded interruption retaining actual shield
+playback past 2600ms. Charge/release clocks and Black Flash replacement chances are controlled;
+the first socket draft's parallel, non-overlapping hands were corrected without changing reach
+rules. The later `audit/perfect-dap-current-matrix.json` strictly rechecks all six packaged
+211-test suites, disabled/independent-QTE startups, visual scenes and full 92-phase socket flows.
+Every phase has exactly one acknowledgement from each client. The preceding
+`audit/perfect-dap-progress.json` remains an unchanged historical partial snapshot.
+
+That flair fixture waited 55 client ticks while its prompt expired on a real clock. An opt-in
+80ms-per-client-tick probe reproduces the retained/prompt failure. Retention now measures 2800ms
+on the same kind of clock instead, without changing gameplay delays or dropping assertions.
+The identical slow-client probe passes retention, prompt/reward and phases 48-92 after the fix;
+both clients report at least 2800ms retention. The full packaged NeoForge network rerun and
+all other targets subsequently passed without the opt-in slow tick. The stall exists only
+in the excluded test mod. This refinement did not change the gameplay JAR.
+
+An earlier untraced Fabric 26.2 run observed one re-entry impact instead of two. A later traced
+zero-impact reproduction showed configuration-mutating QTE fixtures ticking unrelated perfect
+fixtures with `enableDap=false`. The gameplay cancellation was correct. The eight QTE fixtures
+now run in a separate empty native test environment, which provides sequential batch isolation;
+their actual registered callbacks and all gameplay clocks remain unchanged. All six server logs
+confirm that environment ran and reject disabled-Dap retirement traces. A rotated Minecraft log
+retains the traced reproduction; the first untraced one-impact failure is consistent with, but
+not directly proven to share, that cause.
+
+One NeoForge 26.1.2 packaged host also failed before listening with a Netty resolver class-loading
+error. Its rotated Minecraft log was recovered. The later launch-classpath snapshot contains the
+expected resolver class/checksum and the complete rerun passed, without dependency changes.
+That earlier class-loading cause is unknown, not claimed fixed. The prior intermittent Fabric
+H-key QTE observation also remains open.
+
+Temporary files disappeared during an interruption. The current collector rechecks surviving
+authoritative results, exact XML, installed JARs, all socket acknowledgements and the perfect
+baseline, then retains content-addressed evidence in `.audit-cache/`, outside Gradle cleanup.
+It records missing historical temporary diagnostics explicitly and does not claim a full
+historical collector replay. Official binaries were downloaded again, SHA-512 checked, remapped
+where needed and decompiled anew; `audit/upstream-perfect-source-recheck.json` records that
+separate provenance. Fresh Modrinth metadata and the CurseForge main/recent-file page still
+show the pinned releases; the latter is not a full catalog API check.
+
+Full airborne/underwater/shockwave physics, delayed positioning, physical input, optional add-ons
+and complete normal-facing/extender/legendary/fire/Heaven flows remain uncertified.
+
+## Normal-Facing Hold And Cleanup
+
+The distinct normal-facing confirmation/hold handler is now under runtime verification, not
+just source inventory. Its public UUID cleanup in both inspected official releases removes
+the pair maps without sending the surviving client its session/freeze release. Ten finalized
+regressions fail against the retained preceding perfect checkpoint, with four passing controls.
+They cover direct/lifecycle cleanup, invalid/replaced players/worlds, replacement animation,
+new mounts, runtime disable, self-pairing and stale hold senders.
+
+Normal sessions now retain the original player instances and use the existing pair-owned
+timeline/lease mechanism. The hold owner remains active without a pending finite cue; cleanup
+releases only its own freeze, clears both client session flags once and preserves newer
+animations/freezes/mounts. Charge reentry is rejected. The 420ms impact, 2130ms hold transition,
+300ms input grace, 850ms ending and 1.3-block spacing remain unchanged. Coincident players now
+get a stable horizontal direction; the separate pre-fix 234-case run had exactly that one
+failure, retained in `audit/normal-facing-colocated-baseline.json`.
+
+All six installable server suites pass 234 tests, disabled startup and independent-QTE startup.
+Nine additional boundary cases check impact-once, unheld cancellation, continued looping,
+release/end completion, charge exclusion, preservation of a newer freeze, reentry, coincident
+alignment and repeated cleanup. These seed stage clocks; they are not physical input timing tests.
+
+The focused NeoForge development socket probe passes phases 93-103: bound G charges, both
+clients send actual vanilla interaction packets to confirm, the original hold/release clocks
+produce actual PAL/first-person tracks and movement/session recovery, and interrupted partner
+cleanup preserves replacement playback past 3300ms. Charge age and the second public start
+are seeded; first entry uses real mutual confirmation. The test-only native interaction call
+handles the three- versus four-argument Minecraft API difference reflectively.
+`audit/normal-facing-current-matrix.json` records all six complete packaged server/client/103-phase
+runs. Every socket phase has exactly one acknowledgement per client, the installed mod/PAL
+hashes match the recorded results, enabled/disabled/independent-QTE XML case sets are exact,
+and recovered historical diagnostics are reread from checksum-verified retained copies when
+their original rotated logs have been removed. The normal fourteen-case baseline, separate
+coincident-player failure and both inspected official timing sources are checked again.
+`audit/normal-facing-progress.json` and the preceding 211/92 matrix remain historical.
+
+## Strong-Slap Ownership And Input
+
+The next follow-up reproduces twelve strong-slap failures against the retained preceding
+normal-facing JAR, with four controls. Actual back-facing entry and native departure callbacks
+cover attacker/victim cleanup, missing/dead/spectating/replaced players, dimension and mounting
+interruption. The old leave handler removed both maps without releasing surviving controls;
+its tick also discarded absent-player sessions without cancelling deferred work.
+
+Strong cues now drain on the server tick, owned by the original player/world instances and
+current pair reservation. The original 958ms start, 250ms QTE gaps, 5708ms cycle, 2667ms fire,
+4083ms explosion, 4200ms status and 800ms recovery delays are retained. Pending starts, swings,
+fire bursts, effects and resets retire with their pair. Both roles are reserved, active strong
+participants reject dap charging, and stale resistance senders are ignored. The victim's old
+pitch lock releases before the separate neck status takes over, avoiding automatic resistance
+caused by the old pitch lock restoring a different angle every tick.
+
+Seventeen further boundaries exercise real delayed start, completion and interrupted fire/hit,
+late reset/reentry, null/stale input, role conflicts, two simultaneous timeouts, disable gates,
+replacement animation, neck cure/expiry/resistance and non-smooth entry. Completion seeds QTE
+windows/cycle age but waits for actual effect/recovery cues. The resistance fixture explicitly
+acknowledges client loading; vanilla otherwise makes these non-socket players invulnerable.
+The draft unloaded-connection failure was a fixture assumption, not a gameplay defect.
+
+The new timed group initially omitted the existing GameTest real-time pacing gate. When it ran
+before dap fixtures, the unpaced test server exhausted 20000 ticks before wall-clock cues.
+Both failures are retained in `audit/strong-slap-clock-red.json`. The group now explicitly
+enables the same test-only pacing used by all existing real-time suites; gameplay clocks and
+test assertions were not shortened. Both 26.2 packaged servers subsequently pass 267 tests.
+
+Inspection of the modern official Fabric client's charge handler found an actual missing
+port: G dispatch to fusion QTE/G windows, including the frozen-player allowance. A real two-client
+probe pulsed G inside the original type-1 green window but observed no success/stage advance.
+After porting that upstream routing, the unchanged probe advances the real stage and clears both
+clients' QTE/look/movement/PAL/first-person state. `audit/strong-slap-input-red.json` retains
+the failure and original source references. That initial socket entry calls the public
+back-facing selector with a seeded charge and completes one green input before cancellation;
+it is not the complete /slap arming/six-stage/neck-status client playthrough.
+
+`audit/strong-slap-current-matrix.json` records the preceding six complete 267-test/107-phase packaged
+runs. It rechecks installed artifact/PAL hashes, exact enabled/disabled/independent-QTE XML,
+every client's phase acknowledgement, strong control/QTE/PAL/first-person recovery, the
+sixteen-case packaged negative baseline and cached input/clock diagnostics. Both complete
+official decompiled source inventories are rehashed against their recorded tree hashes;
+modern Fabric G-routing and both variants' strong-slap delays are checked separately.
+The partial strong reports and preceding 234/103 report remain historical. The natural six-stage
+workflow below extends this checkpoint; broader lifecycle/compatibility playthroughs and other
+unverified feature paths remain open.
+
+## Natural Strong-Slap Client Workflow
+
+The follow-up adds phases 108-120: an actual client `/slap` command and bound G hold/release,
+six separate green-window inputs, native PAL charge/hit playback, role-specific movement locks,
+first-person recovery, the victim's neck/pitch/muted categories, real pitch resistance and
+native golden-apple use restoring sound settings and look control. No charge age, QTE window,
+charge-loop boundary, hit/effect or recovery clock is seeded in this new workflow. Key pulses
+are still programmatic. The existing interrupted one-stage probe remains separate.
+
+All six packaged loader/version profiles pass all 120 phases, the 267-test enabled server
+suite, disabled/independent-QTE startup and the existing rendered client scene.
+`audit/strong-workflow-current-matrix.json` strictly rechecks the installed mod/PAL hashes,
+exact XML cases, one acknowledgement per role/phase, both clients' local movement logs, six
+green-window successes, native charge/hit playback and status/cure recovery. Every production
+JAR remains byte-identical to the preceding strong-slap checkpoint. The earlier 107-phase
+report is preserved; full gameplay parity is still explicitly false.
+
+The first full 26.2 runs on both loaders reached all six G successes, but a new health-only
+resistance assertion failed. Saved native player NBT shows 20 normal health and 15 absorption:
+earlier daps had granted absorption hearts. The fixture now measures normal health plus
+absorption before/after resistance, preserving existing rewards, and controls food/saturation
+against rapid regeneration. Current server/client checks observe exactly one damage. The old
+logs, saved player data, faulty assertion and native NBT reader are retained in
+`audit/strong-workflow-resistance-red.json`. This was a fixture assumption, not a production
+damage fix. The current collector reparses the saved native data rather than trusting its
+previous text summary. No production source or installable JAR changed for this follow-up.
+
+Golden-apple cure is checked through native item use, matching the original callback's cure
+at use start; finishing food consumption is not asserted. Per-category option restoration is
+checked, not acoustic output. Full three-minute expiry/rejoin, enchanted apples, physical input,
+additional observers, packet-loss/flooding, cross-loader sessions and other abilities remain
+outside this workflow's certification.
+
+## Strong-Slap Disconnect Recovery
+
+A real integrated-world disconnect exposed another inherited client bug: after the world was
+gone, neck/movement/look flags and ten muted sound categories survived. Both inspected official
+client variants lack a disconnect reset. The retained preceding installable NeoForge 26.2 JAR
+reproduces the same assertion with current fixtures and no loose main/Maven PAL content;
+`audit/strong-disconnect-red.json` retains that baseline and the earlier development crash.
+
+The shared client now restores saved category volumes and clears only its local neck, movement,
+look, timer and flash state during native disconnect. It does not cure the server's neck status.
+The initial cleanup revision passed the full NeoForge 26.2 267-test/120-phase packaged run, actual menu recovery, and a separate
+15-phase packaged probe that earns a status through all six G windows, really disconnects and
+reconnects the guest, preserves the server deadline, waits the full three-minute expiry, and
+uses an enchanted golden apple to cure a separately seeded second status. Its JAR entry comparison
+shows only `StrongSlapClientHandler.class` changed. That revision also passed both scenarios on
+NeoForge 26.1.2 and Fabric 26.2. These interim artifacts/results are retained in
+`audit/strong-disconnect-initial-cleanup-progress.json`, not counted as certification of later code.
+The final revision marshals reset onto the Minecraft thread, ignores an old connection's queued
+reset after a new connection becomes active, and clears local effects during an empty-world tick
+if teardown discarded a queued task. All six final packaged builds now pass the 267-test suite,
+disabled/independent-QTE startup, rendered client scene, normal 120-phase socket flow, and
+separate 15-phase long probe. A synthetic stale old-connection callback is checked after a real
+reconnect without clearing the legitimate status. The strict report is
+`audit/strong-disconnect-current-matrix.json`. Uncompressed entry hashes confirm that only
+`StrongSlapClientHandler.class` changed in every production JAR since the preceding workflow
+checkpoint. The guest retains 177453-177724ms at reconnect and reaches the original 180000ms
+deadline without reseeding either earned expiry clock.
+
+The first Fabric visual fixture called world shutdown from a tick while the GameTest scheduler
+held its server phase. A thread dump observed the render thread in `IntegratedServer.halt` and
+the test/server threads at scheduler phase barriers. Actual teardown now runs through the
+GameTest world's own `close()`, followed by the same post-disconnect assertions. This changes
+the test driver, not production disconnect behavior. The failing log, old fixtures and primary
+API disassembly are retained in `audit/strong-disconnect-fabric-harness-red.json`; the raw thread
+dump was not retained before timeout killed the process, so only explicitly labeled observed
+excerpts survive. The corrected Fabric scene passes.
+
+The first TCP quit draft also used a lower-level teardown and asserted cleanup immediately.
+The pause-menu `disconnectFromWorld` path passed on the interim Fabric build. Native networking
+API bytecode shows disconnect dispatch can originate at channel inactivity; the final probe
+checks the menu after queued cleanup can run and before starting the next connection. This
+draft and its retest are retained in `audit/strong-rejoin-fabric-quit-draft-red.json`, not reported
+as a second demonstrated gameplay defect.
+
+The two socket scenarios are separate, not one 135-phase playthrough. The first long-probe
+status is earned and its expiry is never shortened; the second enchanted-cure status is seeded.
+Production Prism installation, acoustic output, physical input, additional observers, packet
+loss, cross-loader connections, other lifecycle paths and unrelated abilities remain open.
+The earlier 120-phase six-target report remains a historical checkpoint. The current report
+retains the final installed mod/PAL archives, native XML, main client/network logs and separate
+long-probe logs outside Gradle cleanup. Full gameplay parity remains explicitly false.
+
+The negative baseline uses `-I scripts/verify-strong-disconnect-baseline.gradle
+verifyStrongDisconnectBaseline`. After a full packaged run for the same loader/target,
+`-Ppackaged_rejoin_only=true -I scripts/verify-packaged.gradle verifyPackaged` runs the separate
+NeoForge long probe. From `fabric/`, use `sh ./gradlew -Ppackaged_rejoin_only=true
+-I ../scripts/verify-fabric-packaged.gradle verifyPackaged`. Its independent result and logs do
+not overwrite the full 120-phase evidence. The strict collector is
+`node scripts/collect-charged-dap-verification.mjs --strong-disconnect-current`.
+
+## Ordinary Slap Ownership (In Progress)
+
+The inspected official ordinary-slap variants still use detached 130ms weak/fish impacts,
+250ms front impacts and a 3000ms aerial look release. Their target scan has no living/current/
+spectator guard. The retained preceding installable NeoForge 26.2 port reproduces twenty-one
+core failures and six landed-look/handoff failures; six controls pass across those two groups.
+`audit/ordinary-slap-baseline.json` and `audit/ordinary-slap-boundary-baseline.json` retain the
+exact native XML, logs, installable mod archive, original source and current fixtures. These
+are 27 failing regression cases, not 27 independently classified gameplay bugs.
+
+Pending impacts now run on the server thread and capture the original native players/world.
+Cleanup, logout, invalid or superseded participants, disabling slaps, replacement animation,
+new accepted charge or replacement slap retire the old work. Invalid/dead/spectator targets
+are excluded at entry. The original damage, particles, sounds and delays are preserved.
+Landed aerial look effects have a separate victim-owned release; cleanup/death releases it,
+and a new look-lock command retires the old release without unlocking the replacement.
+Maintenance and server-stop cleanup are independent of slap startup configuration.
+
+The expanded 300-test development suite (299 mod plus one built-in, 175 codecs) passes on
+all six loader/version profiles. Twenty-six core cases include weak/front/fish/aerial completion,
+invalid entry, original-instance/world ownership, cancellation and configuration behavior.
+Seven boundary cases cover landed look replacement/cleanup/death/stale player, new charge,
+pair replacement and the existing mounted-victim detach branch. These use the public release
+helper and native registered event/receiver boundaries, not a full socket G-input playthrough.
+Native XML and complete test stdout are retained separately from the preceding packaged matrix.
+`audit/ordinary-slap-progress.json` reparses every target's exact XML and all 33 new completion
+markers, rechecks the two negative baselines and retains their source/diagnostic evidence.
+Earlier target compiled-output directories were no longer present at collection; available
+last-target bytecode is retained, never substituted for missing targets. All six XML/stdout
+results are retained. This is development-server evidence, not installable-JAR client evidence.
+
+The first aerial damage control retained 20 health because its stub connection had not
+acknowledged client loading. Actual native acknowledgement changes `hasClientLoaded` from
+false to true, preserves native PVP checks and makes the original ten damage pass against the
+old JAR. This is a fixture correction, not a damage fix. A second mounted control initially
+aimed from below the rider after native mounting raised the target by 1.2 blocks. Matching the
+attacker's eye height makes that unchanged old-JAR detach control pass. The raw diagnostics
+are `audit/ordinary-slap-initial-fixture-red.json` and `audit/ordinary-slap-mounted-fixture-red.json`.
+
+`scripts/verify-ordinary-slap-baseline.gradle` runs the core negative baseline; add
+`-Pslap_boundary_baseline=true` for the independent boundary baseline. For NeoForge development
+server runs use `-I scripts/verify-ordinary-slap-server.gradle runGameTestServer` to retain
+complete stdout and native XML. Fabric's `runGameTest` already retains both. The progress
+collector is `node scripts/collect-ordinary-slap-progress.mjs`.
+
+The native two-client follow-up reproduced another defect: front PAL playback ended while
+the source retained first-person mode and both clients retained SLAP_FRONT. The red logs,
+original client bytecode/source and original 0.875-second asset are retained in
+`audit/ordinary-slap-front-recovery-red.json`. Front completion now clears the PAL trigger,
+animation state and local first-person track after 18 ticks; weak slap keeps its 19 ticks.
+Animation protocol ordinals and asset timing are unchanged. The focused development checks
+pass on both 26.2 loaders (`audit/ordinary-slap-client-progress.json`).
+
+All six installable profiles now pass all 300 packaged server tests and the expanded
+132-phase socket scenario, including actual bound-G weak/front/fish charge/release, native
+inventory closure/camera, fish hotbar switch/entity/flash and PAL/first-person recovery.
+The first full runs exposed a fixture hole left by the earlier mining rescue. Restoring the
+fixture ground and requiring equal Y=81 footing passes with byte-identical production JARs;
+the original logs and both installed copies remain in `audit/ordinary-slap-floor-fixture-red.json`.
+Fish starts empty-handed and selects prepared cod while holding G, not with fish already held.
+
+All six targets also repeat actual reconnect and full natural expiry. The first Fabric 26.2
+reconnect attempt failed at a natural QTE input before disconnect; its logs/JAR/fixture are
+retained in `audit/ordinary-slap-rejoin-qte-red.json`. The diagnostic rerun accepted all six
+windows, with gameplay and timing unchanged; the original cause is not established or fixed.
+The collector is `node scripts/collect-charged-dap-verification.mjs --ordinary-slap-current`;
+it passes and writes `audit/ordinary-slap-current-matrix.json`, retaining current installable
+archives, exact XML, complete logs, negative evidence and official-source provenance.
+Each artifact changes only the six intended slap-related source families relative to the
+preceding disconnect checkpoint. Nested-class debug line changes are included, not counted
+as independent semantic changes. The previous disconnect client bytecode is unchanged.
+
+The first NeoForge 26.1.2 rendered scene failed a fixed-tick Spin Yeet/fusion assertion.
+Its unfenced log cannot establish actual delivery at assertion time. The original JAR/log/
+fixture are retained in `audit/ordinary-slap-spin-delivery-red.json`; an ordered native fence
+now precedes the unchanged state/cancellation assertions on 26.1.2/26.3, and those pass with
+unchanged production JARs. Earlier passing 26.2 scenes used fixed ticks. Three manually
+inspected inventory/handshake images are retained in `audit/ordinary-slap-visual-spot-check.json`;
+this is a limited spot-check, not pixel-level certification across all targets/effects.
+Held-fish-at-start and independent configuration entry, real observers, actual airborne/
+travel/respawn scenarios, lag and full effects/audio remain open.
+Do not regenerate earlier 267-test current-matrix reports against this expanded source tree.
+
+## Strong QTE Audit Acknowledgement
+
+A subsequent test-only follow-up proves a false-rejection path in the native workflow audit.
+It used to sample `pressedThisWindow` on the following tick, although the next QTE window
+resets that flag. With the audit listener before the native input listener, a 350ms stall
+after an accepted stage-2 key lets the server advance/open stage 3 before that sample.
+The original audit then throws even though the captured native callback accepted G inside
+the original green zone. `audit/strong-qte-ack-baseline.json` retains the unchanged installable
+NeoForge 26.2 archive, both clients' logs, crash, original fixture and observing callback source.
+
+The audit now records the actual callback's acceptance together with its stage/green-start
+identity, before another window can reset the flag. The production callbacks run once in
+their original order. All six unchanged installable mods pass the separate 13-phase natural
+strong workflow with the same post-acceptance stall. Both before-input and after-input audit
+orders occur naturally and are checked separately. Both 26.2 loaders also pass with tracing
+and deliberate delays disabled. A 500ms delay before native input produces an actual missed
+green zone, and the corrected audit still rejects it (`audit/strong-qte-miss-control.json`).
+
+`audit/strong-qte-ack-verification.json` checks exact phases, both clients' states, all six native
+presses/green clocks, installed mod/PAL hashes, both callback orders, and all three fresh Fabric
+development-server XML suites (300 cases each). The earlier full packaged 132-phase/reconnect
+checkpoint remains unchanged. No new full matrix, gameplay fix or modified QTE window is claimed.
+The earlier uninstrumented Fabric failure is consistent with this reproduced false rejection,
+not directly proven to have the same cause. Broader feature certification remains open.
+
+The investigation also caught host OS `getfsstat` waits during vanilla storage diagnostics
+and autosave free-space checks. The complete first NeoForge dump was not retained; the later
+Fabric autosave dump is retained, not substituted for it. An opt-in test-only storage mixin
+skips global diagnostic enumeration and queries real usable bytes on the world directory,
+preserving the original low-space check. It neither modifies mounts nor ships in release JARs.
+These probes used that opt-in; normal Prism startup is not certified by them. The prolonged
+storage-stalled Fabric development suite had one `perfect_dap_newer_freeze` assertion failure;
+the original log/XML/fixture and blocked stack are retained. Subsequent unchanged fixtures pass,
+but no PerfectDap gameplay fix or direct attribution of that assertion is claimed. See
+`audit/strong-qte-startup-wait.json` and `audit/strong-qte-storage-suite-red.json`.
+
+Reproduce the scoped probe with Java 25 and the completed packaged fixture world available:
+
+```sh
+./gradlew -Ptarget_minecraft=26.2 -Ppackaged_workflow_only=true -Pqte_trace=true -Pqte_accept_stall_ms=350 -Pqte_local_storage=true -Pqte_probe_label=StrongTimingStallFixed -I scripts/verify-packaged.gradle verifyPackaged
+node scripts/collect-strong-qte-ack-verification.mjs
+```
+
+For Fabric, run from its project with `-I ../scripts/verify-fabric-packaged.gradle`. The collector
+requires all six completed focused runs plus the two `StrongTimingQuiet` controls. Use
+`-Pqte_before_stall_ms=500` instead of the accepted stall for the expected-failure control;
+it must not be counted as a passing workflow. All optional diagnostic flags default off.
+
+## Held-Fish And Independent Slap Input
+
+The retained official NeoForge 1.21.1 and modern Fabric 1.21.11 sources both reject nonempty
+main hands at client/server charge start, gate the shared receivers only on `enableDap`, yet
+support COD/SALMON/PUFFERFISH/TROPICAL_FISH at slap release. This follow-up fixes that local
+input/configuration mismatch; it does not claim a newer upstream publication.
+
+`audit/slap-input-baseline.json` retains 21 registered-server-receiver cases against the
+preceding installable NeoForge 26.2 JAR: fifteen regression failures and six controls. The
+server cases seed charge age and use the original real-time impact. Their configuration
+changes run in 21 distinct native test environments. The first draft accidentally started
+the `swap_empty` case empty; its original 14-failure result and corrected fixture are kept
+separately, not counted as a second gameplay bug. A separate actual two-client old-JAR run
+passes idle, then rejects bound G while holding COD; `audit/slap-input-native-baseline.json`
+retains its installed mod/PAL, logs, crash, launch classpaths and fixture without clock seeding.
+
+The shared input now permits only empty hands or the four raw fish. Server configuration
+authorizes slap independently of dap. Accepted fish/slap-only charges retain player/world
+identity, synchronize normal charge progress with fire zero, clear Heaven readiness, and
+cannot match a dap partner or use the normal-facing confirmation path. Invalid-item swaps,
+cleanup, logout and disabled slaps cancel; short/missed releases retain the existing whiff
+behavior without becoming a dap. A fish-to-empty swap retains slap intent. Existing empty-
+handed dap charge, effect durations, strong-slap priority, payloads and protocol ordinals remain.
+Only `ChargedDapHandler`, `SlapHandler`, and `client/ChargedDapClientHandler` change production
+class families relative to the preceding complete packaged checkpoint.
+
+All six targets pass 321 development-server tests: 320 mod cases plus one built-in case,
+including all 21 new input cases and 175 codec round trips. All six changed installable mods
+also pass the separate four-phase native COD input probe with daps disabled before startup:
+actual G charge/release, both clients' PAL state, victim inventory closure/camera/flash/entity,
+and complete charge/first-person/animation recovery. No charge/result clock is seeded there.
+The socket host/guest load the actual mod and merged PAL archives, without loose main classes
+or Maven PAL dependencies. The optional test-only storage query is recorded per probe and
+does not ship in any installable mod.
+Both 26.2 loaders additionally pass all four raw fish through native held-G input with daps
+enabled: eight probes beyond the six dap-disabled COD checks, fourteen focused runs total.
+The strict report is `audit/slap-input-progress.json`. It checks exact native XML/phases,
+both clients' recovery, actual installed mod/PAL hashes and startup configuration, all six
+JAR entry inventories, the recorded official-source mismatch and retained old-JAR failures.
+Thirty-one changed class entries stay within the three intended source families (including
+nested debug-line changes); the sole added entry is `ChargedDapHandler$SlapCharge`.
+Fabric's launchers filter development main/PAL components and their native audits reject
+such classpath entries and verify actual code origins; these runs did not emit Fabric
+classpath JSONs. NeoForge classpath JSONs are retained. Missing Fabric snapshots are not
+reconstructed or substituted with NeoForge snapshots.
+
+With each target's earlier packaged fixture world available, reproduce a focused run with:
+
+```sh
+./gradlew -Ptarget_minecraft=26.2 -Ppackaged_slap_input_only=true -Pslap_input_dap=false -Pslap_input_label=SlapHeldCodDapOff -Pslap_input_local_storage=true -I scripts/verify-packaged.gradle verifyPackaged
+node scripts/collect-slap-input-verification.mjs
+node scripts/collect-slap-input-verification.mjs --recheck
+```
+
+Use the Fabric init script from its project for that loader. Other fish use
+`-Pslap_input_fish=salmon`, `pufferfish`, or `tropical_fish`; daps
+default on, and labels `SlapHeldCodDapOn`, `SlapHeldSalmonDapOn`, `SlapHeldPufferfishDapOn`,
+`SlapHeldTropicalFishDapOn`. The collector requires all six native COD/dap-off runs, the eight
+26.2 dap-on runs and six completed development server suites. `--recheck` only rehashes
+retained evidence recursively and checks the source fingerprint; it does not rerun Minecraft.
+
+This is not a fresh six-target full 132-phase/15-phase reconnect checkpoint. Those older full-matrix
+artifacts remain historical after the production input change. Full feature parity, actual
+Prism use, physical keyboard input, acoustic output, third observers and broader lifecycle/
+overlap/optional-addon behavior remain open.
+
+### Current 26.2 Packaged Refresh
+
+Both changed installable 26.2 mods pass the full 132-phase socket scenario and rendered client
+checks, including creative inventory, model transforms, native packet fences, PAL, camera and
+actual menu-disconnect recovery. Both also pass 321 enabled server cases, the one-case disabled
+profile with 15 gates off, and eight independent-QTE cases. Native mod/PAL origins and installed
+hashes are checked in every profile. These are separate component runs on unchanged production
+JARs, not one continuous scenario. `audit/slap-input-packaged-progress.json` records only these
+two targets; the other four full packaged profiles and separate reconnect probes still need
+a current rerun.
+
+The first Fabric dedicated-server launch timed out before gameplay in vanilla storage
+enumeration. Its complete main-thread dump shows `BsdNativeDispatcher.getfsstat` under
+`SystemReport.putStorage` / `CrashReport.preload`. Raw logs, installed artifact and driver are
+retained in `audit/slap-input-fabric-startup-wait.json`. The retry uses the existing opt-in
+test-only storage workaround; no production code or system mount changes were made.
+
+### Aerial Slap Completion Epoch
+
+A later dedicated-server run failed only the aerial-completion assertion. The original test
+waited 3400ms from attack entry, but the original three-second look release starts at impact.
+A controlled callback stall on the same installable Fabric mod proves an early assertion with
+261ms still left on the valid release deadline (`audit/aerial-slap-epoch-baseline.json`). The
+earlier uninstrumented failure is consistent with, not directly traced to, this path.
+
+The test now observes the actual native look-lock/release packets, requires one of each and
+at least a three-second native hold, and bounds missing completion at six seconds. This does
+not extend a gameplay window or change a release timer. An installable NeoForge run measures
+a complete 500ms callback stall and observes the expected roughly 3.5-second hold; Fabric's
+quiet installable enabled/disabled/independent-QTE profiles pass without the stall. Quiet
+development suites are refreshed across all six targets. An intentional early post-impact
+cleanup produces a roughly 2ms hold and is correctly rejected by the stronger assertion.
+
+That early-cleanup development run also failed `flair_window_partner_handoff`. Its logs/XML
+are retained in `audit/aerial-slap-early-release-control.json`; no cause or gameplay fix is
+claimed for that separate failure. The first fixed Fabric probe requested 500ms but did not
+measure its actual stall; the subsequent NeoForge probe explicitly measures it. The strict
+follow-up is `audit/aerial-slap-epoch-verification.json`. Full feature parity remains open.
+
+After the relevant runs, collect/recheck the current scoped evidence with:
+
+```sh
+node scripts/collect-slap-input-verification.mjs
+node scripts/collect-aerial-slap-epoch-verification.mjs
+node scripts/collect-slap-input-packaged-progress.mjs --targets=26.2
+node scripts/collect-slap-input-packaged-progress.mjs --recheck
+```
+
+The packaged collector defaults to all six targets; explicit selection is recorded, never
+silently inferred from available passing logs. Do not use it to claim unexecuted profiles.
+The measured aerial server probe uses `-Paerial_lock_stall_ms=500 -I scripts/verify-aerial-slap-timing.gradle`;
+`-Paerial_early_cleanup=true` is an expected-failure development control, not a passing suite.
+
+## What The Preceding Packaged Checkpoint Establishes
+
+- 300 GameTests on both loaders/all three versions: 299 mod tests and one built-in test.
+  All 175 declared gameplay codecs round-trip.
+- Thirty-three ordinary-slap server cases and socket phases 121-132 cover the scoped ownership
+  fixes and natural weak/front/fish input/recovery described above. Separate 15-phase reconnect
+  probes preserve the original earned strong-slap expiry and exercise a seeded second cure.
+- Separate disabled-feature profiles on all six targets verify those 175 codecs with 15
+  registration gates off. `/sit`'s receiver, native command toggle and maintenance work with
+  daps disabled. Both loaders use installable mod/PAL jars for enabled, disabled and independent-
+  QTE startup profiles. Charge start/release rejection receivers are also
+  checked with daps disabled at startup; they acknowledge without starting gameplay.
+- Native server checks include grab/shield/throw/lifecycle regressions, interrupted groups,
+  ready interactions, Black Flash probability/zone, Todo step-height/fluid walking/cleanup,
+  barriers, hype caps, pact counting/duration and actual crafting-menu ingredient consumption.
+- Real loopback host and guest verify mount, vanilla shift dismount, shield entry/return,
+  drop, escape, Spin Yeet roles/roll/release, Bros pairing/end and hand-spin orbit/release.
+  The sustained-spin addendum keeps the pair past the client's watchdog timeout.
+- The expanded network flow drives bound G state, preserves an ongoing charge through an
+  unrelated pair's synthetic result broadcast, cancels pending partners while G stays held,
+  rejects a server-only cooldown, and completes tier-1 PAL charge/hit and first-person/movement
+  recovery on both clients. Server charge clocks are controlled; exact impact audio/damage,
+  every tier, physical key events and interrupted delayed effects remain unverified.
+- Eight handshake server cases cover arming/expiry, four directional combinations, input
+  guards, clashes, watchdog, lifecycle cleanup, stale-work reentry and invalid ordinals.
+  The two-client flow drives bound movement-key mappings and verifies streak/cancellation.
+- Eight slap-bury cases cover solid support, drift/suffocation callbacks, jump timing, mining
+  cancellation/creative rescue, timeout, cleanup, invalid targets and disable. Real clients
+  exercise the aerial-slap entry, bound jump handler and a native creative mining packet.
+- Eleven generic-pose server cases check all four C2S actor identities, current-session lookup,
+  pose/animation bounds, finite progress/sentinel values, feature gates and legitimate relay.
+  The GPU client invokes registered callbacks and sends semantic-invalid native packets followed
+  by a valid ordered delivery marker. Network phases 33-36 check isolation, relay and cancellation
+  on both socket clients. No arbitrary byte-stream, flooding or full reconnect test is implied.
+- Eight QTE cases check registered input/tick dispatch with daps disabled. Separate cold-start
+  profiles keep slap/high-five enabled, and fully-disabled profiles require the shared receiver.
+  Socket phases 37-43 use actual server ticks and bound G/H inside the displayed windows,
+  verify two successful callbacks and one timeout, and require both clients to clear the HUD.
+- Nineteen ordinary-timeline/positioning cases wait real time for tier 0-2 impact-sound/reset
+  completion and cancellation, preserve new interactions during re-entry/handoffs, and exercise
+  invalid participants, creation/tick-time identity, callback re-entry and the 100-tick fallback.
+  Socket phases 44-47 retain a replacement visual for 45 client ticks past interruption, then
+  verify PAL and first-person recovery. Exact damage, knockback and every audiovisual branch
+  are not established by the native sound/custom packet counts.
+- Client scene checks all 116 declared receivers, actual PAL `shake_up_down` playback, handshake
+  HUD/control packets, buried movement freeze, native push-out suppression/recovery, and
+  inherited clothing transforms on wide/slim models for grabbed/thrown/raised-hand poses.
+- Integrated GPU fixtures open and render the creative inventory; retain native pose snapshots;
+  resolve Black Flash in PAL's runtime registry; receive actual effect/control packets; render
+  silhouettes, chrome/grade/chroma/radial effects, lightning and Todo aura/afterimages;
+  verify cancellation and concurrent hand-spin observer-track retention/expiry; exit normally.
+- PAL parses 153 files / 155 named animations, resolving 116 animation constants checked.
+  Static inventory finds 137 direct references and no missing animation/sound/subtitle entries.
+- Four post-effect definitions pass Minecraft's actual codec. Configured mixin member audit
+  checks 25 available targets; the optional MCA target is absent.
+- Geometry harness checks immutable capture/submission, attributes and transforms. The 26.3
+  adapter additionally retains the new UV3 attribute.
+- Release audit checks exact dependency metadata, selected entity/input/shader adapters,
+  packaged feature classes/effects/item model, SHA-512, and absence of Fabric adapters/test content.
+
+Most server fixtures discard outbound packets; charged-dap/generic-pose/shared-QTE/ordinary-timeline
+cases capture watched custom packets, and ordinary-timeline cases also capture vanilla sound packets.
+These fixtures preserve native teleport operations rather
+than inheriting FakePlayer's no-op teleports. The two-client tests independently check transport.
+Neither method is a complete physical-input/third-observer/audio playthrough.
+
+## Local Fixes And Version Adapters
+
+- Preserved grab-dismount synchronization, forced player mounting, server-aware pending-throw/
+  group cleanup, holder pose on shield return, normalized throw input and enable switches.
+- Fixed missing high-five/dap and Spin Yeet client registrations, fusion control reception,
+  unrelated-pair Spin Yeet cancellation, rebound Spin Yeet input and launched-state cleanup.
+- Hand-spin observer state is per pair; ordinary observer updates refresh the participant
+  watchdog. One nearby pair can no longer overwrite another's rendering track.
+- Handshake delayed work is server-tick-owned and pair-token-scoped; cancellation and reentry
+  cannot leave old teleports/effects acting on a replacement session. Invalid ordinals are ignored.
+- Fabric camera extraction preserves native viewing direction; the previous yaw/pitch conversion
+  reversed the scene. All six client scenes check the native/extracted direction invariant.
+- Modern clothing inherits parent transforms; obsolete pose copies no longer apply them twice.
+  Bros and hand-spin movement locks use actual client session state without suppressing the
+  movement-key mappings consumed by their own handlers.
+- Ready Hug/huddle/high-five-pass interruption releases partner state; pass cancellation
+  removes scheduled teleports/effects and both players' slow modifiers. Its enable switch
+  and pact hold duration are now honored. Sit initialization is independent of dap enablement.
+- No-grief terrain checks cover ground pound, meteor, thrown fire/wall/trail, Bros rush and
+  Spin Yeet. Additional explosion/fire guards cover legendary dap, fusion and spear impact.
+- 26.1.2 has native entity/client access, knockback, item-submission, blending and PIP adapters.
+- 26.3 has RenderPearl types/pipelines, SDL input, entity/swing/noise adapters, new GameRenderer
+  update/extract/render hooks, explicit shader locations and color-attachment declarations.
+- Fixed malformed Mahito PNG encoding, modern hood model, Todo HUD sprite alias, subtitles,
+  hug/duplicate animation names and absent ground-pound animations. The official modern clean-dap
+  and follow recordings replace two aliases, with subtitles restored. Only `dap.hit` still uses
+  a shipped alias; the unused uppercase MP3 is excluded from the JAR.
+- The NeoForge builds require no Fabric API, Forgified Fabric API, Connector or `net.fabricmc` adapter classes.
+  NeoForge itself can use a Fabric-hosted Sponge Mixin artifact; PAL's merged release supports
+  both loaders without requiring Fabric API on NeoForge. Use the official merged PAL download.
+- NeoForge's network protocol is version 4. Use matching loader/version builds throughout a
+  session; cross-loader multiplayer compatibility has not been certified.
+
+## Remaining Work
+
+[FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md) lists every feature group's exercised
+paths and remaining branches. Complete charged/Heaven/fire/redap/group sequences, Bros abilities,
+hand-spin strength/monke branches, hood/cuff workflows, full lifecycle travel/respawn/reconnect,
+physical keybindings, third observers, sound and optional Punchy/MCA/EMF/shaderpacks still need
+broader playthroughs. The dormant upstream `enableDapFusion` setting is not advertised as a
+working new entry point. No complete feature-parity or add-on compatibility certification is made.
+
+Source-review follow-ups remain open as well: full per-ability authorization of valid
+self-reported poses/animations, other payload validation, flooding and integrated-server
+concurrency stress; pair-owned cancellation of remaining legendary/fire/Heaven delayed effects
+and queued positioning slides/yaw; and complete QTE-consuming ability sequences/overlap beyond
+the shared routing fixtures. Ordinary tier 0-2 cue ownership does not establish those paths.
+An uninterrupted completed tier-1 sequence does not establish those behaviors.
+
+The held-fish/input follow-up above covers all raw fish in the server suites and COD from
+native input with daps disabled on all targets. A new full packaged matrix for its changed
+JARs, broader input/configuration overlaps, and strong-status ownership across separate
+integrated server worlds remain investigation targets beyond the reproduced and fixed cases.
+
+The PAL distribution archive/checksum audit is in `audit/pal-distributions.json`. Packaged
+audits passed on all six profiles after the modern-variant additions, with the actual mod/PAL
+merged JARs and without loose main classes or Maven PAL/Mocha/service components. NeoForge
+checks enabled/disabled/independent-QTE servers, GPU and two packaged clients; Fabric checks the same server configurations,
+packaged client, native commands, integrated GPU scene and two packaged network clients. These use development loader launchers,
+not a Prism production installer, and are not full feature certification.
+
+## Reproduction
+
+The preceding full packaged checkpoint is retained in `audit/ordinary-slap-current-matrix.json`.
+Its collector expects the historical 300-case source/artifacts, not the current 321-case
+input fix. Do not regenerate it using the changed JARs. Cache the pinned animation library with:
+
+```sh
+node scripts/cache-audit-pal.mjs
+```
+
+The six current packaged Gradle launchers require 132 normal socket phases plus actual menu
+disconnect recovery. Run the separate `-Ppackaged_rejoin_only=true` probe afterward for the
+same loader/target; it preserves the normal logs and records its own 15 phases. Use the target's
+`verify-packaged.gradle` (NeoForge), or both `verify-fabric-server.gradle` and
+`verify-fabric-packaged.gradle` init scripts (Fabric), with `-Ptarget_minecraft=<version>`.
+`-Pnormal_only=true -I scripts/verify-network.gradle verifyNetwork` is the focused NeoForge
+development probe, now continuing through the strong-input and natural workflow phases too. The fourteen-case packaged negative baseline uses
+`-I scripts/verify-normal-facing-baseline.gradle verifyNormalFacingBaseline` and the retained
+preceding perfect JAR, without swapping production sources. Do not regenerate the old partial
+reports after advancing beyond their recorded scope.
+
+The focused strong-input probe is `-Pstrong_input_only=true -I scripts/verify-network.gradle
+verifyNetwork` (phases 104-107). Its sixteen-case packaged negative baseline uses
+`-I scripts/verify-strong-slap-baseline.gradle verifyStrongSlapBaseline` and the retained
+preceding normal-facing JAR. The natural arming/six-stage/status workflow is the separate
+`-Pstrong_workflow_only=true -I scripts/verify-network.gradle verifyNetwork` probe (108-120).
+It is also included in every full packaged run. Do not regenerate earlier current-matrix
+reports using the new 132-phase output; their original counts and evidence remain historical.
+
+```sh
+./gradlew -I scripts/verify-network.gradle build runGameTestServer verifyNetwork runClientVerification verifyGeometry verifyMixinTargets verifyPostEffects verifyAnimations verifyRelease
+./gradlew -I scripts/verify-disabled-features.gradle runGameTestServer
+./gradlew -I scripts/verify-qte-configuration.gradle runGameTestServer
+```
+
+Add `-Ptarget_minecraft=26.1.2` or `-Ptarget_minecraft=26.3` for the other targets. Output is
+isolated under `build/versions/` for non-default targets. **Run one target audit at a time:**
+Gradle task history may remove previous profile class outputs, and network fixtures share a
+loopback port. Do not switch profiles while a development client is still using those classes.
+
+Generated release reports live under each target's `build/.../reports/release-audit.json`.
+`scripts/collect-verification.mjs` checks the saved validation log markers and artifact hashes
+before producing `audit/full-port-verification.json`; it is not a substitute for executing tests.
+That report and `audit/loader-port-verification.json` are earlier milestones. The
+`scripts/collect-modern-variant-verification.mjs` requires passing packaged logs, matching
+mod/PAL/audio hashes and current movement-lock bytecode on all six profiles before producing
+`audit/modern-variant-verification.json`. It does not run the tests for you.
+
+The historical `scripts/collect-server-suite-verification.mjs` checks exact Fabric XML test sets,
+all six disabled-protocol results, fresh native-bootstrap regressions and artifact-matched
+client/network evidence before writing `audit/server-suite-verification.json`. It requires
+Node.js, `unzip` and `xmllint`. The earlier client checkpoint is retained as provenance.
+The earlier `scripts/collect-charged-dap-verification.mjs` checkpoint requires fresh packaged server/client/
+network results for all six changed artifacts, all 20 charged-dap markers, exact Fabric XML
+cases, all disabled profiles and matching installed mod/PAL hashes before writing
+`audit/charged-dap-verification.json`. Its pre-fix reproduction log is a development run;
+passing packaged results do not turn the server fixtures into live charged-dap playthroughs.
+With `--live`, that collector instead writes `audit/live-charge-verification.json`, retains the
+earlier charged-dap checkpoint as provenance, and requires all 22 server cases, both clients'
+acknowledgements for phases 21-32, native movement recovery and disabled charge rejection.
+With `--pose`, it instead writes `audit/pose-packet-verification.json`, retains the live-charge
+checkpoint, and requires all 91 tests, 11 generic-pose markers, fenced client rejection and
+both clients' phase 33-36 acknowledgements. Installed mod/PAL hashes must match every profile.
+Collectors validate saved evidence; they do not execute the Gradle suites.
+With `--qte`, the collector writes `audit/qte-routing-verification.json`, retaining the pose
+checkpoint. It additionally requires all eight QTE routing cases, exact independent-startup
+XML case sets/configuration, native fully-disabled receiver checks, and both clients' phase
+37-43 acknowledgements. Fabric's packaged-server task now checks three isolated configurations:
+enabled, 15 gates disabled, and daps disabled with slap/high-five enabled. The equivalent two
+At that historical checkpoint NeoForge configuration profiles used development classes, not
+packaged-only classpaths; the ready-charge checkpoint upgrades both to installable JARs.
+With `--timeline`, it instead writes `audit/ordinary-dap-timeline-verification.json`, retaining
+the QTE checkpoint. It requires all nineteen timeline/positioning markers, current packaged
+server/client/network results, phases 44-47 on both clients, and the checksum-pinned previous
+JAR's sixteen failing cases plus three passing completion controls. The separate development
+pose-echo failure log remains identified as such, not substituted for a packaged baseline.
+With `--flair`, it instead writes `audit/flair-window-verification.json`, retaining the ordinary
+checkpoint. It requires all 23 flair markers, phases 48-53 on both clients, both burial delivery
+fences in every rendered client, exact baseline XML with nine failures/fourteen controls,
+current installed mod/PAL hashes, startup configuration checks and the fresh upstream recheck.
+
+```sh
+./gradlew -Ptarget_minecraft=26.2 -I scripts/verify-flair-baseline.gradle verifyFlairBaseline
+node scripts/collect-charged-dap-verification.mjs --flair
+```
+
+The baseline task uses `/private/tmp/dap-before-flair-windows.jar` and checks it against the
+ordinary-timeline checkpoint. The collector validates saved evidence; it does not run the suites.
+
+With `--clean`, it writes `audit/clean-dap-verification.json`, retaining the flair checkpoint.
+It requires all seventeen clean-tier markers, 62 network phases with both clients' phase 54-62
+acknowledgements and movement checks, the twelve-failure/five-control baseline XML, current
+installed JAR hashes, startup profiles and the fresh upstream metadata recheck. The separate
+development-client first-person failure is identified separately from the packaged server baseline.
+
+```sh
+./gradlew -Ptarget_minecraft=26.2 -I scripts/verify-clean-baseline.gradle verifyCleanBaseline
+node scripts/collect-charged-dap-verification.mjs --clean
+```
+
+This baseline task uses `/private/tmp/dap-before-clean-dap.jar`, checks it against the flair
+checkpoint's SHA-512, and runs only the seventeen clean cases against the old mod and pinned PAL.
+`-Pclean_only=true -I scripts/verify-network.gradle verifyNetwork` runs the focused development
+two-client phase 54-62 sequence; it is not a substitute for the full packaged 1-62 matrix.
+
+With `--facing`, the collector writes `audit/facing-dap-verification.json`, preserving the clean
+checkpoint. It requires all twenty-one facing markers, 72 phases and both clients' phase 63-72
+acknowledgements, movement checks and impact delivery, the seventeen-failure/four-control
+baseline XML, exact enabled XML case sets on both loaders, current installed mod/PAL hashes,
+startup configuration profiles and the fresh upstream metadata recheck.
+
+```sh
+./gradlew -Ptarget_minecraft=26.2 -I scripts/verify-facing-baseline.gradle verifyFacingBaseline
+node scripts/collect-charged-dap-verification.mjs --facing
+```
+
+This baseline uses `/private/tmp/dap-before-facing-dap.jar`, checked against the clean
+checkpoint SHA-512. `-Pfacing_only=true -I scripts/verify-network.gradle verifyNetwork` runs
+the focused development phase 63-72 sequence, not the full packaged 1-72 matrix. The focused
+clean-only command now continues into this facing sequence after its original phases.
+
+With `--ready-charge`, the collector writes `audit/ready-charge-verification.json`, preserving
+the facing checkpoint. It requires all thirteen readiness markers, 82 phases with both clients'
+phase 73-82 acknowledgements and movement checks, the exact nine-failure/four-control baseline
+XML, current installed JAR hashes, startup profiles and the fresh upstream metadata recheck.
+The local initiating-client PAL/first-person failure is a separate development run after server
+fixes, not the packaged baseline. The grab/catch-ready control preserves upstream intent.
+This mode also requires NeoForge's `ProtocolDisabled` and `QteIndependent` installable-JAR
+profiles, their exact XML case sets/configurations and matching installed hashes. Earlier
+NeoForge checkpoints used separate development configuration profiles.
+`-Ppackaged_server_only=true -I scripts/verify-packaged.gradle verifyPackaged` refreshes only
+the three NeoForge headless profiles and writes `server-result.json`. It does not rerun or
+replace client/network evidence; the collector requires their retained result and installed
+mod/PAL hashes to match the same artifact. The forced flair tick-boundary probe is separate:
+`-I scripts/verify-flair-tick-boundary.gradle runGameTestServer` selects one test and enables
+the test-only stall, never a release configuration.
+
+```sh
+./gradlew -Ptarget_minecraft=26.2 -I scripts/verify-ready-charge-baseline.gradle verifyReadyChargeBaseline
+node scripts/collect-charged-dap-verification.mjs --ready-charge
+```
+
+The baseline uses `/private/tmp/dap-before-ready-charge.jar`, checked against the facing
+checkpoint SHA-512. `-Pready_only=true -I scripts/verify-network.gradle verifyNetwork` runs
+only development phases 73-82. The earlier focused commands now continue into this sequence.
+
+The non-facing perfect follow-up preserves that historical report. The current-runtime collector
+checks exact enabled/disabled/independent-QTE XML, installed mod/PAL hashes, the fourteen-case
+eleven-failure/three-control baseline and all six full 92-phase socket flows:
+
+```sh
+./gradlew -I scripts/verify-perfect-dap-baseline.gradle verifyPerfectDapBaseline
+./gradlew -Pperfect_only=true -I scripts/verify-network.gradle verifyNetwork
+./gradlew -Pflair_only=true -Pflair_slow_ticks=true -I scripts/verify-network.gradle verifyNetwork
+node scripts/collect-perfect-dap-progress.mjs
+node scripts/collect-charged-dap-verification.mjs --perfect
+node scripts/collect-charged-dap-verification.mjs --perfect-current
+```
+
+`--perfect-current` writes `audit/perfect-dap-current-matrix.json` after strict current checks,
+including recreated official-source checks and retained evidence. `--perfect` additionally
+requires historical raw diagnostics; it cannot complete after the temporary cache loss, and
+`audit/perfect-dap-verification.json` has not been generated. Do not regenerate the old partial
+progress report, whose scope predates the six-target completion. `node scripts/cache-audit-pal.mjs`
+restores checksum-pinned merged PAL distributions from retained evidence (or their published
+download URLs). The three current packaged launchers use `.audit-cache/dependencies/`, with
+`-Ppal_distribution=/absolute/path.jar` available as an override. Historical baseline launchers
+still name `/private/tmp/` inputs and need explicit restoration before reuse. The slow-client flag is an opt-in fixture probe, not
+a release or normal packaged configuration. `-Pperfect_only=true` runs phases 83-92, and the
+earlier focused modes now continue through them too. That checkpoint used 92 phases; current
+packaged harnesses require 132. The preceding disconnect checkpoint used 120 phases.
+
+The saved NeoForge 26.2 pre-fix archive can be rechecked without swapping source files:
+
+```sh
+./gradlew -Pbaseline_artifact=/private/tmp/dap-before-ordinary-timeline.jar -I scripts/verify-timeline-baseline.gradle verifyTimelineBaseline
+```
+
+This task selects the nineteen timeline cases, checks the archive against the QTE checkpoint's SHA-512, strips loose main/PAL
+classpath content, installs the old mod and pinned PAL jars, and runs the current test mod.
+Its expected Minecraft exit is sixteen required failures; the Gradle task succeeds only when
+those exact regressions and all three positive controls appear.
+It also records the five saved live failure checkpoints. It does not execute tests for you.
+
+From the repository root, NeoForge packaged audits use
+`./gradlew -I scripts/verify-packaged.gradle verifyPackaged`. From the `fabric/` directory,
+use `sh ./gradlew -I ../scripts/verify-fabric-packaged.gradle verifyPackaged` for Fabric.
+The latter checks client startup, native commands, the integrated visual scene and two packaged
+network clients, but not a dedicated server. Both strip PAL's Maven core and
+Mochafloats/service libraries and verify actual mod/core/controller code origins in the installable JARs.
+
+Run the packaged Fabric enabled/disabled server suite with
+`sh ./gradlew -I ../scripts/verify-fabric-server.gradle verifyPackagedServer` from `fabric/`, adding the
+target property for the other versions. `sh ./gradlew runGameTest` from that directory runs the shared suite
+with development output; Fabric `build` also includes this test through the standard API setup.

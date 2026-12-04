@@ -1,0 +1,18 @@
+{
+  "release": "vkFpeIGm",
+  "sha512": "036f10ee68ff65fd6e798ac97723e18ef3c1601075ce28e9d1f21cc628698d4730e8da9ba6a06496cc56d081e81daecff71bfcd296178e09ba1de9f977f33f9f",
+  "imported": {
+    "assets/testcoop/sounds/clean_dap.ogg": {
+      "bytes": 88399,
+      "sha256": "34b76528b772f39646553c909fcc485ff0e1c03d4831092add4647d844bf8029"
+    },
+    "assets/testcoop/sounds/dap_follow.ogg": {
+      "bytes": 26219,
+      "sha256": "c0309a931ceaa5f58d82fe93ff2ad8af990e20930b8cc3f038373baca5893f0a"
+    }
+  },
+  "remainingAlias": {
+    "dap.hit": "testcoop:dap2"
+  },
+  "limitation": "Archive identity and Ogg container checked; no complete auditory playthrough."
+}

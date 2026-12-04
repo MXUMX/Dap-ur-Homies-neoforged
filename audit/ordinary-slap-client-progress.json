@@ -1,0 +1,115 @@
+{
+  "checked": "2026-12-02T02:43:10.017Z",
+  "scope": "Focused development two-client ordinary-slap workflow, not an all-six installable matrix",
+  "fullNewSixTargetPackagedMatrixPassed": false,
+  "fullGameplayParityCertified": false,
+  "frontRecoveryFailure": {
+    "path": "audit/ordinary-slap-front-recovery-red.json",
+    "storedPath": ".audit-cache/objects/2b0505e0562ca5e45801c2e5a208254b7e22a5281c33d10306fc5f62183a5e35.json",
+    "sha256": "2b0505e0562ca5e45801c2e5a208254b7e22a5281c33d10306fc5f62183a5e35",
+    "bytes": 4264
+  },
+  "client": {
+    "path": "src/main/java/com/cooptest/client/CoopAnimationHandler.java",
+    "storedPath": ".audit-cache/objects/ba7db3306ff728d62ce5ce8865550eee27721ec50309d107a881d679ad7c044a.java",
+    "sha256": "ba7db3306ff728d62ce5ce8865550eee27721ec50309d107a881d679ad7c044a",
+    "bytes": 159064
+  },
+  "animation": {
+    "path": "src/main/resources/assets/testcoop/player_animations/slap_front.json",
+    "storedPath": ".audit-cache/objects/fc7b21cd934277f2c58c8913a97e28989a300cb8fc09ad645de2879e1bd7cf52.json",
+    "sha256": "fc7b21cd934277f2c58c8913a97e28989a300cb8fc09ad645de2879e1bd7cf52",
+    "bytes": 2840
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapNetworkAudit.java",
+    "storedPath": ".audit-cache/objects/7043cb3178451eeeab6f2d05a2663499624719b943e2cdbe7d371574e46ff933.java",
+    "sha256": "7043cb3178451eeeab6f2d05a2663499624719b943e2cdbe7d371574e46ff933",
+    "bytes": 10086
+  },
+  "router": {
+    "path": "src/gameTest/java/com/cooptest/gametest/NetworkVerification.java",
+    "storedPath": ".audit-cache/objects/0dc9f196ca23a4de34cd3dad547814becf24de3ca1ac899a128ee5dbdf2a6683.java",
+    "sha256": "0dc9f196ca23a4de34cd3dad547814becf24de3ca1ac899a128ee5dbdf2a6683",
+    "bytes": 38568
+  },
+  "matrix": {
+    "neoforge-26.2": {
+      "developmentOnly": true,
+      "phases": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132
+      ],
+      "naturalChargeAndImpactClocks": true,
+      "boundGProgrammatic": true,
+      "nativeHotbarSelectionDuringCharge": true,
+      "nativeVictimInventoryClosureAndCamera": true,
+      "nativeFishFlashAndCodAssertedByFixture": true,
+      "palAndFirstPersonRecovery": true,
+      "host": {
+        "path": "build/network-audit/host.log",
+        "storedPath": ".audit-cache/objects/a02cb2f62ec6b993ecfc97493b82dbdf60edc05571586356bc151aa9d8a0db6f.log",
+        "sha256": "a02cb2f62ec6b993ecfc97493b82dbdf60edc05571586356bc151aa9d8a0db6f",
+        "bytes": 38575
+      },
+      "guest": {
+        "path": "build/network-audit/guest.log",
+        "storedPath": ".audit-cache/objects/c2854721c8b0c54bda4b5e1b487fda02c41962019451c26a2c04e76946e6b976.log",
+        "sha256": "c2854721c8b0c54bda4b5e1b487fda02c41962019451c26a2c04e76946e6b976",
+        "bytes": 20831
+      }
+    },
+    "fabric-26.2": {
+      "developmentOnly": true,
+      "phases": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132
+      ],
+      "naturalChargeAndImpactClocks": true,
+      "boundGProgrammatic": true,
+      "nativeHotbarSelectionDuringCharge": true,
+      "nativeVictimInventoryClosureAndCamera": true,
+      "nativeFishFlashAndCodAssertedByFixture": true,
+      "palAndFirstPersonRecovery": true,
+      "host": {
+        "path": "build/fabric/26.2/network-audit/host.log",
+        "storedPath": ".audit-cache/objects/a7e750d5d95a9041b097fa27ed7a81c272be3d0e0fc7294c5b57d20beb7f8e6a.log",
+        "sha256": "a7e750d5d95a9041b097fa27ed7a81c272be3d0e0fc7294c5b57d20beb7f8e6a",
+        "bytes": 35020
+      },
+      "guest": {
+        "path": "build/fabric/26.2/network-audit/guest.log",
+        "storedPath": ".audit-cache/objects/0a003263c21f31af959e02bfeab475026f04c055bde170d398ac2d0b1db33445.log",
+        "sha256": "0a003263c21f31af959e02bfeab475026f04c055bde170d398ac2d0b1db33445",
+        "bytes": 16646
+      }
+    }
+  },
+  "limitations": [
+    "Development main/Maven PAL classes, not installed mod/PAL archive-origin verification.",
+    "Bound G and hotbar selection are programmatic, not physical key events; inventory slots/initial positions are prepared by the fixture.",
+    "Fish entry starts empty-handed then switches to a prepared cod while charging; starting G with fish already held is not certified.",
+    "Cod existence and flash state are asserted, not pixel-level appearance or acoustic output; salmon/pufferfish/tropical-fish variants remain open.",
+    "Actual aerial flight, lifecycle travel, third observers, interruption overlap, packet loss and remaining abilities are not covered."
+  ]
+}

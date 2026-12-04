@@ -1,0 +1,58 @@
+{
+  "checked": "2026-12-01T15:54:20.531Z",
+  "scope": "NeoForge 26.2 actual integrated-world disconnect after fenced strong-slap payloads",
+  "log": {
+    "path": "build/run-26.2/client-verification/logs/latest.log",
+    "sha256": "30fa1d41791ff4fe8d227697572f724eb5bee12b5eeacdb3c4305d7af528f43c",
+    "storedPath": ".audit-cache/objects/30fa1d41791ff4fe8d227697572f724eb5bee12b5eeacdb3c4305d7af528f43c.log"
+  },
+  "crash": {
+    "path": "build/run-26.2/client-verification/crash-reports/crash-2026-12-01_10.52.50-client.txt",
+    "sha256": "b1816e1393df9a138e262dd56be44324a30fb91085c5ec560df2b3cd2bf7a17b",
+    "storedPath": ".audit-cache/objects/b1816e1393df9a138e262dd56be44324a30fb91085c5ec560df2b3cd2bf7a17b.txt"
+  },
+  "preFixClient": {
+    "path": "src/main/java/com/cooptest/client/StrongSlapClientHandler.java",
+    "sha256": "928d625616d5f1459f3a43e4163e5dcaa4c13b83edc9882fde695bb181f81ffe",
+    "storedPath": ".audit-cache/objects/928d625616d5f1459f3a43e4163e5dcaa4c13b83edc9882fde695bb181f81ffe.java"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapDisconnectClientAudit.java",
+    "sha256": "84d829687f3cf17d17f7042342d1b02e39f7376028aadbfd099d71d4ea8a5460",
+    "storedPath": ".audit-cache/objects/84d829687f3cf17d17f7042342d1b02e39f7376028aadbfd099d71d4ea8a5460.java"
+  },
+  "flagsSurvivedWorldTeardown": [
+    "neck",
+    "movement",
+    "look",
+    "deafened",
+    "savedVolumes"
+  ],
+  "gameplayDefectEstablished": true,
+  "naturalSlapEntry": false,
+  "actualDisconnect": true,
+  "fullGameplayParityCertified": false,
+  "packaged": {
+    "result": {
+      "path": "build/strong-disconnect-baseline/result.json",
+      "sha256": "fdd375983cc702df94b9377d78a3c8ce3a09ec4dbda721bbb12b1bf43611ab09",
+      "storedPath": ".audit-cache/objects/fdd375983cc702df94b9377d78a3c8ce3a09ec4dbda721bbb12b1bf43611ab09.json"
+    },
+    "artifact": {
+      "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6.jar",
+      "sha256": "b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6",
+      "storedPath": ".audit-cache/objects/b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6.jar"
+    },
+    "log": {
+      "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/strong-disconnect-baseline/baseline.log",
+      "sha256": "0b7dbc6185f47ff408034f847349ffad10e6b2decac55f0c01634442d6478ebf",
+      "storedPath": ".audit-cache/objects/0b7dbc6185f47ff408034f847349ffad10e6b2decac55f0c01634442d6478ebf.log"
+    },
+    "installedArtifact": {
+      "path": "build/strong-disconnect-baseline/mods/b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6.jar",
+      "sha256": "b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6",
+      "storedPath": ".audit-cache/objects/b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6.jar"
+    }
+  },
+  "packagedChecked": "2026-12-01T15:54:56.808Z"
+}

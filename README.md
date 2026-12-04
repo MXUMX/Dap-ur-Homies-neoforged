@@ -3,12 +3,136 @@
 # Dap ur HOMIES
 
 Cooperative Multiplayer Moves for Minecraft
-This is a Neoforge mod that adds cooperative player-to-player interaction mechanics. Dap your friends, high-five, hug, grab & throw, and pull off combo chains with perfectly timed QTEs.
+This mod adds cooperative player-to-player interaction mechanics, with native NeoForge and Fabric builds. Dap your friends, high-five, hug, grab & throw, and pull off combo chains with perfectly timed QTEs.
 
-This branch targets Minecraft Java **26.2** with **NeoForge 26.2.0.93 or later in the 26.2 series**.
-The Minecraft 1.21.1 version remains on [`main`](https://github.com/MXUMX/Dap-ur-Homies-neoforged/tree/main).
+Development targets Minecraft Java **26.1.2, 26.2, and 26.3** on both **NeoForge and Fabric**,
+not 1.21.1. The full official 3.1.1 migration is active in this source tree. Gameplay and assets
+are shared; loader-specific event, networking and rendering adapters use each loader's native API.
+The default target is 26.2. Each loader/version produces a separate JAR.
+These are development builds, not complete feature-parity certification; the progress report
+records the runtime evidence and remaining work. For native NeoForge 1.21.1, use the
+[official release](https://modrinth.com/mod/dap-ur-homies/version/2lJ9hXUx).
+The previous 1.21.1 port remains on [`main`](https://github.com/MXUMX/Dap-ur-Homies-neoforged/tree/main) as historical source.
 
-# Includes all features of the original Dap ur Homies mod: 
+## 26.x Handoff
+
+Version-specific source branches contain both loaders and default both builds to their Minecraft version:
+[26.1.2](https://github.com/MXUMX/Dap-ur-Homies-neoforged/tree/codex/minecraft-26.1.2),
+[26.2](https://github.com/MXUMX/Dap-ur-Homies-neoforged/tree/codex/minecraft-26.2),
+[26.3](https://github.com/MXUMX/Dap-ur-Homies-neoforged/tree/codex/minecraft-26.3).
+See [release notes](RELEASE_NOTES_26X.md), [exact artifact/dependency manifest](release-manifest.json),
+and the [CurseForge upload checklist](CURSEFORGE_UPLOAD.md).
+These are beta handoff builds, not exhaustive all-feature/all-bug certification. PAL **1.2.8**
+is an exact requirement; the newer 1.2.10 release is not a tested drop-in replacement.
+The final item-boundary correction restores legacy held-item preconfirmation/release behavior
+while keeping active fish charges out of dap matching. Current and historical verification
+scopes are kept separate in the release notes and audit reports below.
+
+Comparison also found additional directional-handshake and slap-bury systems in the official
+Fabric 1.21.11 variant. Both are now integrated into the shared source. Its active Black Flash
+chrome/grade shader calculations and parameters already match our migrated resources; extra
+staged assets are not active Java features. Runtime evidence and remaining branches are tracked
+separately; this is not complete parity certification for every feature or compatibility mod.
+The preceding completed six-target full packaged checkpoint is [audit/ordinary-slap-current-matrix.json](audit/ordinary-slap-current-matrix.json):
+300 server tests, 175 codec round trips, fenced client packet probes and a 132-phase
+two-client scenario on all six packaged builds. A separate 15-phase socket probe per build
+checks actual reconnect, the original three-minute strong-slap expiry and enchanted-apple cure.
+The ordinary-slap follow-up covers owned delayed impacts, scoped aerial look release and
+front-slap first-person recovery. All six packaged profiles now also exercise natural bound-G
+weak/front/fish slaps, inventory closure, camera/flash/entity state and PAL recovery. Fish is
+selected while G is held in that checkpoint. See
+[ordinary-slap progress](FULL_PORT_PROGRESS.md#ordinary-slap-ownership-in-progress).
+The subsequent held-fish input fix has fresh 321-case development server suites on all six
+targets and focused installable two-client COD probes with `enableDap=false` from startup.
+It accepts raw fish at charge start, maintains slap-only progress without dap fire/Heaven
+readiness, and prevents that charge from pairing into a dap. These changed JARs are not yet
+covered by a fresh six-target full 132-phase/reconnect matrix. See
+[held-fish input progress](FULL_PORT_PROGRESS.md#held-fish-and-independent-slap-input).
+Both 26.2 loaders also pass native held-fish input with daps enabled for COD, salmon,
+pufferfish and tropical fish. The exact scoped results, changed-class inventory, old-JAR
+regressions and installed artifact checks are in [audit/slap-input-progress.json](audit/slap-input-progress.json).
+The preceding [disconnect checkpoint](audit/strong-disconnect-current-matrix.json) and
+[development-server evidence](audit/ordinary-slap-progress.json) remain historical.
+The earlier [test-only QTE acknowledgement fix](audit/strong-qte-ack-verification.json)
+passes focused 13-phase strong-slap workflows on all six then-current, pre-input-fix installable mods, plus
+two no-trace/no-delay controls. A controlled missed input still fails. This is not a new
+132-phase/reconnect matrix or a gameplay-window change; the original uninstrumented Fabric
+failure remains consistent with, not directly attributed to, the reproduced audit race.
+The current 26.2 installable mods on both loaders also pass the complete 132-phase network
+scenario, rendered client/disconnect checks, 321-case server suites and disabled/independent-QTE
+startup profiles. This is a two-target refresh, not a six-target reconnect checkpoint:
+[audit/slap-input-packaged-progress.json](audit/slap-input-packaged-progress.json).
+A test-only aerial completion correction aligns its assertion with actual impact/release and
+retains the original three-second hold. Measured stall and premature-release controls are in
+[audit/aerial-slap-epoch-verification.json](audit/aerial-slap-epoch-verification.json).
+Nineteen ordinary-dap/positioning cases cover
+completion, interruption, re-entry, player replacement and handoffs. Shared QTE input/maintenance
+is independent of dap startup; dedicated configuration profiles check this separately. The
+socket scenario includes bound G/H, default QTE clocks and interrupted ordinary-dap recovery.
+Twenty-three flair cases cover tier scaling, clean/perfect/run buff values, input burn rules,
+replacement and participant invalidation. Both socket clients also observe flair prompt
+cancellation/replacement and perfect buffs. Flair entry/delays are seeded and its socket input
+uses the real payload, not raw keyboard events; blast physics and full dap-run entry remain open.
+Seventeen clean mid-tier cases cover completion, cancellation, reentry and ownership of freezes
+and flair windows. Two clients also complete clean tier through bound G, recover first-person
+and movement state, and retain a replacement visual past the retired unfreeze deadline.
+Charge/release clocks are controlled for that branch; its 210ms impact and 880ms freeze stay unchanged.
+Twenty-one facing-perfect cases cover impact/completion, positioning, cleanup/reentry, invalid
+participants and preservation of newer interactions/freezes. Both clients observe the actual
+paired PAL roles, impact payload, rejected charge reentry, movement/first-person recovery and
+replacement retention past the retired 4083ms completion. Charge/release classification and
+Black Flash chances are controlled; original animation/effect durations are retained. The
+dormant extender still needs fuller coverage.
+Thirteen readiness/charge cases preserve grab/catch-ready exclusion, retire push readiness on
+accepted charge, and reject late poses or superseded senders. Both clients verify PAL/first-person
+recovery through bound G and R. Push arming and charge clocks are seeded, not full push/catch
+playthroughs. Disabled-feature and independent-QTE startup use installable JARs on both loaders.
+An earlier Fabric 26.1.2 H-key QTE timed out; the unchanged diagnostic rerun passed, but its
+cause remains unconfirmed and is not claimed fixed.
+Charge clocks and expected QTE buttons are controlled; key pulses are programmatic. This is
+not every ability's complete playthrough or full gameplay parity certification.
+Fourteen non-facing perfect cases and five timing/release/turn boundary cases pass on all six
+packaged targets, including the expanded socket flow. The earlier
+[partial report](audit/perfect-dap-progress.json) is historical. Current evidence is retained
+in `.audit-cache/`, outside Gradle build cleanup. Some older temporary diagnostics are no longer
+available; the current report lists those gaps and does not claim to replay the full historical
+red-log collector. Official binaries were restored and checksum/source checks repeated separately.
+The [ready-charge report](audit/ready-charge-verification.json) preserves the preceding checkpoint.
+Fourteen normal-facing core cases and nine boundary cases now pass on all six targets.
+Both socket clients complete actual vanilla mutual confirmation, held-G looping, release,
+PAL/first-person/movement recovery and interrupted partner cleanup preserving replacement
+playback. Charge age and the second entry are seeded; the hold/release clocks are unchanged.
+The [normal-facing partial report](audit/normal-facing-progress.json) and preceding
+[perfect checkpoint](audit/perfect-dap-current-matrix.json) remain historical.
+Sixteen strong-slap core cases and seventeen delayed/status boundaries pass on all six targets.
+All packaged socket flows also pass real bound G in the default type-1 green window and partner
+cancellation, after porting the missing official modern Fabric QTE/G-window routing.
+The [strong-slap partial report](audit/strong-slap-progress.json) and preceding
+[normal-facing checkpoint](audit/normal-facing-current-matrix.json) remain historical.
+All six packaged builds additionally complete actual `/slap` arming and G charge/release,
+all six default-clock green windows, native PAL charge/hit and first-person/movement recovery,
+neck resistance and native golden-apple use restoring sound settings and look control.
+This new workflow does not seed charge/QTE/hit clocks. Earlier dap absorption is preserved and
+included in damage accounting. The [107-phase checkpoint](audit/strong-slap-current-matrix.json)
+remains historical. Native world disconnect now restores strong-slap sound preferences and
+clears local movement/look/neck/flash state without curing the server status. All six builds
+also pass actual guest reconnect with the original earned expiry clock, natural three-minute
+expiry and native enchanted-apple use against a separately seeded second status. A synthetic
+old-connection callback does not erase the rejoined effect. Only the strong-slap client class
+changed in each release JAR. The two socket scenarios are separate, not one 135-phase run.
+The [preceding workflow checkpoint](audit/strong-workflow-current-matrix.json) remains historical.
+Acoustic output, physical input and other broad feature/lifecycle/compatibility paths are not
+yet certified.
+The [facing-dap](audit/facing-dap-verification.json), [clean-dap](audit/clean-dap-verification.json), [flair-window](audit/flair-window-verification.json), [ordinary-timeline](audit/ordinary-dap-timeline-verification.json), [QTE](audit/qte-routing-verification.json), [pose-packet](audit/pose-packet-verification.json), [live-charge](audit/live-charge-verification.json),
+[charged-dap](audit/charged-dap-verification.json), [server-suite](audit/server-suite-verification.json) and
+[modern-variant](audit/modern-variant-verification.json) reports remain historical checkpoints.
+
+# Current Port Features
+
+This source includes the official 3.1.1 systems below. Some paths and optional integrations
+still need validation; see [the current progress report](FULL_PORT_PROGRESS.md),
+[upstream comparison](UPSTREAM_COMPARISON.md), [feature verification matrix](FEATURE_VERIFICATION.md),
+and [historical feature audit](FEATURE_AUDIT.md).
 
 - Charged dap with `G`  
 - Dap timing tiers  
@@ -17,6 +141,7 @@ The Minecraft 1.21.1 version remains on [`main`](https://github.com/MXUMX/Dap-ur
 - Face-to-face / normal dap  
 - Fire dap combo using `J`  
 - High five with `H`  
+- Directional handshake with timed movement-key combinations
 - High five combo/hug/QTE hug  
 - Huddle  
 - Grab players with `R`  
@@ -38,21 +163,79 @@ The Minecraft 1.21.1 version remains on [`main`](https://github.com/MXUMX/Dap-ur
 - Custom sounds  
 - Custom player animations through Player Animation Library  
 - Config file: `config/coopmoves.json`
+- Black Flash, repeated dap chains, Todo slide/kick, lightning, aura and post effects
+- Ready-five/hug/push, high-five pass and hype streaks
+- Hand Spin, Spin Yeet and Bros paired movement/abilities
+- Dap flair, run, bully interactions and duo poses
+- Strong slap, sike follow-up and spear strike
+- Aerial slap burial, timed jump escape and mining rescue
+- Pact records, rally revival and flair barriers
+- Black hood and cuffs
+- Updated huddle, free look, impact compositing and optional compatibility hooks
 
-### Requirements for 26.2:
+### Requirements
 
-- Minecraft Java 26.2 and Java 25
-- NeoForge 26.2.0.93 or newer for Minecraft 26.2
-- [Player Animation Library](https://modrinth.com/mod/player-animation-library), NeoForge build `1.2.8+mc.26.2` or newer compatible 26.2 build
+Java 25 is required. Use the matching Minecraft, loader and PAL versions:
 
-Install the mod and PAL on both the server and each client. Fabric API, Forgified Fabric API, and Sinytra Connector are not required.
+| Minecraft | NeoForge Minimum | Exact PAL Release |
+| --- | --- | --- |
+| 26.1.2 | 26.1.2.130 | [1.2.8+mc.26.1](https://modrinth.com/mod/player-animation-library/version/QmAdOGjK) |
+| 26.2 | 26.2.0.93 | [1.2.8+mc.26.2](https://modrinth.com/mod/player-animation-library/version/ZMIJpO9T) |
+| 26.3 | 26.3.0.118 | [1.2.8+mc.26.3](https://modrinth.com/mod/player-animation-library/version/xJ30QmpE) |
+
+Install the matching mod and PAL on both the server and each client. The NeoForge build does
+not require Fabric API, Forgified Fabric API or Sinytra Connector.
+Use PAL's installable `PlayerAnimationLibMerged` release, not its thin Maven development JAR.
+The merged release bundles its animation core and runtime libraries; it does not require
+Fabric API when running on NeoForge. Archive/checksum evidence is in [audit/pal-distributions.json](audit/pal-distributions.json).
+High-five passing is optional and now honors `enableHighFivePass` in `config/coopmoves.json`.
+
+Fabric builds require **Fabric Loader 0.20.1 or newer**, the same exact PAL releases above,
+and the matching Fabric API:
+
+| Minecraft | Fabric API Minimum |
+| --- | --- |
+| 26.1.2 | 0.155.2+26.1.2 |
+| 26.2 | 0.161.0+26.2 |
+| 26.3 | 0.167.0+26.3 |
+
+Use matching loader/version builds throughout a multiplayer session. Cross-loader multiplayer
+compatibility is not certified.
 
 ### Building
 
 With JDK 25 selected in `JAVA_HOME`, run `./gradlew build`.
-The mod JAR is written to `build/libs/coopmod-1.0.0+mc26.2.jar`.
+The mod JAR is written to `build/libs/coopmod-3.1.1-port.1+mc26.2.jar`.
 Development clients and servers use separate directories under `build/run-26.2/`.
 
-Run `./gradlew runGameTestServer` for the grab/dismount regression test. It checks forced
-player mounting and verifies that both players' grab state and poses reset after dismounting.
+Run `./gradlew runGameTestServer` for the server regression suite. It checks grab/dismount,
+shield return, lifecycle events, interrupted groups, creative-tab duplication, feature switches,
+and packet codecs. These tests do not replace a two-client visual/audio playthrough.
 The development test mod is excluded from the release JAR.
+
+Version-specific builds use `./gradlew -Ptarget_minecraft=26.1.2 build` or
+`./gradlew -Ptarget_minecraft=26.3 build`, with isolated outputs under `build/versions/`.
+These profiles are under validation, not a claim of release readiness.
+
+Build Fabric with `sh fabric/gradlew build`, adding `-Ptarget_minecraft=26.1.2` or
+`-Ptarget_minecraft=26.3` for the other versions. Its JARs are written under
+`build/fabric/<version>/libs/`. The separate wrapper uses Gradle 9.5.1 for Fabric Loom;
+the NeoForge wrapper remains on Gradle 9.2.1.
+
+`sh fabric/gradlew runClientGameTest` runs the native command, creative inventory and GPU scene.
+Then run `sh fabric/gradlew -I ../scripts/verify-fabric-network.gradle verifyNetwork` for two
+independent loopback clients. `node scripts/audit-fabric-release.mjs <version>` inspects its
+packaged metadata, mixins, effects and absence of NeoForge/test bytecode.
+
+The geometry, mixin, post-effect and PAL parsing checks are available as
+`verifyGeometry verifyMixinTargets verifyPostEffects verifyAnimations` Gradle tasks.
+`verifyRelease` checks the packaged JAR's metadata, version adapters, resources and SHA-512.
+
+Run `./gradlew -I scripts/verify-disabled-features.gradle runGameTestServer` to verify packet
+registration with features disabled, using a separate generated test configuration.
+
+Run `./gradlew -I scripts/verify-network.gradle verifyNetwork` for the isolated two-client
+loopback regression. Run the target's `runGameTestServer` first to generate its fixture world.
+`runClientVerification` opens the creative inventory and captures the VFX/animation scene.
+Run one target's audit at a time: Gradle task history can clean a previous target's class
+outputs when switching profiles, and the network fixture uses the same loopback port.

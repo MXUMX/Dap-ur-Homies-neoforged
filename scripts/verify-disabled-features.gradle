@@ -1,0 +1,27 @@
+// Run with: ./gradlew -I scripts/verify-disabled-features.gradle runGameTestServer
+// This profile writes only an isolated generated test configuration under build/.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def target = project.providers.gradleProperty('target_minecraft').getOrElse(project.minecraft_version)
+    def directory = project.layout.buildDirectory.dir("run-${target}/protocol-disabled").get().asFile
+    def run = project.neoForge.runs.gameTestServer
+    run.gameDirectory = directory
+    run.programArgument '--tests'
+    run.programArgument 'coopmoves_tests:packet_codecs'
+    run.programArgument '--report'
+    run.programArgument new File(directory, 'protocol-results.xml').absolutePath
+    project.tasks.named('prepareGameTestServerRun').configure {
+        outputs.upToDateWhen { false }
+        doFirst {
+            def config = new File(directory, 'config/coopmoves.json')
+            config.parentFile.mkdirs()
+            def disabled = [:]
+            ['enableGrab', 'enableSpin', 'enableGroundPound', 'enableHighFive', 'enableHighFiveHug',
+             'enableDap', 'enableDapHold', 'enablePush', 'enableCatch', 'enableMarioJump',
+             'enableHeavenDap', 'enableFallDap', 'enableClap', 'enableKick', 'enableSlap'].each {
+                disabled[it] = false
+            }
+            config.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(disabled))
+        }
+    }
+}

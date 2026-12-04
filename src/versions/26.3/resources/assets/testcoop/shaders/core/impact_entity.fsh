@@ -1,0 +1,18 @@
+#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+uniform sampler2D Sampler0;
+layout(location = 6) in vec2 texCoord0;
+layout(location = 0) out vec4 fragColor;
+
+void main() {
+    vec4 color = texture(Sampler0, texCoord0);
+    if (color.a < 0.1) discard;
+#ifdef COOP_WHITE
+    fragColor = vec4(1.0);
+#elif defined(COOP_BLACK)
+    fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+#else
+    fragColor = vec4(vec3(1.0) - color.rgb, 1.0);
+#endif
+}

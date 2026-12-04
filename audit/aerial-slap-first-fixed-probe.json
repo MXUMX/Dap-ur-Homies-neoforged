@@ -1,0 +1,69 @@
+{
+  "checked": "2026-12-04T00:14:39.043Z",
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapTests.java",
+    "storedPath": ".audit-cache/objects/d23c7e320bc3e4e75b972b47288bf7ee13ce1fbe3a4f0fff487f8a82ec37076a.java",
+    "sha256": "d23c7e320bc3e4e75b972b47288bf7ee13ce1fbe3a4f0fff487f8a82ec37076a",
+    "bytes": 11997
+  },
+  "timingDriver": {
+    "path": "scripts/verify-aerial-slap-timing.gradle",
+    "storedPath": ".audit-cache/objects/d58d9b93402bab522db6053336c08ca0b71f9e8c66f3f30084d958c2131d1005.gradle",
+    "sha256": "d58d9b93402bab522db6053336c08ca0b71f9e8c66f3f30084d958c2131d1005",
+    "bytes": 547
+  },
+  "scope": "First impact-aligned installable Fabric 26.2 dedicated-server pass; requested stall 500ms, actual stall not separately measured",
+  "profiles": {
+    "enabled": {
+      "log": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+        "storedPath": ".audit-cache/objects/24f3963dbed155a2ae18dea309c4c530a01d68e574b1e173bd19aa05abd180e9.log",
+        "sha256": "24f3963dbed155a2ae18dea309c4c530a01d68e574b1e173bd19aa05abd180e9",
+        "bytes": 492554
+      },
+      "xml": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+        "storedPath": ".audit-cache/objects/367814ff964ad46006066739a0e91e209bf413e0d66af4cc5cbd365b4410ecf4.xml",
+        "sha256": "367814ff964ad46006066739a0e91e209bf413e0d66af4cc5cbd365b4410ecf4",
+        "bytes": 33686
+      }
+    },
+    "disabled": {
+      "log": {
+        "path": "build/fabric/26.2/packaged-server-audit/disabled.log",
+        "storedPath": ".audit-cache/objects/74b02be90ed0ae53c72da06191eb8823147328342946c16d6103e9d82da6ad62.log",
+        "sha256": "74b02be90ed0ae53c72da06191eb8823147328342946c16d6103e9d82da6ad62",
+        "bytes": 7696
+      },
+      "xml": {
+        "path": "build/fabric/26.2/packaged-server-audit/disabled/reports/results.xml",
+        "storedPath": ".audit-cache/objects/bd5390d3ef3a277d1f477026fa5798dfa46e4e0054a0aa2eecbdedbf728c5733.xml",
+        "sha256": "bd5390d3ef3a277d1f477026fa5798dfa46e4e0054a0aa2eecbdedbf728c5733",
+        "bytes": 248
+      }
+    },
+    "qte-independent": {
+      "log": {
+        "path": "build/fabric/26.2/packaged-server-audit/qte-independent.log",
+        "storedPath": ".audit-cache/objects/c8259fd0709e9245cef27508e1f15c595247bf5a89b086c610dd646df5c32f43.log",
+        "sha256": "c8259fd0709e9245cef27508e1f15c595247bf5a89b086c610dd646df5c32f43",
+        "bytes": 8202
+      },
+      "xml": {
+        "path": "build/fabric/26.2/packaged-server-audit/qte-independent/reports/results.xml",
+        "storedPath": ".audit-cache/objects/e935ac099023f46c0019ba90e3d22a2bc6d300e7449ea91e230ecfdc485237da.xml",
+        "sha256": "e935ac099023f46c0019ba90e3d22a2bc6d300e7449ea91e230ecfdc485237da",
+        "bytes": 978
+      }
+    }
+  },
+  "result": {
+    "path": "build/fabric/26.2/packaged-server-audit/result.json",
+    "storedPath": ".audit-cache/objects/9201056d511b1b20c1407835f612a7960b37201ae512133450bbdf99b0aabb54.json",
+    "sha256": "9201056d511b1b20c1407835f612a7960b37201ae512133450bbdf99b0aabb54",
+    "bytes": 918
+  },
+  "requestedStallMs": 500,
+  "actualStallNsMeasured": false,
+  "productionModChanged": false
+}

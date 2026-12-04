@@ -1,0 +1,65 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyDapItemBaseline') {
+        dependsOn 'gameTestClasses', 'prepareGameTestServerRun'
+        doLast {
+            if (project.findProperty('target_minecraft') != '26.2') throw new GradleException('This retained baseline targets 26.2')
+            def variant = project.findProperty('dap_item_baseline') ?: 'candidate'
+            if (!(variant in ['candidate', 'legacy'])) throw new GradleException('Choose candidate or legacy baseline')
+            def checkpoint = variant == 'candidate' ? 'audit/slap-input-current-matrix.json' : 'audit/ordinary-slap-current-matrix.json'
+            def prior = new groovy.json.JsonSlurper().parse(project.file(checkpoint)).matrix['neoforge-26.2']
+            def artifact = project.file(prior.retainedArtifact.storedPath)
+            def pin = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = project.file(".audit-cache/dependencies/${pin.filename}")
+            def sha = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (sha(artifact) != prior.sha512 || sha(pal) != pin.sha512) throw new GradleException('Changed item-boundary baseline archives')
+            def directory = project.layout.buildDirectory.dir("dap-item-baseline/${variant}").get().asFile
+            directory.mkdirs()
+            project.sync { spec -> spec.from(artifact); spec.from(pal) { rename { pin.filename } }; spec.into(new File(directory, 'mods')) }
+            def run = project.tasks.getByName('runGameTestServer')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true',
+                "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${pin.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file -> !loose.contains(file.absolutePath)
+                && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/', '/org.redlance.mochafloats/',
+                    '/org.redlance.common-utils/services/'].any { file.path.contains(it) } }
+            def log = new File(directory, 'baseline.log'), xml = new File(directory, 'results.xml')
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm + ['-cp', cp.asPath, run.mainClass.get()] +
+                run.args + run.argumentProviders.collectMany { it.asArguments() } + ['--tests', 'coopmoves_tests:dap_item_*', '--report', xml.absolutePath]
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(3, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException('Dap item baseline timed out')
+                def factory = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+                factory.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true)
+                def tests = factory.newDocumentBuilder().parse(xml).getElementsByTagName('testcase'), actual = [:]
+                for (int i = 0; i < tests.length; i++) {
+                    def test = tests.item(i), failures = test.getElementsByTagName('failure'), id = test.getAttribute('name')
+                    if (actual.containsKey(id) || failures.length > 1 || test.getElementsByTagName('error').length || test.getElementsByTagName('skipped').length)
+                        throw new GradleException('Incorrect item baseline XML shape')
+                    if (failures.length && !(failures.item(0).getAttribute('message') =~ /Legacy normal-facing preconfirmation was rejected|Legacy non-fish release lost its pending dap|Fish charge entered normal-facing preconfirmation/))
+                        throw new GradleException("Unexpected item baseline failure: ${id}/${failures.item(0).getAttribute('message')}")
+                    actual[id] = failures.length
+                }
+                def expected = project.fileTree('src/gameTest/resources/data/coopmoves_tests/test_instance').matching { include 'dap_item_*.json' }.files
+                    .collect { 'coopmoves_tests:' + it.name.substring(0, it.name.length() - 5) }.toSet()
+                def expectedFailures = (variant == 'candidate' ? ['preconfirm_target_stick', 'preconfirm_target_fish_unready',
+                    'preconfirm_source_nonfish_swap', 'release_nonfish_swap'] : ['reject_source_fish_swap', 'reject_target_fish_charge'])
+                    .collect { "coopmoves_tests:dap_item_${it}".toString() }.sort()
+                def failed = actual.findAll { key, value -> value == 1 }.keySet().sort(), passed = actual.findAll { key, value -> value == 0 }.keySet().sort()
+                if (actual.keySet() != expected || actual.size() != 7 || failed != expectedFailures || process.exitValue() != failed.size()
+                    || !log.text.contains('[Packaged Audit] Origins verified')) throw new GradleException("Incorrect item oracle: ${variant}/${failed}/${passed}")
+                new File(directory, 'result.json').text = groovy.json.JsonOutput.toJson([variant: variant,
+                    artifact: artifact.absolutePath, artifactSha512: sha(artifact), palSha512: sha(pal),
+                    cases: 7, failures: failed, controls: passed, installableBaseline: true, developmentMainAndPalRemoved: true,
+                    registeredCallbacks: true, chargeAgeSeeded: true, localStorageProbeOptIn: true]) + '\n'
+                logger.lifecycle("Retained ${variant} dap item oracle: ${failed.size()} failures / ${passed.size()} controls")
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

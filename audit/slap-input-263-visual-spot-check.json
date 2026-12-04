@@ -1,0 +1,113 @@
+{
+  "checked": "2026-12-04T00:39:18.268Z",
+  "scope": "Four manually viewed 854x480 images from the current installable NeoForge/Fabric 26.3 rendered scenes",
+  "profiles": {
+    "neoforge-26.3": {
+      "artifactSha512": "0ae074fe51f3887d60b201960062ba99c4d1f01f0b2663dba8acf40ab86417f7da893fde93d72f6c294022df84e3755ee1e4fe6ff466a93683eb19f56dd8cf5a",
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+        "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+        "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+        "bytes": 15176807
+      },
+      "result": {
+        "path": "build/versions/26.3/packaged-audit/result.json",
+        "storedPath": ".audit-cache/objects/da0966e304695effb7f191549a1e7b37d96a473328ebb6cb74592cdd768e2200.json",
+        "sha256": "da0966e304695effb7f191549a1e7b37d96a473328ebb6cb74592cdd768e2200",
+        "bytes": 910
+      },
+      "clientLog": {
+        "path": "build/versions/26.3/packaged-audit/ClientVerification.log",
+        "storedPath": ".audit-cache/objects/93b4008c2f2c60b0e8826c87df080bb708c256749332667de7928e3a1b76c082.log",
+        "sha256": "93b4008c2f2c60b0e8826c87df080bb708c256749332667de7928e3a1b76c082",
+        "bytes": 35373
+      }
+    },
+    "fabric-26.3": {
+      "artifactSha512": "1ce3336e0bb0e7f27776cfbce18b83bae5b18a780be1a601c033289a2506d2d8bcfa6b1cad95d35bc0b3baa9d8347bcea896de35fde8b843c592f731442a1fee",
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+        "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+        "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+        "bytes": 15188025
+      },
+      "result": {
+        "path": "build/fabric/26.3/packaged-audit/result.json",
+        "storedPath": ".audit-cache/objects/08cf84451ac034d84a3d713f6e3671e492b7c2d5e80e48e0c3f63aced1615d61.json",
+        "sha256": "08cf84451ac034d84a3d713f6e3671e492b7c2d5e80e48e0c3f63aced1615d61",
+        "bytes": 747
+      },
+      "clientLog": {
+        "path": "build/fabric/26.3/packaged-audit/client.log",
+        "storedPath": ".audit-cache/objects/c598a6bcfe14e6dd8ea25a489ee020904c88895faffa3a48a87e5ecf32240aed.log",
+        "sha256": "c598a6bcfe14e6dd8ea25a489ee020904c88895faffa3a48a87e5ecf32240aed",
+        "bytes": 42121
+      }
+    }
+  },
+  "images": [
+    {
+      "path": "build/versions/26.3/packaged-audit/ClientVerification/screenshots/creative_inventory.png",
+      "storedPath": ".audit-cache/objects/1ae96794587b21c4766cf4555b2af82576602c8378338cd5bbf2cc2d14084aee.png",
+      "sha256": "1ae96794587b21c4766cf4555b2af82576602c8378338cd5bbf2cc2d14084aee",
+      "bytes": 193880,
+      "profile": "neoforge-26.3",
+      "scene": "creative_inventory",
+      "visuallyInspected": true,
+      "width": 854,
+      "height": 480,
+      "modified": "2026-12-04T00:31:08.235Z",
+      "nativeImageMetadata": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/packaged-audit/ClientVerification/screenshots/creative_inventory.png\n  pixelWidth: 854\n  pixelHeight: 480\n",
+      "observation": "Creative inventory is visible and populated; no crash, blank view or missing-texture pattern observed."
+    },
+    {
+      "path": "build/versions/26.3/packaged-audit/ClientVerification/screenshots/handshake_hud.png",
+      "storedPath": ".audit-cache/objects/c8f5dfc3dbab5dcff49792d008b6c516c0dd2dfff4e1748a06530bf8edaba9cc.png",
+      "sha256": "c8f5dfc3dbab5dcff49792d008b6c516c0dd2dfff4e1748a06530bf8edaba9cc",
+      "bytes": 239986,
+      "profile": "neoforge-26.3",
+      "scene": "handshake_hud",
+      "visuallyInspected": true,
+      "width": 854,
+      "height": 480,
+      "modified": "2026-12-04T00:31:37.248Z",
+      "nativeImageMetadata": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/packaged-audit/ClientVerification/screenshots/handshake_hud.png\n  pixelWidth: 854\n  pixelHeight: 480\n",
+      "observation": "Avatar, directional-handshake input HUD, progress bar and world are visible; no blank frame or obvious text/geometry occlusion observed."
+    },
+    {
+      "path": "build/fabric/26.3/packaged-audit/client/screenshots/creative_inventory.png",
+      "storedPath": ".audit-cache/objects/49ebdd9abd70ab0c72f68c377937a1cc3b59e5e06c706b600309f71307ac19f3.png",
+      "sha256": "49ebdd9abd70ab0c72f68c377937a1cc3b59e5e06c706b600309f71307ac19f3",
+      "bytes": 172250,
+      "profile": "fabric-26.3",
+      "scene": "creative_inventory",
+      "visuallyInspected": true,
+      "width": 854,
+      "height": 480,
+      "modified": "2026-12-04T00:32:38.125Z",
+      "nativeImageMetadata": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/packaged-audit/client/screenshots/creative_inventory.png\n  pixelWidth: 854\n  pixelHeight: 480\n",
+      "observation": "Creative inventory is visible and populated; no crash, blank view or missing-texture pattern observed."
+    },
+    {
+      "path": "build/fabric/26.3/packaged-audit/client/screenshots/handshake_hud.png",
+      "storedPath": ".audit-cache/objects/ccd5220383309efa4ebf12f0fbbab4268060c9404604267e813cc88d59180394.png",
+      "sha256": "ccd5220383309efa4ebf12f0fbbab4268060c9404604267e813cc88d59180394",
+      "bytes": 227414,
+      "profile": "fabric-26.3",
+      "scene": "handshake_hud",
+      "visuallyInspected": true,
+      "width": 854,
+      "height": 480,
+      "modified": "2026-12-04T00:33:07.177Z",
+      "nativeImageMetadata": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/packaged-audit/client/screenshots/handshake_hud.png\n  pixelWidth: 854\n  pixelHeight: 480\n",
+      "observation": "Avatar, directional-handshake input HUD, progress bar and world are visible; no blank frame or obvious text/geometry occlusion observed."
+    }
+  ],
+  "fullVisualAudit": false,
+  "fullGameplayParityCertified": false,
+  "limitations": [
+    "Only the inventory screen and one directional-handshake frame were viewed on each 26.3 loader.",
+    "This is not a pixel-level comparison with the official releases, a custom-item/ability-wide visual audit or acoustic validation.",
+    "The Fabric inventory includes legitimate comfort-command chat behind its screen; the capture timing, progress and sky differ between loaders."
+  ]
+}

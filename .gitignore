@@ -4,6 +4,8 @@
 build/
 out/
 classes/
+dist/
+/logs/
 
 # eclipse
 
@@ -42,3 +44,9 @@ replay_*.log
 # local dependency jars
 
 libs/*.jar
+
+# In-progress full upstream port; merged into src/ after migration checks.
+.upstream-port/
+
+# Content-addressed local audit evidence, retained across Gradle clean and temp cleanup.
+.audit-cache/

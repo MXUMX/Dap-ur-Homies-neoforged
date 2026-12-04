@@ -1,0 +1,241 @@
+{
+  "checked": "2026-12-01T07:50:24.391Z",
+  "response": {
+    "path": ".audit-cache/upstream/modrinth-20261201.json",
+    "sha256": "027914bb4ae9f12f67323ca262872927612ad39c44fcbe2e2999e225bf1e492d"
+  },
+  "pinnedFilesUnchanged": true,
+  "newerThanPinned": [],
+  "versions": [
+    {
+      "id": "2lJ9hXUx",
+      "version": "3.1.1",
+      "published": "2026-11-06T20:08:02.801104Z",
+      "loaders": [
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "N8lsvTdi",
+      "version": "3.1.0",
+      "published": "2026-11-06T18:42:07.093702Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "vkFpeIGm",
+      "version": "3.1.0",
+      "published": "2026-11-06T18:39:55.135810Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.11"
+      ]
+    },
+    {
+      "id": "7I1nbhUQ",
+      "version": "3.1.0",
+      "published": "2026-11-06T18:38:40.852008Z",
+      "loaders": [
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "4bVLQOj9",
+      "version": "3.0.1",
+      "published": "2026-10-15T12:28:48.787531Z",
+      "loaders": [
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "P5UHSuWO",
+      "version": "3.0.1",
+      "published": "2026-10-15T12:26:59.991413Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "vgW4ls0k",
+      "version": "3.0.0",
+      "published": "2026-09-29T11:19:05.402294Z",
+      "loaders": [
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "pJ8vP6eE",
+      "version": "3.0.0",
+      "published": "2026-09-29T11:17:54.434920Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.11"
+      ]
+    },
+    {
+      "id": "Jv6LDIOq",
+      "version": "3.0.0",
+      "published": "2026-09-29T11:16:35.278175Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "u7JXat1B",
+      "version": "3.0.0+mc-1.21.11-alpha-2",
+      "published": "2026-07-03T13:32:46.071360Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.11"
+      ]
+    },
+    {
+      "id": "Mz3BBWxA",
+      "version": "2.0.0+mc-1.21.11-beta-2",
+      "published": "2026-05-10T10:49:16.101135Z",
+      "loaders": [
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.11"
+      ]
+    },
+    {
+      "id": "HugFBGsp",
+      "version": "2.0.0+mc-1.21.11-beta-2",
+      "published": "2026-05-10T10:47:50.936410Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.11"
+      ]
+    },
+    {
+      "id": "zebkqumN",
+      "version": "3.0.0",
+      "published": "2026-05-09T11:57:01.514359Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "W02uSI93",
+      "version": "3.0.0",
+      "published": "2026-05-09T11:06:54.600345Z",
+      "loaders": [
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "oWy82JZc",
+      "version": "1.0.0+mc-1.21.11-alpha-2",
+      "published": "2026-05-09T11:03:12.926838Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.11"
+      ]
+    },
+    {
+      "id": "dfSSTarO",
+      "version": "2.2.1",
+      "published": "2026-03-18T10:38:38.615505Z",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "ODQpWsEc",
+      "version": "2.0.0",
+      "published": "2026-03-12T15:47:49.121442Z",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "zKsiim7d",
+      "version": "1.2.0",
+      "published": "2026-02-27T12:03:36.475918Z",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "fAVDiGrc",
+      "version": "1.0.0",
+      "published": "2026-02-08T02:10:45.564222Z",
+      "loaders": [
+        "fabric",
+        "neoforge"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "2hfdVsuD",
+      "version": "1.0.0",
+      "published": "2025-12-30T02:35:20.692514Z",
+      "loaders": [
+        "fabric"
+      ],
+      "minecraft": [
+        "1.21.1"
+      ]
+    }
+  ],
+  "curseForge": {
+    "url": "https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies",
+    "observedMainFile": "9480989",
+    "observedLastUpdate": "2026-11-06",
+    "scope": "Main/recent-file page reread using web tool; not a fresh independent full catalog API response"
+  }
+}

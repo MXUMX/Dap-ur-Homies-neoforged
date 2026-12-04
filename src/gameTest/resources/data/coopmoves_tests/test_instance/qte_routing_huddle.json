@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:qte_routing_huddle",
+  "environment": "coopmoves_tests:qte_configuration",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 100
+}

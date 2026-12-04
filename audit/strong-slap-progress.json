@@ -1,0 +1,255 @@
+{
+  "checked": "2026-12-01T15:03:56.474Z",
+  "status": "partial",
+  "sourceSha256": "fa871e2c82130cd54ac47711b5e80bd83cd57af3ec058c8dca9235a4e2669458",
+  "priorCompletedSixTargetCheckpoint": {
+    "path": "audit/normal-facing-current-matrix.json",
+    "sha256": "5b46cbe9690eb7a9a945cfb9dfbdd0764c8ad25dfe204b91633d62f3054cb1e7",
+    "storedPath": ".audit-cache/objects/5b46cbe9690eb7a9a945cfb9dfbdd0764c8ad25dfe204b91633d62f3054cb1e7.json"
+  },
+  "fullNewSixTargetMatrixPassed": false,
+  "fullGameplayParityCertified": false,
+  "requiredTests": 267,
+  "modTests": 266,
+  "strong": {
+    "core": [
+      "coopmoves_tests:strong_slap_attacker_leave",
+      "coopmoves_tests:strong_slap_attacker_lifecycle",
+      "coopmoves_tests:strong_slap_dead_attacker",
+      "coopmoves_tests:strong_slap_dead_victim",
+      "coopmoves_tests:strong_slap_dimension",
+      "coopmoves_tests:strong_slap_front_gate",
+      "coopmoves_tests:strong_slap_missing_attacker",
+      "coopmoves_tests:strong_slap_missing_victim",
+      "coopmoves_tests:strong_slap_mount_cancel",
+      "coopmoves_tests:strong_slap_short_charge",
+      "coopmoves_tests:strong_slap_spectator",
+      "coopmoves_tests:strong_slap_stale_actor",
+      "coopmoves_tests:strong_slap_start",
+      "coopmoves_tests:strong_slap_victim_leave",
+      "coopmoves_tests:strong_slap_victim_lifecycle",
+      "coopmoves_tests:strong_slap_wrong_button"
+    ],
+    "boundaries": [
+      "coopmoves_tests:strong_boundary_cancel_fire",
+      "coopmoves_tests:strong_boundary_cancel_hit",
+      "coopmoves_tests:strong_boundary_cleanup_delayed_start",
+      "coopmoves_tests:strong_boundary_complete",
+      "coopmoves_tests:strong_boundary_delayed_start",
+      "coopmoves_tests:strong_boundary_disabled_start",
+      "coopmoves_tests:strong_boundary_neck_cure",
+      "coopmoves_tests:strong_boundary_neck_expiry",
+      "coopmoves_tests:strong_boundary_neck_resist",
+      "coopmoves_tests:strong_boundary_non_smooth_start",
+      "coopmoves_tests:strong_boundary_null_input",
+      "coopmoves_tests:strong_boundary_reentry_late_reset",
+      "coopmoves_tests:strong_boundary_role_conflict",
+      "coopmoves_tests:strong_boundary_runtime_disable",
+      "coopmoves_tests:strong_boundary_stale_input",
+      "coopmoves_tests:strong_boundary_superseded_animation",
+      "coopmoves_tests:strong_boundary_timeout_pairs"
+    ],
+    "preFix": {
+      "result": {
+        "path": "build/strong-slap-baseline/result.json",
+        "sha256": "db5a1422a7e0bd81f41c52af7c56c9321a59e189763de1d3d547bf321270307d",
+        "storedPath": ".audit-cache/objects/db5a1422a7e0bd81f41c52af7c56c9321a59e189763de1d3d547bf321270307d.json"
+      },
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495.jar",
+        "sha256": "f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495",
+        "storedPath": ".audit-cache/objects/f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495.jar"
+      },
+      "xml": {
+        "path": "build/strong-slap-baseline/results.xml",
+        "sha256": "06e54571efa2a06c46b01e1f54cd25f16aa2e7cfb41bd7e5c485058a0c18f022",
+        "storedPath": ".audit-cache/objects/06e54571efa2a06c46b01e1f54cd25f16aa2e7cfb41bd7e5c485058a0c18f022.xml",
+        "cases": 16,
+        "failures": 12,
+        "exactCaseSetVerified": true
+      },
+      "log": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/strong-slap-baseline/baseline.log",
+        "sha256": "0b838aa83d55fe87b0ad1dc6a38f6c4cbfabeddae77e99eeb947d14c487dcf6b",
+        "storedPath": ".audit-cache/objects/0b838aa83d55fe87b0ad1dc6a38f6c4cbfabeddae77e99eeb947d14c487dcf6b.log"
+      },
+      "failed": [
+        "attacker_leave",
+        "victim_leave",
+        "attacker_lifecycle",
+        "victim_lifecycle",
+        "missing_attacker",
+        "missing_victim",
+        "dead_attacker",
+        "dead_victim",
+        "spectator",
+        "stale_actor",
+        "dimension",
+        "mount_cancel"
+      ],
+      "controls": [
+        "short_charge",
+        "front_gate",
+        "start",
+        "wrong_button"
+      ]
+    },
+    "inputReproduction": {
+      "path": "audit/strong-slap-input-red.json",
+      "sha256": "4eb19d395b5f438d7e4e664bbc6a6332a82c7cd0bdce45fb5829ecc9e83ddebb",
+      "storedPath": ".audit-cache/objects/4eb19d395b5f438d7e4e664bbc6a6332a82c7cd0bdce45fb5829ecc9e83ddebb.json"
+    },
+    "clockHarnessCorrection": {
+      "path": "audit/strong-slap-clock-red.json",
+      "sha256": "01d890fe64eab59b82e0f119f84984b373a4f2f104b578127a53c4b2dd17e75e",
+      "storedPath": ".audit-cache/objects/01d890fe64eab59b82e0f119f84984b373a4f2f104b578127a53c4b2dd17e75e.json"
+    },
+    "officialSources": {
+      "neoforge1211": {
+        "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/StrongSlapHandler.java",
+        "sha256": "d12a46e37b8c80265eafe2c1713a6bf6ed481443eaf50a45771ca79142dac4b2",
+        "storedPath": ".audit-cache/objects/d12a46e37b8c80265eafe2c1713a6bf6ed481443eaf50a45771ca79142dac4b2.java"
+      },
+      "fabric12111": {
+        "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/slap/StrongSlapHandler.java",
+        "sha256": "77fb9b4d1e1b5cb99f7da26b0877a89ed087a3755d7ff3945b1225c78d8d1809",
+        "storedPath": ".audit-cache/objects/77fb9b4d1e1b5cb99f7da26b0877a89ed087a3755d7ff3945b1225c78d8d1809.java"
+      }
+    },
+    "modernFabricGRoute": {
+      "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/client/ChargedDapClientHandler.java",
+      "sha256": "8b8908767efd73b822cf6d6a258b25b18fcee703e615cc0ba5f1da83b0d87d44",
+      "storedPath": ".audit-cache/objects/8b8908767efd73b822cf6d6a258b25b18fcee703e615cc0ba5f1da83b0d87d44.java"
+    },
+    "cueOwnership": "Original server/world/player instances and one current pair reservation, drained on the server tick",
+    "originalDelaysMs": {
+      "start": 958,
+      "stageGap": 250,
+      "chargeLoop": 5708,
+      "fire": 2667,
+      "explosion": 4083,
+      "effect": 4200,
+      "recovery": 800,
+      "neck": 180000
+    },
+    "limitations": [
+      "The socket entry calls the public back-facing selector with a seeded 500ms charge, not the full /slap arming/charge-release workflow.",
+      "The socket probe completes one real default-clock type-1 green input then cancels; six-stage visual/audio/status completion remains to be exercised on actual clients.",
+      "Server completion seeds QTE windows and charge-cycle age but waits for actual delayed fire/effect/recovery cues.",
+      "Neck cure/expiry/resistance fixtures call the status helpers or seed expiry; actual golden-apple consumption, full-duration rejoin and client sound restoration remain open.",
+      "The resistance fixture explicitly acknowledges client loading; otherwise vanilla makes the fixture player invulnerable. That draft failure was not a gameplay defect."
+    ]
+  },
+  "servers": {
+    "neoforge": {
+      "result": {
+        "path": "build/packaged-audit/server-result.json",
+        "sha256": "33545cf6e198dcc2df020e3d27c5c727aefdcda4c5665eb7c37358d0deea5f1f",
+        "storedPath": ".audit-cache/objects/33545cf6e198dcc2df020e3d27c5c727aefdcda4c5665eb7c37358d0deea5f1f.json"
+      },
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+        "sha256": "b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6",
+        "storedPath": ".audit-cache/objects/b6ff637efdac40bfd67636403337b6ecd80ded12a13a7d3e9f4c8ee2c16cc7f6.jar"
+      },
+      "artifactSha512": "8b092344cecb86fa22538a5204c193c0da91f0ebb885878fc63f0f405fe066ced3ea06de2566ae25971d88084e35be2758512b39d93d6db64f1a0ff23aac2565",
+      "log": {
+        "path": "build/packaged-audit/GameTestServer.log",
+        "sha256": "e6fedc6d44c11c15f87715b9ce603512a67fbd6f20917e5a91392883dc4fdad2",
+        "storedPath": ".audit-cache/objects/e6fedc6d44c11c15f87715b9ce603512a67fbd6f20917e5a91392883dc4fdad2.log"
+      },
+      "enabledXml": {
+        "path": "build/packaged-audit/GameTestServer/results.xml",
+        "sha256": "cd71b1fb42b2f175d4538358952a03b665f55cd236f29c1970d1f8e75671505b",
+        "storedPath": ".audit-cache/objects/cd71b1fb42b2f175d4538358952a03b665f55cd236f29c1970d1f8e75671505b.xml",
+        "cases": 267,
+        "exactCaseSetVerified": true
+      },
+      "disabledXml": {
+        "path": "build/packaged-audit/ProtocolDisabled/results.xml",
+        "sha256": "00ef9314e5155a26fd90af777684f32d86cfe163514748910760111e43b3ac62",
+        "storedPath": ".audit-cache/objects/00ef9314e5155a26fd90af777684f32d86cfe163514748910760111e43b3ac62.xml",
+        "cases": 1,
+        "exactCaseSetVerified": true
+      },
+      "independentXml": {
+        "path": "build/packaged-audit/QteIndependent/results.xml",
+        "sha256": "505936d34c9577201f22cc26b2d85e161e2d53194394932fd35cf131c4982e8f",
+        "storedPath": ".audit-cache/objects/505936d34c9577201f22cc26b2d85e161e2d53194394932fd35cf131c4982e8f.xml",
+        "cases": 8,
+        "exactCaseSetVerified": true
+      }
+    },
+    "fabric": {
+      "result": {
+        "path": "build/fabric/26.2/packaged-server-audit/result.json",
+        "sha256": "b4fbb2cd33b56bcca8426d51c499a06b5381f8d87bc78e7ec4e48c344bc2fe0a",
+        "storedPath": ".audit-cache/objects/b4fbb2cd33b56bcca8426d51c499a06b5381f8d87bc78e7ec4e48c344bc2fe0a.json"
+      },
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+        "sha256": "3c5d0fa85d7fc6a95d67809c2269ef9fafa369f13eba2767a6113e1ff99d17e9",
+        "storedPath": ".audit-cache/objects/3c5d0fa85d7fc6a95d67809c2269ef9fafa369f13eba2767a6113e1ff99d17e9.jar"
+      },
+      "artifactSha512": "230a540f5b43aefcfa3366200d8670a963d1d542c935cb5925fe98b4286ec3bd2314d58eee6f109e05b0ae59a2c189c96837b67a16ed1bf521e25a1cdc54c21a",
+      "log": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+        "sha256": "afb290f6b573c40ef57bb0c8afacec3272f1da70062e7b9dc87341e0dbd7d4ec",
+        "storedPath": ".audit-cache/objects/afb290f6b573c40ef57bb0c8afacec3272f1da70062e7b9dc87341e0dbd7d4ec.log"
+      },
+      "enabledXml": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+        "sha256": "9e1116490a537ecbd450a201e6c547c6fe902db89377a2889141e770ac4f9c73",
+        "storedPath": ".audit-cache/objects/9e1116490a537ecbd450a201e6c547c6fe902db89377a2889141e770ac4f9c73.xml",
+        "cases": 267,
+        "exactCaseSetVerified": true
+      },
+      "disabledXml": {
+        "path": "build/fabric/26.2/packaged-server-audit/disabled/reports/results.xml",
+        "sha256": "e98c56881512e76b085637e22f4adf79bc164c6c437a5d7fd7639da431f48a1d",
+        "storedPath": ".audit-cache/objects/e98c56881512e76b085637e22f4adf79bc164c6c437a5d7fd7639da431f48a1d.xml",
+        "cases": 1,
+        "exactCaseSetVerified": true
+      },
+      "independentXml": {
+        "path": "build/fabric/26.2/packaged-server-audit/qte-independent/reports/results.xml",
+        "sha256": "e5efef63af0263bde4d4cd5c711fdd98f95f5cec41c4009d4fbf3f9ba7dc56e8",
+        "storedPath": ".audit-cache/objects/e5efef63af0263bde4d4cd5c711fdd98f95f5cec41c4009d4fbf3f9ba7dc56e8.xml",
+        "cases": 8,
+        "exactCaseSetVerified": true
+      }
+    }
+  },
+  "developmentInputProbe": {
+    "packaged": false,
+    "host": {
+      "path": "build/network-audit/host.log",
+      "sha256": "dc181c4674d88e72c30b27538a514ea6bdbbd79a239b2d6334de601707361682",
+      "storedPath": ".audit-cache/objects/dc181c4674d88e72c30b27538a514ea6bdbbd79a239b2d6334de601707361682.log"
+    },
+    "guest": {
+      "path": "build/network-audit/guest.log",
+      "sha256": "5b329da3368b2750fe4af8880b8630b0a9a32813d1d07c3fc295f613ac78d4d6",
+      "storedPath": ".audit-cache/objects/5b329da3368b2750fe4af8880b8630b0a9a32813d1d07c3fc295f613ac78d4d6.log"
+    }
+  },
+  "clockHarnessCorrection": {
+    "path": "audit/strong-slap-clock-red.json",
+    "sha256": "01d890fe64eab59b82e0f119f84984b373a4f2f104b578127a53c4b2dd17e75e",
+    "storedPath": ".audit-cache/objects/01d890fe64eab59b82e0f119f84984b373a4f2f104b578127a53c4b2dd17e75e.json"
+  },
+  "upstreamMetadata": {
+    "path": "audit/upstream-recheck-20261201-strong.json",
+    "sha256": "838918804a4c5b3e5503390c7c0b4c2c479aa0072037ba9552a02533b815bedb",
+    "storedPath": ".audit-cache/objects/838918804a4c5b3e5503390c7c0b4c2c479aa0072037ba9552a02533b815bedb.json"
+  },
+  "pending": [
+    "Full new six-target packaged server/client/107-phase runs and final strict collector",
+    "The socket entry calls the public back-facing selector with a seeded 500ms charge, not the full /slap arming/charge-release workflow.",
+    "The socket probe completes one real default-clock type-1 green input then cancels; six-stage visual/audio/status completion remains to be exercised on actual clients.",
+    "Server completion seeds QTE windows and charge-cycle age but waits for actual delayed fire/effect/recovery cues.",
+    "Neck cure/expiry/resistance fixtures call the status helpers or seed expiry; actual golden-apple consumption, full-duration rejoin and client sound restoration remain open.",
+    "The resistance fixture explicitly acknowledges client loading; otherwise vanilla makes the fixture player invulnerable. That draft failure was not a gameplay defect.",
+    "Broader feature, actual lifecycle, optional add-on and cross-loader gameplay verification"
+  ]
+}

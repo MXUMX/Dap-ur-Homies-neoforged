@@ -1,0 +1,26 @@
+{
+  "checked": "2026-12-01T14:50:47.253Z",
+  "runtime": "NeoForge 26.2 development classes; not installable packaged transport",
+  "host": {
+    "path": "build/network-audit/host.log",
+    "sha256": "7cd6c2b6cb661e8ea58b6abb5251ea58c2e2714bd5eae60408c3a609ed199e26",
+    "storedPath": ".audit-cache/objects/7cd6c2b6cb661e8ea58b6abb5251ea58c2e2714bd5eae60408c3a609ed199e26.log"
+  },
+  "guest": {
+    "path": "build/network-audit/guest.log",
+    "sha256": "cbc31439192efc6d91be78351814a7857aac83877c0df46d4891bcf0764ac3ad",
+    "storedPath": ".audit-cache/objects/cbc31439192efc6d91be78351814a7857aac83877c0df46d4891bcf0764ac3ad.log"
+  },
+  "preFixClient": {
+    "path": "src/main/java/com/cooptest/client/ChargedDapClientHandler.java",
+    "sha256": "f251a1a1dfbe818819ba64ac93f8dac3bd501a5cf54f9040cf4e39e3c08f6855",
+    "storedPath": ".audit-cache/objects/f251a1a1dfbe818819ba64ac93f8dac3bd501a5cf54f9040cf4e39e3c08f6855.java"
+  },
+  "officialFabricClient": {
+    "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/client/ChargedDapClientHandler.java",
+    "sha256": "8b8908767efd73b822cf6d6a258b25b18fcee703e615cc0ba5f1da83b0d87d44",
+    "storedPath": ".audit-cache/objects/8b8908767efd73b822cf6d6a258b25b18fcee703e615cc0ba5f1da83b0d87d44.java"
+  },
+  "finding": "Bound G pulsed inside original type-1 green window but no local success or server stage advance; official modern Fabric has the missing fusion QTE/G-window routing",
+  "fullGameplayParityCertified": false
+}

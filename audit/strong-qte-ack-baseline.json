@@ -1,0 +1,61 @@
+{
+  "checked": "2026-12-03T12:41:26.031Z",
+  "scope": "Installable NeoForge 26.2: 350ms test-only stall after native stage-2 acceptance reproduces a false next-tick audit rejection",
+  "testHarnessFalseRejectionEstablished": true,
+  "gameplayDefectEstablished": false,
+  "artifactSha512": "222caa21445869c1b2775c44860bed781de4a09f87c7c292a167952b4aac23f97ae3519c9e26411dbadef8781bb5aa595283c7c6f16b8eded67115a4f860068b",
+  "artifact": {
+    "path": "build/packaged-audit/StrongTimingStallLocalRedHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa"
+  },
+  "host": {
+    "path": "build/packaged-audit/StrongTimingStallLocalRedHost.log",
+    "storedPath": ".audit-cache/objects/0d2c143f37008b2c88ded64e1a137a49fbe1b4ee120b15e86b0f3f368de6dfe5.log",
+    "sha256": "0d2c143f37008b2c88ded64e1a137a49fbe1b4ee120b15e86b0f3f368de6dfe5"
+  },
+  "guest": {
+    "path": "build/packaged-audit/StrongTimingStallLocalRedGuest.log",
+    "storedPath": ".audit-cache/objects/35f6ba67a1e2fe8c16e4b80548e793de3010f9c571c6b90e0340995cc42eb0a4.log",
+    "sha256": "35f6ba67a1e2fe8c16e4b80548e793de3010f9c571c6b90e0340995cc42eb0a4"
+  },
+  "crash": {
+    "path": "build/packaged-audit/StrongTimingStallLocalRedHost/crash-reports/crash-2026-12-03_07.39.21-client.txt",
+    "storedPath": ".audit-cache/objects/26e7e203bbb27a4c4e59cf351d87aec34b5a9868d42cfa4be6c70ce3cc39b837.txt",
+    "sha256": "26e7e203bbb27a4c4e59cf351d87aec34b5a9868d42cfa4be6c70ce3cc39b837"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+    "storedPath": ".audit-cache/objects/20e8e4e390ff80130469c189bf89993443ed7043fc9f42b36875441372afba21.java",
+    "sha256": "20e8e4e390ff80130469c189bf89993443ed7043fc9f42b36875441372afba21"
+  },
+  "observer": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongQteTimingAudit.java",
+    "storedPath": ".audit-cache/objects/f20cf9de573786061b2a2e1aaa6f55e9c15fe60f13ccb9afab1732ff8238c1bd.java",
+    "sha256": "f20cf9de573786061b2a2e1aaa6f55e9c15fe60f13ccb9afab1732ff8238c1bd"
+  },
+  "runtimeMixins": [
+    {
+      "path": "src/gameTest/java/com/cooptest/gametest/mixin/AuditSystemStorageMixin.java",
+      "storedPath": ".audit-cache/objects/74a26f4dc8ad8bb3ad902fd9f55061070768c6071f2fc89f877c5db671234121.java",
+      "sha256": "74a26f4dc8ad8bb3ad902fd9f55061070768c6071f2fc89f877c5db671234121"
+    },
+    {
+      "path": "src/gameTest/java/com/cooptest/gametest/mixin/AuditWorldStorageMixin.java",
+      "storedPath": ".audit-cache/objects/1f65d9cefb4f87ffbc4a6b05e7aeb69f944f68734ecb35cd2a44a1c56fa6b6f9.java",
+      "sha256": "1f65d9cefb4f87ffbc4a6b05e7aeb69f944f68734ecb35cd2a44a1c56fa6b6f9"
+    }
+  ],
+  "controlledPostAcceptanceStallMs": 350,
+  "nativeAuditListenerIndex": 0,
+  "nativeInputListenerIndex": 9,
+  "nativeClientAcceptedStage": 2,
+  "nativeServerAdvancedToStage": 3,
+  "nextWindowFlagResetBeforeAudit": true,
+  "originalQteClocksChanged": false,
+  "localStorageProbeOptIn": true,
+  "limitations": [
+    "The uninstrumented earlier Fabric failure remains consistent with this reproduced false-rejection path, not directly proven to have the same cause.",
+    "Storage diagnostics were skipped and usable space queried locally only in the test runtime; release mod contents and QTE windows are unchanged."
+  ]
+}

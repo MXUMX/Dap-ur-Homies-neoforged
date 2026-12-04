@@ -1,0 +1,1726 @@
+{
+  "checked": "2026-12-04T00:46:40.279Z",
+  "scope": "Held-fish / dap-independent slap input: six 321-case development server suites; six focused installable COD two-client probes with daps disabled at startup; all four raw fish with daps enabled on both 26.2 loaders",
+  "sourceSha256": "21e3e8d935a382a48cb67a6cf2a32c4b0d273c4cd376c9e766e3afb710626c4e",
+  "previousPackagedCheckpoint": {
+    "path": "audit/ordinary-slap-current-matrix.json",
+    "storedPath": ".audit-cache/objects/171abd983b9f8de6f4c94a972850354d2940cde3b3b625c6cb89438297d2b22b.json",
+    "sha256": "171abd983b9f8de6f4c94a972850354d2940cde3b3b625c6cb89438297d2b22b",
+    "bytes": 219982
+  },
+  "baseline": {
+    "path": "audit/slap-input-baseline.json",
+    "storedPath": ".audit-cache/objects/571d22de31c2b4ee538da7f563ca85dde48371b7ec81ad093e5fc1aa42211678.json",
+    "sha256": "571d22de31c2b4ee538da7f563ca85dde48371b7ec81ad093e5fc1aa42211678",
+    "bytes": 4696
+  },
+  "nativeBaseline": {
+    "path": "audit/slap-input-native-baseline.json",
+    "storedPath": ".audit-cache/objects/31302ec3978c7e31b458ebc862cf56761203f1ea6069658b073eadd614801c2b.json",
+    "sha256": "31302ec3978c7e31b458ebc862cf56761203f1ea6069658b073eadd614801c2b",
+    "bytes": 5308
+  },
+  "inputCases": [
+    "coopmoves_tests:slap_input_both_off_empty",
+    "coopmoves_tests:slap_input_both_off_fish",
+    "coopmoves_tests:slap_input_cleanup",
+    "coopmoves_tests:slap_input_cod",
+    "coopmoves_tests:slap_input_cooked",
+    "coopmoves_tests:slap_input_dap_only_empty",
+    "coopmoves_tests:slap_input_dap_only_fish",
+    "coopmoves_tests:slap_input_logout",
+    "coopmoves_tests:slap_input_miss",
+    "coopmoves_tests:slap_input_partner_charge",
+    "coopmoves_tests:slap_input_pufferfish",
+    "coopmoves_tests:slap_input_runtime_slap_disable",
+    "coopmoves_tests:slap_input_salmon",
+    "coopmoves_tests:slap_input_short",
+    "coopmoves_tests:slap_input_slap_only_empty",
+    "coopmoves_tests:slap_input_slap_only_fish",
+    "coopmoves_tests:slap_input_stick",
+    "coopmoves_tests:slap_input_swap_empty",
+    "coopmoves_tests:slap_input_swap_stick",
+    "coopmoves_tests:slap_input_sync",
+    "coopmoves_tests:slap_input_tropical_fish"
+  ],
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "afb2f2570b213bddf0ac04abac3b57fd6a6bdcbe3053fde78853d6cf4b5aebf82b95d1d4fd5dbc7218021776e6bcb62008a8f4822e5ccfdae5a0cc7b22be221b",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+        "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+        "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+        "bytes": 15175622
+      },
+      "developmentServerTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "installableServerSuiteRerun": false,
+      "development": {
+        "xml": {
+          "path": "build/versions/26.1.2/reports/ordinary-slap-server.xml",
+          "storedPath": ".audit-cache/objects/9f49e5c35263934aed2c76c844f8e27f7fd09780fab9d5afe8c30c42724a913f.xml",
+          "sha256": "9f49e5c35263934aed2c76c844f8e27f7fd09780fab9d5afe8c30c42724a913f",
+          "bytes": 33683
+        },
+        "log": {
+          "path": "build/versions/26.1.2/reports/ordinary-slap-server.log",
+          "storedPath": ".audit-cache/objects/314021455dfb6afc07d419edf843de721c2fbe28a364d04e336b98cc8ef6affb.log",
+          "sha256": "314021455dfb6afc07d419edf843de721c2fbe28a364d04e336b98cc8ef6affb",
+          "bytes": 672858
+        }
+      },
+      "changedEntries": [
+        "com/cooptest/ChargedDapHandler$ChargeReleasePayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeStartPayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeSyncPayload.class",
+        "com/cooptest/ChargedDapHandler$DapFreeze.class",
+        "com/cooptest/ChargedDapHandler$DapResultPayload.class",
+        "com/cooptest/ChargedDapHandler$FacingDapImpactPayload.class",
+        "com/cooptest/ChargedDapHandler$FireComboQTE.class",
+        "com/cooptest/ChargedDapHandler$FireDapFirstPersonPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapJPressPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapScheduledEvent.class",
+        "com/cooptest/ChargedDapHandler$FireDapWindowPayload.class",
+        "com/cooptest/ChargedDapHandler$HeavenDapData.class",
+        "com/cooptest/ChargedDapHandler$HeavenParticleSpawner.class",
+        "com/cooptest/ChargedDapHandler$HeavenReadyPayload.class",
+        "com/cooptest/ChargedDapHandler$ImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$SaturnRing.class",
+        "com/cooptest/ChargedDapHandler$ScheduledParticles.class",
+        "com/cooptest/ChargedDapHandler$TornadoSwirlEntity.class",
+        "com/cooptest/ChargedDapHandler$WhiffCooldownPayload.class",
+        "com/cooptest/ChargedDapHandler.class",
+        "com/cooptest/SlapHandler$CameraFlickPayload.class",
+        "com/cooptest/SlapHandler$CameraYawFlickPayload.class",
+        "com/cooptest/SlapHandler$FishSlapPayload.class",
+        "com/cooptest/SlapHandler$Impact.class",
+        "com/cooptest/SlapHandler$LookRelease.class",
+        "com/cooptest/SlapHandler$ScreenClosePayload.class",
+        "com/cooptest/SlapHandler.class",
+        "com/cooptest/client/ChargedDapClientHandler.class"
+      ],
+      "addedEntries": [
+        "com/cooptest/ChargedDapHandler$SlapCharge.class"
+      ],
+      "removedEntries": []
+    },
+    "fabric-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "30c5a1702f2aa8fe3dc433392961bd14bb6c5674daf2d49a62e92a62eaa69eae43e90ac605342ec4204fa1545f9595a977b16ee2e1aea4e40cd25308eb57c637",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+        "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+        "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+        "bytes": 15187993
+      },
+      "developmentServerTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "installableServerSuiteRerun": false,
+      "development": {
+        "xml": {
+          "path": "build/fabric/26.1.2/run/server-gametest/reports/server-results.xml",
+          "storedPath": ".audit-cache/objects/d920a5d2e5194bc798d34206fa9549d9f491d294d5be4789501775e1d67e5cb1.xml",
+          "sha256": "d920a5d2e5194bc798d34206fa9549d9f491d294d5be4789501775e1d67e5cb1",
+          "bytes": 33681
+        },
+        "log": {
+          "path": "build/fabric/26.1.2/run/server-gametest/logs/latest.log",
+          "storedPath": ".audit-cache/objects/9df0ffcd4796004f170881ad169923f4e34715446159c7ae516ca4a6327fe884.log",
+          "sha256": "9df0ffcd4796004f170881ad169923f4e34715446159c7ae516ca4a6327fe884",
+          "bytes": 575531
+        }
+      },
+      "changedEntries": [
+        "com/cooptest/ChargedDapHandler$ChargeReleasePayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeStartPayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeSyncPayload.class",
+        "com/cooptest/ChargedDapHandler$DapFreeze.class",
+        "com/cooptest/ChargedDapHandler$DapResultPayload.class",
+        "com/cooptest/ChargedDapHandler$FacingDapImpactPayload.class",
+        "com/cooptest/ChargedDapHandler$FireComboQTE.class",
+        "com/cooptest/ChargedDapHandler$FireDapFirstPersonPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapJPressPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapScheduledEvent.class",
+        "com/cooptest/ChargedDapHandler$FireDapWindowPayload.class",
+        "com/cooptest/ChargedDapHandler$HeavenDapData.class",
+        "com/cooptest/ChargedDapHandler$HeavenParticleSpawner.class",
+        "com/cooptest/ChargedDapHandler$HeavenReadyPayload.class",
+        "com/cooptest/ChargedDapHandler$ImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$SaturnRing.class",
+        "com/cooptest/ChargedDapHandler$ScheduledParticles.class",
+        "com/cooptest/ChargedDapHandler$TornadoSwirlEntity.class",
+        "com/cooptest/ChargedDapHandler$WhiffCooldownPayload.class",
+        "com/cooptest/ChargedDapHandler.class",
+        "com/cooptest/SlapHandler$CameraFlickPayload.class",
+        "com/cooptest/SlapHandler$CameraYawFlickPayload.class",
+        "com/cooptest/SlapHandler$FishSlapPayload.class",
+        "com/cooptest/SlapHandler$Impact.class",
+        "com/cooptest/SlapHandler$LookRelease.class",
+        "com/cooptest/SlapHandler$ScreenClosePayload.class",
+        "com/cooptest/SlapHandler.class",
+        "com/cooptest/client/ChargedDapClientHandler.class"
+      ],
+      "addedEntries": [
+        "com/cooptest/ChargedDapHandler$SlapCharge.class"
+      ],
+      "removedEntries": []
+    },
+    "neoforge-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "d18d0b79ef563163875fe0e4259fb075c3dfbcd8844a8f37a735aec8704e3824c5a622098276f009919249fd969a2daf26d59548248f80ba64a2661b4fa35700",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+        "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+        "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+        "bytes": 15175165
+      },
+      "developmentServerTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "installableServerSuiteRerun": false,
+      "development": {
+        "xml": {
+          "path": "build/reports/ordinary-slap-server.xml",
+          "storedPath": ".audit-cache/objects/a5ccfbed7132f6f0ca61f5307b152e10755975d972e69468b13aab043208a984.xml",
+          "sha256": "a5ccfbed7132f6f0ca61f5307b152e10755975d972e69468b13aab043208a984",
+          "bytes": 33681
+        },
+        "log": {
+          "path": "build/reports/ordinary-slap-server.log",
+          "storedPath": ".audit-cache/objects/e7385ec971765efff312e08bacaf40136fd4214888419adf012523cda2a2ca2f.log",
+          "sha256": "e7385ec971765efff312e08bacaf40136fd4214888419adf012523cda2a2ca2f",
+          "bytes": 629050
+        }
+      },
+      "changedEntries": [
+        "com/cooptest/ChargedDapHandler$ChargeReleasePayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeStartPayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeSyncPayload.class",
+        "com/cooptest/ChargedDapHandler$DapFreeze.class",
+        "com/cooptest/ChargedDapHandler$DapResultPayload.class",
+        "com/cooptest/ChargedDapHandler$FacingDapImpactPayload.class",
+        "com/cooptest/ChargedDapHandler$FireComboQTE.class",
+        "com/cooptest/ChargedDapHandler$FireDapFirstPersonPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapJPressPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapScheduledEvent.class",
+        "com/cooptest/ChargedDapHandler$FireDapWindowPayload.class",
+        "com/cooptest/ChargedDapHandler$HeavenDapData.class",
+        "com/cooptest/ChargedDapHandler$HeavenParticleSpawner.class",
+        "com/cooptest/ChargedDapHandler$HeavenReadyPayload.class",
+        "com/cooptest/ChargedDapHandler$ImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$SaturnRing.class",
+        "com/cooptest/ChargedDapHandler$ScheduledParticles.class",
+        "com/cooptest/ChargedDapHandler$TornadoSwirlEntity.class",
+        "com/cooptest/ChargedDapHandler$WhiffCooldownPayload.class",
+        "com/cooptest/ChargedDapHandler.class",
+        "com/cooptest/SlapHandler$CameraFlickPayload.class",
+        "com/cooptest/SlapHandler$CameraYawFlickPayload.class",
+        "com/cooptest/SlapHandler$FishSlapPayload.class",
+        "com/cooptest/SlapHandler$Impact.class",
+        "com/cooptest/SlapHandler$LookRelease.class",
+        "com/cooptest/SlapHandler$ScreenClosePayload.class",
+        "com/cooptest/SlapHandler.class",
+        "com/cooptest/client/ChargedDapClientHandler.class"
+      ],
+      "addedEntries": [
+        "com/cooptest/ChargedDapHandler$SlapCharge.class"
+      ],
+      "removedEntries": []
+    },
+    "fabric-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "d3c35c5c16e54705ad1d2cbb18511fac325fdcb0a02d9633f91a9276f622065c70a4bf5582c8baa1e9fbe05646d8072e5d74d6e1a8445ec6b5a77cfb8d85c0ba",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+        "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+        "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+        "bytes": 15186352
+      },
+      "developmentServerTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "installableServerSuiteRerun": false,
+      "development": {
+        "xml": {
+          "path": "build/fabric/26.2/run/server-gametest/reports/server-results.xml",
+          "storedPath": ".audit-cache/objects/7b2a6d6ea7f1e4498c46198ca11116fa8f07cd7dbdb4528a570f7690b32c5581.xml",
+          "sha256": "7b2a6d6ea7f1e4498c46198ca11116fa8f07cd7dbdb4528a570f7690b32c5581",
+          "bytes": 33687
+        },
+        "log": {
+          "path": "build/fabric/26.2/run/server-gametest/logs/latest.log",
+          "storedPath": ".audit-cache/objects/1ac2d4a73b1c2745b65105953f3ff13aeaecea9cd506bf08ca2e207781ca4bda.log",
+          "sha256": "1ac2d4a73b1c2745b65105953f3ff13aeaecea9cd506bf08ca2e207781ca4bda",
+          "bytes": 575653
+        }
+      },
+      "changedEntries": [
+        "com/cooptest/ChargedDapHandler$ChargeReleasePayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeStartPayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeSyncPayload.class",
+        "com/cooptest/ChargedDapHandler$DapFreeze.class",
+        "com/cooptest/ChargedDapHandler$DapResultPayload.class",
+        "com/cooptest/ChargedDapHandler$FacingDapImpactPayload.class",
+        "com/cooptest/ChargedDapHandler$FireComboQTE.class",
+        "com/cooptest/ChargedDapHandler$FireDapFirstPersonPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapJPressPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapScheduledEvent.class",
+        "com/cooptest/ChargedDapHandler$FireDapWindowPayload.class",
+        "com/cooptest/ChargedDapHandler$HeavenDapData.class",
+        "com/cooptest/ChargedDapHandler$HeavenParticleSpawner.class",
+        "com/cooptest/ChargedDapHandler$HeavenReadyPayload.class",
+        "com/cooptest/ChargedDapHandler$ImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$SaturnRing.class",
+        "com/cooptest/ChargedDapHandler$ScheduledParticles.class",
+        "com/cooptest/ChargedDapHandler$TornadoSwirlEntity.class",
+        "com/cooptest/ChargedDapHandler$WhiffCooldownPayload.class",
+        "com/cooptest/ChargedDapHandler.class",
+        "com/cooptest/SlapHandler$CameraFlickPayload.class",
+        "com/cooptest/SlapHandler$CameraYawFlickPayload.class",
+        "com/cooptest/SlapHandler$FishSlapPayload.class",
+        "com/cooptest/SlapHandler$Impact.class",
+        "com/cooptest/SlapHandler$LookRelease.class",
+        "com/cooptest/SlapHandler$ScreenClosePayload.class",
+        "com/cooptest/SlapHandler.class",
+        "com/cooptest/client/ChargedDapClientHandler.class"
+      ],
+      "addedEntries": [
+        "com/cooptest/ChargedDapHandler$SlapCharge.class"
+      ],
+      "removedEntries": []
+    },
+    "neoforge-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "0ae074fe51f3887d60b201960062ba99c4d1f01f0b2663dba8acf40ab86417f7da893fde93d72f6c294022df84e3755ee1e4fe6ff466a93683eb19f56dd8cf5a",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+        "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+        "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+        "bytes": 15176807
+      },
+      "developmentServerTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "installableServerSuiteRerun": false,
+      "development": {
+        "xml": {
+          "path": "build/versions/26.3/reports/ordinary-slap-server.xml",
+          "storedPath": ".audit-cache/objects/b155340c88eaad53bf8d1c4cab34c1dc6abf67c649effe85fc5afd9489c7cde2.xml",
+          "sha256": "b155340c88eaad53bf8d1c4cab34c1dc6abf67c649effe85fc5afd9489c7cde2",
+          "bytes": 33682
+        },
+        "log": {
+          "path": "build/versions/26.3/reports/ordinary-slap-server.log",
+          "storedPath": ".audit-cache/objects/f5818c3c639841a51d4f225f6a97fb58384147b76cd9f4bbb40c65a5f2be1374.log",
+          "sha256": "f5818c3c639841a51d4f225f6a97fb58384147b76cd9f4bbb40c65a5f2be1374",
+          "bytes": 681917
+        }
+      },
+      "changedEntries": [
+        "com/cooptest/ChargedDapHandler$ChargeReleasePayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeStartPayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeSyncPayload.class",
+        "com/cooptest/ChargedDapHandler$DapFreeze.class",
+        "com/cooptest/ChargedDapHandler$DapResultPayload.class",
+        "com/cooptest/ChargedDapHandler$FacingDapImpactPayload.class",
+        "com/cooptest/ChargedDapHandler$FireComboQTE.class",
+        "com/cooptest/ChargedDapHandler$FireDapFirstPersonPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapJPressPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapScheduledEvent.class",
+        "com/cooptest/ChargedDapHandler$FireDapWindowPayload.class",
+        "com/cooptest/ChargedDapHandler$HeavenDapData.class",
+        "com/cooptest/ChargedDapHandler$HeavenParticleSpawner.class",
+        "com/cooptest/ChargedDapHandler$HeavenReadyPayload.class",
+        "com/cooptest/ChargedDapHandler$ImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$SaturnRing.class",
+        "com/cooptest/ChargedDapHandler$ScheduledParticles.class",
+        "com/cooptest/ChargedDapHandler$TornadoSwirlEntity.class",
+        "com/cooptest/ChargedDapHandler$WhiffCooldownPayload.class",
+        "com/cooptest/ChargedDapHandler.class",
+        "com/cooptest/SlapHandler$CameraFlickPayload.class",
+        "com/cooptest/SlapHandler$CameraYawFlickPayload.class",
+        "com/cooptest/SlapHandler$FishSlapPayload.class",
+        "com/cooptest/SlapHandler$Impact.class",
+        "com/cooptest/SlapHandler$LookRelease.class",
+        "com/cooptest/SlapHandler$ScreenClosePayload.class",
+        "com/cooptest/SlapHandler.class",
+        "com/cooptest/client/ChargedDapClientHandler.class"
+      ],
+      "addedEntries": [
+        "com/cooptest/ChargedDapHandler$SlapCharge.class"
+      ],
+      "removedEntries": []
+    },
+    "fabric-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "1ce3336e0bb0e7f27776cfbce18b83bae5b18a780be1a601c033289a2506d2d8bcfa6b1cad95d35bc0b3baa9d8347bcea896de35fde8b843c592f731442a1fee",
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+        "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+        "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+        "bytes": 15188025
+      },
+      "developmentServerTests": 321,
+      "modTests": 320,
+      "codecRoundTrips": 175,
+      "installableServerSuiteRerun": false,
+      "development": {
+        "xml": {
+          "path": "build/fabric/26.3/run/server-gametest/reports/server-results.xml",
+          "storedPath": ".audit-cache/objects/31e97c25ee34602d56fc6a79409e952d6bb381065d97daf1e6f2ca9dc954c450.xml",
+          "sha256": "31e97c25ee34602d56fc6a79409e952d6bb381065d97daf1e6f2ca9dc954c450",
+          "bytes": 33684
+        },
+        "log": {
+          "path": "build/fabric/26.3/run/server-gametest/logs/latest.log",
+          "storedPath": ".audit-cache/objects/0767882789c21b5c2db54f132e58d29ff41e0ddee880c4cb7dc5254140d2eb64.log",
+          "sha256": "0767882789c21b5c2db54f132e58d29ff41e0ddee880c4cb7dc5254140d2eb64",
+          "bytes": 605473
+        }
+      },
+      "changedEntries": [
+        "com/cooptest/ChargedDapHandler$ChargeReleasePayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeStartPayload.class",
+        "com/cooptest/ChargedDapHandler$ChargeSyncPayload.class",
+        "com/cooptest/ChargedDapHandler$DapFreeze.class",
+        "com/cooptest/ChargedDapHandler$DapResultPayload.class",
+        "com/cooptest/ChargedDapHandler$FacingDapImpactPayload.class",
+        "com/cooptest/ChargedDapHandler$FireComboQTE.class",
+        "com/cooptest/ChargedDapHandler$FireDapFirstPersonPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapJPressPayload.class",
+        "com/cooptest/ChargedDapHandler$FireDapScheduledEvent.class",
+        "com/cooptest/ChargedDapHandler$FireDapWindowPayload.class",
+        "com/cooptest/ChargedDapHandler$HeavenDapData.class",
+        "com/cooptest/ChargedDapHandler$HeavenParticleSpawner.class",
+        "com/cooptest/ChargedDapHandler$HeavenReadyPayload.class",
+        "com/cooptest/ChargedDapHandler$ImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapFreezePayload.class",
+        "com/cooptest/ChargedDapHandler$PerfectDapImpactFramePayload.class",
+        "com/cooptest/ChargedDapHandler$SaturnRing.class",
+        "com/cooptest/ChargedDapHandler$ScheduledParticles.class",
+        "com/cooptest/ChargedDapHandler$TornadoSwirlEntity.class",
+        "com/cooptest/ChargedDapHandler$WhiffCooldownPayload.class",
+        "com/cooptest/ChargedDapHandler.class",
+        "com/cooptest/SlapHandler$CameraFlickPayload.class",
+        "com/cooptest/SlapHandler$CameraYawFlickPayload.class",
+        "com/cooptest/SlapHandler$FishSlapPayload.class",
+        "com/cooptest/SlapHandler$Impact.class",
+        "com/cooptest/SlapHandler$LookRelease.class",
+        "com/cooptest/SlapHandler$ScreenClosePayload.class",
+        "com/cooptest/SlapHandler.class",
+        "com/cooptest/client/ChargedDapClientHandler.class"
+      ],
+      "addedEntries": [
+        "com/cooptest/ChargedDapHandler$SlapCharge.class"
+      ],
+      "removedEntries": []
+    }
+  },
+  "probes": {
+    "neoforge-26.1.2": {
+      "codDapOff": {
+        "fish": "cod",
+        "enableDapAtStartup": false,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOff-result.json",
+          "storedPath": ".audit-cache/objects/8115542c773bfaff4d1214d868b20b01b704d2243cf209cd6347b092d1305d0e.json",
+          "sha256": "8115542c773bfaff4d1214d868b20b01b704d2243cf209cd6347b092d1305d0e",
+          "bytes": 576
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffHost/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+              "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+              "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+              "bytes": 15175622
+            },
+            "pal": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+              "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+              "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+              "bytes": 420035
+            },
+            "config": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffHost/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/896649db4bc984af3cc2ece2e3a32f8475d0701f53c2b7ffec7b57628a5b4e87.json",
+              "sha256": "896649db4bc984af3cc2ece2e3a32f8475d0701f53c2b7ffec7b57628a5b4e87",
+              "bytes": 20770
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffGuest/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+              "storedPath": ".audit-cache/objects/804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0.jar",
+              "sha256": "804c3ec63f04f5aacfe48c4594a6e61263966a5663887e6eede43efe513868a0",
+              "bytes": 15175622
+            },
+            "pal": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+              "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+              "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+              "bytes": 420035
+            },
+            "config": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffGuest/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/310cd6e22d428e2abcb8f8bc734a1bc249b359b66f789bf6b13aa057914f98f8.json",
+              "sha256": "310cd6e22d428e2abcb8f8bc734a1bc249b359b66f789bf6b13aa057914f98f8",
+              "bytes": 20771
+            }
+          }
+        },
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffHost.log",
+          "storedPath": ".audit-cache/objects/e2ef1944d4376d54c0d9208cd049155c36eec474733faa7aa0706986eb24ced4.log",
+          "sha256": "e2ef1944d4376d54c0d9208cd049155c36eec474733faa7aa0706986eb24ced4",
+          "bytes": 31619
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/SlapHeldCodDapOffGuest.log",
+          "storedPath": ".audit-cache/objects/f978eb01b4d9ba220f4a48630023bdef464d81b6dbd429f138acd92969be7bdf.log",
+          "sha256": "f978eb01b4d9ba220f4a48630023bdef464d81b6dbd429f138acd92969be7bdf",
+          "bytes": 21855
+        }
+      }
+    },
+    "fabric-26.1.2": {
+      "codDapOff": {
+        "fish": "cod",
+        "enableDapAtStartup": false,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOff-result.json",
+          "storedPath": ".audit-cache/objects/ce650d48b7b6a5a6fca98d265c0095b25289dd552ff1d46dab95ae4fb3f42a78.json",
+          "sha256": "ce650d48b7b6a5a6fca98d265c0095b25289dd552ff1d46dab95ae4fb3f42a78",
+          "bytes": 579
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffHost/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+              "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+              "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+              "bytes": 15187993
+            },
+            "pal": {
+              "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+              "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+              "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+              "bytes": 420035
+            },
+            "config": {
+              "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+              "storedPath": ".audit-cache/objects/abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45.jar",
+              "sha256": "abf8974cf722ace27f856065c70a14195d04fc777fdccd3147937ca1ab48ed45",
+              "bytes": 15187993
+            },
+            "pal": {
+              "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+              "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+              "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+              "bytes": 420035
+            },
+            "config": {
+              "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          }
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffHost.log",
+          "storedPath": ".audit-cache/objects/62f64d0b8fd067035a98560feb5f8d4d653fbc25b96ab57326bd7ed247fa3ed6.log",
+          "sha256": "62f64d0b8fd067035a98560feb5f8d4d653fbc25b96ab57326bd7ed247fa3ed6",
+          "bytes": 26409
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/SlapHeldCodDapOffGuest.log",
+          "storedPath": ".audit-cache/objects/d5868a62f629e6cf4d6a06ff239141d7918a1ac18d5ea91a2507fc9ac9f7ec0c.log",
+          "sha256": "d5868a62f629e6cf4d6a06ff239141d7918a1ac18d5ea91a2507fc9ac9f7ec0c",
+          "bytes": 18679
+        }
+      }
+    },
+    "neoforge-26.2": {
+      "codDapOff": {
+        "fish": "cod",
+        "enableDapAtStartup": false,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/packaged-audit/SlapHeldCodDapOff-result.json",
+          "storedPath": ".audit-cache/objects/5c99451b1ed20bfb8f21ad0e7f6827017d8312f907ad6f4e9490cc856db72554.json",
+          "sha256": "5c99451b1ed20bfb8f21ad0e7f6827017d8312f907ad6f4e9490cc856db72554",
+          "bytes": 556
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffHost/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/c550e59a8ceb16236a5529adb75b99605a38dd0e8dcf1635a48d8295e6d27bdb.json",
+              "sha256": "c550e59a8ceb16236a5529adb75b99605a38dd0e8dcf1635a48d8295e6d27bdb",
+              "bytes": 22723
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldCodDapOffGuest/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/ede6dfd789e0c4bac78d8826d270c22e6e1f565fd3d0143b0be7a8833954e5a8.json",
+              "sha256": "ede6dfd789e0c4bac78d8826d270c22e6e1f565fd3d0143b0be7a8833954e5a8",
+              "bytes": 22724
+            }
+          }
+        },
+        "host": {
+          "path": "build/packaged-audit/SlapHeldCodDapOffHost.log",
+          "storedPath": ".audit-cache/objects/1f5763dcc34ae0641b917409c59443f7ee9cd9ea7379d277c0d46db2cf879d9b.log",
+          "sha256": "1f5763dcc34ae0641b917409c59443f7ee9cd9ea7379d277c0d46db2cf879d9b",
+          "bytes": 30202
+        },
+        "guest": {
+          "path": "build/packaged-audit/SlapHeldCodDapOffGuest.log",
+          "storedPath": ".audit-cache/objects/621782677ebf0e426c36bc9372d84d0bb4ec771b0a28bea7ed8c24ae98e4a826.log",
+          "sha256": "621782677ebf0e426c36bc9372d84d0bb4ec771b0a28bea7ed8c24ae98e4a826",
+          "bytes": 20299
+        }
+      },
+      "codDapOn": {
+        "fish": "cod",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/packaged-audit/SlapHeldCodDapOn-result.json",
+          "storedPath": ".audit-cache/objects/93b3c12fdef14fee45c3b2d54110adb472aa7e7a57d4ec98389e24321d6b6b90.json",
+          "sha256": "93b3c12fdef14fee45c3b2d54110adb472aa7e7a57d4ec98389e24321d6b6b90",
+          "bytes": 555
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnHost/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/6472d59d8de25613c854d73e7cb28f1a1026dd4482a4ad3b128cfcdbab689175.json",
+              "sha256": "6472d59d8de25613c854d73e7cb28f1a1026dd4482a4ad3b128cfcdbab689175",
+              "bytes": 22722
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldCodDapOnGuest/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/610e430dff1b85e807cc2029bdfecb19c44bcdd3b33b1f370b88c3ab3502f932.json",
+              "sha256": "610e430dff1b85e807cc2029bdfecb19c44bcdd3b33b1f370b88c3ab3502f932",
+              "bytes": 22723
+            }
+          }
+        },
+        "host": {
+          "path": "build/packaged-audit/SlapHeldCodDapOnHost.log",
+          "storedPath": ".audit-cache/objects/df811b451e63ce75ea767018f9998797285359b99dff957d67e5c5406afc614f.log",
+          "sha256": "df811b451e63ce75ea767018f9998797285359b99dff957d67e5c5406afc614f",
+          "bytes": 33937
+        },
+        "guest": {
+          "path": "build/packaged-audit/SlapHeldCodDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/eaccaaf2fa2b7ecf0da19b86e2ba87eab0c4ed4d893d4e1cdc80f1bdb08d69d0.log",
+          "sha256": "eaccaaf2fa2b7ecf0da19b86e2ba87eab0c4ed4d893d4e1cdc80f1bdb08d69d0",
+          "bytes": 20467
+        }
+      },
+      "salmonDapOn": {
+        "fish": "salmon",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/packaged-audit/SlapHeldSalmonDapOn-result.json",
+          "storedPath": ".audit-cache/objects/46b60b8c8e6b0716d270f347b9a8ff99c0384380dc9e573559e4a3a0eaabb44d.json",
+          "sha256": "46b60b8c8e6b0716d270f347b9a8ff99c0384380dc9e573559e4a3a0eaabb44d",
+          "bytes": 558
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnHost/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/dc21985181625b32130759ff7bb2c6b8eca10929f608ea4a50656979392968c6.json",
+              "sha256": "dc21985181625b32130759ff7bb2c6b8eca10929f608ea4a50656979392968c6",
+              "bytes": 22725
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldSalmonDapOnGuest/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/502ac23f5134e6fcee2200de4c4b818966beae9b90e6e64ecf6862ee3a51d548.json",
+              "sha256": "502ac23f5134e6fcee2200de4c4b818966beae9b90e6e64ecf6862ee3a51d548",
+              "bytes": 22726
+            }
+          }
+        },
+        "host": {
+          "path": "build/packaged-audit/SlapHeldSalmonDapOnHost.log",
+          "storedPath": ".audit-cache/objects/ce262fe82e5337bf7bf1c1ef53822687f67f42a229510bbbfe758f8f0e511617.log",
+          "sha256": "ce262fe82e5337bf7bf1c1ef53822687f67f42a229510bbbfe758f8f0e511617",
+          "bytes": 33751
+        },
+        "guest": {
+          "path": "build/packaged-audit/SlapHeldSalmonDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/2cd6c5bfee81a5d9763d4da4df7e7e843036ca8fddbfede4ae815a53a5618b3c.log",
+          "sha256": "2cd6c5bfee81a5d9763d4da4df7e7e843036ca8fddbfede4ae815a53a5618b3c",
+          "bytes": 20650
+        }
+      },
+      "pufferfishDapOn": {
+        "fish": "pufferfish",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/packaged-audit/SlapHeldPufferfishDapOn-result.json",
+          "storedPath": ".audit-cache/objects/7709d661ceadbfef723af00bba0f8e333da6068d37c743d14040c5e5429ba0dd.json",
+          "sha256": "7709d661ceadbfef723af00bba0f8e333da6068d37c743d14040c5e5429ba0dd",
+          "bytes": 562
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnHost/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/701c5b18792aa90e4f7025c82b62e3318ba3bdfa8ecadcf825f8e71c6372ca03.json",
+              "sha256": "701c5b18792aa90e4f7025c82b62e3318ba3bdfa8ecadcf825f8e71c6372ca03",
+              "bytes": 22729
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldPufferfishDapOnGuest/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/90d8279a32676db7a0868844c1601f29771da9ed27e0621c9346d10eda47df93.json",
+              "sha256": "90d8279a32676db7a0868844c1601f29771da9ed27e0621c9346d10eda47df93",
+              "bytes": 22730
+            }
+          }
+        },
+        "host": {
+          "path": "build/packaged-audit/SlapHeldPufferfishDapOnHost.log",
+          "storedPath": ".audit-cache/objects/8dcd32e9b7d052bdc3e9225ded63ef31f39383fb06ceef6106a1103f88410d17.log",
+          "sha256": "8dcd32e9b7d052bdc3e9225ded63ef31f39383fb06ceef6106a1103f88410d17",
+          "bytes": 30483
+        },
+        "guest": {
+          "path": "build/packaged-audit/SlapHeldPufferfishDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/b8439158afb74a643bb2e3dc9cc6711ced7a40c9688816810099a442e1b27b89.log",
+          "sha256": "b8439158afb74a643bb2e3dc9cc6711ced7a40c9688816810099a442e1b27b89",
+          "bytes": 20496
+        }
+      },
+      "tropical_fishDapOn": {
+        "fish": "tropical_fish",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/packaged-audit/SlapHeldTropicalFishDapOn-result.json",
+          "storedPath": ".audit-cache/objects/888759409b0b1b8f97d4f596ee56d58380e34cef565250e26499001efba59a8c.json",
+          "sha256": "888759409b0b1b8f97d4f596ee56d58380e34cef565250e26499001efba59a8c",
+          "bytes": 565
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnHost/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/cbb0a8474c69dc8c1004d63def4862b2a493d57a242e4c4bdbe60efbabfbfd22.json",
+              "sha256": "cbb0a8474c69dc8c1004d63def4862b2a493d57a242e4c4bdbe60efbabfbfd22",
+              "bytes": 22731
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7.jar",
+              "sha256": "3b5622d2aa7c71b73a88936eaf18e02ab5213101b4d9441b0d19a19a6acb2fb7",
+              "bytes": 15175165
+            },
+            "pal": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "path": "build/packaged-audit/SlapHeldTropicalFishDapOnGuest/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/ab74429fa81e4d79d2ab4dc5df08d493d2eaa5407d0d32297e8e260ab032f1be.json",
+              "sha256": "ab74429fa81e4d79d2ab4dc5df08d493d2eaa5407d0d32297e8e260ab032f1be",
+              "bytes": 22732
+            }
+          }
+        },
+        "host": {
+          "path": "build/packaged-audit/SlapHeldTropicalFishDapOnHost.log",
+          "storedPath": ".audit-cache/objects/463ead20327a38e4b0db7f47d64b610e4d1aadc279cc4a2c1ff075997321acef.log",
+          "sha256": "463ead20327a38e4b0db7f47d64b610e4d1aadc279cc4a2c1ff075997321acef",
+          "bytes": 34045
+        },
+        "guest": {
+          "path": "build/packaged-audit/SlapHeldTropicalFishDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/6d5f2615827088dc32ba3ca3e74355f50a421a3ad6ffc79b952bd26fefa7c055.log",
+          "sha256": "6d5f2615827088dc32ba3ca3e74355f50a421a3ad6ffc79b952bd26fefa7c055",
+          "bytes": 20504
+        }
+      }
+    },
+    "fabric-26.2": {
+      "codDapOff": {
+        "fish": "cod",
+        "enableDapAtStartup": false,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": false,
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOff-result.json",
+          "storedPath": ".audit-cache/objects/8a81fafe0c747f5ca1399a955db404d150d8f87214456de1f65ce627fb4432b7.json",
+          "sha256": "8a81fafe0c747f5ca1399a955db404d150d8f87214456de1f65ce627fb4432b7",
+          "bytes": 574
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffHost/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          }
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffHost.log",
+          "storedPath": ".audit-cache/objects/6c6a25bd73bf93ed67235c9c186cdafd5b7713ab9ecc2b1e26238731d4f84285.log",
+          "sha256": "6c6a25bd73bf93ed67235c9c186cdafd5b7713ab9ecc2b1e26238731d4f84285",
+          "bytes": 26838
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOffGuest.log",
+          "storedPath": ".audit-cache/objects/f8789733985000c433cca433917f6d001a4f1aed6d07c4987461c11feb0b1c25.log",
+          "sha256": "f8789733985000c433cca433917f6d001a4f1aed6d07c4987461c11feb0b1c25",
+          "bytes": 17735
+        }
+      },
+      "codDapOn": {
+        "fish": "cod",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOn-result.json",
+          "storedPath": ".audit-cache/objects/fa0cc83476fe1774ac93f88060ce315e42cfabfc5775b176b98fb99924d5678f.json",
+          "sha256": "fa0cc83476fe1774ac93f88060ce315e42cfabfc5775b176b98fb99924d5678f",
+          "bytes": 572
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnHost/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          }
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnHost.log",
+          "storedPath": ".audit-cache/objects/904bc01a5bd9b25901db8f8d84868efbc0910e1d1d0618349c4653d7fe204924.log",
+          "sha256": "904bc01a5bd9b25901db8f8d84868efbc0910e1d1d0618349c4653d7fe204924",
+          "bytes": 26668
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldCodDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/2519aa4322d4ac96c9d51cd83eb2a76e5e96465af30a0686e0e7208d1d860251.log",
+          "sha256": "2519aa4322d4ac96c9d51cd83eb2a76e5e96465af30a0686e0e7208d1d860251",
+          "bytes": 17801
+        }
+      },
+      "salmonDapOn": {
+        "fish": "salmon",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOn-result.json",
+          "storedPath": ".audit-cache/objects/c7008638e21d891d0a7e06790b3ed36dc86b1c1c5aeacca44b18ef135cc8cd16.json",
+          "sha256": "c7008638e21d891d0a7e06790b3ed36dc86b1c1c5aeacca44b18ef135cc8cd16",
+          "bytes": 575
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnHost/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          }
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnHost.log",
+          "storedPath": ".audit-cache/objects/16699c0bbe2eda85afbd3abf4eaae18c29aaa835a23c92a1efde6d53e74899f0.log",
+          "sha256": "16699c0bbe2eda85afbd3abf4eaae18c29aaa835a23c92a1efde6d53e74899f0",
+          "bytes": 26728
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldSalmonDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/1a1bffb19086204422704955f9f6ab8198e8ce08e9333163ad9151421fd6eea9.log",
+          "sha256": "1a1bffb19086204422704955f9f6ab8198e8ce08e9333163ad9151421fd6eea9",
+          "bytes": 17704
+        }
+      },
+      "pufferfishDapOn": {
+        "fish": "pufferfish",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOn-result.json",
+          "storedPath": ".audit-cache/objects/00b99c6601dc4dc1e002958297c684ea0c456e3ab49ed5ca641c0ce28b476854.json",
+          "sha256": "00b99c6601dc4dc1e002958297c684ea0c456e3ab49ed5ca641c0ce28b476854",
+          "bytes": 579
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnHost/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          }
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnHost.log",
+          "storedPath": ".audit-cache/objects/d294c57431216cff306067508d0fa20dd3a738db1c6df038e69b7f3796a66315.log",
+          "sha256": "d294c57431216cff306067508d0fa20dd3a738db1c6df038e69b7f3796a66315",
+          "bytes": 26678
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldPufferfishDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/f20287e4e5de3aa5c94cbd00a96d0ba88619d0d5e3d7bb56449e25076c68cee7.log",
+          "sha256": "f20287e4e5de3aa5c94cbd00a96d0ba88619d0d5e3d7bb56449e25076c68cee7",
+          "bytes": 17716
+        }
+      },
+      "tropical_fishDapOn": {
+        "fish": "tropical_fish",
+        "enableDapAtStartup": true,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOn-result.json",
+          "storedPath": ".audit-cache/objects/cfe925004026985e2eb141a4c048e968e72d2cef7e439376257c2f6f66433b3e.json",
+          "sha256": "cfe925004026985e2eb141a4c048e968e72d2cef7e439376257c2f6f66433b3e",
+          "bytes": 582
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnHost/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+              "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+              "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+              "bytes": 15186352
+            },
+            "pal": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+              "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+              "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+              "bytes": 420246
+            },
+            "config": {
+              "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+              "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+              "bytes": 5042
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          }
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnHost.log",
+          "storedPath": ".audit-cache/objects/789e5e76b372216eca8b9febd4f42ab91f571587d47492d33ba64091ba6f7dba.log",
+          "sha256": "789e5e76b372216eca8b9febd4f42ab91f571587d47492d33ba64091ba6f7dba",
+          "bytes": 26791
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/SlapHeldTropicalFishDapOnGuest.log",
+          "storedPath": ".audit-cache/objects/a0c8e9e8b5e2f645c89e815032abb6ed3bd674ef3f23d5ddc414d9a0c2b5e6fb.log",
+          "sha256": "a0c8e9e8b5e2f645c89e815032abb6ed3bd674ef3f23d5ddc414d9a0c2b5e6fb",
+          "bytes": 17829
+        }
+      }
+    },
+    "neoforge-26.3": {
+      "codDapOff": {
+        "fish": "cod",
+        "enableDapAtStartup": false,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOff-result.json",
+          "storedPath": ".audit-cache/objects/0d20bdc0411db33b0beb1d370afc049abe02458a2c3f1421591fefba0e6c379d.json",
+          "sha256": "0d20bdc0411db33b0beb1d370afc049abe02458a2c3f1421591fefba0e6c379d",
+          "bytes": 570
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffHost/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+              "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+              "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+              "bytes": 15176807
+            },
+            "pal": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+              "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+              "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+              "bytes": 406793
+            },
+            "config": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffHost/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/51ea9f4288fd1fe609361a47b5e6680670c52ab3e487e19ed5e04b80be9b2ec4.json",
+              "sha256": "51ea9f4288fd1fe609361a47b5e6680670c52ab3e487e19ed5e04b80be9b2ec4",
+              "bytes": 22227
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffGuest/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+              "storedPath": ".audit-cache/objects/846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2.jar",
+              "sha256": "846e3e7251f3ec9744b7d1f0214e74b26f9063a804bf2d492bf890d0bd5c1bc2",
+              "bytes": 15176807
+            },
+            "pal": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+              "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+              "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+              "bytes": 406793
+            },
+            "config": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffGuest/launch-classpath.json",
+              "storedPath": ".audit-cache/objects/1a1c3eea466ee37c1cf0546e74c5abda31e593a378f13feb49648f2614ebcd8f.json",
+              "sha256": "1a1c3eea466ee37c1cf0546e74c5abda31e593a378f13feb49648f2614ebcd8f",
+              "bytes": 22228
+            }
+          }
+        },
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffHost.log",
+          "storedPath": ".audit-cache/objects/ffd96e8d0b2ba5feb2ae10a9ce8df0d3e226e00e969ac7239c829a6e61ed5ea4.log",
+          "sha256": "ffd96e8d0b2ba5feb2ae10a9ce8df0d3e226e00e969ac7239c829a6e61ed5ea4",
+          "bytes": 39632
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/SlapHeldCodDapOffGuest.log",
+          "storedPath": ".audit-cache/objects/6190c2f9c4a866f7c106544f5d8d9827b3b3678883e198f0a4649203d3fe8003.log",
+          "sha256": "6190c2f9c4a866f7c106544f5d8d9827b3b3678883e198f0a4649203d3fe8003",
+          "bytes": 29622
+        }
+      }
+    },
+    "fabric-26.3": {
+      "codDapOff": {
+        "fish": "cod",
+        "enableDapAtStartup": false,
+        "phases": [
+          129,
+          130,
+          131,
+          132
+        ],
+        "chargeClockSeeded": false,
+        "localStorageProbe": true,
+        "result": {
+          "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOff-result.json",
+          "storedPath": ".audit-cache/objects/9533ceead340c31a3d77c2b534e4f2b2652aaa58225740e14af1579042603ba4.json",
+          "sha256": "9533ceead340c31a3d77c2b534e4f2b2652aaa58225740e14af1579042603ba4",
+          "bytes": 573
+        },
+        "installations": {
+          "Host": {
+            "mod": {
+              "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffHost/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+              "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+              "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+              "bytes": 15188025
+            },
+            "pal": {
+              "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+              "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+              "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+              "bytes": 406793
+            },
+            "config": {
+              "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffHost/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          },
+          "Guest": {
+            "mod": {
+              "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+              "storedPath": ".audit-cache/objects/8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1.jar",
+              "sha256": "8594917cbfc54f7cd439e2bf105cb64d9ae7cc6fb764cf6d5650031b82e28df1",
+              "bytes": 15188025
+            },
+            "pal": {
+              "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+              "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+              "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+              "bytes": 406793
+            },
+            "config": {
+              "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffGuest/config/coopmoves.json",
+              "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+              "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+              "bytes": 5043
+            },
+            "classpath": {
+              "retained": false,
+              "reason": "The Fabric launcher filters loose main/Maven PAL and the runtime checks actual code origins; these runs did not emit a classpath JSON."
+            }
+          }
+        },
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffHost.log",
+          "storedPath": ".audit-cache/objects/d3bd58edd1c33fbb4243505908c4f4693b6bc3b7620bfb1a0e5b9fa881da7c7c.log",
+          "sha256": "d3bd58edd1c33fbb4243505908c4f4693b6bc3b7620bfb1a0e5b9fa881da7c7c",
+          "bytes": 34354
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/SlapHeldCodDapOffGuest.log",
+          "storedPath": ".audit-cache/objects/832ee1402372a9342bfcc92326c6a906820fa6e8efa1564e224f1aab8a8bb43d.log",
+          "sha256": "832ee1402372a9342bfcc92326c6a906820fa6e8efa1564e224f1aab8a8bb43d",
+          "bytes": 26148
+        }
+      }
+    }
+  },
+  "currentSources": {
+    "ChargedDapHandler": {
+      "path": "src/main/java/com/cooptest/ChargedDapHandler.java",
+      "storedPath": ".audit-cache/objects/262851a35c24e80b3283f9093488feae968690da2d10915f32ddc15eab732ce8.java",
+      "sha256": "262851a35c24e80b3283f9093488feae968690da2d10915f32ddc15eab732ce8",
+      "bytes": 185793
+    },
+    "SlapHandler": {
+      "path": "src/main/java/com/cooptest/SlapHandler.java",
+      "storedPath": ".audit-cache/objects/78c97a1847d3d82cc4deb05f71519da9a86e3b891aeb83595d3bbc44ee30b16d.java",
+      "sha256": "78c97a1847d3d82cc4deb05f71519da9a86e3b891aeb83595d3bbc44ee30b16d",
+      "bytes": 20703
+    },
+    "client/ChargedDapClientHandler": {
+      "path": "src/main/java/com/cooptest/client/ChargedDapClientHandler.java",
+      "storedPath": ".audit-cache/objects/8b49878f37c694f39d524aad59521bdc391e7edb8342fe822cc6922ce8f739db.java",
+      "sha256": "8b49878f37c694f39d524aad59521bdc391e7edb8342fe822cc6922ce8f739db",
+      "bytes": 41827
+    }
+  },
+  "fixtures": {
+    "SlapInputTests": {
+      "path": "src/gameTest/java/com/cooptest/gametest/SlapInputTests.java",
+      "storedPath": ".audit-cache/objects/65893deb3a0fbcac48a873a0be0b8b720d3f84270fb6e1bbdbf0ba7d943b79f3.java",
+      "sha256": "65893deb3a0fbcac48a873a0be0b8b720d3f84270fb6e1bbdbf0ba7d943b79f3",
+      "bytes": 8136
+    },
+    "ChargedDapTests": {
+      "path": "src/gameTest/java/com/cooptest/gametest/ChargedDapTests.java",
+      "storedPath": ".audit-cache/objects/ce6396681dff5100a29dff7c58e42f36368b07c76e272800a45c6d969311f7cd.java",
+      "sha256": "ce6396681dff5100a29dff7c58e42f36368b07c76e272800a45c6d969311f7cd",
+      "bytes": 16762
+    },
+    "OrdinarySlapNetworkAudit": {
+      "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapNetworkAudit.java",
+      "storedPath": ".audit-cache/objects/048561d93a6c197de58017199cf824799a3b48759089a041c6bf8ce6a13b432e.java",
+      "sha256": "048561d93a6c197de58017199cf824799a3b48759089a041c6bf8ce6a13b432e",
+      "bytes": 12270
+    },
+    "NetworkVerification": {
+      "path": "src/gameTest/java/com/cooptest/gametest/NetworkVerification.java",
+      "storedPath": ".audit-cache/objects/fedb5653335dd702ef5779c4e205f5ba32874e1c6bcf67f33907c5bf27b1662f.java",
+      "sha256": "fedb5653335dd702ef5779c4e205f5ba32874e1c6bcf67f33907c5bf27b1662f",
+      "bytes": 38872
+    }
+  },
+  "official": {
+    "neoforge1211": {
+      "client": {
+        "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/client/ChargedDapClientHandler.java",
+        "storedPath": ".audit-cache/objects/6bf5bfcc46368112ef9e8bdc3a666b4c34fa8e4195612b6f305a1260e0036205.java",
+        "sha256": "6bf5bfcc46368112ef9e8bdc3a666b4c34fa8e4195612b6f305a1260e0036205",
+        "bytes": 42255
+      },
+      "server": {
+        "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/ChargedDapHandler.java",
+        "storedPath": ".audit-cache/objects/0bf96df05b5615540367e9ef9b7abc56e970616e2dc0f4839a96fe7efc19450e.java",
+        "sha256": "0bf96df05b5615540367e9ef9b7abc56e970616e2dc0f4839a96fe7efc19450e",
+        "bytes": 190918
+      },
+      "slap": {
+        "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/SlapHandler.java",
+        "storedPath": ".audit-cache/objects/aa5dac8a2a1f61f1a35d37c7ccb623206de13b458070803b389f1c3214da1969.java",
+        "sha256": "aa5dac8a2a1f61f1a35d37c7ccb623206de13b458070803b389f1c3214da1969",
+        "bytes": 19942
+      }
+    },
+    "fabric12111": {
+      "client": {
+        "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/client/ChargedDapClientHandler.java",
+        "storedPath": ".audit-cache/objects/8b8908767efd73b822cf6d6a258b25b18fcee703e615cc0ba5f1da83b0d87d44.java",
+        "sha256": "8b8908767efd73b822cf6d6a258b25b18fcee703e615cc0ba5f1da83b0d87d44",
+        "bytes": 43565
+      },
+      "server": {
+        "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/ChargedDapHandler.java",
+        "storedPath": ".audit-cache/objects/4b5f10648873f7acbf63de8311fdcc668f8b8917b01e53a78cc023389c26b46f.java",
+        "sha256": "4b5f10648873f7acbf63de8311fdcc668f8b8917b01e53a78cc023389c26b46f",
+        "bytes": 197125
+      },
+      "slap": {
+        "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/slap/SlapHandler.java",
+        "storedPath": ".audit-cache/objects/a66b607126eb3a61e1e650196bab0715b5eaade853e5f662ea2e594a27bec2fc.java",
+        "sha256": "a66b607126eb3a61e1e650196bab0715b5eaade853e5f662ea2e594a27bec2fc",
+        "bytes": 20679
+      }
+    }
+  },
+  "drivers": {
+    "neoforge": {
+      "path": "scripts/verify-packaged.gradle",
+      "storedPath": ".audit-cache/objects/cca84ee0bab4ca44b8505ccee116bec0d46e3b481249c6618823607c32e57aae.gradle",
+      "sha256": "cca84ee0bab4ca44b8505ccee116bec0d46e3b481249c6618823607c32e57aae",
+      "bytes": 23202
+    },
+    "fabric": {
+      "path": "scripts/verify-fabric-packaged.gradle",
+      "storedPath": ".audit-cache/objects/84d3bbe77bc647adc9ed16c6de92fdafd95d785d259c86945ecea74ddf567e28.gradle",
+      "sha256": "84d3bbe77bc647adc9ed16c6de92fdafd95d785d259c86945ecea74ddf567e28",
+      "bytes": 17268
+    }
+  },
+  "officialSourceProvenance": {
+    "path": "audit/upstream-perfect-source-recheck.json",
+    "storedPath": ".audit-cache/objects/a4475194f3da274192ebe7bd2fdfaf9a61ee5a38bcf39a092017a2fb7f0f3d33.json",
+    "sha256": "a4475194f3da274192ebe7bd2fdfaf9a61ee5a38bcf39a092017a2fb7f0f3d33",
+    "bytes": 3966
+  },
+  "precedingCatalogRecheck": {
+    "path": "audit/upstream-recheck-20261203-ordinary.json",
+    "storedPath": ".audit-cache/objects/f95825531a8edc544705ce7f870794853938d9a2e89487a9188389680f26f1a2.json",
+    "sha256": "f95825531a8edc544705ce7f870794853938d9a2e89487a9188389680f26f1a2",
+    "bytes": 8129
+  },
+  "newCatalogRefreshClaimed": false,
+  "fullGameplayParityCertified": false,
+  "newFull132PhaseMatrixRerun": false,
+  "newFullReconnectMatrixRerun": false,
+  "historicalCollectorsReplayed": false,
+  "limitations": [
+    "The 321-case full suites use development server classes; actual installable JARs are separately tested through focused four-phase two-client probes, not a fresh full 132-phase/reconnect matrix.",
+    "Server receiver cases seed charge age; the focused socket probes use actual bound-G input and unchanged charge, impact and animation clocks.",
+    "All four raw fish are checked on all six server targets; native two-client probes cover all four only on 26.2 and COD only on 26.1.2/26.3.",
+    "Programmatic bound keys and loopback sockets are not physical keyboard, Prism, acoustic, third-observer, cross-loader, optional-add-on or complete lifecycle certification.",
+    "Test-only storage diagnostics are opted in per recorded probe; release JARs contain no audit mixins."
+  ]
+}

@@ -1,0 +1,6 @@
+// Explicit test-runtime opt-in, never a release setting.
+gradle.projectsEvaluated {
+    gradle.rootProject.tasks.withType(JavaExec).configureEach {
+        if (name in ['runGameTestServer', 'runGameTest']) jvmArgs '-Dcoopmoves.auditLocalStorageProbe=true'
+    }
+}

@@ -1,0 +1,258 @@
+// Run after downloading the checksum-pinned PAL distribution listed in audit/pal-distributions.json.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def target = project.providers.gradleProperty('target_minecraft').getOrElse(project.minecraft_version)
+    project.tasks.register('verifyPackaged') {
+        dependsOn 'verifyRelease', 'gameTestClasses', 'prepareGameTestServerRun',
+                'prepareClientVerificationRun', 'prepareNetworkHostRun', 'prepareNetworkGuestRun'
+        doLast {
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases[target]
+            def pal = project.file(project.providers.gradleProperty('pal_distribution')
+                    .getOrElse(".audit-cache/dependencies/${release.filename}"))
+            if (!pal.isFile()) throw new GradleException('Run node scripts/cache-audit-pal.mjs to cache the pinned PAL distribution')
+            def sha = java.security.MessageDigest.getInstance('SHA-512').digest(pal.bytes).encodeHex().toString()
+            if (sha != release.sha512) throw new GradleException('PAL distribution checksum mismatch')
+            def artifact = project.tasks.getByName('jar').archiveFile.get().asFile
+            if (project.findProperty('packaged_slap_input_only') == 'true' && project.findProperty('slap_input_baseline') == 'true') {
+                def pinned = new groovy.json.JsonSlurper().parse(project.file('audit/ordinary-slap-current-matrix.json')).matrix["neoforge-${target}"]
+                artifact = project.file(pinned.retainedArtifact.storedPath)
+                if (java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString() != pinned.sha512)
+                    throw new GradleException('Incorrect held-fish client baseline archive')
+            }
+            def modTests = project.fileTree('src/gameTest/resources/data/coopmoves_tests/test_instance').matching { include '*.json' }.files.size()
+            def requiredTests = modTests + 1
+            def qteTests = project.fileTree('src/gameTest/resources/data/coopmoves_tests/test_instance').matching { include 'qte_routing_*.json' }.files.size()
+            def base = project.layout.buildDirectory.dir('packaged-audit').get().asFile
+            base.mkdirs()
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def forbidden = { File file -> loose.contains(file.absolutePath) || [
+                '/com.zigythebird.playeranim/', '/org.redlance.mochafloats/',
+                '/com.zigythebird/mochafloats/', '/org.redlance.common-utils/services/', '/org.redlance.mochafloats/'
+            ].any { file.path.contains(it) } }
+            def launch = { name, options = [:] ->
+                def serverProfile = ['GameTestServer', 'ProtocolDisabled', 'QteIndependent'].contains(name)
+                def run = project.tasks.getByName("run${serverProfile ? 'GameTestServer' : name}")
+                def directoryName = options.directory ?: name
+                def directory = new File(base, directoryName)
+                directory.mkdirs()
+                project.sync { spec ->
+                    spec.from(artifact)
+                    spec.from(pal) { copy -> copy.rename { release.filename } }
+                    spec.into(new File(directory, 'mods'))
+                }
+                if (!serverProfile && name != 'NetworkGuest') {
+                    def world = new File(base, 'GameTestServer/gametestserver/gametestworld')
+                    if (!new File(world, 'level.dat').exists()) throw new GradleException('Packaged server fixture world is missing')
+                    project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/port-verification')) }
+                }
+                new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
+                if (options.slapInput) {
+                    def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                    config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
+                }
+                if (name == 'ProtocolDisabled' || name == 'QteIndependent') {
+                    def config = new File(directory, 'config/coopmoves.json')
+                    config.parentFile.mkdirs()
+                    def settings = [enableDap: false, enableHighFive: true, enableSlap: true]
+                    if (name == 'ProtocolDisabled') {
+                        settings = [:]
+                        ['enableGrab', 'enableSpin', 'enableGroundPound', 'enableHighFive', 'enableHighFiveHug',
+                         'enableDap', 'enableDapHold', 'enablePush', 'enableCatch', 'enableMarioJump',
+                         'enableHeavenDap', 'enableFallDap', 'enableClap', 'enableKick', 'enableSlap'].each { settings[it] = false }
+                    }
+                    config.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(settings))
+                }
+                def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll {
+                    !it.startsWith('-Dfml.modFolders=')
+                }
+                def testFolders = project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }
+                jvm.add("-Dfml.modFolders=${testFolders.join(File.pathSeparator)}")
+                jvm.add('-Dcoopmoves.packagedAudit=true')
+                if (options.rejoin) jvm.add('-Dcoopmoves.strongRejoinOnlyAudit=true')
+                if (options.slapInput) {
+                    jvm.add("-Dcoopmoves.ordinarySlapHeldFishAudit=${project.findProperty('slap_input_fish') ?: 'cod'}")
+                    if (project.findProperty('slap_input_local_storage') == 'true') jvm.add('-Dcoopmoves.auditLocalStorageProbe=true')
+                }
+                if (options.workflow) {
+                    jvm.add('-Dcoopmoves.strongWorkflowOnlyAudit=true')
+                    if (project.findProperty('qte_local_storage') == 'true') jvm.add('-Dcoopmoves.auditLocalStorageProbe=true')
+                    if (project.findProperty('qte_trace') == 'true') jvm.add('-Dcoopmoves.strongQteTimingAudit=true')
+                    jvm.add("-Dcoopmoves.strongQteAcceptedStallMs=${project.findProperty('qte_accept_stall_ms') ?: '0'}")
+                    jvm.add("-Dcoopmoves.strongQteBeforeStallMs=${project.findProperty('qte_before_stall_ms') ?: '0'}")
+                }
+                jvm.add("-Dcoopmoves.expectedArtifact=${artifact.name}")
+                jvm.add("-Dcoopmoves.expectedPal=${release.filename}")
+                def cp = (run.classpath + run.classpathProvider).filter { !forbidden(it) }
+                if (cp.files.any(forbidden)) throw new GradleException('Development content leaked into packaged classpath')
+                new File(directory, 'launch-classpath.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    profile: directoryName, minecraft: target, files: cp.files*.absolutePath,
+                    netty: cp.files.findAll { it.name.startsWith('netty-') }.collect { file ->
+                        def jar = new java.util.zip.ZipFile(file)
+                        try { [path: file.absolutePath, sha256: java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString(),
+                            hasAddressResolverGroup: jar.getEntry('io/netty/resolver/AddressResolverGroup.class') != null] }
+                        finally { jar.close() }
+                    }
+                ])) + '\n'
+                def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm +
+                        ['-cp', cp.asPath, run.mainClass.get()] + run.args + run.argumentProviders.collectMany { it.asArguments() }
+                if (serverProfile) command.addAll(['--report', new File(directory, 'results.xml').absolutePath])
+                if (name == 'ProtocolDisabled') command.addAll(['--tests', 'coopmoves_tests:packet_codecs'])
+                if (name == 'QteIndependent') command.addAll(['--tests', 'coopmoves_tests:qte_routing_*'])
+                def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory)
+                builder.environment().putAll(run.environmentProperty.get())
+                builder.environment().remove('MOD_CLASSES')
+                def log = new File(base, "${directoryName}.log")
+                logger.lifecycle("Launching packaged ${target} ${name}; log ${log}")
+                [process: builder.redirectErrorStream(true).redirectOutput(log).start(), log: log]
+            }
+            def children = []
+            def complete = { run, minutes, markers, peer = null ->
+                def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(minutes)
+                while (run.process.alive && System.nanoTime() < deadline) {
+                    if (peer != null && !peer.process.alive && peer.process.exitValue() != 0)
+                        throw new GradleException("Peer failed while waiting for ${run.log}: ${peer.log}")
+                    run.process.waitFor(250, java.util.concurrent.TimeUnit.MILLISECONDS)
+                }
+                if (run.process.alive) throw new GradleException("Timed out: ${run.log}")
+                if (run.process.exitValue() != 0 || markers.any { !run.log.text.contains(it) }) {
+                    throw new GradleException("Packaged verification failed: ${run.log}")
+                }
+            }
+            try {
+                if (project.findProperty('packaged_slap_input_only') == 'true') {
+                    def label = project.findProperty('slap_input_label') ?: 'SlapInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid slap input probe label')
+                    def host = launch('NetworkHost', [directory: "${label}Host", slapInput: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Slap input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest", slapInput: true]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on host',
+                        'Initially held-fish bound G charge/release, native reaction and PAL recovery passed'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifact: artifact.absolutePath,
+                        artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, developmentMainAndPalRemoved: true, phases: (129..132).toList(),
+                        fish: project.findProperty('slap_input_fish') ?: 'cod', enableDap: project.findProperty('slap_input_dap') != 'false',
+                        localStorageProbe: project.findProperty('slap_input_local_storage') == 'true']) + '\n'
+                    logger.lifecycle("Packaged initially held-fish input passed for ${target}: ${label}")
+                    return
+                }
+                if (project.findProperty('packaged_workflow_only') == 'true') {
+                    def label = project.findProperty('qte_probe_label') ?: 'StrongWorkflow'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid workflow probe label')
+                    def host = launch('NetworkHost', [directory: "${label}Host", workflow: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Workflow host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest", workflow: true]); children.add(guest)
+                    complete(host, 3, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on host',
+                        'Natural /slap arming, charge release, six bound G stages, hit recovery, neck resistance and golden apple audio restoration reached both clients'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifact: artifact.absolutePath,
+                        artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, developmentMainAndPalRemoved: true, phases: (108..120).toList(),
+                        trace: project.findProperty('qte_trace') == 'true', localStorageProbe: project.findProperty('qte_local_storage') == 'true',
+                        acceptedStallMs: project.findProperty('qte_accept_stall_ms') ?: '0', beforeStallMs: project.findProperty('qte_before_stall_ms') ?: '0']) + '\n'
+                    logger.lifecycle("Packaged natural strong workflow passed for ${target}: ${label}")
+                    return
+                }
+                if (project.findProperty('packaged_rejoin_only') == 'true') {
+                    def host = launch('NetworkHost', [directory: 'StrongRejoinHost', rejoin: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Rejoin host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: 'StrongRejoinGuest', rejoin: true]); children.add(guest)
+                    complete(host, 5, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on host',
+                        'Actual strong-slap guest reconnect, unchanged server deadline, full three-minute expiry and native enchanted cure passed'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on guest',
+                        'Guest actually disconnected; native world absent; sound and controls restored', 'Native enchanted golden apple used'])
+                    new File(base, 'strong-rejoin-result.json').text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifact: artifact.absolutePath,
+                        artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, developmentMainAndPalRemoved: true, naturalStatusDurationMs: 180000,
+                        phases: (108..118).toList() + (121..124).toList(), nativeReconnect: true, enchantedCureStatusSeeded: true]) + '\n'
+                    logger.lifecycle("Packaged strong reconnect/full-expiry checks passed for ${target}")
+                    return
+                }
+                def server = launch('GameTestServer'); children.add(server)
+                complete(server, 2, ["All ${requiredTests} required tests passed", 'Packet codecs verified: 175', '[Packaged Audit] Origins verified'])
+                def disabled = launch('ProtocolDisabled'); children.add(disabled)
+                complete(disabled, 2, ['All 1 required tests passed', 'Packet codecs verified: 175', '[Packaged Audit] Origins verified',
+                    'Standalone sit command, receiver and maintenance verified; enableDap=false',
+                    '[Charged Dap Audit] Disabled server acknowledged charge start/release',
+                    '[QTE Routing Audit] Shared receiver registered; enableDap=false'])
+                def independent = launch('QteIndependent'); children.add(independent)
+                complete(independent, 2, ["All ${qteTests} required tests passed", '[Packaged Audit] Origins verified',
+                    '[QTE Routing Audit] Shared receiver registered; enableDap=false'])
+                new File(base, 'server-result.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    minecraft: target, artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                    palSha512: sha, requiredTests: requiredTests, modTests: modTests, codecRoundTrips: 175,
+                    disabledGates: 15, disabledRequiredTests: 1, qteIndependentRequiredTests: qteTests,
+                    packagedStartupProfiles: true, developmentMainAndPalRemoved: true
+                ])) + '\n'
+                if (project.findProperty('packaged_server_only') == 'true') {
+                    logger.lifecycle("Packaged JAR server profiles passed for ${target}; client/network evidence was not rerun")
+                    return
+                }
+                def client = launch('ClientVerification'); children.add(client)
+                complete(client, 3, ['[Client Audit] Completed;', 'Creative inventory opened and rendered',
+                    'Wide/slim inherited clothing transforms verified',
+                    'PAL handshake animation instance verified', 'Native/extracted camera direction invariant verified',
+                    'Slap-bury packets, movement freeze and native push-out suppression/recovery verified',
+                    'Slap-bury native delivery fence observed: true', 'Slap-bury native delivery fence observed: false',
+                    'Malformed pose/animation/progress ignored through callbacks and fenced native transport', '[Packaged Audit] Origins verified',
+                    'Actual disconnect restored every sound category and cleared movement/look/neck/flash state; player=null; level=null'])
+                def host = launch('NetworkHost'); children.add(host)
+                def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                    if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Packaged host failed: ${host.log}")
+                    Thread.sleep(500)
+                }
+                def guest = launch('NetworkGuest'); children.add(guest)
+                complete(host, 3, ['[Network Audit] PASS:', '[Network Audit] COMPLETE on host',
+                    'Directional handshake input, streak, movement freeze and cancellation reached both clients',
+                    'Aerial slap burial, bound jump escape and creative mining rescue reached both clients', '[Packaged Audit] Origins verified'])
+                complete(host, 1, ['Bound G charge, unrelated result isolation, pending partner cancellation, rejection and completed tier-1 recovery reached both clients',
+                    'Cooperative movement freeze verified: charge_recovered',
+                    'Pose sender ownership, malformed input rejection and legitimate visual relay reached both clients',
+                    'Shared QTE default-clock G/H completion and timeout cleared both clients with daps disabled',
+                    'Interrupted ordinary dap preserved both clients replacement animation past the old reset deadline and recovered PAL/first-person state',
+                    'Flair prompt cancellation, replacement retention past the old deadline and perfect rewards reached both clients',
+                    'Bound G clean-tier PAL playback, default impact/freeze recovery and interrupted pair cancellation reached both clients',
+                    'Bound G facing-perfect roles, native impact, rejected charge reentry, default recovery and interrupted pair cancellation reached both clients',
+                    'Push-ready bound G handoff, late pose rejection, tier-1 recovery and bound R/G grab-ready rejection restored both clients',
+                    'Bound G non-facing perfect, native impact, PAL/first-person/movement recovery and interrupted replacement retention reached both clients',
+                    'Bound G and vanilla mutual confirmation, normal hold/release PAL and first-person recovery, partner cancellation and replacement retention reached both clients',
+                    'Strong-slap bound G reached the real type-1 QTE and cleared both clients',
+                    'Natural /slap arming, charge release, six bound G stages, hit recovery, neck resistance and golden apple audio restoration reached both clients',
+                    'Bound G weak/front/fish slaps, native inventory closure/camera/flash/entity and PAL/first-person recovery passed'])
+                complete(guest, 1, ['[Network Audit] COMPLETE on guest', '[Packaged Audit] Origins verified',
+                    'Cooperative movement freeze verified: charge_recovered'])
+                new File(base, 'result.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    minecraft: target, artifact: artifact.absolutePath, pal: release.filename, palSha512: sha,
+                    artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                    server: true, client: true, network: true, developmentMainAndPalRemoved: true, strongDisconnectRecovery: true,
+                    requiredTests: requiredTests, modTests: modTests, builtInTests: 1, codecRoundTrips: 175, networkPhases: 132,
+                    packagedStartupProfiles: true, disabledGates: 15, disabledRequiredTests: 1, qteIndependentRequiredTests: qteTests
+                ])) + '\n'
+                logger.lifecycle("Packaged JAR server/client/network checks passed for ${target}")
+            } finally {
+                for (run in children.reverse()) {
+                    if (run.process.alive) {
+                        run.process.destroy()
+                        if (!run.process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) run.process.destroyForcibly().waitFor()
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,64 @@
+// Isolated two-client transport test. No LAN advertisement or external server connection.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyNetwork') {
+        dependsOn 'prepareNetworkHostRun', 'prepareNetworkGuestRun', 'gameTestClasses'
+        doLast {
+            def logs = project.layout.buildDirectory.dir('network-audit').get().asFile
+            logs.mkdirs()
+            def hostLog = new File(logs, 'host.log')
+            def guestLog = new File(logs, 'guest.log')
+            def launch = { name, output ->
+                def run = project.tasks.getByName("run${name}")
+                def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
+                command.addAll(run.allJvmArgs)
+                command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+                if (project.findProperty('charged_only') == 'true') command.add('-Dcoopmoves.chargedOnlyAudit=true')
+                if (project.findProperty('clean_only') == 'true') command.add('-Dcoopmoves.cleanOnlyAudit=true')
+                if (project.findProperty('facing_only') == 'true') command.add('-Dcoopmoves.facingOnlyAudit=true')
+                if (project.findProperty('ready_only') == 'true') command.add('-Dcoopmoves.readyOnlyAudit=true')
+                if (project.findProperty('perfect_only') == 'true') command.add('-Dcoopmoves.perfectOnlyAudit=true')
+                if (project.findProperty('normal_only') == 'true') command.add('-Dcoopmoves.normalOnlyAudit=true')
+                if (project.findProperty('strong_input_only') == 'true') command.add('-Dcoopmoves.strongInputOnlyAudit=true')
+                if (project.findProperty('strong_workflow_only') == 'true') command.add('-Dcoopmoves.strongWorkflowOnlyAudit=true')
+                if (project.findProperty('ordinary_slap_only') == 'true') command.add('-Dcoopmoves.ordinarySlapOnlyAudit=true')
+                if (project.findProperty('strong_rejoin_only') == 'true') command.add('-Dcoopmoves.strongRejoinOnlyAudit=true')
+                if (project.findProperty('flair_only') == 'true') command.add('-Dcoopmoves.flairOnlyAudit=true')
+                if (project.findProperty('flair_slow_ticks') == 'true') command.add('-Dcoopmoves.flairSlowTickAudit=true')
+                command.addAll(['-cp', (run.classpath + run.classpathProvider).asPath, run.mainClass.get()])
+                command.addAll(run.args)
+                command.addAll(run.argumentProviders.collectMany { it.asArguments() })
+                def builder = new ProcessBuilder(command.collect { it.toString() })
+                builder.directory(run.gameDirectory.get().asFile)
+                builder.environment().putAll(run.environmentProperty.get())
+                builder.redirectErrorStream(true).redirectOutput(output)
+                builder.start()
+            }
+            Process host, guest
+            try {
+                host = launch('NetworkHost', hostLog)
+                def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                while (!hostLog.text.contains('[Network Audit] Listening on loopback')) {
+                    if (!host.alive || System.nanoTime() > deadline) throw new GradleException("Host failed to start: ${hostLog}")
+                    Thread.sleep(500)
+                }
+                guest = launch('NetworkGuest', guestLog)
+                if (!host.waitFor(project.findProperty('strong_rejoin_only') == 'true' ? 6 : 3, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Host timed out: ${hostLog}")
+                if (!guest.waitFor(20, java.util.concurrent.TimeUnit.SECONDS)) throw new GradleException("Guest timed out: ${guestLog}")
+                if (host.exitValue() != 0 || guest.exitValue() != 0
+                        || !hostLog.text.contains('[Network Audit] PASS:')
+                        || !guestLog.text.contains('[Network Audit] COMPLETE on guest')) {
+                    throw new GradleException("Network audit failed. Inspect ${hostLog} and ${guestLog}")
+                }
+                logger.lifecycle("Two-client network audit passed. Logs: ${logs}")
+            } finally {
+                for (process in [guest, host]) {
+                    if (process != null && process.alive) {
+                        process.destroy()
+                        if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor()
+                    }
+                }
+            }
+        }
+    }
+}

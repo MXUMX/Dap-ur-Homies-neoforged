@@ -1,0 +1,84 @@
+{
+  "checked": "2026-12-01T15:31:00.021Z",
+  "scope": "Both packaged 26.2 client workflows reached six QTE successes, then the health-only resistance assertion failed",
+  "profiles": {
+    "neoforge": {
+      "host": {
+        "path": "build/packaged-audit/NetworkHost.log",
+        "sha256": "d3371cc34774e89354d3bace95da09fb48db4f20ec7c1403f969afdb3ce64501",
+        "storedPath": ".audit-cache/objects/d3371cc34774e89354d3bace95da09fb48db4f20ec7c1403f969afdb3ce64501.log"
+      },
+      "guest": {
+        "path": "build/packaged-audit/NetworkGuest.log",
+        "sha256": "7bb8786b05346a10cff522f50ff25ccd83b64b33d356b6198f64c8b225dc2fe9",
+        "storedPath": ".audit-cache/objects/7bb8786b05346a10cff522f50ff25ccd83b64b33d356b6198f64c8b225dc2fe9.log"
+      },
+      "usercache": {
+        "path": "build/packaged-audit/NetworkHost/usercache.json",
+        "sha256": "28e0bdeefb8fe2df9d87c36c6d602911b8349c5e20d2a7fa23b5b3bdab0d4f8d",
+        "storedPath": ".audit-cache/objects/28e0bdeefb8fe2df9d87c36c6d602911b8349c5e20d2a7fa23b5b3bdab0d4f8d.json"
+      },
+      "player": {
+        "path": "build/packaged-audit/NetworkHost/saves/port-verification/players/data/a0cb5fc7-535a-38d6-a175-44d8910ebd3a.dat",
+        "sha256": "46d46fef7eea049096a672cca0e7e3345697da9caf5b9165f0362c2d4d137805",
+        "storedPath": ".audit-cache/objects/46d46fef7eea049096a672cca0e7e3345697da9caf5b9165f0362c2d4d137805.dat"
+      },
+      "decoded": {
+        "health": 20,
+        "absorption": 15,
+        "gameType": 0,
+        "foodLevel": 20,
+        "active_effects": "[{amplifier:3b,duration:210,id:\"minecraft:absorption\",show_icon:1b},{amplifier:3b,duration:38,id:\"minecraft:slowness\",show_icon:0b,show_particles:0b},{duration:48,id:\"minecraft:darkness\",show_icon:0b,show_particles:0b},{amplifier:1b,duration:3388,id:\"minecraft:nausea\",show_icon:0b,show_particles:0b}]",
+        "abilities": "{flySpeed:0.05f,flying:0b,instabuild:0b,invulnerable:0b,mayBuild:1b,mayfly:0b,walkSpeed:0.1f}"
+      }
+    },
+    "fabric": {
+      "host": {
+        "path": "build/fabric/26.2/packaged-audit/network-host.log",
+        "sha256": "fa5939b5f451a0f98b5e32f8eec7f260fea0a5f33f2f6795d600fa72c2e52dbc",
+        "storedPath": ".audit-cache/objects/fa5939b5f451a0f98b5e32f8eec7f260fea0a5f33f2f6795d600fa72c2e52dbc.log"
+      },
+      "guest": {
+        "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+        "sha256": "2efc5bb01c746bfeaeb0fade752212cfb7859f8a972f36c3eb13cdc8faf0c085",
+        "storedPath": ".audit-cache/objects/2efc5bb01c746bfeaeb0fade752212cfb7859f8a972f36c3eb13cdc8faf0c085.log"
+      },
+      "usercache": {
+        "path": "build/fabric/26.2/packaged-audit/network-host/usercache.json",
+        "sha256": "b9b1e3c7c84229e2cee469c84ca94e1b56779b0f9dab582f6af7ac60acfef485",
+        "storedPath": ".audit-cache/objects/b9b1e3c7c84229e2cee469c84ca94e1b56779b0f9dab582f6af7ac60acfef485.json"
+      },
+      "player": {
+        "path": "build/fabric/26.2/packaged-audit/network-host/saves/AuditWorld/players/data/a0cb5fc7-535a-38d6-a175-44d8910ebd3a.dat",
+        "sha256": "dd2964d35c2059db1b49d1f8db095a4172a3ed34051bb6f368c96180090c12bf",
+        "storedPath": ".audit-cache/objects/dd2964d35c2059db1b49d1f8db095a4172a3ed34051bb6f368c96180090c12bf.dat"
+      },
+      "decoded": {
+        "health": 20,
+        "absorption": 15,
+        "gameType": 0,
+        "foodLevel": 20,
+        "active_effects": "[{amplifier:1b,duration:3421,id:\"minecraft:nausea\",show_icon:0b,show_particles:0b},{amplifier:3b,duration:241,id:\"minecraft:absorption\",show_icon:1b},{amplifier:3b,duration:31,id:\"minecraft:slowness\",show_icon:0b,show_particles:0b},{duration:41,id:\"minecraft:darkness\",show_icon:0b,show_particles:0b}]",
+        "abilities": "{flySpeed:0.05f,flying:0b,instabuild:0b,invulnerable:0b,mayBuild:1b,mayfly:0b,walkSpeed:0.1f}"
+      }
+    }
+  },
+  "preFixFixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+    "sha256": "7cdb6ee83b307461d0c4ea9668c6b7480376d05ec2097873dfbc0a2965b6c4df",
+    "storedPath": ".audit-cache/objects/7cdb6ee83b307461d0c4ea9668c6b7480376d05ec2097873dfbc0a2965b6c4df.java"
+  },
+  "nativeNbtReader": {
+    "path": "scripts/InspectAuditPlayer.java",
+    "sha256": "1b918cec200c6e30fbcb16972b00e228a3f1aa9a1d8cb5ce7a4fa546a444f20c",
+    "storedPath": ".audit-cache/objects/1b918cec200c6e30fbcb16972b00e228a3f1aa9a1d8cb5ce7a4fa546a444f20c.java"
+  },
+  "dapHeartsSource": {
+    "path": "src/main/java/com/cooptest/DapHearts.java",
+    "sha256": "d2f53782edf0b2728510bfe4a3cb799367d04785a4e669f99fa2798d5383e8dd",
+    "storedPath": ".audit-cache/objects/d2f53782edf0b2728510bfe4a3cb799367d04785a4e669f99fa2798d5383e8dd.java"
+  },
+  "finding": "Saved survival player data retains 20 health and 15 absorption after resistance. Prior dap rewards grant absorption up to 16; checking normal health alone cannot establish damage failure.",
+  "gameplayDefectEstablished": false,
+  "fullMatrixPassed": false
+}

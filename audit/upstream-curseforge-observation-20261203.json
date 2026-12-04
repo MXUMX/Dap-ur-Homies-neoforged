@@ -1,0 +1,34 @@
+{
+  "checked": "2026-12-03T12:18:11.319Z",
+  "source": "https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies",
+  "retrieval": "Official main page viewed through the web tool, reported crawled today",
+  "projectId": 1423094,
+  "lastUpdateDisplayed": "2026-11-06",
+  "visibleFiles": [
+    {
+      "filename": "dap-ur-homie-1.21.1-neoforge-3.1.1.jar",
+      "minecraft": "1.21.1",
+      "loader": "neoforge",
+      "publishedDisplayed": "2026-11-06"
+    },
+    {
+      "filename": "DAP ur Homie!-3.1.0.jar",
+      "minecraft": "1.21.11",
+      "loader": "fabric",
+      "publishedDisplayed": "2026-11-06"
+    },
+    {
+      "filename": "DAP ur Homie! 1.21.1-3.1.0.jar",
+      "minecraft": "1.21.1",
+      "loader": "fabric",
+      "publishedDisplayed": "2026-11-06"
+    }
+  ],
+  "independentFreshFullCatalog": false,
+  "rawWebResponseRetained": false,
+  "directCurlHttpStatus": 403,
+  "limitations": [
+    "This is a structured observation of the main/recent-file listing, not a retained raw page, independent API catalog, or newly verified CurseForge binary hashes.",
+    "The all-files page was cached at an older October 15 state; a parameterized listing was inaccessible. Full Modrinth metadata and pinned binary provenance are retained separately."
+  ]
+}

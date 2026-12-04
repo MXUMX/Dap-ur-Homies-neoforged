@@ -1,0 +1,44 @@
+{
+  "checked": "2026-12-03T11:50:18.395Z",
+  "scope": "Packaged Fabric 26.2 separate reconnect probe failed in natural QTE stage 2 before reconnect",
+  "causeEstablished": false,
+  "gameplayDefectEstablished": false,
+  "host": {
+    "path": "build/fabric/26.2/packaged-audit/strong-rejoin-host.log",
+    "storedPath": ".audit-cache/objects/32dad7f113553a73e5e9f9e871d98db1cc999c791bc56a002227e07379743fe3.log",
+    "sha256": "32dad7f113553a73e5e9f9e871d98db1cc999c791bc56a002227e07379743fe3"
+  },
+  "guest": {
+    "path": "build/fabric/26.2/packaged-audit/strong-rejoin-guest.log",
+    "storedPath": ".audit-cache/objects/4bc8f0dcf0412df8aaa8ace484811513fbed7fea3d38ee44c0cd1108cf01bd68.log",
+    "sha256": "4bc8f0dcf0412df8aaa8ace484811513fbed7fea3d38ee44c0cd1108cf01bd68"
+  },
+  "crash": {
+    "path": "build/fabric/26.2/packaged-audit/strong-rejoin-host/crash-reports/crash-2026-12-03_06.49.05-client.txt",
+    "storedPath": ".audit-cache/objects/5110d09f191693e5b347706b8fa9fcb725326111543e4062a34cfaba57534465.txt",
+    "sha256": "5110d09f191693e5b347706b8fa9fcb725326111543e4062a34cfaba57534465"
+  },
+  "artifact": {
+    "path": "build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+    "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+    "storedPath": ".audit-cache/objects/2b7f915d4bf3dcd052cb8d97bcac7e5758c983b37363f55d0f51cf21053027b9.java",
+    "sha256": "2b7f915d4bf3dcd052cb8d97bcac7e5758c983b37363f55d0f51cf21053027b9"
+  },
+  "input": {
+    "path": "src/main/java/com/cooptest/client/ChargedDapClientHandler.java",
+    "storedPath": ".audit-cache/objects/6966c4b90b204d22538eedc605e243b7d1b314dad4cb40a93efdd313967efd8a.java",
+    "sha256": "6966c4b90b204d22538eedc605e243b7d1b314dad4cb40a93efdd313967efd8a"
+  },
+  "qte": {
+    "path": "src/main/java/com/cooptest/client/FusionClientHandler.java",
+    "storedPath": ".audit-cache/objects/94b3a9f1e45e822a36f0086e857abf265347c6df3b8904ce33312c66536c0f40.java",
+    "sha256": "94b3a9f1e45e822a36f0086e857abf265347c6df3b8904ce33312c66536c0f40"
+  },
+  "limitations": [
+    "The previous full packaged 132-phase run passed. The failed assertion samples a mutable flag on the next tick; late processing and next-window reset are hypotheses, not established causes."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "checked": "2026-12-01T08:02:03.985Z",
+  "requiredTests": 234,
+  "failures": 1,
+  "failedCase": "coopmoves_tests:normal_boundary_colocated",
+  "artifact": {
+    "path": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+    "sha256": "908d059e51f9568a766b7447dca734068e6481691364d40c47ab2a8b065aa067",
+    "storedPath": ".audit-cache/objects/908d059e51f9568a766b7447dca734068e6481691364d40c47ab2a8b065aa067.jar"
+  },
+  "artifactSha512": "585016351c21bacff196f8a2c0de8efcc656b1d851f0c0a1035a385134c9f81555916fb48d2284ff394c80733b889d4d89c6e3d31c1af7f107846f97cbdddc6d",
+  "xml": {
+    "path": "build/packaged-audit/GameTestServer/results.xml",
+    "sha256": "001463cad8f1955d728c7e16c883b2a7ffb776f55e5d89e39f459f1882a3cfce",
+    "storedPath": ".audit-cache/objects/001463cad8f1955d728c7e16c883b2a7ffb776f55e5d89e39f459f1882a3cfce.xml"
+  },
+  "log": {
+    "path": "build/packaged-audit/GameTestServer.log",
+    "sha256": "24b1cfe44d49486c8cde6c851e877be2b78f67ad1e1b29e54f82b59fa237cc09",
+    "storedPath": ".audit-cache/objects/24b1cfe44d49486c8cde6c851e877be2b78f67ad1e1b29e54f82b59fa237cc09.log"
+  },
+  "fullGameplayParityCertified": false
+}

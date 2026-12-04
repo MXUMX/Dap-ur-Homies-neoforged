@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:pose_packet_actor_animation",
+  "environment": "minecraft:default",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 100
+}

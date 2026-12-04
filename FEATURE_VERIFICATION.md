@@ -1,0 +1,171 @@
+# Full Port Verification Matrix
+
+Updated 2026-12-04. This replaces neither the historical baseline audit nor hands-on testing.
+The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
+certified: the evidence column states exactly which behavior was exercised.
+
+The final handoff adds seven registered held-item boundary cases, expanding the suite to 328.
+The candidate introduced overly broad empty-hand checks; comparison with the retained legacy
+JAR proves four regressions. The correction restores preconfirmation/non-fish swaps while
+retaining fish-only exclusions. See `audit/dap-item-baselines.json`, `audit/dap-item-handoff.json`
+and `RELEASE_NOTES_26X.md` for the final artifact scope. Earlier 321/132 and 300/132 reports
+below are frozen checkpoints, not results regenerated against the new source.
+
+The additional handshake/slap-bury systems from the official Fabric 1.21.11 variant are now
+integrated. Its active Black Flash chrome/grade shader calculations and parameters match our
+migrated resources; unused staged assets are not advertised as active features. See
+UPSTREAM_COMPARISON.md and the per-checkpoint evidence before assuming complete parity.
+
+The preceding ordinary-slap follow-up passes a six-target full packaged checkpoint: 300 server tests,
+including 26 ordinary-slap core and seven boundary cases, and 132 two-client phases.
+The strict evidence is [audit/ordinary-slap-current-matrix.json](audit/ordinary-slap-current-matrix.json).
+Earlier 267-test reports retain their original scope. This is not full gameplay-parity certification.
+The subsequent held-fish/configuration fix passes 321 development-server cases on all six
+targets, plus focused actual two-client COD input with daps disabled at startup. The changed
+mod JARs do not yet have a new six-target full 132-phase/reconnect matrix; the earlier complete checkpoint
+and test-only QTE acknowledgement evidence below apply to their recorded older artifacts.
+Both 26.2 loaders also pass all four raw fish through actual bound-G input with daps enabled.
+`audit/slap-input-progress.json` records all fourteen focused two-client runs, six exact
+development server XML suites, the old-JAR negatives and production change scope.
+`audit/slap-input-packaged-progress.json` adds current full 132-phase/client and packaged
+321-test/disabled/independent-QTE results for both 26.2 loaders only. Its component runs do
+not establish the other four packaged targets or fresh separate reconnect scenarios.
+The test-only aerial completion follow-up observes real impact/release instead of assuming
+the look timer starts at attack entry, retains the three-second minimum and rejects an
+intentional roughly 2ms release. The unrelated flair-handoff failure from that negative
+control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-verification.json`.
+
+## Evidence Levels
+
+- Server: the current 320 mod cases plus one built-in case run in native Minecraft GameTestServers
+  on both loaders and all three versions. Watched charged-dap/generic-pose/shared-QTE/ordinary-timeline
+  and flair-window/clean-tier/facing-perfect/non-facing-perfect fixtures capture outbound custom packets; ordinary/clean/facing cases also capture vanilla sound
+  packets. Other fixture connections discard transport. Fixture players are not socket clients.
+- Network: two independent Minecraft JVMs, one integrated host and one TCP loopback guest.
+  Checks read each client's native passenger links, mod state and relevant animation/control state.
+  Domain packets and programmatic bound-key state drive interactions; this does not test physical
+  keyboard events or add-on compatibility. Charge/release clocks are controlled for the tier-1/clean/facing sequences; facing Black Flash chances are controlled too.
+- GPU: an integrated Minecraft scene renders actual pipelines and captures engine screenshots.
+- Inventory: static source/resource inventory, compilation and PAL parsing only.
+
+All interaction code is shared across the six loader/version profiles. Native API/render
+adapters are versioned and loader-specific. Both loaders now run the expanded 321-test headless
+development suite with exact enabled XML case sets. The preceding packaged checkpoint also
+passes disabled server profiles with exact XML case sets,
+using installable mod/PAL jars and no loose main or Maven PAL classes. The disabled protocol
+check is separate from the full suite: it runs one codec/Sit/charge-rejection case with 15 feature gates off.
+Per-version execution results are recorded in [FULL_PORT_PROGRESS.md](FULL_PORT_PROGRESS.md).
+The preceding six-profile full runtime checkpoint is [audit/ordinary-slap-current-matrix.json](audit/ordinary-slap-current-matrix.json),
+including the 132-phase socket scenario, ordered burial-packet fences in the rendered client,
+eight-case independent-QTE startup profiles and actual menu-disconnect recovery. Each target
+also passes a separate 15-phase socket probe: natural strong-slap entry, real guest reconnect,
+unchanged original three-minute expiry and native enchanted-apple cure of a separately seeded
+second status. The old-connection callback is deliberately injected after a real reconnect,
+not a captured naturally delayed callback. These are two scenarios, not one 147-phase run.
+An initial separate Fabric 26.2 probe failed at a natural strong QTE input. Its diagnostic
+rerun passed unchanged gameplay/windows. A later controlled NeoForge reproduction proves a
+false audit rejection: native input advances the server, then the next window clears the flag
+before the audit samples it. The test-only fix retains acceptance for that exact window.
+All six unchanged installable mods pass separate focused 13-phase workflows with a 350ms
+post-acceptance stall; both 26.2 loaders also pass no-trace/no-delay controls, and a 500ms
+pre-input delay still fails on a genuine native missed window. The strict follow-up is
+`audit/strong-qte-ack-verification.json`, not a new full 132-phase/reconnect matrix.
+The original uninstrumented Fabric failure is consistent with, not directly attributed to,
+this proven audit path (`audit/ordinary-slap-rejoin-qte-red.json`). The 26.1.2/26.3 rendered scenes
+also wait for native Spin Yeet/fusion delivery fences before their original state assertions;
+the earlier passing 26.2 scenes used fixed ticks. A three-image visual spot-check, not a
+full visual audit, is retained in `audit/ordinary-slap-visual-spot-check.json`.
+Earlier reports retain their original counts and limits.
+The current report retains authoritative artifacts/XML/logs in `.audit-cache/`. Older temporary
+diagnostics are explicitly listed as unavailable where applicable; full historical collector
+replay is not claimed. The recreated official source comparison has separate provenance.
+The normal-facing follow-up adds fourteen core and nine boundary cases on all six packaged
+targets, with phases 93-103 observing real vanilla mutual confirmation, hold/release and
+partner cancellation. Its earlier partial report remains historical. This does not certify
+every pact/sealing path, physical input or actual lifecycle travel.
+An earlier Fabric 26.1.2 H-key QTE timed out. The diagnostic rerun passed with unchanged clocks
+and key-pulse behavior, but the cause remains unconfirmed and is not claimed fixed.
+
+## Gameplay
+
+| Feature | Exercised Evidence | Still To Exercise |
+| --- | --- | --- |
+| Grab ready / player mounting | Server forced-mount regression; network mount on both clients | Physical key input, exact distance boundaries |
+| Manual dismount | Network vanilla shift-input packet; both clients clear passenger links, maps and poses | Third observer, lag and packet loss |
+| Drop / escape | Server and actual C2S/S2C network checks for both participants | Cross-feature overlap |
+| Charged throw | Server detach, velocity, tracking, disabled switch and invalid-power bounds | Charge HUD, trajectory, full flight/landing |
+| Air steering / elytra boost | Inventory | Real airborne input, boost limits and landing |
+| Carrying slowdown | Login/cleanup modifier tests | Movement-speed balance |
+| Human shield | Server entry/cooldown/return; network stand mount and return | Damage redirection, chained shields, projectiles |
+| Helicopter spin / pickup | Inventory | Full pickup, orbit and launch |
+| Ground pound / mega pound | PAL dive/land resources; actual no-grief impact | Airborne trigger, landing, damage and mega branch |
+| Push / ready push | Inventory and lifecycle wiring | Impulse, contact, cooldown and immunity |
+| Fall catch | Inventory | Falling contact, fall-damage prevention and recovery |
+| Mario jump | Inventory | Bounce, cooldown and partner reaction |
+| Charged dap tiers | 22 input/matching cases; ordinary tier 0-2 delayed impact-sound/reset completion, cleanup and re-entry checks; shared positioning validity/identity/re-entry/timeout cases. Socket clients exercise bound G, unrelated results, pending cleanup/rejection, tier-1 PAL/first-person/movement recovery, and seeded ordinary-entry interruption preserving a replacement visual past the old reset | Default charge-window timing, complete tier 0/2 visual branches and higher-tier effects, exact audio/knockback/damage, broader interruption, physical input and real third observers |
+| Clean mid-tier dap | 17 server cases: native sound/shake/freeze completion, positioning/fallback controls, cleanup/reentry/handoffs, invalid participants and preservation of newer freezes/flair. Two clients complete actual bound-G clean entry with controlled clocks, verify PAL playback and native movement/first-person recovery, then cancel a seeded clean entry and retain replacement visuals beyond the old deadline | Default charge/release timing, all particles/audio/damage/knockback, actual lifecycle travel, physical keys and real shield-mechanic interruption |
+| Facing perfect dap | All six packaged profiles: 21 server cases, including real-time impact/completion, facing gate, target-distance clamp, coincident actors, cleanup/reentry/handoffs, invalid participants, new mounts/animations/freezes and charge rejection. Socket phases 63-72 observe bound-G entry, both PAL roles, native impact timestamp, rejected charge reentry and movement/first-person recovery, then seeded cancellation/replacement retained past 4083ms | Default charge/release timing and Black Flash rolls, actual lifecycle travel/reconnect, every aura/overlay frame, full auditory balance, physical keys and real shield ability interruption |
+| Ready pose / charge boundary | All six packaged profiles: 13 server cases cover push-ready handoff/completion, original grab/catch-ready rejection, active-push exclusion, rejected item/cooldown preserving armed readiness, late poses, stale sender instances, arming cleanup and preservation of immunity/jump/cooldown history. Socket phases 73-82 verify bound-G push-ready handoff, actual PAL/first-person recovery, late-pose rejection and bound R/G grab-ready rejection/recovery | Default push-arm hold/input, full push-launch physics, catch execution, high-five readiness overlaps, actual reconnect/travel and physical key input |
+| Non-facing perfect dap | All six packaged targets: 14 core cases (11 packaged-baseline failures plus three controls), five timing/release/turn boundary cases within 267 tests, and socket phases 83-92. Bound G, native impact, both PAL/first-person tracks, recovery and seeded interruption/replacement retention checked. Configuration-mutating QTE tests now use separate native environment batches after a traced interference reproduction | Default charge/release clocks and Black Flash rolls, airborne/underwater/shockwave physics, delayed positioning, real lifecycle travel, third observers and physical input; the first untraced re-entry failure is not directly attributed |
+| Legendary / old extender | Inventory; no-grief explosion source fixes; newer extender freeze survives retirement of a clean sequence and normal extender completion is a control. No direct calls to the old private extender starter found in either inspected official source inventory | Full legendary entry/transition, damage and interruption; extender is not advertised as a reachable new QTE feature |
+| Dap combo chain | Inventory | Complete multistage success and timeout |
+| Normal-facing / looping dap | All six packaged targets: fourteen core cases (ten failures/four controls against the prior JAR), plus nine boundaries within 267 tests. A single coincident-player failure was reproduced separately and fixed. Full socket flows observe real vanilla mutual confirmation, held-G loop/ending playback, PAL/first-person/movement recovery and interrupted partner cleanup preserving replacement visuals | Raw physical input, default charge timing, long pact/sealing playthroughs, real reconnect/travel, third observers, optional add-ons and broader concurrency |
+| Dap hold / group dap | Server interrupted three-player cleanup | Completed group move and join timing |
+| Fire dap / J combo | Released fire no longer builds while waiting; no-grief fire/explosion guards | Full fire-tier entry/combo, freeze recovery and sound |
+| Heaven dap / crater | Inventory; existing crater no-grief guards inspected | Full crater, whiteout/audio restoration and cancellation |
+| Fusion / unfuse | Server window/pair cleanup; network client control delivery | Complete transformation/defuse; legacy entry is dormant upstream |
+| Meteor strike | Server grant/cleanup; actual no-grief impact | Targeting/countdown, default destructive impact and audio |
+| High five / normal / fast variants | Server hand-raise and cleanup | Actual paired contact, tier and timing |
+| Ready five | Server readiness gate and arm cleanup | Full contact move |
+| High-five pass | Disabled switch, scheduled work and both players' slow cleanup | Full passing contact and camera interruption |
+| High-five/dap combo | All declared client receivers installed | Full timed combo and cancellation |
+| Directional handshake | Eight server cases: arming/expiry, all four combinations, input gates, clashes, watchdog, cleanup, reentry and invalid ordinal; packaged PAL/HUD scene; two-client bound-key/streak/cancellation flow | Banked follow-ups/perfect timing, physical input, third observers and repeated live interruption |
+| Hype streak | Server stack and speed caps | Consecutive real high fives |
+| Ready hug / healing / QTE hug | Server pair cleanup; repaired PAL name | Full healing/timing and first-person views |
+| Huddle / free look | Server group/stand cleanup; seeded existing-session QTE receives both players' input and FAIL cleanup through the shared receiver; native geometry compiles | Full entry, three-client completed sequence, HUD and free look |
+| Kick / drop kick | Inventory | Hit selection, damage, cooldown and camera |
+| Slap / strong slap | All six packaged targets pass 300 tests, retaining sixteen strong core cases (twelve old-JAR failures/four controls) and seventeen delayed/status boundaries. Server completion, interrupted fire/hit/reset, reentry, role exclusion, expiry/cure and loaded-connection resistance cooldown are exercised. Socket phases 108-120 complete actual /slap arming, bound G charge/release, all six green windows, native PAL charge/hit and first-person/role-movement recovery, neck/pitch/muted categories, real resistance damage and native golden-apple use restoring sound settings/look control. This workflow seeds no charge/QTE/charge-loop/hit clocks. Existing dap absorption is retained and included in damage accounting. Actual menu disconnect clears local effects/restores volumes; a separate packaged 15-phase run earns status, reconnects the guest, preserves the original full three-minute expiry and cures a seeded second status through native enchanted-apple use. A synthetic old-connection callback preserves the actual rejoined effect | Completed food consumption, acoustic output, physical input, remaining ordinary-slap variants, other lifecycle/observer/overlap paths, unresolved intermittent QTE input failure and optional add-ons |
+| Ordinary slap follow-up | Preceding full packaged checkpoint: 26 core/seven boundary cases within 300 tests, plus phases 121-132. Owned delayed impacts/look release and front completion preserve newer interactions and recover PAL/first-person state. The changed held-fish input builds pass 321 development tests on all six targets, including 21 receiver/configuration cases with old-JAR fifteen-failure/six-control evidence. All six installable mods pass focused actual held-COD input with daps disabled at startup; both 26.2 loaders pass all four raw fish with daps enabled. Fourteen focused socket probes verify native inventory closure/camera/entity/flash and PAL/first-person/charge recovery. No native probe seeds the charge clock. Fish-only charges cannot pair into daps or build fire/Heaven readiness | Fresh complete six-target packaged/reconnect matrix for the changed input JARs, other fish native input on 26.1.2/26.3, broader configuration/ability overlaps, real lifecycle travel, exact effects/audio, airborne physics and observers |
+| Aerial slap burial | Eight server cases: support blocks, drift/suffocation, jump gate, successful/canceled/creative mining, timeout, cleanup, invalid targets and disable; client push-out suppression/recovery; two-client aerial slap/jump/mining rescue | Full physical input, dimensions/respawn/reconnect, rapid repeated slaps and look-lock overlap |
+| Sike / follow-up | Inventory | Complete fake-out and follow-up timing |
+| Spear strike | Inventory; no-grief interaction/fire guards inspected | Steering, collision, impact and return |
+| Clap / synchronized clap / Todo swap | Inventory; Todo slide server/GPU tests | Actual targeted swap and synchronized clap |
+| Fall dap / squash | Inventory | Damage, drops and recovery |
+| Sit / assisted stand-up | Native server command toggle, original-height restoration and maintenance; receiver checked with daps disabled | Full assisted stand-up sequence and client freeze recovery |
+| Mahito | Server enabled/disabled transfer; real crafting-menu result/take quantities | Drinking, shift-crafting, curse death and removal |
+| Black Flash | Server chance/zone boundaries; GPU animation registry, lightning and post effects | Complete timed paired/solo/redap chains |
+| Todo slide / kick | Server step-height/fluid walking/cleanup; GPU aura/afterimages and cancellation | Actual moving partner swap, collision/kick and reward loop |
+| Black Flash rewards / stats | Inventory | Reward thresholds, persistence and reconnect |
+| Hand spin | Network C2S arming, sustained two-client orbit beyond watchdog/start/release and vanilla movement-lock recovery; GPU concurrent observer tracks/expiry | Strength/monke/damage branches, third observer and four real participants |
+| Spin Yeet | Network start, role-specific roll and release; server launched-state cleanup/no-grief | Full-speed throw/impact, all targets and lifecycle transitions |
+| Bros | Network arming/pair/end and vanilla movement-lock recovery; server pair cleanup and no-grief rush | Cooperative movement and all shield/ability branches |
+| Flair | 23 server cases: tier 1-5 success/shake, clean/perfect/run buff values, input burn rules, cleanup/reentry/handoff and invalid participants. Two socket clients observe native prompt clocks, cancellation/replacement and perfect buffs | Full move entry, absorption caps, hidden speed effects, leg-boost expiry, blast damage/knockback, exact particles/audio/shake pixels, raw key input, disabled buff/blast switches and broader lifecycle playthroughs |
+| Dap run | Real openDapRun reward helper tested through flair windows; actual run movement remains inventory | Full running/contact entry, movement and leg effects, expiry and interruption |
+| Bully / duo pose | Inventory | Full interactions and branch outcomes |
+| Pact | Server count, sealing cleanup and configured hold duration | Complete seal, confirmation/betrayal, persistence and reconnect |
+| Rally revival | Inventory | Death/revival and interrupted rally |
+| Flair barrier | Server enable switch and radius | Real damage sources and expiry |
+| Black hood / cuffs | Inventory and modern hood item model | Equipment enforcement, feeding/carrying/restrictions and admin commands |
+
+## Cross-Cutting
+
+| Area | Evidence | Limits |
+| --- | --- | --- |
+| Native loading / dependencies | Java 25; all six profiles build and start clients and native headless servers; exact target/PAL metadata; installable mod/PAL origins verified on both loaders' enabled, disabled and independent-QTE servers | Development loader launchers, not a Prism production installer; optional compatibility mods absent |
+| Generic pose / animation relay | Eleven server cases: four C2S sender/UUID checks, same-UUID current-player-instance check, ordinal/progress domains, feature gates and positive relay. Client callback/native-transport malformed-input rejection; two-client bad-request isolation, valid relay and cancellation | Full per-ability authorization of valid self-reported states, real reconnect/respawn, arbitrary-byte fuzzing and integrated-server concurrency stress |
+| Shared QTE routing | Eight server cases cover registered input/ticks with daps disabled: paired three-stage and solo completion, timeout, seeded strong-slap/huddle windows, disabled gates, invalid strings and current sender. Two clients use bound G/H in displayed windows and clear on default-clock success/timeout | Full QTE-consuming ability sequences, routing overlap, physical input, lag and reconnect; strong-slap windows and huddle session are seeded, not complete entry/animation paths |
+| Dap positioning / ordinary cue ownership | Nineteen server cases: real-time tier 0-2 cue completion/cancel/re-entry/replacement, charge/partner handoffs; invalid/missing/dead/spectator/cross-world participants; same-UUID replacement before/after first tick; callback re-entry and timeout. Server poses no longer echo C2S animation updates; two clients retain a replacement visual after interruption and recover | Higher-tier deferred effects, queued slides/yaw ownership, full travel/reconnect, precise audiovisual/physics balance and every cross-feature overlap; UUID-only external positioning callers bind on first tick |
+| Networking | Both loaders' shared suite has 175 gameplay codec round trips; 116 declared S2C receivers; 120-phase packaged two-client scenario and ordered burial delivery fences | Generic pose/animation ownership/domain checks, server-pose echo suppression, invalid QTE strings/stale senders, invalid handshake ordinal and late charge-animation packets checked; other malformed payloads, flooding, lag, packet loss and cross-loader sessions remain open |
+| Lifecycle | Role-specific death/dimension/logout native-event regressions on both loaders; groups, pending throws and newer pair cleanup | NeoForge events are posted and Fabric events invoked; these are not full travel/respawn/reconnect sessions |
+| Creative inventory | Duplicate creative-tab stack regression; client fixture opens and renders the native screen | Every tab/search/filter combination not exercised |
+| Animation resources | PAL parses 153 files / 155 named animations; referenced IDs resolve | Every animation/camera/clothing combination not visually checked |
+| Impact VFX | GPU flat silhouettes, chrome, grade, chroma, radial blur, lightning and aura | Armor/held-item tint, third-party shaderpacks and first-person coverage incomplete |
+| Geometry / mixins | Immutable vertex capture/replay, transforms/attributes; 25 available configured targets; wide/slim inherited clothing transforms checked | Optional MCA target absent; member existence is not complete behavioral proof; clothing checks are not every animation/armor combination |
+| Sound / subtitles | Referenced shipped paths/subtitles resolve; actual modern clean-dap/follow recordings restored with checksum evidence | No comprehensive auditory playthrough; `dap.hit` still uses a documented alias |
+| Configuration | Disabled protocol profiles on both loaders/all versions, with 15 registration gates off; charge start/release explicitly rejected even when daps were disabled at startup; runtime pending-pair disable tested. Shared QTE startup/dispatch is independent of dap enablement | Other feature combinations, full QTE ability sequences and configuration values remain open; `enableDapFusion` remains a dormant upstream setting |
+| Fabric client commands | All three versions execute shake/impact-frame toggles and reset with the native Fabric command source and feedback | Settings-screen mouse/keyboard navigation not fully exercised |
+| No-grief | Actual ground-pound, meteor, thrown fire/wall/trail, Bros rush and Spin Yeet terrain tests | Not a general-purpose claim-protection integration; other mods can mutate terrain |
+| Punchy / MCA / EMF / shaderpacks | Source adapters ported; EMF decompilation failure reconstructed | These add-ons were not installed or certified |
+
+The remaining column is deliberate. The goal of full feature verification is still open;
+passing these focused tests is not evidence that every gameplay branch has been played through.

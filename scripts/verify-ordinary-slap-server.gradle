@@ -1,0 +1,17 @@
+// Retain native full-suite XML for the in-progress ordinary-slap development matrix.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def report = project.layout.buildDirectory.file('reports/ordinary-slap-server.xml').get().asFile
+    report.parentFile.mkdirs()
+    project.neoForge.runs.gameTestServer.programArgument '--report'
+    project.neoForge.runs.gameTestServer.programArgument report.absolutePath
+    project.tasks.named('runGameTestServer').configure {
+        def capture
+        doFirst {
+            capture = new FileOutputStream(project.layout.buildDirectory.file('reports/ordinary-slap-server.log').get().asFile)
+            standardOutput = capture
+            errorOutput = capture
+        }
+        doLast { capture?.close() }
+    }
+}

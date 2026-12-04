@@ -1,0 +1,102 @@
+// Checksum-pinned installable mod/PAL jars, native headless Fabric GameTestServer, isolated profiles.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyPackagedServer') {
+        dependsOn 'build', 'gametestClasses', 'configureLaunch'
+        doLast {
+            def target = project.providers.gradleProperty('target_minecraft').getOrElse('26.2')
+            def release = new groovy.json.JsonSlurper().parse(project.file('../audit/pal-distributions.json')).releases[target]
+            def pal = project.file(project.providers.gradleProperty('pal_distribution')
+                    .getOrElse("../.audit-cache/dependencies/${release.filename}"))
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (!pal.isFile() || digest(pal) != release.sha512) throw new GradleException('PAL distribution checksum mismatch')
+            def artifact = project.tasks.getByName('jar').archiveFile.get().asFile
+            def base = project.layout.buildDirectory.dir('packaged-server-audit').get().asFile
+            def modCases = project.fileTree('../src/gameTest/resources/data/coopmoves_tests/test_instance').matching { include '*.json' }.files.collect {
+                new groovy.json.JsonSlurper().parse(it)['function']
+            }.toSet()
+            def requiredTests = modCases.size() + 1
+            def qteCases = modCases.findAll { it.startsWith('coopmoves_tests:qte_routing_') }.toSet()
+            def gates = ['enableGrab', 'enableSpin', 'enableGroundPound', 'enableHighFive', 'enableHighFiveHug',
+                'enableDap', 'enableDapHold', 'enablePush', 'enableCatch', 'enableMarioJump',
+                'enableHeavenDap', 'enableFallDap', 'enableClap', 'enableKick', 'enableSlap']
+            def run = project.tasks.getByName('runGameTest')
+            def classpath = run.classpath.files.findAll { file ->
+                def path = file.absolutePath
+                !path.contains('/classes/java/main') && !path.contains('/resources/main')
+                    && !path.contains('/com.zigythebird.playeranim/') && !path.contains('/com.zigythebird/mochafloats/')
+                    && !path.contains('/org.redlance.common-utils/') && !path.contains('/org.redlance.mochafloats/')
+                    && !file.name.startsWith('PlayerAnimationLib')
+            }.collect { it.absolutePath }.join(File.pathSeparator)
+            for (String name : ['enabled', 'disabled', 'qte-independent']) {
+                def disabled = name == 'disabled'
+                def independent = name == 'qte-independent'
+                def directory = new File(base, name)
+                project.sync { spec ->
+                    spec.from(artifact)
+                    spec.from(pal) { rename { release.filename } }
+                    spec.into(new File(directory, 'mods'))
+                }
+                def config = new File(directory, 'config/coopmoves.json')
+                config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson(disabled ? gates.collectEntries { [(it): false] }
+                    : independent ? [enableDap: false, enableHighFive: true, enableSlap: true] : [:])
+                def properties = new File(directory, 'server.properties')
+                if (!properties.exists()) properties.text = ''
+                def log = new File(base, "${name}.log")
+                def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
+                command.addAll(run.allJvmArgs)
+                command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+                command.addAll(['-Djava.awt.headless=true', '-Dcoopmoves.packagedAudit=true',
+                    "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}",
+                    "-Dfabric-api.gametest.report-file=${new File(directory, 'reports/results.xml').absolutePath}"])
+                if (disabled) command.add('-Dfabric-api.gametest.filter=coopmoves_tests:packet_codecs')
+                if (independent) command.add('-Dfabric-api.gametest.filter=coopmoves_tests:qte_routing_*')
+                command.addAll(['-cp', classpath, run.mainClass.get()])
+                command.addAll(run.args ?: [])
+                command.addAll(run.argumentProviders.collectMany { it.asArguments() })
+                logger.lifecycle("Launching packaged Fabric ${target} headless ${name} profile; log ${log}")
+                def process = new ProcessBuilder(command.collect { it.toString() }).directory(directory)
+                    .redirectErrorStream(true).redirectOutput(log).start()
+                try {
+                    if (!process.waitFor(3, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Fabric server timed out: ${log}")
+                    def markers = ['[Fabric Server Audit] Dedicated-server origins and classpath verified',
+                        "[Fabric Server Audit] Shared test functions registered: ${modCases.size()}",
+                        "All ${independent ? qteCases.size() : disabled ? 1 : requiredTests} required tests passed", "enableDap=${!disabled && !independent}"]
+                    if (!independent) markers.add('Packet codecs verified: 175')
+                    if (independent) markers.addAll(qteCases.collect {
+                        "[QTE Routing Audit] ${it.substring('coopmoves_tests:qte_routing_'.length())} passed; enableDap=false"
+                    })
+                    markers.add("[QTE Routing Audit] Shared receiver registered; enableDap=${!disabled && !independent}")
+                    if (disabled) markers.add('[Charged Dap Audit] Disabled server acknowledged charge start/release')
+                    if (process.exitValue() != 0 || markers.any { !log.text.contains(it) }) throw new GradleException("Fabric server verification failed: ${log}")
+                    def result = new File(directory, 'reports/results.xml')
+                    if (!result.isFile()) throw new GradleException("Missing native XML report: ${result}")
+                    def factory = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+                    factory.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true)
+                    def xml = factory.newDocumentBuilder().parse(result)
+                    def cases = xml.getElementsByTagName('testcase')
+                    def names = (0..<cases.length).collect { cases.item(it).getAttribute('name') }
+                    def expected = independent ? qteCases : disabled ? ['coopmoves_tests:packet_codecs'].toSet() : modCases + ['minecraft:always_pass']
+                    if (names.size() != expected.size() || names.toSet() != expected
+                            || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length != 0 }) {
+                        throw new GradleException("Native XML does not prove the expected test set: ${result}")
+                    }
+                } finally {
+                    if (process.alive) {
+                        process.destroy()
+                        if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor()
+                    }
+                }
+            }
+            new File(base, 'result.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                minecraft: target, loader: 'fabric', artifact: artifact.absolutePath, artifactSha512: digest(artifact),
+                palSha512: digest(pal), enabledRequiredTests: requiredTests, modTests: modCases.size(), builtInTests: 1,
+                codecRoundTrips: 175, disabledGates: gates.size(), disabledRequiredTests: 1,
+                qteIndependentRequiredTests: qteCases.size(), qteIndependentConfig: [enableDap: false, enableHighFive: true, enableSlap: true],
+                dedicatedServer: true, developmentMainAndPalRemoved: true, exactXmlCaseSetsVerified: true
+            ])) + '\n'
+            logger.lifecycle("Packaged Fabric dedicated-server enabled/disabled/independent-QTE audits passed: ${base}")
+        }
+    }
+}

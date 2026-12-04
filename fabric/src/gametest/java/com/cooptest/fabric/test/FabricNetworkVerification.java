@@ -1,0 +1,29 @@
+package com.cooptest.fabric.test;
+
+import com.cooptest.gametest.NetworkVerification;
+import net.fabricmc.api.ClientModInitializer;
+
+public final class FabricNetworkVerification implements ClientModInitializer {
+    @Override public void onInitializeClient() {
+        if (Boolean.getBoolean("coopmoves.packagedAudit")) {
+            verifyOrigin(com.cooptest.TestCoop.class, System.getProperty("coopmoves.expectedArtifact"));
+            verifyOrigin(com.zigythebird.playeranimcore.animation.AnimationController.class, System.getProperty("coopmoves.expectedPal"));
+            verifyOrigin(com.zigythebird.playeranim.animation.PlayerAnimationController.class, System.getProperty("coopmoves.expectedPal"));
+            var classpath = System.getProperty("java.class.path");
+            if (classpath.contains("/classes/java/main") || classpath.contains("/resources/main")
+                    || classpath.contains("PlayerAnimationLibCore") || classpath.contains("PlayerAnimationLibFabric")
+                    || classpath.contains("/com.zigythebird/mochafloats/") || classpath.contains("/org.redlance.mochafloats/")
+                    || classpath.contains("/org.redlance.common-utils/")) {
+                throw new AssertionError("Development mod/PAL components survived the packaged audit classpath filter");
+            }
+            System.out.println("[Packaged Audit] Origins verified; Fabric mod and PAL loaded from installable jars");
+        }
+        if (System.getProperty("coopmoves.networkAudit") != null) NetworkVerification.init();
+    }
+
+    private static void verifyOrigin(Class<?> type, String expected) {
+        var location = type.getProtectionDomain().getCodeSource().getLocation().toExternalForm().replace("%2B", "+").replace("%2b", "+");
+        if (expected == null || !location.contains(expected)) throw new AssertionError("Unexpected code origin for " + type.getName() + ": " + location);
+        System.out.println("[Packaged Audit] " + type.getName() + " <- " + location);
+    }
+}

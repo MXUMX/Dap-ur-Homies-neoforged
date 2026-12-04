@@ -1,0 +1,87 @@
+{
+  "checked": "2026-12-03T13:13:40.743Z",
+  "scope": "21 registered-receiver slap input cases against the retained pre-fix installable NeoForge 26.2 mod; seeded server charge age, no native client-key claim",
+  "artifactSha512": "222caa21445869c1b2775c44860bed781de4a09f87c7c292a167952b4aac23f97ae3519c9e26411dbadef8781bb5aa595283c7c6f16b8eded67115a4f860068b",
+  "result": {
+    "path": "build/slap-input-baseline/result.json",
+    "storedPath": ".audit-cache/objects/f8a3c63eb7d9baad1e1e43fb8c1feac92a1a4f939df6fa8cbd6d19100a9448f2.json",
+    "sha256": "f8a3c63eb7d9baad1e1e43fb8c1feac92a1a4f939df6fa8cbd6d19100a9448f2"
+  },
+  "artifact": {
+    "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa"
+  },
+  "installedArtifact": {
+    "path": "build/slap-input-baseline/mods/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa"
+  },
+  "log": {
+    "path": "build/slap-input-baseline/baseline.log",
+    "storedPath": ".audit-cache/objects/342dc5848c654db8e961b719dbf59addd8aa0183127120e285cb38f423a7befe.log",
+    "sha256": "342dc5848c654db8e961b719dbf59addd8aa0183127120e285cb38f423a7befe"
+  },
+  "xml": {
+    "path": "build/slap-input-baseline/results.xml",
+    "storedPath": ".audit-cache/objects/7aa6ad093de64362a63ae0a858fafedf80ea6edef7bc9dbb328ff8be6dd816e1.xml",
+    "sha256": "7aa6ad093de64362a63ae0a858fafedf80ea6edef7bc9dbb328ff8be6dd816e1"
+  },
+  "failures": [
+    "coopmoves_tests:slap_input_cleanup",
+    "coopmoves_tests:slap_input_cod",
+    "coopmoves_tests:slap_input_logout",
+    "coopmoves_tests:slap_input_miss",
+    "coopmoves_tests:slap_input_partner_charge",
+    "coopmoves_tests:slap_input_pufferfish",
+    "coopmoves_tests:slap_input_runtime_slap_disable",
+    "coopmoves_tests:slap_input_salmon",
+    "coopmoves_tests:slap_input_short",
+    "coopmoves_tests:slap_input_slap_only_empty",
+    "coopmoves_tests:slap_input_slap_only_fish",
+    "coopmoves_tests:slap_input_swap_empty",
+    "coopmoves_tests:slap_input_swap_stick",
+    "coopmoves_tests:slap_input_sync",
+    "coopmoves_tests:slap_input_tropical_fish"
+  ],
+  "controls": [
+    "coopmoves_tests:slap_input_both_off_empty",
+    "coopmoves_tests:slap_input_both_off_fish",
+    "coopmoves_tests:slap_input_cooked",
+    "coopmoves_tests:slap_input_dap_only_empty",
+    "coopmoves_tests:slap_input_dap_only_fish",
+    "coopmoves_tests:slap_input_stick"
+  ],
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/SlapInputTests.java",
+    "storedPath": ".audit-cache/objects/65893deb3a0fbcac48a873a0be0b8b720d3f84270fb6e1bbdbf0ba7d943b79f3.java",
+    "sha256": "65893deb3a0fbcac48a873a0be0b8b720d3f84270fb6e1bbdbf0ba7d943b79f3"
+  },
+  "preFixSources": {
+    "ChargedDapHandler": {
+      "path": "src/main/java/com/cooptest/ChargedDapHandler.java",
+      "storedPath": ".audit-cache/objects/70c1e05d90e6fc9e2f65b41109047fba675cc4865172a5e31da016857202d9b5.java",
+      "sha256": "70c1e05d90e6fc9e2f65b41109047fba675cc4865172a5e31da016857202d9b5"
+    },
+    "SlapHandler": {
+      "path": "src/main/java/com/cooptest/SlapHandler.java",
+      "storedPath": ".audit-cache/objects/f1905d5f0c62b6d75f6222ea06c70bd4b66810155d42e3c6509536fda227412e.java",
+      "sha256": "f1905d5f0c62b6d75f6222ea06c70bd4b66810155d42e3c6509536fda227412e"
+    },
+    "client/ChargedDapClientHandler": {
+      "path": "src/main/java/com/cooptest/client/ChargedDapClientHandler.java",
+      "storedPath": ".audit-cache/objects/6966c4b90b204d22538eedc605e243b7d1b314dad4cb40a93efdd313967efd8a.java",
+      "sha256": "6966c4b90b204d22538eedc605e243b7d1b314dad4cb40a93efdd313967efd8a"
+    }
+  },
+  "initialFixtureDiagnostic": {
+    "path": "audit/slap-input-initial-fixture-red.json",
+    "storedPath": ".audit-cache/objects/faea1d3f64ea9aae216461600fe24605e348677dc5eebdc31f6547d533b014fe.json",
+    "sha256": "faea1d3f64ea9aae216461600fe24605e348677dc5eebdc31f6547d533b014fe"
+  },
+  "limitations": [
+    "The baseline tests server receivers, not actual bound-G client entry. Configuration-sensitive cases have distinct native environments.",
+    "The test-only local storage query remains enabled; no release code is bypassed or replaced.",
+    "Fifteen regression cases are not fifteen independently classified gameplay bugs."
+  ]
+}

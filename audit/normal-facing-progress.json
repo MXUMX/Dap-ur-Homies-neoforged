@@ -1,0 +1,244 @@
+{
+  "checked": "2026-12-01T08:14:12.273Z",
+  "status": "partial",
+  "sourceSha256": "c6a9211d2c5e8d6d57539bfe1ec5e76e8532d395bf6229248da68a09b97bbce8",
+  "priorCompletedSixTargetCheckpoint": {
+    "path": "audit/perfect-dap-current-matrix.json",
+    "sha256": "b2942f0048f426248b57def1ca4efc335a7f1435d70f5a4692b8f87b1243d55d",
+    "storedPath": ".audit-cache/objects/b2942f0048f426248b57def1ca4efc335a7f1435d70f5a4692b8f87b1243d55d.json"
+  },
+  "fullNewSixTargetMatrixPassed": false,
+  "fullGameplayParityCertified": false,
+  "requiredTests": 234,
+  "modTests": 233,
+  "core": [
+    "coopmoves_tests:normal_facing_cleanup",
+    "coopmoves_tests:normal_facing_death",
+    "coopmoves_tests:normal_facing_dimension",
+    "coopmoves_tests:normal_facing_duplicate_start",
+    "coopmoves_tests:normal_facing_invalid_same_player",
+    "coopmoves_tests:normal_facing_lifecycle",
+    "coopmoves_tests:normal_facing_missing_player",
+    "coopmoves_tests:normal_facing_mount_cancel",
+    "coopmoves_tests:normal_facing_runtime_disable",
+    "coopmoves_tests:normal_facing_spectator",
+    "coopmoves_tests:normal_facing_stale_actor",
+    "coopmoves_tests:normal_facing_stale_hold",
+    "coopmoves_tests:normal_facing_start",
+    "coopmoves_tests:normal_facing_superseded_animation"
+  ],
+  "boundaries": [
+    "coopmoves_tests:normal_boundary_charge_reentry",
+    "coopmoves_tests:normal_boundary_colocated",
+    "coopmoves_tests:normal_boundary_duplicate_cleanup",
+    "coopmoves_tests:normal_boundary_hold_loop",
+    "coopmoves_tests:normal_boundary_hold_release",
+    "coopmoves_tests:normal_boundary_impact",
+    "coopmoves_tests:normal_boundary_newer_freeze",
+    "coopmoves_tests:normal_boundary_no_hold",
+    "coopmoves_tests:normal_boundary_reentry"
+  ],
+  "baseline": {
+    "result": {
+      "path": "build/normal-facing-baseline/result.json",
+      "sha256": "bc03e5caec48c22144c5152d8f08daab39530c86f37a8c219039720159e983ea",
+      "storedPath": ".audit-cache/objects/bc03e5caec48c22144c5152d8f08daab39530c86f37a8c219039720159e983ea.json"
+    },
+    "artifact": {
+      "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/1827674fa3b0dc148577fd228a6b0d04c3c915d0db41700197e4f528b0ddf99c.jar",
+      "sha256": "1827674fa3b0dc148577fd228a6b0d04c3c915d0db41700197e4f528b0ddf99c",
+      "storedPath": ".audit-cache/objects/1827674fa3b0dc148577fd228a6b0d04c3c915d0db41700197e4f528b0ddf99c.jar"
+    },
+    "log": {
+      "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/normal-facing-baseline/baseline.log",
+      "sha256": "950e7346b34036db1b73f428d8247562a326778177472403c797256bdc8ca7d2",
+      "storedPath": ".audit-cache/objects/950e7346b34036db1b73f428d8247562a326778177472403c797256bdc8ca7d2.log"
+    },
+    "xml": {
+      "path": "build/normal-facing-baseline/results.xml",
+      "sha256": "1852c4ba133391093011e2e10e3f26eae3cc87e7c71a709a7896d67ba11503be",
+      "storedPath": ".audit-cache/objects/1852c4ba133391093011e2e10e3f26eae3cc87e7c71a709a7896d67ba11503be.xml",
+      "cases": 14,
+      "failures": 10,
+      "exactCaseSetVerified": true
+    },
+    "failures": [
+      "coopmoves_tests:normal_facing_cleanup",
+      "coopmoves_tests:normal_facing_lifecycle",
+      "coopmoves_tests:normal_facing_spectator",
+      "coopmoves_tests:normal_facing_stale_actor",
+      "coopmoves_tests:normal_facing_dimension",
+      "coopmoves_tests:normal_facing_superseded_animation",
+      "coopmoves_tests:normal_facing_mount_cancel",
+      "coopmoves_tests:normal_facing_runtime_disable",
+      "coopmoves_tests:normal_facing_invalid_same_player",
+      "coopmoves_tests:normal_facing_stale_hold"
+    ],
+    "controls": [
+      "coopmoves_tests:normal_facing_death",
+      "coopmoves_tests:normal_facing_duplicate_start",
+      "coopmoves_tests:normal_facing_missing_player",
+      "coopmoves_tests:normal_facing_start"
+    ]
+  },
+  "colocatedBaseline": {
+    "path": "audit/normal-facing-colocated-baseline.json",
+    "sha256": "8f6786ca0d74c4f2b08bdb6441fab9119922a4e5f36620d9bfa40ad7ff4185e2",
+    "storedPath": ".audit-cache/objects/8f6786ca0d74c4f2b08bdb6441fab9119922a4e5f36620d9bfa40ad7ff4185e2.json"
+  },
+  "serverEvidence": {
+    "neoforge-26.2": {
+      "result": {
+        "path": "build/packaged-audit/server-result.json",
+        "sha256": "a810242e89b796344325e15dbe8447d953c32b99b26b5a016f600720e322a0c8",
+        "storedPath": ".audit-cache/objects/a810242e89b796344325e15dbe8447d953c32b99b26b5a016f600720e322a0c8.json"
+      },
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+        "sha256": "f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495",
+        "storedPath": ".audit-cache/objects/f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495.jar"
+      },
+      "artifactSha512": "5fd9bfcb6a7d4097a21f93121cceaaee0809cd96b14a3d46aa341dd4545f40fe7170e3a1a3960f759fb4af5036346a2d1b8d32d3b031965c5c6be914d8a07c2a",
+      "enabled": {
+        "path": "build/packaged-audit/GameTestServer.log",
+        "sha256": "69aea65e7e323d2a32c512f0e03fda0590855442435038946294fc37af4f183e",
+        "storedPath": ".audit-cache/objects/69aea65e7e323d2a32c512f0e03fda0590855442435038946294fc37af4f183e.log"
+      },
+      "enabledXml": {
+        "path": "build/packaged-audit/GameTestServer/results.xml",
+        "sha256": "7f6bd3133e379e0834867b6a5cc04557346232a346dc5d4754eb0a0edc64ef67",
+        "storedPath": ".audit-cache/objects/7f6bd3133e379e0834867b6a5cc04557346232a346dc5d4754eb0a0edc64ef67.xml",
+        "cases": 234,
+        "failures": 0,
+        "exactCaseSetVerified": true
+      },
+      "disabledXml": {
+        "path": "build/packaged-audit/ProtocolDisabled/results.xml",
+        "sha256": "80745f752cb2a9d5c3afaf4fc6b3927a90aff8caf60137a3b2af93d8b0693819",
+        "storedPath": ".audit-cache/objects/80745f752cb2a9d5c3afaf4fc6b3927a90aff8caf60137a3b2af93d8b0693819.xml",
+        "cases": 1,
+        "failures": 0,
+        "exactCaseSetVerified": true
+      },
+      "independentXml": {
+        "path": "build/packaged-audit/QteIndependent/results.xml",
+        "sha256": "5dbfd4c038998fdaee001abb5ab114c1621fd5333f5e5179188c6966f4caffbd",
+        "storedPath": ".audit-cache/objects/5dbfd4c038998fdaee001abb5ab114c1621fd5333f5e5179188c6966f4caffbd.xml",
+        "cases": 8,
+        "failures": 0,
+        "exactCaseSetVerified": true
+      },
+      "packagedClientNetworkVerifiedForThisArtifact": true
+    },
+    "fabric-26.2": {
+      "result": {
+        "path": "build/fabric/26.2/packaged-server-audit/result.json",
+        "sha256": "3194cc4c41be0f78a02ec2e9b6332d8192986949772b2a3a21c902f0586b07fb",
+        "storedPath": ".audit-cache/objects/3194cc4c41be0f78a02ec2e9b6332d8192986949772b2a3a21c902f0586b07fb.json"
+      },
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+        "sha256": "348c44006f5757dda0309d6ba8f78d76b53b0c9a4d444287f01130d0ebb13336",
+        "storedPath": ".audit-cache/objects/348c44006f5757dda0309d6ba8f78d76b53b0c9a4d444287f01130d0ebb13336.jar"
+      },
+      "artifactSha512": "b0c443ee6e888a4033811755229f8b922f262b7fe696d64ee970c8908f3f75fe6f6229772b889274fac48d0d3216cb01348491bbe229be36131017eebbf7eef4",
+      "enabled": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+        "sha256": "8a20bc6b2f9111c3ce4292c6a6feaba4a8a0dac5a2535ba43f5fe4cfe561690c",
+        "storedPath": ".audit-cache/objects/8a20bc6b2f9111c3ce4292c6a6feaba4a8a0dac5a2535ba43f5fe4cfe561690c.log"
+      },
+      "enabledXml": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+        "sha256": "170cbca245f7e4db64bf0a0ebade769b7914820651a6209477e32b8d0cfabda1",
+        "storedPath": ".audit-cache/objects/170cbca245f7e4db64bf0a0ebade769b7914820651a6209477e32b8d0cfabda1.xml",
+        "cases": 234,
+        "failures": 0,
+        "exactCaseSetVerified": true
+      },
+      "disabledXml": {
+        "path": "build/fabric/26.2/packaged-server-audit/disabled/reports/results.xml",
+        "sha256": "67eb6eae0504c0bb7d5ef73bdd5d3420125895ac819d3a07196f1660db92247b",
+        "storedPath": ".audit-cache/objects/67eb6eae0504c0bb7d5ef73bdd5d3420125895ac819d3a07196f1660db92247b.xml",
+        "cases": 1,
+        "failures": 0,
+        "exactCaseSetVerified": true
+      },
+      "independentXml": {
+        "path": "build/fabric/26.2/packaged-server-audit/qte-independent/reports/results.xml",
+        "sha256": "7aa70be20f12e9d67119990e8ff2d37ff7b543de6efb4f5ac5feed6eec209e3f",
+        "storedPath": ".audit-cache/objects/7aa70be20f12e9d67119990e8ff2d37ff7b543de6efb4f5ac5feed6eec209e3f.xml",
+        "cases": 8,
+        "failures": 0,
+        "exactCaseSetVerified": true
+      },
+      "packagedClientNetworkVerifiedForThisArtifact": true
+    }
+  },
+  "developmentNetwork": {
+    "packaged": false,
+    "firstPhase": 93,
+    "lastPhase": 103,
+    "host": {
+      "path": "build/network-audit/host.log",
+      "sha256": "98a24362fe7949e8cb66a593b2c20e3a591bb0005ca4d76d784b9c861cadf40b",
+      "storedPath": ".audit-cache/objects/98a24362fe7949e8cb66a593b2c20e3a591bb0005ca4d76d784b9c861cadf40b.log"
+    },
+    "guest": {
+      "path": "build/network-audit/guest.log",
+      "sha256": "1b41ae79b70eeae5bbaa17bdca65d3c24a54a00cfc015f476a62e4d7f81a5928",
+      "storedPath": ".audit-cache/objects/1b41ae79b70eeae5bbaa17bdca65d3c24a54a00cfc015f476a62e4d7f81a5928.log"
+    }
+  },
+  "packagedRuntime26_2": {
+    "neoforge": {
+      "result": {
+        "path": "build/packaged-audit/result.json",
+        "sha256": "95545fcc7980f2f03397fc17831b295b2af75a4892dce5ec442f0917f21fef51",
+        "storedPath": ".audit-cache/objects/95545fcc7980f2f03397fc17831b295b2af75a4892dce5ec442f0917f21fef51.json"
+      },
+      "client": {
+        "path": "build/packaged-audit/ClientVerification.log",
+        "sha256": "5224857ea18708d912415e464d0b8a8cff366e64fd227a7314ce2523c1c528b5",
+        "storedPath": ".audit-cache/objects/5224857ea18708d912415e464d0b8a8cff366e64fd227a7314ce2523c1c528b5.log"
+      },
+      "host": {
+        "path": "build/packaged-audit/NetworkHost.log",
+        "sha256": "a4fbf1a809a0316ee24caa4a7ecb783fd23efb092c388ec7f936f2509ae0563c",
+        "storedPath": ".audit-cache/objects/a4fbf1a809a0316ee24caa4a7ecb783fd23efb092c388ec7f936f2509ae0563c.log"
+      },
+      "guest": {
+        "path": "build/packaged-audit/NetworkGuest.log",
+        "sha256": "a1df4a4670eceb5b14b1ba260b641c0999d56437ba96f7a5b5fe5dbe00049bc8",
+        "storedPath": ".audit-cache/objects/a1df4a4670eceb5b14b1ba260b641c0999d56437ba96f7a5b5fe5dbe00049bc8.log"
+      }
+    },
+    "fabric": {
+      "result": {
+        "path": "build/fabric/26.2/packaged-audit/result.json",
+        "sha256": "9bf85ab4d39d78d97d0dac925f34bd4b94d5cca98fb1800d74fa86b19c80621d",
+        "storedPath": ".audit-cache/objects/9bf85ab4d39d78d97d0dac925f34bd4b94d5cca98fb1800d74fa86b19c80621d.json"
+      },
+      "client": {
+        "path": "build/fabric/26.2/packaged-audit/client.log",
+        "sha256": "de1ec07bc97c8ebb8708b35710b9b967a8d7dda530beae2dfb21aa4ec0e7f7c2",
+        "storedPath": ".audit-cache/objects/de1ec07bc97c8ebb8708b35710b9b967a8d7dda530beae2dfb21aa4ec0e7f7c2.log"
+      },
+      "host": {
+        "path": "build/fabric/26.2/packaged-audit/network-host.log",
+        "sha256": "d135534f488a4ef7950d52bd30c988c89acecb936a13a1cb76628d01f2cfd50f",
+        "storedPath": ".audit-cache/objects/d135534f488a4ef7950d52bd30c988c89acecb936a13a1cb76628d01f2cfd50f.log"
+      },
+      "guest": {
+        "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+        "sha256": "06823bd53e81f08ab37fbabd860129510bbbe0bc3a790a4f5344b5eb6939fde1",
+        "storedPath": ".audit-cache/objects/06823bd53e81f08ab37fbabd860129510bbbe0bc3a790a4f5344b5eb6939fde1.log"
+      }
+    }
+  },
+  "limitations": [
+    "Both 26.2 full packaged runs passed; the new 26.1.2/26.3 profiles are still pending in this partial report.",
+    "Core cases call actual normal entry and registered hold receivers with native fixture players and captured transport, not full reconnect/travel or physical input.",
+    "Boundary tests seed production stage timestamps, not human/default-clock charge or release timing.",
+    "Optional integrations, third observers, larger pact playthroughs and broader feature verification remain open."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:charged_dap_frozen_charge",
+  "environment": "minecraft:default",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 100
+}

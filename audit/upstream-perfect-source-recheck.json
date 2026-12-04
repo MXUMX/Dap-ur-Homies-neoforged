@@ -1,0 +1,73 @@
+{
+  "checked": "2026-12-01T07:50:31.404Z",
+  "decompiler": {
+    "path": ".audit-cache/tools/cfr-0.152.jar",
+    "version": "0.152",
+    "sha1": "48ef4892cfe8feffddbbd0ff077735140557db74",
+    "sha256": "f686e8f3ded377d7bc87d216a90e9e9512df4156e75b06c655a16648ae8765b2"
+  },
+  "variants": {
+    "neoforge1211": {
+      "releaseId": "2lJ9hXUx",
+      "archive": ".audit-cache/upstream/neo-1.21.1-3.1.1.jar",
+      "sha512": "0c049d2cf3f8a85df9628ceec5df1a78398bf7f61f739bf27126f9f8d598d19687b947175bbbd6233f81e488ba43fe8eaac727f8c02aee8dc6e5d83446d18bdf",
+      "remappedInput": ".audit-cache/upstream/neo-1.21.1-3.1.1.jar",
+      "remappedSha512": "0c049d2cf3f8a85df9628ceec5df1a78398bf7f61f739bf27126f9f8d598d19687b947175bbbd6233f81e488ba43fe8eaac727f8c02aee8dc6e5d83446d18bdf",
+      "directory": ".audit-cache/upstream/neoforge1211-cfr-0.152",
+      "sources": 254,
+      "sourceTreeSha256": "72ad690662926009394035a1f394c20782cfa156f29a17d5c9d5778e66743172",
+      "chargedDap": {
+        "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/ChargedDapHandler.java",
+        "sha256": "0bf96df05b5615540367e9ef9b7abc56e970616e2dc0f4839a96fe7efc19450e"
+      },
+      "positioning": {
+        "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/DapPositioning.java",
+        "sha256": "5fcde194bb391e5c26bbe004f9a84655d8c2eb35fd43f196b02928ed5185563e"
+      },
+      "originalPerfectTimingMarkersVerified": true,
+      "extenderReferences": [
+        {
+          "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/ChargedDapHandler.java",
+          "line": 1731,
+          "text": "private static void startStage2Extender(ServerPlayer p1, ServerPlayer p2) {"
+        }
+      ],
+      "extenderHasNoDirectProductionCallsInInspectedSources": true,
+      "decompilerLog": ".audit-cache/upstream/neoforge1211-cfr-0.152.log"
+    },
+    "fabric12111": {
+      "releaseId": "vkFpeIGm",
+      "archive": ".audit-cache/upstream/fabric-1.21.11-3.1.0.jar",
+      "sha512": "036f10ee68ff65fd6e798ac97723e18ef3c1601075ce28e9d1f21cc628698d4730e8da9ba6a06496cc56d081e81daecff71bfcd296178e09ba1de9f977f33f9f",
+      "remappedInput": ".audit-cache/upstream/fabric12111-mojmap.jar",
+      "remappedSha512": "a55bf07b35993f1b9965b5b96f8512dcf07093a68f7849299ec6bc099c9f5e8baa7459dddd32bcd9677481d6bb6b31be00b5ad68835f0fd46b086b28c8f5ab40",
+      "directory": ".audit-cache/upstream/fabric12111-cfr-0.152",
+      "sources": 223,
+      "sourceTreeSha256": "c0fe1389c08cb9c1778dd5207e526b381358bf14c4488715424c83cd626a0c34",
+      "chargedDap": {
+        "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/ChargedDapHandler.java",
+        "sha256": "4b5f10648873f7acbf63de8311fdcc668f8b8917b01e53a78cc023389c26b46f"
+      },
+      "positioning": {
+        "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/DapPositioning.java",
+        "sha256": "f693dee493f1c2f8830ce0308cfea1651ec97e9c44cad996db8e5783f4f4f16d"
+      },
+      "originalPerfectTimingMarkersVerified": true,
+      "extenderReferences": [
+        {
+          "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/ChargedDapHandler.java",
+          "line": 1768,
+          "text": "private static void startStage2Extender(ServerPlayer p1, ServerPlayer p2) {"
+        }
+      ],
+      "extenderHasNoDirectProductionCallsInInspectedSources": true,
+      "decompilerLog": ".audit-cache/upstream/fabric12111-cfr-0.152.log"
+    }
+  },
+  "scope": "Checksum-pinned official source timing/entry-point recheck; not full method equivalence or gameplay certification",
+  "limitations": [
+    "CFR may not reconstruct every method; no reflective external calls are ruled out",
+    "The modern Fabric archive was remapped from intermediary using the cached official mapping toolchain before decompilation",
+    "Recreated sources have new provenance; they are not asserted byte-identical to the deleted temporary decompilation directories"
+  ]
+}

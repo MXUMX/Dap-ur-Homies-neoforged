@@ -1,0 +1,34 @@
+{
+  "checked": "2026-12-01T14:56:43.354Z",
+  "profiles": {
+    "neoforge": {
+      "log": {
+        "path": "build/packaged-audit/GameTestServer.log",
+        "sha256": "03fb0b48e5eb18753061ccd13906354cb6c3a2248d1e17fd326af39a7809568f",
+        "storedPath": ".audit-cache/objects/03fb0b48e5eb18753061ccd13906354cb6c3a2248d1e17fd326af39a7809568f.log"
+      },
+      "xml": {
+        "path": "build/packaged-audit/GameTestServer/results.xml",
+        "sha256": "7bd1a1163c10c602afe62eef2a93f9f1a18470bbb87bf23d853544943b3fdb9c",
+        "storedPath": ".audit-cache/objects/7bd1a1163c10c602afe62eef2a93f9f1a18470bbb87bf23d853544943b3fdb9c.xml"
+      },
+      "failures": 4
+    },
+    "fabric": {
+      "log": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+        "sha256": "865745e664fc2fddfb517f6d71bd110f69453d95b6d6f66b93a0605e6cfb8e15",
+        "storedPath": ".audit-cache/objects/865745e664fc2fddfb517f6d71bd110f69453d95b6d6f66b93a0605e6cfb8e15.log"
+      },
+      "xml": {
+        "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+        "sha256": "ac8e6d998ba1cf774e961910edb4e34fcfe162f04efb6b30a1b1e8735dd8c7d7",
+        "storedPath": ".audit-cache/objects/ac8e6d998ba1cf774e961910edb4e34fcfe162f04efb6b30a1b1e8735dd8c7d7.xml"
+      },
+      "failures": 7
+    }
+  },
+  "cause": "Strong wall-clock fixtures did not call the existing useRealTime harness gate; when their environment preceded dap fixtures, unpaced GameTest ticks reached 20000 before wall-clock deadlines",
+  "gameplayDelaysChanged": false,
+  "fullGameplayParityCertified": false
+}

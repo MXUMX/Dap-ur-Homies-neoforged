@@ -1,0 +1,130 @@
+{
+  "sourceFiles": 124,
+  "resourceFiles": 152,
+  "animationReferences": 91,
+  "animationDefinitions": 106,
+  "missingAnimations": [
+    "hug_start",
+    "ground_pound_dive",
+    "ground_pound_land"
+  ],
+  "invalidJson": [],
+  "invalidPng": [
+    "src/main/resources/assets/testcoop/textures/mob_effect/mahito.png"
+  ],
+  "invalidResourcePaths": [
+    "src/main/resources/assets/testcoop/player_animations/dap _hold.json",
+    "src/main/resources/assets/testcoop/sounds/pefectdap.MP3"
+  ],
+  "missingSounds": [
+    {
+      "event": "dap.hit",
+      "name": "testcoop:dap_hit"
+    }
+  ],
+  "missingSubtitles": [
+    {
+      "event": "dap.miss",
+      "subtitle": "Dap missed"
+    },
+    {
+      "event": "dap.weak",
+      "subtitle": "Weak dap"
+    },
+    {
+      "event": "dap.hit",
+      "subtitle": "Dap hit"
+    },
+    {
+      "event": "aura",
+      "subtitle": "Aura"
+    },
+    {
+      "event": "heli",
+      "subtitle": "Helicopter spin"
+    }
+  ],
+  "configFields": 108,
+  "unusedConfig": [
+    "debugMode",
+    "enableThrow",
+    "enableYeet",
+    "enableGrabThrow",
+    "allowForcedPickup",
+    "grabBreaksBlocks",
+    "throwMinPower",
+    "throwMaxPower",
+    "grabCooldownTicks",
+    "enableDapFirstPerson",
+    "dapCausesExplosion",
+    "enablePerfectLegendary",
+    "tier1Knockback",
+    "tier2Knockback",
+    "tier3Knockback",
+    "tier4Knockback",
+    "fireChargeDelayMs",
+    "fireExplosionPower",
+    "fireExplosionRadius",
+    "fireKnockbackMultiplier",
+    "fireBreaksBlocks",
+    "perfectLegendaryMinSpeed",
+    "perfectLegendaryLevitationSec",
+    "perfectLegendarySlowFallSec",
+    "perfectLegendaryKillsOnFail",
+    "perfectLegendaryGivesEffects",
+    "enableHighFiveFirstPerson",
+    "highFiveTimeoutMs",
+    "highFiveLeftHangingCooldownMs",
+    "highFiveComboWindowMs",
+    "highFiveComboAura",
+    "highFiveComboBeam",
+    "highFiveCausesLightning",
+    "enableHug",
+    "enableHugFirstPerson",
+    "hugHealsPlayers",
+    "hugHealAmount",
+    "hugDurationSec",
+    "enablePushFirstPerson",
+    "pushCausesParticles",
+    "pushIntoOrbit",
+    "pushDistance",
+    "pushCooldownMs",
+    "catchNegatesFallDamage",
+    "catchWindowMs",
+    "catchCooldownMs",
+    "marioJumpSound",
+    "marioJumpParticles",
+    "marioJumpPower",
+    "enableMahito",
+    "mahitoTransformsPlayer",
+    "mahitoCurseDurationSec",
+    "enableShieldMode",
+    "shieldBlocksProjectiles",
+    "shieldDamageReduction",
+    "shieldSwapCooldownMs",
+    "enableSquash",
+    "squashDropsItems",
+    "squashMakesFlat",
+    "squashDamage",
+    "squashDurationSec",
+    "squashNauseaSec",
+    "enableFirstPersonAnimations",
+    "firstPersonSmoothEndings",
+    "firstPersonArmForwardOffset",
+    "firstPersonArmHeightOffset",
+    "showDapChargeBar",
+    "showFireChargeBar",
+    "announcePerectLegendaryInChat",
+    "announceMahitoInChat",
+    "announceComboInChat",
+    "enableParticles",
+    "particleDensity",
+    "dapSoundVolume",
+    "explosionSoundVolume",
+    "epicDapSoundVolume",
+    "highFiveSoundVolume",
+    "pushSoundVolume",
+    "muteAllSounds"
+  ],
+  "note": "Static inventories identify candidates; runtime behavior still requires tests."
+}

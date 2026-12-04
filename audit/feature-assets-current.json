@@ -1,0 +1,21 @@
+{
+  "root": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main",
+  "sourceFiles": 277,
+  "resourceFiles": 247,
+  "animationReferences": 137,
+  "animationDefinitions": 155,
+  "missingAnimations": [],
+  "invalidJson": [],
+  "invalidPng": [],
+  "invalidResourcePaths": [
+    "src/main/resources/assets/testcoop/sounds/pefectdap.MP3"
+  ],
+  "missingSounds": [],
+  "missingSubtitles": [],
+  "configFields": 179,
+  "unusedConfig": [
+    "configVersion",
+    "enableDapFusion"
+  ],
+  "note": "Static inventories identify candidates; runtime behavior still requires tests."
+}

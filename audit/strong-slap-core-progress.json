@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-01T14:42:16.544Z",
+  "status": "partial",
+  "fullGameplayParityCertified": false,
+  "fullNewSixTargetMatrixPassed": false,
+  "requiredTests": 250,
+  "baseline": {
+    "result": {
+      "path": "build/strong-slap-baseline/result.json",
+      "sha256": "db5a1422a7e0bd81f41c52af7c56c9321a59e189763de1d3d547bf321270307d",
+      "storedPath": ".audit-cache/objects/db5a1422a7e0bd81f41c52af7c56c9321a59e189763de1d3d547bf321270307d.json"
+    },
+    "artifact": {
+      "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495.jar",
+      "sha256": "f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495",
+      "storedPath": ".audit-cache/objects/f113963042df91b5863c87f9950eaf2a07d7e8c48394b020c000a5b1c98c1495.jar"
+    },
+    "xml": {
+      "path": "build/strong-slap-baseline/results.xml",
+      "sha256": "06e54571efa2a06c46b01e1f54cd25f16aa2e7cfb41bd7e5c485058a0c18f022",
+      "storedPath": ".audit-cache/objects/06e54571efa2a06c46b01e1f54cd25f16aa2e7cfb41bd7e5c485058a0c18f022.xml"
+    },
+    "log": {
+      "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/strong-slap-baseline/baseline.log",
+      "sha256": "0b838aa83d55fe87b0ad1dc6a38f6c4cbfabeddae77e99eeb947d14c487dcf6b",
+      "storedPath": ".audit-cache/objects/0b838aa83d55fe87b0ad1dc6a38f6c4cbfabeddae77e99eeb947d14c487dcf6b.log"
+    }
+  },
+  "neoforge262Server": {
+    "artifact": {
+      "path": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha256": "f2d4e0623e158e4193e578ccc43b4d0c77fcff4013e15b139bd9932c26ba4822",
+      "storedPath": ".audit-cache/objects/f2d4e0623e158e4193e578ccc43b4d0c77fcff4013e15b139bd9932c26ba4822.jar"
+    },
+    "result": {
+      "path": "build/packaged-audit/server-result.json",
+      "sha256": "e388b73ece5ba98648bd072d1dbb664cec29998475a90c00a9f26a08f84f36eb",
+      "storedPath": ".audit-cache/objects/e388b73ece5ba98648bd072d1dbb664cec29998475a90c00a9f26a08f84f36eb.json"
+    },
+    "xml": {
+      "path": "build/packaged-audit/GameTestServer/results.xml",
+      "sha256": "dab66fb57792bb9f093f2636abae3053ec8da29a9aae0c61521d6f7a32730519",
+      "storedPath": ".audit-cache/objects/dab66fb57792bb9f093f2636abae3053ec8da29a9aae0c61521d6f7a32730519.xml"
+    },
+    "log": {
+      "path": "build/packaged-audit/GameTestServer.log",
+      "sha256": "cd377ed578631c2a932228a8d1ed70f4e27183ad4e952d85d9a44425e3fb7403",
+      "storedPath": ".audit-cache/objects/cd377ed578631c2a932228a8d1ed70f4e27183ad4e952d85d9a44425e3fb7403.log"
+    }
+  },
+  "remaining": [
+    "Deferred/completion/status boundary tests",
+    "All six new packaged client/network runs",
+    "Broader gameplay and optional compatibility verification"
+  ]
+}

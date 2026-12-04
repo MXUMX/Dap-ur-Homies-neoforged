@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:slap_input_slap_only_fish",
+  "environment": "coopmoves_tests:slap_input_slap_only_fish_configuration",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000,
+  "setup_ticks": 0,
+  "required": true
+}

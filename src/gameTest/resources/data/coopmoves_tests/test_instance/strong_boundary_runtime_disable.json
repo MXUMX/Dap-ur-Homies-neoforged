@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:strong_boundary_runtime_disable",
+  "environment": "coopmoves_tests:strong_slap_disabled",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000
+}

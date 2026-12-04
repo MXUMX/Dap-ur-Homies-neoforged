@@ -1,0 +1,2992 @@
+{
+  "checked": "2026-12-01T07:54:57.439Z",
+  "scope": "Current packaged runtime matrix and surviving perfect baseline only",
+  "sourceSha256": "f35fb5376a1885100da61725f16e2810abcd0f0a6214fa0ba3c385d1fe6f131f",
+  "priorCheckpoint": {
+    "path": "audit/ready-charge-verification.json",
+    "sha256": "a81759b4c27a30242a131ba82841ac506a02bf66a2029ce1c4cd03518e760124",
+    "storedPath": ".audit-cache/objects/a81759b4c27a30242a131ba82841ac506a02bf66a2029ce1c4cd03518e760124.json",
+    "bytes": 73518
+  },
+  "requiredTests": 211,
+  "modTests": 210,
+  "codecRoundTrips": 175,
+  "networkPhases": 92,
+  "fullNewSixTargetMatrixPassed": true,
+  "fullGameplayParityCertified": false,
+  "fullHistoricalCollectorReplayed": false,
+  "expectedModCases": [
+    "coopmoves_tests:blackflash_roll",
+    "coopmoves_tests:bros_cleanup",
+    "coopmoves_tests:canceled_death",
+    "coopmoves_tests:charged_dap_disabled",
+    "coopmoves_tests:charged_dap_entry",
+    "coopmoves_tests:charged_dap_expired_release",
+    "coopmoves_tests:charged_dap_frozen_charge",
+    "coopmoves_tests:charged_dap_handshake",
+    "coopmoves_tests:charged_dap_missing_waiter",
+    "coopmoves_tests:charged_dap_mounted",
+    "coopmoves_tests:charged_dap_null_cancel",
+    "coopmoves_tests:charged_dap_partner_cleanup",
+    "coopmoves_tests:charged_dap_rejection_sync",
+    "coopmoves_tests:charged_dap_released_fire",
+    "coopmoves_tests:charged_dap_repeat_release",
+    "coopmoves_tests:charged_dap_repeat_start",
+    "coopmoves_tests:charged_dap_reserved_pair",
+    "coopmoves_tests:charged_dap_runtime_disable",
+    "coopmoves_tests:charged_dap_spectator",
+    "coopmoves_tests:charged_dap_tier0",
+    "coopmoves_tests:charged_dap_tier1",
+    "coopmoves_tests:charged_dap_tier2",
+    "coopmoves_tests:charged_dap_tier3",
+    "coopmoves_tests:charged_dap_timeout",
+    "coopmoves_tests:charged_dap_triple_entry",
+    "coopmoves_tests:clean_dap_cleanup",
+    "coopmoves_tests:clean_dap_complete",
+    "coopmoves_tests:clean_dap_dead",
+    "coopmoves_tests:clean_dap_delayed_position",
+    "coopmoves_tests:clean_dap_dimension",
+    "coopmoves_tests:clean_dap_extender_control",
+    "coopmoves_tests:clean_dap_fallback",
+    "coopmoves_tests:clean_dap_flair_handoff",
+    "coopmoves_tests:clean_dap_missing_player",
+    "coopmoves_tests:clean_dap_newer_freeze",
+    "coopmoves_tests:clean_dap_ordinary_handoff",
+    "coopmoves_tests:clean_dap_partner_handoff",
+    "coopmoves_tests:clean_dap_position_cancel",
+    "coopmoves_tests:clean_dap_reentry",
+    "coopmoves_tests:clean_dap_spectator",
+    "coopmoves_tests:clean_dap_stale_actor",
+    "coopmoves_tests:clean_dap_superseded_animation",
+    "coopmoves_tests:creative_tabs",
+    "coopmoves_tests:dap_timeline_charge_handoff",
+    "coopmoves_tests:dap_timeline_cleanup_tier0",
+    "coopmoves_tests:dap_timeline_cleanup_tier1",
+    "coopmoves_tests:dap_timeline_cleanup_tier2",
+    "coopmoves_tests:dap_timeline_complete_tier0",
+    "coopmoves_tests:dap_timeline_complete_tier1",
+    "coopmoves_tests:dap_timeline_complete_tier2",
+    "coopmoves_tests:dap_timeline_dead",
+    "coopmoves_tests:dap_timeline_dimension",
+    "coopmoves_tests:dap_timeline_invalid_pair",
+    "coopmoves_tests:dap_timeline_missing_player",
+    "coopmoves_tests:dap_timeline_partner_handoff",
+    "coopmoves_tests:dap_timeline_position_timeout",
+    "coopmoves_tests:dap_timeline_reentrant_position",
+    "coopmoves_tests:dap_timeline_reentry",
+    "coopmoves_tests:dap_timeline_spectator",
+    "coopmoves_tests:dap_timeline_stale_before_tick",
+    "coopmoves_tests:dap_timeline_stale_session",
+    "coopmoves_tests:dap_timeline_superseded_animation",
+    "coopmoves_tests:daphold_cleanup",
+    "coopmoves_tests:disabled_mahito",
+    "coopmoves_tests:disabled_throw",
+    "coopmoves_tests:drop_escape",
+    "coopmoves_tests:facing_dap_approach_clamp",
+    "coopmoves_tests:facing_dap_charge_reentry",
+    "coopmoves_tests:facing_dap_clean_handoff",
+    "coopmoves_tests:facing_dap_cleanup",
+    "coopmoves_tests:facing_dap_colocated",
+    "coopmoves_tests:facing_dap_complete",
+    "coopmoves_tests:facing_dap_dead",
+    "coopmoves_tests:facing_dap_dimension",
+    "coopmoves_tests:facing_dap_duplicate_start",
+    "coopmoves_tests:facing_dap_facing_gate",
+    "coopmoves_tests:facing_dap_invalid_start",
+    "coopmoves_tests:facing_dap_missing_player",
+    "coopmoves_tests:facing_dap_mount_cancel",
+    "coopmoves_tests:facing_dap_newer_freeze",
+    "coopmoves_tests:facing_dap_occupied_partner",
+    "coopmoves_tests:facing_dap_ordinary_handoff",
+    "coopmoves_tests:facing_dap_reentry",
+    "coopmoves_tests:facing_dap_runtime_disable",
+    "coopmoves_tests:facing_dap_spectator",
+    "coopmoves_tests:facing_dap_stale_actor",
+    "coopmoves_tests:facing_dap_superseded_animation",
+    "coopmoves_tests:flair_barrier",
+    "coopmoves_tests:flair_window_clean",
+    "coopmoves_tests:flair_window_cleanup",
+    "coopmoves_tests:flair_window_dead",
+    "coopmoves_tests:flair_window_dimension",
+    "coopmoves_tests:flair_window_duplicate",
+    "coopmoves_tests:flair_window_early",
+    "coopmoves_tests:flair_window_missing_player",
+    "coopmoves_tests:flair_window_one_sided",
+    "coopmoves_tests:flair_window_partner_handoff",
+    "coopmoves_tests:flair_window_perfect",
+    "coopmoves_tests:flair_window_reentry",
+    "coopmoves_tests:flair_window_run_perfect",
+    "coopmoves_tests:flair_window_run_sprint",
+    "coopmoves_tests:flair_window_spectator",
+    "coopmoves_tests:flair_window_stale_actor",
+    "coopmoves_tests:flair_window_stale_sender",
+    "coopmoves_tests:flair_window_tier1",
+    "coopmoves_tests:flair_window_tier2",
+    "coopmoves_tests:flair_window_tier3",
+    "coopmoves_tests:flair_window_tier4",
+    "coopmoves_tests:flair_window_tier5",
+    "coopmoves_tests:flair_window_unpressed",
+    "coopmoves_tests:flair_window_wrong_button",
+    "coopmoves_tests:fusion_cancel",
+    "coopmoves_tests:grab_dismount",
+    "coopmoves_tests:handshake_arm",
+    "coopmoves_tests:handshake_clashes",
+    "coopmoves_tests:handshake_cleanup",
+    "coopmoves_tests:handshake_combos",
+    "coopmoves_tests:handshake_inputs",
+    "coopmoves_tests:handshake_invalid_input",
+    "coopmoves_tests:handshake_reentry",
+    "coopmoves_tests:handshake_watchdog",
+    "coopmoves_tests:handspin_cleanup",
+    "coopmoves_tests:highfive_cleanup",
+    "coopmoves_tests:holder_death",
+    "coopmoves_tests:holder_dimension",
+    "coopmoves_tests:holder_logout",
+    "coopmoves_tests:huddle_cleanup",
+    "coopmoves_tests:hype_streak",
+    "coopmoves_tests:invalid_throw",
+    "coopmoves_tests:mahito_crafting",
+    "coopmoves_tests:mahito_transfer",
+    "coopmoves_tests:meteor_cleanup",
+    "coopmoves_tests:no_grief",
+    "coopmoves_tests:packet_codecs",
+    "coopmoves_tests:pact_cleanup",
+    "coopmoves_tests:pact_config",
+    "coopmoves_tests:pass_cleanup",
+    "coopmoves_tests:pending_throw_logout",
+    "coopmoves_tests:perfect_boundary_cancelled_turn",
+    "coopmoves_tests:perfect_boundary_release",
+    "coopmoves_tests:perfect_boundary_release_handoff",
+    "coopmoves_tests:perfect_boundary_stale_release",
+    "coopmoves_tests:perfect_boundary_timing",
+    "coopmoves_tests:perfect_dap_charge_rejected",
+    "coopmoves_tests:perfect_dap_cleanup",
+    "coopmoves_tests:perfect_dap_complete",
+    "coopmoves_tests:perfect_dap_dead",
+    "coopmoves_tests:perfect_dap_dimension",
+    "coopmoves_tests:perfect_dap_facing_control",
+    "coopmoves_tests:perfect_dap_missing_player",
+    "coopmoves_tests:perfect_dap_mount_cancel",
+    "coopmoves_tests:perfect_dap_newer_freeze",
+    "coopmoves_tests:perfect_dap_position_cancel",
+    "coopmoves_tests:perfect_dap_reentry",
+    "coopmoves_tests:perfect_dap_spectator",
+    "coopmoves_tests:perfect_dap_stale_actor",
+    "coopmoves_tests:perfect_dap_superseded_animation",
+    "coopmoves_tests:pose_packet_actor_animation",
+    "coopmoves_tests:pose_packet_actor_pose",
+    "coopmoves_tests:pose_packet_actor_progress",
+    "coopmoves_tests:pose_packet_actor_throw",
+    "coopmoves_tests:pose_packet_animation_ordinals",
+    "coopmoves_tests:pose_packet_disabled",
+    "coopmoves_tests:pose_packet_gates",
+    "coopmoves_tests:pose_packet_pose_ordinals",
+    "coopmoves_tests:pose_packet_progress_values",
+    "coopmoves_tests:pose_packet_roundtrip",
+    "coopmoves_tests:pose_packet_stale_sender",
+    "coopmoves_tests:qte_routing_disabled_routes",
+    "coopmoves_tests:qte_routing_huddle",
+    "coopmoves_tests:qte_routing_invalid_input",
+    "coopmoves_tests:qte_routing_paired",
+    "coopmoves_tests:qte_routing_solo",
+    "coopmoves_tests:qte_routing_stale_sender",
+    "coopmoves_tests:qte_routing_strong_slap",
+    "coopmoves_tests:qte_routing_timeout",
+    "coopmoves_tests:qte_success",
+    "coopmoves_tests:qte_timeout",
+    "coopmoves_tests:ready_charge_active_push",
+    "coopmoves_tests:ready_charge_arm_cleanup",
+    "coopmoves_tests:ready_charge_grab_rejected",
+    "coopmoves_tests:ready_charge_late_pose",
+    "coopmoves_tests:ready_charge_mid_push",
+    "coopmoves_tests:ready_charge_normal_control",
+    "coopmoves_tests:ready_charge_pending_pose",
+    "coopmoves_tests:ready_charge_push_complete",
+    "coopmoves_tests:ready_charge_push_handoff",
+    "coopmoves_tests:ready_charge_rejected_cooldown",
+    "coopmoves_tests:ready_charge_rejected_item",
+    "coopmoves_tests:ready_charge_stale_release",
+    "coopmoves_tests:ready_charge_stale_start",
+    "coopmoves_tests:readyfive_arm",
+    "coopmoves_tests:readyhug_cleanup",
+    "coopmoves_tests:rider_death",
+    "coopmoves_tests:rider_dimension",
+    "coopmoves_tests:rider_logout",
+    "coopmoves_tests:shield_death",
+    "coopmoves_tests:shield_roundtrip",
+    "coopmoves_tests:slap_bury_cleanup",
+    "coopmoves_tests:slap_bury_disabled",
+    "coopmoves_tests:slap_bury_ground",
+    "coopmoves_tests:slap_bury_jump",
+    "coopmoves_tests:slap_bury_mining",
+    "coopmoves_tests:slap_bury_movement",
+    "coopmoves_tests:slap_bury_targets",
+    "coopmoves_tests:slap_bury_timeout",
+    "coopmoves_tests:slow_login",
+    "coopmoves_tests:spin_yeet_cleanup",
+    "coopmoves_tests:throw",
+    "coopmoves_tests:todo_slide"
+  ],
+  "perfectCases": [
+    "coopmoves_tests:perfect_dap_charge_rejected",
+    "coopmoves_tests:perfect_dap_cleanup",
+    "coopmoves_tests:perfect_dap_complete",
+    "coopmoves_tests:perfect_dap_dead",
+    "coopmoves_tests:perfect_dap_dimension",
+    "coopmoves_tests:perfect_dap_facing_control",
+    "coopmoves_tests:perfect_dap_missing_player",
+    "coopmoves_tests:perfect_dap_mount_cancel",
+    "coopmoves_tests:perfect_dap_newer_freeze",
+    "coopmoves_tests:perfect_dap_position_cancel",
+    "coopmoves_tests:perfect_dap_reentry",
+    "coopmoves_tests:perfect_dap_spectator",
+    "coopmoves_tests:perfect_dap_stale_actor",
+    "coopmoves_tests:perfect_dap_superseded_animation"
+  ],
+  "perfectBoundaryCases": [
+    "coopmoves_tests:perfect_boundary_cancelled_turn",
+    "coopmoves_tests:perfect_boundary_release",
+    "coopmoves_tests:perfect_boundary_release_handoff",
+    "coopmoves_tests:perfect_boundary_stale_release",
+    "coopmoves_tests:perfect_boundary_timing"
+  ],
+  "perfectBaseline": {
+    "result": {
+      "path": "build/perfect-dap-baseline/result.json",
+      "sha256": "f5151d79cca7ab3267dd9555873a099090efa9a1260d16c75e1568c63bbe1f14",
+      "storedPath": ".audit-cache/objects/f5151d79cca7ab3267dd9555873a099090efa9a1260d16c75e1568c63bbe1f14.json",
+      "bytes": 799
+    },
+    "artifact": {
+      "path": "build/perfect-dap-baseline/mods/dap-before-perfect-dap.jar",
+      "sha256": "1a3573373cdb9a3212d3864f3c4042f5d13668dd0116a43fc27228f21f8208e5",
+      "storedPath": ".audit-cache/objects/1a3573373cdb9a3212d3864f3c4042f5d13668dd0116a43fc27228f21f8208e5.jar",
+      "bytes": 15165951
+    },
+    "artifactSha512": "836ffa044fcf5e019f791030c360a42ad571bbba6fd649404d5cdcc83c966bade6ddfb56a3e6a83ce6d0e3d789895d2b9f6d9a908a3dbbc5e2e541fc3b0c685d",
+    "pal": {
+      "path": "build/perfect-dap-baseline/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+      "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+      "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+      "bytes": 420246
+    },
+    "xml": {
+      "path": "build/perfect-dap-baseline/results.xml",
+      "sha256": "de297d21821c688fc35a1ef7d74d23580cc5a08a4dc58c281aef5f176df5917d",
+      "storedPath": ".audit-cache/objects/de297d21821c688fc35a1ef7d74d23580cc5a08a4dc58c281aef5f176df5917d.xml",
+      "bytes": 3101,
+      "cases": 14,
+      "exactCaseSetVerified": true
+    },
+    "log": {
+      "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/perfect-dap-baseline/baseline.log",
+      "sha256": "5dd3668b04cf3df2ab88184d2f2690ad8f81453aa7771f7ca67eed8594d9cb54",
+      "storedPath": ".audit-cache/objects/5dd3668b04cf3df2ab88184d2f2690ad8f81453aa7771f7ca67eed8594d9cb54.log",
+      "bytes": 17832
+    },
+    "failures": [
+      "cleanup",
+      "position_cancel",
+      "reentry",
+      "newer_freeze",
+      "superseded_animation",
+      "missing_player",
+      "dead",
+      "spectator",
+      "dimension",
+      "stale_actor",
+      "mount_cancel"
+    ],
+    "controls": [
+      "complete",
+      "charge_rejected",
+      "facing_control"
+    ],
+    "originalTemporaryArtifactAvailable": false
+  },
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "e521fd69a46c3e0842eca565e9ac3970820e8cfdf047582f62b2b7b4c9dc09c37063e4e3e060eced90dd8669bf68cca67ef388470c323328ad0d2084ef1c92f5",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 211,
+      "modTests": 210,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 92,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "ordinaryDapTimelineCases": 19,
+      "lateResetReplacementProbe": true,
+      "flairWindowCases": 23,
+      "nativeHudCancellationAndReplacementProbe": true,
+      "cleanDapCases": 17,
+      "cleanPairMovementRecoveryProbe": true,
+      "facingDapCases": 21,
+      "nativeFacingImpactAndRecoveryProbe": true,
+      "readyChargeCases": 13,
+      "nativeReadinessHandoffAndRejectionRecoveryProbe": true,
+      "perfectDapCases": 14,
+      "perfectBoundaryCases": 5,
+      "nativeNonFacingPerfectImpactAndRecoveryProbe": true,
+      "qteConfigurationEnvironmentIsolationVerified": true,
+      "testContentExcludedFromInstallableJar": true,
+      "forcedBoundaryStallDisabledInFullProfile": true,
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/versions/26.1.2/packaged-audit/result.json",
+          "sha256": "356d8866c832e7593670a7521a065f1209371522e70891f4171a816d1c00eb7e",
+          "storedPath": ".audit-cache/objects/356d8866c832e7593670a7521a065f1209371522e70891f4171a816d1c00eb7e.json",
+          "bytes": 877
+        },
+        "client": {
+          "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+          "sha256": "4ce992db9d40cb60d3cfb6531ae3fe2de6d7a0c9ba4a52ea31e44b46e57ef1b1",
+          "storedPath": ".audit-cache/objects/4ce992db9d40cb60d3cfb6531ae3fe2de6d7a0c9ba4a52ea31e44b46e57ef1b1.log",
+          "bytes": 28581
+        },
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkHost.log",
+          "sha256": "c6fd43ba3b6c9d81f6723cec0fdf33c0318288fd7590eec529ce65ee93dc1b66",
+          "storedPath": ".audit-cache/objects/c6fd43ba3b6c9d81f6723cec0fdf33c0318288fd7590eec529ce65ee93dc1b66.log",
+          "bytes": 92915
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkGuest.log",
+          "sha256": "144966b355d44dd4cc68c73e6e52289c973bc63514051ffeac670857dafb8cb1",
+          "storedPath": ".audit-cache/objects/144966b355d44dd4cc68c73e6e52289c973bc63514051ffeac670857dafb8cb1.log",
+          "bytes": 24193
+        },
+        "serverResult": {
+          "path": "build/versions/26.1.2/packaged-audit/server-result.json",
+          "sha256": "10d8625faf0f29f2fda65f129824256c3dee548c136e0ed7de947f4ce1d3edef",
+          "storedPath": ".audit-cache/objects/10d8625faf0f29f2fda65f129824256c3dee548c136e0ed7de947f4ce1d3edef.json",
+          "bytes": 582
+        },
+        "server": {
+          "path": "build/versions/26.1.2/packaged-audit/GameTestServer.log",
+          "sha256": "140d6a1edd82b14dc9bfd4372b4ccc6a26b22df60f75dbe01ba9a84839263298",
+          "storedPath": ".audit-cache/objects/140d6a1edd82b14dc9bfd4372b4ccc6a26b22df60f75dbe01ba9a84839263298.log",
+          "bytes": 168995
+        },
+        "enabledXml": {
+          "path": "build/versions/26.1.2/packaged-audit/GameTestServer/results.xml",
+          "sha256": "cb929b2f47a0c7ffc39194c0215ecc7bbe20256230b278c4e9889c5399fb0a8b",
+          "exactCaseSetVerified": true,
+          "cases": 211,
+          "storedPath": ".audit-cache/objects/cb929b2f47a0c7ffc39194c0215ecc7bbe20256230b278c4e9889c5399fb0a8b.xml",
+          "bytes": 21793
+        },
+        "disabled": {
+          "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled.log",
+          "sha256": "e0890ff415b34e04a36003136cd8d1021e073f4be1ad1a0e6345e509d92b0dba",
+          "storedPath": ".audit-cache/objects/e0890ff415b34e04a36003136cd8d1021e073f4be1ad1a0e6345e509d92b0dba.log",
+          "bytes": 19783
+        },
+        "disabledXml": {
+          "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled/results.xml",
+          "sha256": "b72be8c2bd90e579131b6729bd31a448adf9d0420cca190124ab2e981836a9e8",
+          "exactCaseSetVerified": true,
+          "cases": 1,
+          "storedPath": ".audit-cache/objects/b72be8c2bd90e579131b6729bd31a448adf9d0420cca190124ab2e981836a9e8.xml",
+          "bytes": 248
+        },
+        "disabledConfig": {
+          "path": "build/versions/26.1.2/packaged-audit/ProtocolDisabled/config/coopmoves.json",
+          "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+          "disabledGates": 15,
+          "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+          "bytes": 5057
+        },
+        "qteIndependent": {
+          "path": "build/versions/26.1.2/packaged-audit/QteIndependent.log",
+          "sha256": "c6b5ece81b980923d526373fcbb1b866ecc9658058b6e66d89f0e882c7766a4e",
+          "storedPath": ".audit-cache/objects/c6b5ece81b980923d526373fcbb1b866ecc9658058b6e66d89f0e882c7766a4e.log",
+          "bytes": 9277
+        },
+        "qteIndependentXml": {
+          "path": "build/versions/26.1.2/packaged-audit/QteIndependent/results.xml",
+          "sha256": "cd4470828ef701fb513051406b36a464038f7180bd5c61292e5de83824884a2f",
+          "exactCaseSetVerified": true,
+          "cases": 8,
+          "storedPath": ".audit-cache/objects/cd4470828ef701fb513051406b36a464038f7180bd5c61292e5de83824884a2f.xml",
+          "bytes": 978
+        },
+        "qteIndependentConfig": {
+          "path": "build/versions/26.1.2/packaged-audit/QteIndependent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+          "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+          "bytes": 5043
+        }
+      },
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+        "sha256": "cb97d2524a07a5df33f6a17e6a70902d2cdcc39db86a29281a1bc649a501bb55",
+        "storedPath": ".audit-cache/objects/cb97d2524a07a5df33f6a17e6a70902d2cdcc39db86a29281a1bc649a501bb55.jar",
+        "bytes": 15166065
+      },
+      "retainedPal": {
+        "path": "build/versions/26.1.2/packaged-audit/ClientVerification/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+        "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+        "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+        "bytes": 420035
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "37ebc17ecc34f1fc6c34db9334b9be0c52654a715e0b8936b5f25d04343d3189cea7ec36cfb868d3dae6561adae38ca78b12a9d29a77f35be59cdcbb2ada2f10",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 211,
+      "modTests": 210,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 92,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "ordinaryDapTimelineCases": 19,
+      "lateResetReplacementProbe": true,
+      "flairWindowCases": 23,
+      "nativeHudCancellationAndReplacementProbe": true,
+      "cleanDapCases": 17,
+      "cleanPairMovementRecoveryProbe": true,
+      "facingDapCases": 21,
+      "nativeFacingImpactAndRecoveryProbe": true,
+      "readyChargeCases": 13,
+      "nativeReadinessHandoffAndRejectionRecoveryProbe": true,
+      "perfectDapCases": 14,
+      "perfectBoundaryCases": 5,
+      "nativeNonFacingPerfectImpactAndRecoveryProbe": true,
+      "qteConfigurationEnvironmentIsolationVerified": true,
+      "testContentExcludedFromInstallableJar": true,
+      "forcedBoundaryStallDisabledInFullProfile": true,
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/fabric/26.1.2/packaged-audit/result.json",
+          "sha256": "d3eff4ead368d63a4c44c46a70f545e6513cbc80b407233666d81215346b2f59",
+          "storedPath": ".audit-cache/objects/d3eff4ead368d63a4c44c46a70f545e6513cbc80b407233666d81215346b2f59.json",
+          "bytes": 714
+        },
+        "client": {
+          "path": "build/fabric/26.1.2/packaged-audit/client.log",
+          "sha256": "e5424b28482a2c45c9705b786be981b86a904142a7b4c8db4ab72c116db25bb5",
+          "storedPath": ".audit-cache/objects/e5424b28482a2c45c9705b786be981b86a904142a7b4c8db4ab72c116db25bb5.log",
+          "bytes": 32339
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-host.log",
+          "sha256": "9cb3e8a6f432394bfcc0b8ae6b1917ca860c66d9d5665b023b71252cc5b02a62",
+          "storedPath": ".audit-cache/objects/9cb3e8a6f432394bfcc0b8ae6b1917ca860c66d9d5665b023b71252cc5b02a62.log",
+          "bytes": 100665
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-guest.log",
+          "sha256": "637b9130c43d9cc8bb0e42cef8efaa708e9d1e1ddb87911c0132ec6733315bb7",
+          "storedPath": ".audit-cache/objects/637b9130c43d9cc8bb0e42cef8efaa708e9d1e1ddb87911c0132ec6733315bb7.log",
+          "bytes": 22476
+        },
+        "serverResult": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/result.json",
+          "sha256": "372032ebaf6018e13d56054f254c6406b892f242016d8e72b25b9be8b9394c06",
+          "storedPath": ".audit-cache/objects/372032ebaf6018e13d56054f254c6406b892f242016d8e72b25b9be8b9394c06.json",
+          "bytes": 924
+        },
+        "server": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/enabled.log",
+          "sha256": "d124d4c425f83e8f1fd1717e3a4de6a23dcbb7da27d8cb67c5d5dc2cd6c2b4c1",
+          "storedPath": ".audit-cache/objects/d124d4c425f83e8f1fd1717e3a4de6a23dcbb7da27d8cb67c5d5dc2cd6c2b4c1.log",
+          "bytes": 174883
+        },
+        "disabled": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/disabled.log",
+          "sha256": "e22e6a5e53faff85cfeb2562b0e08995358d9d898211dec93a6ac11866b5a74a",
+          "storedPath": ".audit-cache/objects/e22e6a5e53faff85cfeb2562b0e08995358d9d898211dec93a6ac11866b5a74a.log",
+          "bytes": 6881
+        },
+        "enabledXml": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/enabled/reports/results.xml",
+          "sha256": "a9365c9fa6ac35ea66d066a70a819fdd119b1943bba8312ad5955d4d35da9de6",
+          "exactCaseSetVerified": true,
+          "cases": 211,
+          "storedPath": ".audit-cache/objects/a9365c9fa6ac35ea66d066a70a819fdd119b1943bba8312ad5955d4d35da9de6.xml",
+          "bytes": 21792
+        },
+        "disabledXml": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/disabled/reports/results.xml",
+          "sha256": "7bfda9ce5a3e6534ab1a676b5000418290f1872e5f9ed45de94a633311a582e9",
+          "exactCaseSetVerified": true,
+          "cases": 1,
+          "storedPath": ".audit-cache/objects/7bfda9ce5a3e6534ab1a676b5000418290f1872e5f9ed45de94a633311a582e9.xml",
+          "bytes": 248
+        },
+        "disabledConfig": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/disabled/config/coopmoves.json",
+          "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+          "disabledGates": 15,
+          "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+          "bytes": 5057
+        },
+        "qteIndependent": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent.log",
+          "sha256": "4381609aa864a1284b16bd76ca1b93174e2017b6e5978517c6288ef9a69730a2",
+          "storedPath": ".audit-cache/objects/4381609aa864a1284b16bd76ca1b93174e2017b6e5978517c6288ef9a69730a2.log",
+          "bytes": 8009
+        },
+        "qteIndependentXml": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/reports/results.xml",
+          "sha256": "d1826f660a7344839c872b4fe8f1859f2edc76d5654b0505950d29c366743279",
+          "exactCaseSetVerified": true,
+          "cases": 8,
+          "storedPath": ".audit-cache/objects/d1826f660a7344839c872b4fe8f1859f2edc76d5654b0505950d29c366743279.xml",
+          "bytes": 978
+        },
+        "qteIndependentConfig": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+          "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+          "bytes": 5043
+        }
+      },
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+        "sha256": "b1b8428898814c27028c763910c0a9251003b152e21e60eccd933b890759e76c",
+        "storedPath": ".audit-cache/objects/b1b8428898814c27028c763910c0a9251003b152e21e60eccd933b890759e76c.jar",
+        "bytes": 15178375
+      },
+      "retainedPal": {
+        "path": "build/fabric/26.1.2/packaged-audit/client/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+        "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+        "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+        "bytes": 420035
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "3922c32779e5acb64ed7dcd22d9cfe3feb479a827b4b6a77487c4e3502de72a96c5423fe74dd6de710ebe9911b8e4c897a27601b128354bb20efa66cf5f175a2",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 211,
+      "modTests": 210,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 92,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "ordinaryDapTimelineCases": 19,
+      "lateResetReplacementProbe": true,
+      "flairWindowCases": 23,
+      "nativeHudCancellationAndReplacementProbe": true,
+      "cleanDapCases": 17,
+      "cleanPairMovementRecoveryProbe": true,
+      "facingDapCases": 21,
+      "nativeFacingImpactAndRecoveryProbe": true,
+      "readyChargeCases": 13,
+      "nativeReadinessHandoffAndRejectionRecoveryProbe": true,
+      "perfectDapCases": 14,
+      "perfectBoundaryCases": 5,
+      "nativeNonFacingPerfectImpactAndRecoveryProbe": true,
+      "qteConfigurationEnvironmentIsolationVerified": true,
+      "testContentExcludedFromInstallableJar": true,
+      "forcedBoundaryStallDisabledInFullProfile": true,
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/packaged-audit/result.json",
+          "sha256": "158e0dc71451d637a5055eb4a2c18a8a7440da1824cbcd8a33d9402cb4a4dd59",
+          "storedPath": ".audit-cache/objects/158e0dc71451d637a5055eb4a2c18a8a7440da1824cbcd8a33d9402cb4a4dd59.json",
+          "bytes": 857
+        },
+        "client": {
+          "path": "build/packaged-audit/ClientVerification.log",
+          "sha256": "2e8925722d9be8b461b3453a00475af0f0ce10e68d4b03aeb247c715499d538d",
+          "storedPath": ".audit-cache/objects/2e8925722d9be8b461b3453a00475af0f0ce10e68d4b03aeb247c715499d538d.log",
+          "bytes": 26979
+        },
+        "host": {
+          "path": "build/packaged-audit/NetworkHost.log",
+          "sha256": "ee01f8d318a29cc5ce40baa68bfc5e86591f0d23f545e99499408aafcff76702",
+          "storedPath": ".audit-cache/objects/ee01f8d318a29cc5ce40baa68bfc5e86591f0d23f545e99499408aafcff76702.log",
+          "bytes": 91517
+        },
+        "guest": {
+          "path": "build/packaged-audit/NetworkGuest.log",
+          "sha256": "8eb5c479c0e982c7425d7ce7cf5840ee6f1637fa3e2fb761a15a403be8cae8b8",
+          "storedPath": ".audit-cache/objects/8eb5c479c0e982c7425d7ce7cf5840ee6f1637fa3e2fb761a15a403be8cae8b8.log",
+          "bytes": 22518
+        },
+        "serverResult": {
+          "path": "build/packaged-audit/server-result.json",
+          "sha256": "988ef2bd0aa563c55a52be2d50fbfea6fcc466b0c040006f5770ae9a9dfc8080",
+          "storedPath": ".audit-cache/objects/988ef2bd0aa563c55a52be2d50fbfea6fcc466b0c040006f5770ae9a9dfc8080.json",
+          "bytes": 580
+        },
+        "server": {
+          "path": "build/packaged-audit/GameTestServer.log",
+          "sha256": "67371aef0a5c20aa36e93991b3424582678e41671a73f52e106235d2c9599d2c",
+          "storedPath": ".audit-cache/objects/67371aef0a5c20aa36e93991b3424582678e41671a73f52e106235d2c9599d2c.log",
+          "bytes": 198473
+        },
+        "enabledXml": {
+          "path": "build/packaged-audit/GameTestServer/results.xml",
+          "sha256": "3997af55b83e608538fe50fded5211ca677340b2c74c0d4df5b6b0d314a85ebf",
+          "exactCaseSetVerified": true,
+          "cases": 211,
+          "storedPath": ".audit-cache/objects/3997af55b83e608538fe50fded5211ca677340b2c74c0d4df5b6b0d314a85ebf.xml",
+          "bytes": 21795
+        },
+        "disabled": {
+          "path": "build/packaged-audit/ProtocolDisabled.log",
+          "sha256": "620fec687d02737c14dbb9107daaf1a924d8b462416dfecaec15a8440b52785a",
+          "storedPath": ".audit-cache/objects/620fec687d02737c14dbb9107daaf1a924d8b462416dfecaec15a8440b52785a.log",
+          "bytes": 18819
+        },
+        "disabledXml": {
+          "path": "build/packaged-audit/ProtocolDisabled/results.xml",
+          "sha256": "0ec4a44555f4240e1a89cfa8baa554f280061c8f1f3d24ff35532943bba83e83",
+          "exactCaseSetVerified": true,
+          "cases": 1,
+          "storedPath": ".audit-cache/objects/0ec4a44555f4240e1a89cfa8baa554f280061c8f1f3d24ff35532943bba83e83.xml",
+          "bytes": 248
+        },
+        "disabledConfig": {
+          "path": "build/packaged-audit/ProtocolDisabled/config/coopmoves.json",
+          "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+          "disabledGates": 15,
+          "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+          "bytes": 5057
+        },
+        "qteIndependent": {
+          "path": "build/packaged-audit/QteIndependent.log",
+          "sha256": "12c01ceb33ae6b70e4e1f448d9033170c0b81d4c315feabf479f03116498be25",
+          "storedPath": ".audit-cache/objects/12c01ceb33ae6b70e4e1f448d9033170c0b81d4c315feabf479f03116498be25.log",
+          "bytes": 16414
+        },
+        "qteIndependentXml": {
+          "path": "build/packaged-audit/QteIndependent/results.xml",
+          "sha256": "498e5e2ced29e67f7f985e54f58b71b57a798f6f99c2b632d535f3af11610285",
+          "exactCaseSetVerified": true,
+          "cases": 8,
+          "storedPath": ".audit-cache/objects/498e5e2ced29e67f7f985e54f58b71b57a798f6f99c2b632d535f3af11610285.xml",
+          "bytes": 978
+        },
+        "qteIndependentConfig": {
+          "path": "build/packaged-audit/QteIndependent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+          "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+          "bytes": 5043
+        }
+      },
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+        "sha256": "1827674fa3b0dc148577fd228a6b0d04c3c915d0db41700197e4f528b0ddf99c",
+        "storedPath": ".audit-cache/objects/1827674fa3b0dc148577fd228a6b0d04c3c915d0db41700197e4f528b0ddf99c.jar",
+        "bytes": 15165608
+      },
+      "retainedPal": {
+        "path": "build/packaged-audit/ClientVerification/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+        "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+        "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+        "bytes": 420246
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "b58a58e7d268cdc4bc5f77fe6e45c8beb6dc2ab7afaed0428529872a7be72f7d9f8232ab8d24a30e646add3bb7d75f0241c4d171a6a182a28e3a96325126e4e0",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 211,
+      "modTests": 210,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 92,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "ordinaryDapTimelineCases": 19,
+      "lateResetReplacementProbe": true,
+      "flairWindowCases": 23,
+      "nativeHudCancellationAndReplacementProbe": true,
+      "cleanDapCases": 17,
+      "cleanPairMovementRecoveryProbe": true,
+      "facingDapCases": 21,
+      "nativeFacingImpactAndRecoveryProbe": true,
+      "readyChargeCases": 13,
+      "nativeReadinessHandoffAndRejectionRecoveryProbe": true,
+      "perfectDapCases": 14,
+      "perfectBoundaryCases": 5,
+      "nativeNonFacingPerfectImpactAndRecoveryProbe": true,
+      "qteConfigurationEnvironmentIsolationVerified": true,
+      "testContentExcludedFromInstallableJar": true,
+      "forcedBoundaryStallDisabledInFullProfile": true,
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/result.json",
+          "sha256": "316d21b6f4772d466c4e761e48342df00240a46876498add43f5130f2dab4070",
+          "storedPath": ".audit-cache/objects/316d21b6f4772d466c4e761e48342df00240a46876498add43f5130f2dab4070.json",
+          "bytes": 708
+        },
+        "client": {
+          "path": "build/fabric/26.2/packaged-audit/client.log",
+          "sha256": "cb2bc0684f1336042e609113248c003b4f256530a847d4b2aa413d66ff6c9220",
+          "storedPath": ".audit-cache/objects/cb2bc0684f1336042e609113248c003b4f256530a847d4b2aa413d66ff6c9220.log",
+          "bytes": 30857
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/network-host.log",
+          "sha256": "d0cdae47cdc639c3012bd5b585901cfdbc676df2b7ad643e1dabcee23c6403c1",
+          "storedPath": ".audit-cache/objects/d0cdae47cdc639c3012bd5b585901cfdbc676df2b7ad643e1dabcee23c6403c1.log",
+          "bytes": 100597
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+          "sha256": "d7d640b909b15c0de48cab0a401cbba4e4fa706995844493b7f4e6ab86b623fe",
+          "storedPath": ".audit-cache/objects/d7d640b909b15c0de48cab0a401cbba4e4fa706995844493b7f4e6ab86b623fe.log",
+          "bytes": 21648
+        },
+        "serverResult": {
+          "path": "build/fabric/26.2/packaged-server-audit/result.json",
+          "sha256": "5fe020fd3d46d5be5fddddb047681a3ca20d54d8eb1ea5622d3d367e7268ebe4",
+          "storedPath": ".audit-cache/objects/5fe020fd3d46d5be5fddddb047681a3ca20d54d8eb1ea5622d3d367e7268ebe4.json",
+          "bytes": 918
+        },
+        "server": {
+          "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+          "sha256": "79562367a35aeb3acb5871a16b1117064daccdbe6ca90d881ddb94fc3e890766",
+          "storedPath": ".audit-cache/objects/79562367a35aeb3acb5871a16b1117064daccdbe6ca90d881ddb94fc3e890766.log",
+          "bytes": 156688
+        },
+        "disabled": {
+          "path": "build/fabric/26.2/packaged-server-audit/disabled.log",
+          "sha256": "9ad8b8ff314415e568c69768d8c3b168c202909b5f18e25c43f2e88f0c67779c",
+          "storedPath": ".audit-cache/objects/9ad8b8ff314415e568c69768d8c3b168c202909b5f18e25c43f2e88f0c67779c.log",
+          "bytes": 7004
+        },
+        "enabledXml": {
+          "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+          "sha256": "f5bccc23dab422cae05058adc2aa9594410863a65289ec5b3914fc0cf7e95585",
+          "exactCaseSetVerified": true,
+          "cases": 211,
+          "storedPath": ".audit-cache/objects/f5bccc23dab422cae05058adc2aa9594410863a65289ec5b3914fc0cf7e95585.xml",
+          "bytes": 21794
+        },
+        "disabledXml": {
+          "path": "build/fabric/26.2/packaged-server-audit/disabled/reports/results.xml",
+          "sha256": "9b9244d8c2943071635355fe08b48e1eb3e5fae7765abd1840b610a15bcf8d0b",
+          "exactCaseSetVerified": true,
+          "cases": 1,
+          "storedPath": ".audit-cache/objects/9b9244d8c2943071635355fe08b48e1eb3e5fae7765abd1840b610a15bcf8d0b.xml",
+          "bytes": 248
+        },
+        "disabledConfig": {
+          "path": "build/fabric/26.2/packaged-server-audit/disabled/config/coopmoves.json",
+          "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+          "disabledGates": 15,
+          "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+          "bytes": 5057
+        },
+        "qteIndependent": {
+          "path": "build/fabric/26.2/packaged-server-audit/qte-independent.log",
+          "sha256": "a3c44399c7e1cd25102854b2bfdc38cb81b06f7c353349d78b4d3388448f30e2",
+          "storedPath": ".audit-cache/objects/a3c44399c7e1cd25102854b2bfdc38cb81b06f7c353349d78b4d3388448f30e2.log",
+          "bytes": 8132
+        },
+        "qteIndependentXml": {
+          "path": "build/fabric/26.2/packaged-server-audit/qte-independent/reports/results.xml",
+          "sha256": "2935529bc4ffcf450286c10e56a4bedaea2121066c09391fd7061b0d0584532d",
+          "exactCaseSetVerified": true,
+          "cases": 8,
+          "storedPath": ".audit-cache/objects/2935529bc4ffcf450286c10e56a4bedaea2121066c09391fd7061b0d0584532d.xml",
+          "bytes": 978
+        },
+        "qteIndependentConfig": {
+          "path": "build/fabric/26.2/packaged-server-audit/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+          "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+          "bytes": 5043
+        }
+      },
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+        "sha256": "2b218eced8e3b5563d2f414e9bc7c7eb37a01c547b1369e81c2f6e006710a03c",
+        "storedPath": ".audit-cache/objects/2b218eced8e3b5563d2f414e9bc7c7eb37a01c547b1369e81c2f6e006710a03c.jar",
+        "bytes": 15176734
+      },
+      "retainedPal": {
+        "path": "build/fabric/26.2/packaged-audit/client/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+        "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+        "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+        "bytes": 420246
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "d80dde56c95127fbe1b073e81a15b6a2301300988be8f394487825a2ad5245c5bcfe8492c9b1c8f86c485afb9c99020bf2f4298979bc1f1ab10709cb158eaf5c",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 211,
+      "modTests": 210,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 92,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "ordinaryDapTimelineCases": 19,
+      "lateResetReplacementProbe": true,
+      "flairWindowCases": 23,
+      "nativeHudCancellationAndReplacementProbe": true,
+      "cleanDapCases": 17,
+      "cleanPairMovementRecoveryProbe": true,
+      "facingDapCases": 21,
+      "nativeFacingImpactAndRecoveryProbe": true,
+      "readyChargeCases": 13,
+      "nativeReadinessHandoffAndRejectionRecoveryProbe": true,
+      "perfectDapCases": 14,
+      "perfectBoundaryCases": 5,
+      "nativeNonFacingPerfectImpactAndRecoveryProbe": true,
+      "qteConfigurationEnvironmentIsolationVerified": true,
+      "testContentExcludedFromInstallableJar": true,
+      "forcedBoundaryStallDisabledInFullProfile": true,
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/versions/26.3/packaged-audit/result.json",
+          "sha256": "6f8b1b7bad24501190b8900422791ebdc2bc2fd367031b3792c13e8d7465c48c",
+          "storedPath": ".audit-cache/objects/6f8b1b7bad24501190b8900422791ebdc2bc2fd367031b3792c13e8d7465c48c.json",
+          "bytes": 871
+        },
+        "client": {
+          "path": "build/versions/26.3/packaged-audit/ClientVerification.log",
+          "sha256": "4f7597bb9bdfcf701260563e35cbf4df7213e3dc56c0260a6a21dd8d1e44a038",
+          "storedPath": ".audit-cache/objects/4f7597bb9bdfcf701260563e35cbf4df7213e3dc56c0260a6a21dd8d1e44a038.log",
+          "bytes": 35317
+        },
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/NetworkHost.log",
+          "sha256": "1136e9a40db3085eff10f032a0a6d4e1ad6fd70b053aa3f47955c281a1cddd48",
+          "storedPath": ".audit-cache/objects/1136e9a40db3085eff10f032a0a6d4e1ad6fd70b053aa3f47955c281a1cddd48.log",
+          "bytes": 99798
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/NetworkGuest.log",
+          "sha256": "7f63d7c57fb629054ea73dd1f047fed8bcbdf59b8a8c5f1f0544ef8b5350258b",
+          "storedPath": ".audit-cache/objects/7f63d7c57fb629054ea73dd1f047fed8bcbdf59b8a8c5f1f0544ef8b5350258b.log",
+          "bytes": 31495
+        },
+        "serverResult": {
+          "path": "build/versions/26.3/packaged-audit/server-result.json",
+          "sha256": "75777d974db1a30a221213592559ad2e91130abf3c50782d4a91ff3ce468f959",
+          "storedPath": ".audit-cache/objects/75777d974db1a30a221213592559ad2e91130abf3c50782d4a91ff3ce468f959.json",
+          "bytes": 580
+        },
+        "server": {
+          "path": "build/versions/26.3/packaged-audit/GameTestServer.log",
+          "sha256": "4ab230c730e966e0410e14aef4bbf181d7e7990220990c2a556a7e91a41098a0",
+          "storedPath": ".audit-cache/objects/4ab230c730e966e0410e14aef4bbf181d7e7990220990c2a556a7e91a41098a0.log",
+          "bytes": 206580
+        },
+        "enabledXml": {
+          "path": "build/versions/26.3/packaged-audit/GameTestServer/results.xml",
+          "sha256": "ca1fce3f7cfabfc41873d643e0309a57988db5560fd13d4fc1be1320f568f592",
+          "exactCaseSetVerified": true,
+          "cases": 211,
+          "storedPath": ".audit-cache/objects/ca1fce3f7cfabfc41873d643e0309a57988db5560fd13d4fc1be1320f568f592.xml",
+          "bytes": 21795
+        },
+        "disabled": {
+          "path": "build/versions/26.3/packaged-audit/ProtocolDisabled.log",
+          "sha256": "3bd36d27f096a4cdea15f12be898edefa5f09de77bea91312ab601bc9cfb251c",
+          "storedPath": ".audit-cache/objects/3bd36d27f096a4cdea15f12be898edefa5f09de77bea91312ab601bc9cfb251c.log",
+          "bytes": 16850
+        },
+        "disabledXml": {
+          "path": "build/versions/26.3/packaged-audit/ProtocolDisabled/results.xml",
+          "sha256": "80e09b30cbf2dd9e691e0240ab6016c782a1ba84ed99cb94532c8d0bf395cb72",
+          "exactCaseSetVerified": true,
+          "cases": 1,
+          "storedPath": ".audit-cache/objects/80e09b30cbf2dd9e691e0240ab6016c782a1ba84ed99cb94532c8d0bf395cb72.xml",
+          "bytes": 247
+        },
+        "disabledConfig": {
+          "path": "build/versions/26.3/packaged-audit/ProtocolDisabled/config/coopmoves.json",
+          "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+          "disabledGates": 15,
+          "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+          "bytes": 5057
+        },
+        "qteIndependent": {
+          "path": "build/versions/26.3/packaged-audit/QteIndependent.log",
+          "sha256": "f2c8130964faad67d7e10713e21735e217d7cb8684b0aeb6366c06fb8ab5b4fe",
+          "storedPath": ".audit-cache/objects/f2c8130964faad67d7e10713e21735e217d7cb8684b0aeb6366c06fb8ab5b4fe.log",
+          "bytes": 17223
+        },
+        "qteIndependentXml": {
+          "path": "build/versions/26.3/packaged-audit/QteIndependent/results.xml",
+          "sha256": "cc8354de1e49250a2a9b5acca23d791005ed5e09162ce14298f35a52b9bc6705",
+          "exactCaseSetVerified": true,
+          "cases": 8,
+          "storedPath": ".audit-cache/objects/cc8354de1e49250a2a9b5acca23d791005ed5e09162ce14298f35a52b9bc6705.xml",
+          "bytes": 979
+        },
+        "qteIndependentConfig": {
+          "path": "build/versions/26.3/packaged-audit/QteIndependent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+          "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+          "bytes": 5043
+        }
+      },
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+        "sha256": "99049cb379889d10266f67da0538c5a34dae11c0e86d4bd0b3f9ff3841e8c006",
+        "storedPath": ".audit-cache/objects/99049cb379889d10266f67da0538c5a34dae11c0e86d4bd0b3f9ff3841e8c006.jar",
+        "bytes": 15167250
+      },
+      "retainedPal": {
+        "path": "build/versions/26.3/packaged-audit/ClientVerification/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+        "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+        "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+        "bytes": 406793
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "0100a418b3097529582d327ed3421e5e2e9002b278f58e28b021f9afed85e70e61d85f1939430ea39dbaa263760579a5bc36797c000c64dffb6329a61e2e8565",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 211,
+      "modTests": 210,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 92,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "ordinaryDapTimelineCases": 19,
+      "lateResetReplacementProbe": true,
+      "flairWindowCases": 23,
+      "nativeHudCancellationAndReplacementProbe": true,
+      "cleanDapCases": 17,
+      "cleanPairMovementRecoveryProbe": true,
+      "facingDapCases": 21,
+      "nativeFacingImpactAndRecoveryProbe": true,
+      "readyChargeCases": 13,
+      "nativeReadinessHandoffAndRejectionRecoveryProbe": true,
+      "perfectDapCases": 14,
+      "perfectBoundaryCases": 5,
+      "nativeNonFacingPerfectImpactAndRecoveryProbe": true,
+      "qteConfigurationEnvironmentIsolationVerified": true,
+      "testContentExcludedFromInstallableJar": true,
+      "forcedBoundaryStallDisabledInFullProfile": true,
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/fabric/26.3/packaged-audit/result.json",
+          "sha256": "535bce6cec7dd5affe9f94a440d20fd479b49f4552451717d3ef3de4aa0dadf3",
+          "storedPath": ".audit-cache/objects/535bce6cec7dd5affe9f94a440d20fd479b49f4552451717d3ef3de4aa0dadf3.json",
+          "bytes": 708
+        },
+        "client": {
+          "path": "build/fabric/26.3/packaged-audit/client.log",
+          "sha256": "c23ce09b22c4b1b6d73f2fcfa9c2a26f53478d71eea498e4b2c8390f05246a8d",
+          "storedPath": ".audit-cache/objects/c23ce09b22c4b1b6d73f2fcfa9c2a26f53478d71eea498e4b2c8390f05246a8d.log",
+          "bytes": 38392
+        },
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/network-host.log",
+          "sha256": "fb43e68b55e47b3148b9d1049536141467d4e8c6395dc615fdcb58fb7bfdbe25",
+          "storedPath": ".audit-cache/objects/fb43e68b55e47b3148b9d1049536141467d4e8c6395dc615fdcb58fb7bfdbe25.log",
+          "bytes": 108200
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/network-guest.log",
+          "sha256": "f1c2d591e9f541a2785a40ffefd1fca82b43e40011290522ede0a76bde80051f",
+          "storedPath": ".audit-cache/objects/f1c2d591e9f541a2785a40ffefd1fca82b43e40011290522ede0a76bde80051f.log",
+          "bytes": 29992
+        },
+        "serverResult": {
+          "path": "build/fabric/26.3/packaged-server-audit/result.json",
+          "sha256": "86d966a2e5e7bb43e9a35dadc58358e89a8129c9ee30312e35bab993fbd09912",
+          "storedPath": ".audit-cache/objects/86d966a2e5e7bb43e9a35dadc58358e89a8129c9ee30312e35bab993fbd09912.json",
+          "bytes": 918
+        },
+        "server": {
+          "path": "build/fabric/26.3/packaged-server-audit/enabled.log",
+          "sha256": "266d92427cecbe7b5001799a98609e6d76c50cc8de217f7fec00dc84c52d11d7",
+          "storedPath": ".audit-cache/objects/266d92427cecbe7b5001799a98609e6d76c50cc8de217f7fec00dc84c52d11d7.log",
+          "bytes": 180588
+        },
+        "disabled": {
+          "path": "build/fabric/26.3/packaged-server-audit/disabled.log",
+          "sha256": "71158713075d60ab458ee13f471a0a6df96903da742f68929bff109a94aae5a1",
+          "storedPath": ".audit-cache/objects/71158713075d60ab458ee13f471a0a6df96903da742f68929bff109a94aae5a1.log",
+          "bytes": 21053
+        },
+        "enabledXml": {
+          "path": "build/fabric/26.3/packaged-server-audit/enabled/reports/results.xml",
+          "sha256": "1c02f014f42e9738288535cd9920ed9b54b9c0af8f86a0f7388efd1ce22173fa",
+          "exactCaseSetVerified": true,
+          "cases": 211,
+          "storedPath": ".audit-cache/objects/1c02f014f42e9738288535cd9920ed9b54b9c0af8f86a0f7388efd1ce22173fa.xml",
+          "bytes": 21803
+        },
+        "disabledXml": {
+          "path": "build/fabric/26.3/packaged-server-audit/disabled/reports/results.xml",
+          "sha256": "acdc6a5aa339186be69607c509fbbd6c9cb5ecc815c10606a1d80f9f56131a8e",
+          "exactCaseSetVerified": true,
+          "cases": 1,
+          "storedPath": ".audit-cache/objects/acdc6a5aa339186be69607c509fbbd6c9cb5ecc815c10606a1d80f9f56131a8e.xml",
+          "bytes": 248
+        },
+        "disabledConfig": {
+          "path": "build/fabric/26.3/packaged-server-audit/disabled/config/coopmoves.json",
+          "sha256": "3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8",
+          "disabledGates": 15,
+          "storedPath": ".audit-cache/objects/3b6deb12a9dfc659d375b9c4d8a0e969fa0d7c2646390e63becaddcd2acba2e8.json",
+          "bytes": 5057
+        },
+        "qteIndependent": {
+          "path": "build/fabric/26.3/packaged-server-audit/qte-independent.log",
+          "sha256": "7cfd59cbe8ac5bca6a89663bbe69843ba1b4a4a7e66a568bb600980ad14bd29d",
+          "storedPath": ".audit-cache/objects/7cfd59cbe8ac5bca6a89663bbe69843ba1b4a4a7e66a568bb600980ad14bd29d.log",
+          "bytes": 12180
+        },
+        "qteIndependentXml": {
+          "path": "build/fabric/26.3/packaged-server-audit/qte-independent/reports/results.xml",
+          "sha256": "40d867eb23ebf5194ee54c4a868197164e81dc0165abd306d9775028aa966987",
+          "exactCaseSetVerified": true,
+          "cases": 8,
+          "storedPath": ".audit-cache/objects/40d867eb23ebf5194ee54c4a868197164e81dc0165abd306d9775028aa966987.xml",
+          "bytes": 979
+        },
+        "qteIndependentConfig": {
+          "path": "build/fabric/26.3/packaged-server-audit/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0",
+          "storedPath": ".audit-cache/objects/88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0.json",
+          "bytes": 5043
+        }
+      },
+      "retainedArtifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+        "sha256": "0c31688a6ff17bb8ecae40e036c647e46c25884f37b4ef3946cd46e6922e14d8",
+        "storedPath": ".audit-cache/objects/0c31688a6ff17bb8ecae40e036c647e46c25884f37b4ef3946cd46e6922e14d8.jar",
+        "bytes": 15178409
+      },
+      "retainedPal": {
+        "path": "build/fabric/26.3/packaged-audit/client/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+        "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+        "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+        "bytes": 406793
+      }
+    }
+  },
+  "recoveredDiagnostics": [
+    {
+      "description": "Recovered Minecraft log, not the original Gradle stdout",
+      "finding": "Configuration-mutating QTE fixtures ticked unrelated perfect fixtures; separate native environment batches now isolate them",
+      "source": {
+        "path": "build/fabric/26.3/run/server-gametest/logs/2026-11-30-7.log.gz",
+        "sha256": "6b7804a7970ab26ce1af0b6e0beb59a140877ae57710b90dde553b68a58f8068",
+        "storedPath": ".audit-cache/objects/6b7804a7970ab26ce1af0b6e0beb59a140877ae57710b90dde553b68a58f8068.gz",
+        "bytes": 5983
+      },
+      "decoded": {
+        "path": "build/fabric/26.3/run/server-gametest/logs/2026-11-30-7.log.gz.decoded.log",
+        "sha256": "aa6fb40cca747495eda420e6fa6e4fadffc192ddd283f7b2bc42e1bb3c915a38",
+        "storedPath": ".audit-cache/objects/aa6fb40cca747495eda420e6fa6e4fadffc192ddd283f7b2bc42e1bb3c915a38.log",
+        "bytes": 161461
+      }
+    },
+    {
+      "description": "Recovered Minecraft log, not the original packaged host stdout",
+      "finding": "Earlier host class-loading failure; cause not established and no dependency fix claimed",
+      "source": {
+        "path": "build/versions/26.1.2/packaged-audit/NetworkHost/logs/2026-11-30-1.log.gz",
+        "sha256": "b4ae4b4ae6619b5148709427d8b88a85243e67b847f812de759d723fc35515d6",
+        "storedPath": ".audit-cache/objects/b4ae4b4ae6619b5148709427d8b88a85243e67b847f812de759d723fc35515d6.gz",
+        "bytes": 5578
+      },
+      "decoded": {
+        "path": "build/versions/26.1.2/packaged-audit/NetworkHost/logs/2026-11-30-1.log.gz.decoded.log",
+        "sha256": "2077109fc402d6d18b592803f8c326851b087ece07e8912ff07bdc59a8ef76c4",
+        "storedPath": ".audit-cache/objects/2077109fc402d6d18b592803f8c326851b087ece07e8912ff07bdc59a8ef76c4.log",
+        "bytes": 36152
+      }
+    }
+  ],
+  "laterPassingHostClasspath": {
+    "path": "build/versions/26.1.2/packaged-audit/NetworkHost/launch-classpath.json",
+    "sha256": "d2a1f48f4d5d678616d7a96887c6ce47ac60b0fd9df880d7714746655bcf25de",
+    "storedPath": ".audit-cache/objects/d2a1f48f4d5d678616d7a96887c6ce47ac60b0fd9df880d7714746655bcf25de.json",
+    "bytes": 20760
+  },
+  "retainedResolver": {
+    "path": "/Users/mx/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.2.7.Final/5f3e5ef8de03992cd4fb46960dc0085ec1a12a12/netty-resolver-4.2.7.Final.jar",
+    "sha256": "7e4d569867e6c08437fb21a220ea01c294b0e38f01149b683c895a1bcd928438",
+    "storedPath": ".audit-cache/objects/7e4d569867e6c08437fb21a220ea01c294b0e38f01149b683c895a1bcd928438.jar",
+    "bytes": 38454
+  },
+  "upstreamMetadataRecheck": {
+    "path": "audit/upstream-recheck-20261201.json",
+    "sha256": "7ce29e608ef939c09f676cd6932f27829c0fa1e9c70a0834098976f46f44e772",
+    "storedPath": ".audit-cache/objects/7ce29e608ef939c09f676cd6932f27829c0fa1e9c70a0834098976f46f44e772.json",
+    "bytes": 4816
+  },
+  "officialSourceRecheck": {
+    "path": "audit/upstream-perfect-source-recheck.json",
+    "sha256": "a4475194f3da274192ebe7bd2fdfaf9a61ee5a38bcf39a092017a2fb7f0f3d33",
+    "storedPath": ".audit-cache/objects/a4475194f3da274192ebe7bd2fdfaf9a61ee5a38bcf39a092017a2fb7f0f3d33.json",
+    "bytes": 3966
+  },
+  "historicalReports": [
+    {
+      "path": "audit/charged-dap-verification.json",
+      "sha256": "893014751f1ea26e46663c03138b9679b8a9820a2082689dc3b7519a6149d473",
+      "storedPath": ".audit-cache/objects/893014751f1ea26e46663c03138b9679b8a9820a2082689dc3b7519a6149d473.json",
+      "bytes": 19972
+    },
+    {
+      "path": "audit/clean-dap-verification.json",
+      "sha256": "75afcb903746d857ee8c304deecfc334a68de6dd9a6c2b4720c82b4b53a4b583",
+      "storedPath": ".audit-cache/objects/75afcb903746d857ee8c304deecfc334a68de6dd9a6c2b4720c82b4b53a4b583.json",
+      "bytes": 52577
+    },
+    {
+      "path": "audit/facing-dap-verification.json",
+      "sha256": "f352ba36fe8ff50dfac27369625cbcfe9b0c34abb4698d2d06b9c7fa176d853f",
+      "storedPath": ".audit-cache/objects/f352ba36fe8ff50dfac27369625cbcfe9b0c34abb4698d2d06b9c7fa176d853f.json",
+      "bytes": 60391
+    },
+    {
+      "path": "audit/flair-window-verification.json",
+      "sha256": "7052816429cb0104f38712b22c204cecf8953a4404c249393ef77df4cc2faaef",
+      "storedPath": ".audit-cache/objects/7052816429cb0104f38712b22c204cecf8953a4404c249393ef77df4cc2faaef.json",
+      "bytes": 46673
+    },
+    {
+      "path": "audit/full-port-verification.json",
+      "sha256": "6669ba908773afd401e686bd3871c9c7dddfb3e3119bdf4a9ced259ebfbea890",
+      "storedPath": ".audit-cache/objects/6669ba908773afd401e686bd3871c9c7dddfb3e3119bdf4a9ced259ebfbea890.json",
+      "bytes": 7747
+    },
+    {
+      "path": "audit/handshake-verification.json",
+      "sha256": "378d5d98f83ad804058f2e58391e3e4a3a7dde5cd462026f2b92359371ad10bd",
+      "storedPath": ".audit-cache/objects/378d5d98f83ad804058f2e58391e3e4a3a7dde5cd462026f2b92359371ad10bd.json",
+      "bytes": 12954
+    },
+    {
+      "path": "audit/live-charge-verification.json",
+      "sha256": "72a7e9dd4c21121181ba35deead9f1fb32814f04261e56317fa72755c5508e3e",
+      "storedPath": ".audit-cache/objects/72a7e9dd4c21121181ba35deead9f1fb32814f04261e56317fa72755c5508e3e.json",
+      "bytes": 23247
+    },
+    {
+      "path": "audit/loader-port-verification.json",
+      "sha256": "7dac3cc3bfafe28268e808e242d1015e5cd1de1b43069f33b71ca529ea09e30f",
+      "storedPath": ".audit-cache/objects/7dac3cc3bfafe28268e808e242d1015e5cd1de1b43069f33b71ca529ea09e30f.json",
+      "bytes": 27044
+    },
+    {
+      "path": "audit/modern-variant-verification.json",
+      "sha256": "3d2c6ae5e14ada757cb09a61bd828950acefef96ef0931bf748048c546203a69",
+      "storedPath": ".audit-cache/objects/3d2c6ae5e14ada757cb09a61bd828950acefef96ef0931bf748048c546203a69.json",
+      "bytes": 17462
+    },
+    {
+      "path": "audit/ordinary-dap-timeline-verification.json",
+      "sha256": "801f865bd94fa0f57771b72f1e73840f69421e716f7cc08c524d839a7137f897",
+      "storedPath": ".audit-cache/objects/801f865bd94fa0f57771b72f1e73840f69421e716f7cc08c524d839a7137f897.json",
+      "bytes": 40298
+    },
+    {
+      "path": "audit/perfect-dap-progress.json",
+      "sha256": "66bca9b9f7700683e0026e5d31cc785cb8f50117203fa63a4d69ee29d950dc36",
+      "storedPath": ".audit-cache/objects/66bca9b9f7700683e0026e5d31cc785cb8f50117203fa63a4d69ee29d950dc36.json",
+      "bytes": 9293
+    },
+    {
+      "path": "audit/pose-packet-verification.json",
+      "sha256": "e1d1c4befa5f0c8880a602ab69c8609d1cdeb9d2c21415ebc5f0adfc2959533e",
+      "storedPath": ".audit-cache/objects/e1d1c4befa5f0c8880a602ab69c8609d1cdeb9d2c21415ebc5f0adfc2959533e.json",
+      "bytes": 26376
+    },
+    {
+      "path": "audit/qte-routing-verification.json",
+      "sha256": "4b1659eefd05336396b4d675d7ed95eb418f950a8d7159779f86522854f08d7b",
+      "storedPath": ".audit-cache/objects/4b1659eefd05336396b4d675d7ed95eb418f950a8d7159779f86522854f08d7b.json",
+      "bytes": 34511
+    },
+    {
+      "path": "audit/ready-charge-verification.json",
+      "sha256": "a81759b4c27a30242a131ba82841ac506a02bf66a2029ce1c4cd03518e760124",
+      "storedPath": ".audit-cache/objects/a81759b4c27a30242a131ba82841ac506a02bf66a2029ce1c4cd03518e760124.json",
+      "bytes": 73518
+    },
+    {
+      "path": "audit/server-suite-verification.json",
+      "sha256": "66fd6c9f27d57125b67750ef19e56898343a2ff64de4edc893db9f2322f631d4",
+      "storedPath": ".audit-cache/objects/66fd6c9f27d57125b67750ef19e56898343a2ff64de4edc893db9f2322f631d4.json",
+      "bytes": 16607
+    },
+    {
+      "path": "audit/upstream-verification.json",
+      "sha256": "e1d1e39d17dcf06ecff0aa6cb829b1c66db21279cd47d2977bf78510b9f9f90c",
+      "storedPath": ".audit-cache/objects/e1d1e39d17dcf06ecff0aa6cb829b1c66db21279cd47d2977bf78510b9f9f90c.json",
+      "bytes": 991
+    }
+  ],
+  "historicalReferences": [
+    {
+      "report": "audit/charged-dap-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/charged-dap-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo2612-disabled.log",
+      "recordedSha256": "d7a66e0e882e3dd91dec336b40fb3b7fb6e817be75766be7f79c462c3a88fb6f",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/charged-dap-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-disabled.log",
+      "recordedSha256": "348f2f3bb0d07ec44f8b500cc2d02bbb3a71bfe5ca322b9cc85690ba8a0519e0",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/charged-dap-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo263-disabled.log",
+      "recordedSha256": "b03d3af9a9314bf1eb0b78aa3fa8fe895c01ddc3445621da7bd51b2951abe8b4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-neo2612-disabled.log",
+      "recordedSha256": "d03808565f512a8d57ad181c0e10d85ecfd44f5d3ab04a7ff94925b34d3dfc27",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-neo2612-independent.log",
+      "recordedSha256": "395bf152240907f895a55872156bf69737c0db24a1f7db4b392cf1ad9e49c2ca",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-neo262-disabled.log",
+      "recordedSha256": "cfd4ad3896008c2856f0acdcfaff9b90730069f60db10cc91fd3f0deb9ec7bd2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-neo262-independent.log",
+      "recordedSha256": "2173a0b3334d76d786aaf09582f80d1db684a502161ab89eeb3918b79c480aa3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-neo263-disabled.log",
+      "recordedSha256": "3ddc05aa2c835fa71a4fc147e1d0218c4e2eaeb02d6480c498716febf2339d71",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-neo263-independent.log",
+      "recordedSha256": "d1c004ec9e908bafa01b20d2e6f2a9fe955af45d2927316e06f564a9470b093f",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-pose-packets-red2.log",
+      "recordedSha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-pose-client-red1.log",
+      "recordedSha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-qte-red2.log",
+      "recordedSha256": "a9d30c82037e0b704aae2a01f2ad5e449b60340c5cb1955726e169df0250144e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-qte-disabled-red.log",
+      "recordedSha256": "2a85122f581a0256ee2f6a7568d0c56e1c919cde42673b114fd23e3fccbb102e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-qte-independent-red.log",
+      "recordedSha256": "5dc24eef98429ae9e58e5869d9002d5bb26b9546374d6861cd8b9e139e906e07",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-pose-echo-red-host.log",
+      "recordedSha256": "55ac19a3ae5bdebccfae4df3dfadc3a08d865b66d219a4bb5b786e0ccc6d76e1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-handoff-red.log",
+      "recordedSha256": "ff24551418865dc5e7a0a22ec0cf51972dfe7934202e485af20a8ef93dc05975",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-flair-fabric262-packaged.log",
+      "recordedSha256": "f6582938ece563c9e976cd55ccb783d1f5088ce9a58c14f34a9b149e0e041a41",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-flair-bury-fence-red-neo2612.log",
+      "recordedSha256": "3601215b5b3527a175ee22fab507e34317c903dc52e16e929765392980efeb0e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-fp-red-host.log",
+      "recordedSha256": "cfdf44ec1bd48499a3bfd0ba55f9aaa691b492fc3bc0eb363a4bd5239bfaa0f9",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/clean-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-fp-red-guest.log",
+      "recordedSha256": "fc8b5a4d1093c8b1c11a3abd25b45c1ee5733085f8f1792d8bb248d57437703c",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-facing-neo2612-disabled.log",
+      "recordedSha256": "2944ec218da9a9b09bc2b4f244f1c5928f6e0c048ac9503048296eb1e07d2571",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-facing-neo2612-independent.log",
+      "recordedSha256": "6f6c27a2fa81c352baf71b9e7851b5dfee69d6a29357cf528fcc1bb65dffa5ad",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-facing-neo262-disabled.log",
+      "recordedSha256": "88d46dbaecfa8b4a1c6bc7ce889f045ff307f5d0abcdf0fa86abf5cd25796f20",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-facing-neo262-independent.log",
+      "recordedSha256": "b0a5439aa8f196725984be98c2ecf02d824152ca2c65d4640d2944a1807ff886",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-facing-neo263-disabled.log",
+      "recordedSha256": "394c08239f4adbdd2cc6e6ddd5fcc29f636d1986872ca8329d02c5d87e9fb6d1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-facing-neo263-independent.log",
+      "recordedSha256": "3e98279dfb3558a4324a8f7fcfb4771ca5f52f18a1d8430826e38fee92e0fda6",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-pose-packets-red2.log",
+      "recordedSha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-pose-client-red1.log",
+      "recordedSha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-qte-red2.log",
+      "recordedSha256": "a9d30c82037e0b704aae2a01f2ad5e449b60340c5cb1955726e169df0250144e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-qte-disabled-red.log",
+      "recordedSha256": "2a85122f581a0256ee2f6a7568d0c56e1c919cde42673b114fd23e3fccbb102e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-qte-independent-red.log",
+      "recordedSha256": "5dc24eef98429ae9e58e5869d9002d5bb26b9546374d6861cd8b9e139e906e07",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-pose-echo-red-host.log",
+      "recordedSha256": "55ac19a3ae5bdebccfae4df3dfadc3a08d865b66d219a4bb5b786e0ccc6d76e1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-handoff-red.log",
+      "recordedSha256": "ff24551418865dc5e7a0a22ec0cf51972dfe7934202e485af20a8ef93dc05975",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-flair-fabric262-packaged.log",
+      "recordedSha256": "f6582938ece563c9e976cd55ccb783d1f5088ce9a58c14f34a9b149e0e041a41",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-flair-bury-fence-red-neo2612.log",
+      "recordedSha256": "3601215b5b3527a175ee22fab507e34317c903dc52e16e929765392980efeb0e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-fp-red-host.log",
+      "recordedSha256": "cfdf44ec1bd48499a3bfd0ba55f9aaa691b492fc3bc0eb363a4bd5239bfaa0f9",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-clean-fp-red-guest.log",
+      "recordedSha256": "fc8b5a4d1093c8b1c11a3abd25b45c1ee5733085f8f1792d8bb248d57437703c",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-official-decompiled/com/cooptest/FacingDapHandler.java",
+      "recordedSha256": "56e426356adb904c986e35e67de82a91a6aa5c48b9bef6d4fec10f8eccf43f72",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/facing-dap-verification.json",
+      "originalPath": "/private/tmp/dap-official-fabric12111-mojmap/com/cooptest/FacingDapHandler.java",
+      "recordedSha256": "4628cba666d25e3eb86731db186e6227dfad41743b7c9a6952b0b4a0b0364fc1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-neo2612-disabled.log",
+      "recordedSha256": "79f2ef431b0829c06c43fc344e567fdce25291a089e59edace591c055994b1a1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-neo2612-independent.log",
+      "recordedSha256": "210d33a90db45205349f33f7022b8f7ccb916817a7f4461a0fddbc5ff0b7b7f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-neo262-disabled.log",
+      "recordedSha256": "a13c62ffbbc36642569d134766abe8b298c66ac54726860695a83efea508ec05",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-neo262-independent.log",
+      "recordedSha256": "17324b28ec788fd530107b8426f609c7f297354bedeb4c397ae5547223c9e5fb",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-neo263-disabled.log",
+      "recordedSha256": "c3018459be40c6b2ba953d1808fcdbefda7a0838db39fb54ce10c3028e6dbb8a",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-neo263-independent.log",
+      "recordedSha256": "044379619e885b62a7c3ab46de1c6960a6aa92ec14a7fb6cdb1c1988b2d44a58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-pose-packets-red2.log",
+      "recordedSha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-pose-client-red1.log",
+      "recordedSha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-qte-red2.log",
+      "recordedSha256": "a9d30c82037e0b704aae2a01f2ad5e449b60340c5cb1955726e169df0250144e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-qte-disabled-red.log",
+      "recordedSha256": "2a85122f581a0256ee2f6a7568d0c56e1c919cde42673b114fd23e3fccbb102e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-qte-independent-red.log",
+      "recordedSha256": "5dc24eef98429ae9e58e5869d9002d5bb26b9546374d6861cd8b9e139e906e07",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-pose-echo-red-host.log",
+      "recordedSha256": "55ac19a3ae5bdebccfae4df3dfadc3a08d865b66d219a4bb5b786e0ccc6d76e1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-handoff-red.log",
+      "recordedSha256": "ff24551418865dc5e7a0a22ec0cf51972dfe7934202e485af20a8ef93dc05975",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-fabric262-packaged.log",
+      "recordedSha256": "f6582938ece563c9e976cd55ccb783d1f5088ce9a58c14f34a9b149e0e041a41",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/flair-window-verification.json",
+      "originalPath": "/private/tmp/dap-flair-bury-fence-red-neo2612.log",
+      "recordedSha256": "3601215b5b3527a175ee22fab507e34317c903dc52e16e929765392980efeb0e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc262-final-audit3.log",
+      "recordedSha256": "91ff497b1ea7a1ce6911695a3b1e469f8f8c9acc5db22e0dd2ec10e0f8c45c47",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc262-longspin-sit.log",
+      "recordedSha256": "36e7ea37c2e1d75f99b5f75c4fbc485b3cb9e2f1c8463671efbdb6879786268d",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc262-release.log",
+      "recordedSha256": "134be897cc36d8ad569b496f02753fb8ca4a71c2d95b770327ecdd6fb31793f7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc2612-final-audit1.log",
+      "recordedSha256": "c57b7309cd8794d686765eb3ae1774dd10deba637a483772b6d7cbb3bef1fb77",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc2612-longspin-sit.log",
+      "recordedSha256": "20b95ba588cdfea014837254abadb5957a269d9397fe20c55afc9883c9ec9954",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc2612-release.log",
+      "recordedSha256": "e34cbd1145065d1e670d9e2157ed396ef28b0348417d9bffc210cc402941f361",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc263-final-audit1.log",
+      "recordedSha256": "0242395a7db5db49033850a66b285a8923a35d74a08c4314794879b4571a7652",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc263-longspin-sit.log",
+      "recordedSha256": "32a88f4d984dec0ea4db2ead31de484d51263db55f31f65bd0cc704f2156c0ee",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/full-port-verification.json",
+      "originalPath": "/private/tmp/dap-mc263-release.log",
+      "recordedSha256": "7bdfa5da6318081e519516009effb9cd66f2eae318b48ee23a3fb8616d90b92a",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-neo2612-disabled.log",
+      "recordedSha256": "2ab09435e5304c7ccdf3fd7241cf2e6ba8e540a0ee00b7eed649861162d70e35",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-neo262-disabled.log",
+      "recordedSha256": "579e353d765601944f7bc6f0d954d5c2653027c5fd8f196495d1102558d8be18",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-neo263-disabled.log",
+      "recordedSha256": "40de9e99f594ba66b0e5a4628956a9328a16f3e0987c6dc39be5f031496f70ac",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/live-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-neo2612-shared-fabric.log",
+      "recordedSha256": "6fd5bf86a7409c1621462287341be137f051620ef3231b57cdf264c465719bee",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-neo2612-shared-network.log",
+      "recordedSha256": "3ec69f20226722e5d801e36c6fe63fc894f22f62fca5e335fee7095cd70220f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-fabric2612-client-network.log",
+      "recordedSha256": "704c15f0db78f90c3c4dfe71725260fd67e323ef2f94251f9930d7b6e1fe830f",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-neo262-shared-fabric.log",
+      "recordedSha256": "f349eadad33bfb95852e4faf9a6f7384e37773c3a5ea83a9a90c52e51de745cd",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-neo262-shared-network.log",
+      "recordedSha256": "7470e892c11ce4c3fdbbf44083151ae4c47d0725faa74e34d2996a8d09f42473",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-fabric262-client-network.log",
+      "recordedSha256": "3677c033936face0c88a9cc141b4e2c256e838146911b37ee951ba5bfa816431",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-neo263-shared-fabric.log",
+      "recordedSha256": "b9193725badbb6bd578558bd6145d81b72b68a58f3bbe06ba07fe397fffd67f6",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-neo263-shared-network.log",
+      "recordedSha256": "2c8abad0e9e41ee06ee8ddc8b57b3c361a26687a47b6bca72ae5a74aaf3951b0",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/loader-port-verification.json",
+      "originalPath": "/private/tmp/dap-fabric263-client-network.log",
+      "recordedSha256": "ff168064e1eff8546526ce45e8168c97cdacea6618b893be92e0bc9b84bd3c18",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/modern-variant-verification.json",
+      "originalPath": "/private/tmp/dap-bury-neo262-disabled.log",
+      "recordedSha256": "d130d2646e3d80ac72eeccc732ef6b5d9298bc4fbab520e476e31823d2895add",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/modern-variant-verification.json",
+      "originalPath": "/private/tmp/dap-bury-neo262-packaged3.log",
+      "recordedSha256": "fecd3da6b1a195d84f3eaa8450e1f695fac99a32c9e113bb0bd2c41b40566eeb",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-neo2612-disabled.log",
+      "recordedSha256": "d7f8746c9ee2fbd9355daaaa3e2e49df3f8b22d4b8d7647c2d839479de95487f",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-neo2612-independent.log",
+      "recordedSha256": "0045674eb0e8c01474ef9f273ac130a51af425b1ff69859ef3ed9339cf088bd5",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-neo262-disabled.log",
+      "recordedSha256": "1e30d76edc3d39cc40de88a9f9d8db357e83aa3d29e58c26b063b2ed017bc15b",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-neo262-independent.log",
+      "recordedSha256": "b0e6dcf8fa232c34784707e096a38695e9a23ffd126d4e4e32da3d2607adb3fe",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-neo263-disabled.log",
+      "recordedSha256": "a7387fefe33b9df604a2cf9edf6a864399d6fb3a865dde093b4a47f6a83c6b82",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-neo263-independent.log",
+      "recordedSha256": "33202b01027279945b08b62b512c055d8030fd023135e42ea396f71f563d2089",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-pose-packets-red2.log",
+      "recordedSha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-pose-client-red1.log",
+      "recordedSha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-qte-red2.log",
+      "recordedSha256": "a9d30c82037e0b704aae2a01f2ad5e449b60340c5cb1955726e169df0250144e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-qte-disabled-red.log",
+      "recordedSha256": "2a85122f581a0256ee2f6a7568d0c56e1c919cde42673b114fd23e3fccbb102e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-qte-independent-red.log",
+      "recordedSha256": "5dc24eef98429ae9e58e5869d9002d5bb26b9546374d6861cd8b9e139e906e07",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-pose-echo-red-host.log",
+      "recordedSha256": "55ac19a3ae5bdebccfae4df3dfadc3a08d865b66d219a4bb5b786e0ccc6d76e1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ordinary-dap-timeline-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-handoff-red.log",
+      "recordedSha256": "ff24551418865dc5e7a0a22ec0cf51972dfe7934202e485af20a8ef93dc05975",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-flair-red-host.log",
+      "recordedSha256": "1ed09efe6ae0b599af36372651e53cc9f5192a36975f2443452e7c734bc247f8",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-fabric262-packaged2.log",
+      "recordedSha256": "d1270f79e6fbcf79f62a93bd285a572a7ff324aa86c3d7028c9eace835c2cf02",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-flair-slow-green-host.log",
+      "recordedSha256": "4274f95df658e494c6aba146252eb3bacb5534bf8e6d57f88c494e81322885dc",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-flair-slow-red-host.log",
+      "recordedSha256": "75f1cf79ba057d812bfe4e3b6663a3d95012e09fdf0e712f13622462ea8b031d",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-flair-slow-green.log",
+      "recordedSha256": "b47eb478aa04b8395dc93a2e4b0d63210a1aa6581ea9e357982c333aeb0f1a7c",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-flair-slow-green-guest.log",
+      "recordedSha256": "4a7aef34dc992fe2aba751c6bd0a12084d753e16ff508cb6818789c81f4bdafa",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-fabric262-packaged.log",
+      "recordedSha256": "14a8a6af71b1dba1e6339cd7d4ecc3580f4096729bd476dd0938b2c3ab83e7f8",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/perfect-dap-progress.json",
+      "originalPath": "/private/tmp/dap-perfect-dap-fabric262-packaged2.log",
+      "recordedSha256": "d1270f79e6fbcf79f62a93bd285a572a7ff324aa86c3d7028c9eace835c2cf02",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-pose-neo2612-disabled.log",
+      "recordedSha256": "e23a8a31249ab3526645e9cb6cbdf10a0d42853e3493f728938fb27654e03405",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-pose-neo262-disabled.log",
+      "recordedSha256": "1a0d42ea47b4d73a962a1baa7c906a81d06653b5dbe58b04efc7501a514470fb",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-pose-neo263-disabled.log",
+      "recordedSha256": "beffb6321dd23868bd603fa6247f8a69d89b98f8fab72dba4a5dd32073de023c",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-pose-packets-red2.log",
+      "recordedSha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/pose-packet-verification.json",
+      "originalPath": "/private/tmp/dap-pose-client-red1.log",
+      "recordedSha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-neo2612-disabled.log",
+      "recordedSha256": "7e8f5b71ae76bc47c6708004a9e22c95813685ca472b089817d17b10c15bc621",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-neo2612-independent.log",
+      "recordedSha256": "1bff503029c7a12d610d9f66eef35739a0f4c13de8f9e9bef845c45094b0ee64",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-neo262-disabled.log",
+      "recordedSha256": "43da927f2f57367f9afbd5d19c053bd041b965bdcdc531d588f1b18ef2f5f881",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-neo262-independent.log",
+      "recordedSha256": "e14047835f17c9f46f0c6f1182e399ca1f9c7525af9bc8a0d4327122896c5622",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-neo263-disabled.log",
+      "recordedSha256": "3c4cdf6ed18d94a45682bebba28d9e09baa83ded24d8563ad0406e5beaf55056",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-neo263-independent.log",
+      "recordedSha256": "04145f6d7fd7c2da8bf00d41b12be3047a0164ffd4f0022793c75918bd2050b8",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-pose-packets-red2.log",
+      "recordedSha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-pose-client-red1.log",
+      "recordedSha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-red2.log",
+      "recordedSha256": "a9d30c82037e0b704aae2a01f2ad5e449b60340c5cb1955726e169df0250144e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-disabled-red.log",
+      "recordedSha256": "2a85122f581a0256ee2f6a7568d0c56e1c919cde42673b114fd23e3fccbb102e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/qte-routing-verification.json",
+      "originalPath": "/private/tmp/dap-qte-independent-red.log",
+      "recordedSha256": "5dc24eef98429ae9e58e5869d9002d5bb26b9546374d6861cd8b9e139e906e07",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-charge-neo262-red4.log",
+      "recordedSha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-host.log",
+      "recordedSha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-observer-red-guest.log",
+      "recordedSha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-host.log",
+      "recordedSha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+      "recordedSha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-host.log",
+      "recordedSha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+      "recordedSha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+      "recordedSha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+      "recordedSha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-host.log",
+      "recordedSha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-live-charge-pal-red-guest.log",
+      "recordedSha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-pose-packets-red2.log",
+      "recordedSha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-pose-client-red1.log",
+      "recordedSha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-qte-red2.log",
+      "recordedSha256": "a9d30c82037e0b704aae2a01f2ad5e449b60340c5cb1955726e169df0250144e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-qte-disabled-red.log",
+      "recordedSha256": "2a85122f581a0256ee2f6a7568d0c56e1c919cde42673b114fd23e3fccbb102e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-qte-independent-red.log",
+      "recordedSha256": "5dc24eef98429ae9e58e5869d9002d5bb26b9546374d6861cd8b9e139e906e07",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-pose-echo-red-host.log",
+      "recordedSha256": "55ac19a3ae5bdebccfae4df3dfadc3a08d865b66d219a4bb5b786e0ccc6d76e1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-timeline-handoff-red.log",
+      "recordedSha256": "ff24551418865dc5e7a0a22ec0cf51972dfe7934202e485af20a8ef93dc05975",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-flair-fabric262-packaged.log",
+      "recordedSha256": "f6582938ece563c9e976cd55ccb783d1f5088ce9a58c14f34a9b149e0e041a41",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-flair-bury-fence-red-neo2612.log",
+      "recordedSha256": "3601215b5b3527a175ee22fab507e34317c903dc52e16e929765392980efeb0e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-clean-fp-red-host.log",
+      "recordedSha256": "cfdf44ec1bd48499a3bfd0ba55f9aaa691b492fc3bc0eb363a4bd5239bfaa0f9",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-clean-fp-red-guest.log",
+      "recordedSha256": "fc8b5a4d1093c8b1c11a3abd25b45c1ee5733085f8f1792d8bb248d57437703c",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-official-decompiled/com/cooptest/FacingDapHandler.java",
+      "recordedSha256": "56e426356adb904c986e35e67de82a91a6aa5c48b9bef6d4fec10f8eccf43f72",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-official-fabric12111-mojmap/com/cooptest/FacingDapHandler.java",
+      "recordedSha256": "4628cba666d25e3eb86731db186e6227dfad41743b7c9a6952b0b4a0b0364fc1",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-handoff-red-host.log",
+      "recordedSha256": "990ae40bf4877d733d6c035593b970ee457bcfe05e836d7f8f25dfbd4a83cb47",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-handoff-red-guest.log",
+      "recordedSha256": "dabfd31f7e751f92ba7707737a1d026e543ba41a12e118b61134eac30cbda45a",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-neo262-packaged3.log",
+      "recordedSha256": "d16fee4a3f7a71b68fe76b77509f5d5f0c2fcaf13b5bcd7dceaf09023e9772e2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-correction-red-host.log",
+      "recordedSha256": "08abd9a6951c7ece2c4f47ddc2bd5f17b3a700efcb9067b484e8ec68b2d66376",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-correction-red-guest.log",
+      "recordedSha256": "c78a15c57a96dec8ccd6410e3a99f66061ab852ff75c709cf7a0bd71036a368d",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-fabric262-packaged4.log",
+      "recordedSha256": "ce1cbd782d7fae5c0d39bcb1e43d83b83619b7e07971e53ab7d010523803c112",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-flair-boundary-red2.log",
+      "recordedSha256": "4649cf0ce47e0d5de827f7319056d6e12ac1481a1e28b81257fd4d193610672c",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-flair-boundary-green.log",
+      "recordedSha256": "3976ff4581e1b496e943f95baa779ad4e366ca351cdee72771633a8fd8dbbef7",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-fabric2612-packaged.log",
+      "recordedSha256": "b26afd7f35ca9eb6b25f0017be411bf2454d5b183a5be2ffbf88c6794bcd57d2",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-qte2612-red-host.log",
+      "recordedSha256": "89254c1f0afc068283fc4c0b45471e7dec08c8dcf4b5d40fbe9082bf1906a37c",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-qte2612-red-guest.log",
+      "recordedSha256": "840e271f70cd6665d0371e0616df5a712f0685981123848c5241f30ddc0b7196",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-ready-charge-fabric2612-packaged2.log",
+      "recordedSha256": "708371be22e4468112dd086086c2a6162ce98566dbe60df5a33903df8bb9ff2f",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-official-decompiled/com/cooptest/ChargedDapHandler.java",
+      "recordedSha256": "2f7675f3d8a3a5a821d60cf0c03fe3449265b05766341ac33adf3c34bb92900d",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/ready-charge-verification.json",
+      "originalPath": "/private/tmp/dap-official-fabric12111-mojmap/com/cooptest/ChargedDapHandler.java",
+      "recordedSha256": "37054b7751046acdbd3b9a02c100ec995d9f85a4c26197ca975b42b95a6d1d20",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/server-suite-verification.json",
+      "originalPath": "/private/tmp/dap-shared-server-neo2612-regression1.log",
+      "recordedSha256": "2730531163858367333b01b09ce1cd89bf6ee7436ae6e1c2d26eae0887e6524e",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/server-suite-verification.json",
+      "originalPath": "/private/tmp/dap-shared-bootstrap-neo2612-disabled.log",
+      "recordedSha256": "9e930c04ea355cf8b92b4e335388b8723f8a68bfdceba41449806ea893b17942",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/server-suite-verification.json",
+      "originalPath": "/private/tmp/dap-shared-server-neo262-regression2.log",
+      "recordedSha256": "2d2b8806a036039b81f0789d505bb1f7505204634470bff0fa7a1091830a47fa",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/server-suite-verification.json",
+      "originalPath": "/private/tmp/dap-shared-bootstrap-neo262-disabled.log",
+      "recordedSha256": "4d20aaa8531520a3e491d73cd6e6d15590d9a56dde798e07895bee29e80211cc",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/server-suite-verification.json",
+      "originalPath": "/private/tmp/dap-shared-server-neo263-regression1.log",
+      "recordedSha256": "646f025ab8d034cd0a18f9cba1dafefb99ee58ab16e6ff6e1df272c291f7f50b",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    },
+    {
+      "report": "audit/server-suite-verification.json",
+      "originalPath": "/private/tmp/dap-shared-bootstrap-neo263-disabled.log",
+      "recordedSha256": "42a5decb84610e1bc81aed90beb61859326ffac43fc4a450e675b878c5e14972",
+      "rawAvailable": false,
+      "rereadForThisReport": false
+    }
+  ],
+  "limitations": [
+    "This report does not replace --perfect historical source/red-log validation. Missing temporary raw evidence is explicitly listed, not reconstructed or counted as reread.",
+    "Native Gradle packaged launch profiles are not production Prism installer playthroughs.",
+    "Bound-key probes are programmatic; charge/release clocks and selected tier/interrupt entries are seeded, optional Black Flash replacement rolls disabled.",
+    "Perfect core fixtures force optional sparks; five boundary cases are separate from the eleven-failure/three-control baseline.",
+    "The first untraced reentry 1/1 failure is consistent with but not directly proven to share the later traced QTE configuration interference.",
+    "The earlier NeoForge 26.1.2 Netty loading cause remains unknown despite the later valid classpath and successful full run.",
+    "Broader normal-facing/legendary/fire/Heaven/combo/lifecycle/optional add-on and cross-loader gameplay coverage remains open."
+  ]
+}

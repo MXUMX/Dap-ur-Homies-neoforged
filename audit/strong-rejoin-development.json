@@ -1,0 +1,116 @@
+{
+  "checked": "2026-12-01T16:04:12.747Z",
+  "loader": "neoforge",
+  "minecraft": "26.2",
+  "scope": "Development classes/Maven PAL, not the six-target packaged matrix",
+  "phases": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    121,
+    122,
+    123,
+    124
+  ],
+  "counts": {
+    "108": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "109": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "110": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "111": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "112": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "113": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "114": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "115": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "116": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "117": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "118": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "121": {
+      "AuditHost": 2,
+      "AuditGuest": 1
+    },
+    "122": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "123": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    },
+    "124": {
+      "AuditHost": 1,
+      "AuditGuest": 1
+    }
+  },
+  "host": {
+    "path": "build/network-audit/host.log",
+    "sha256": "60907d9d9a14e5c4e6a1cc2564cf57e772e0515444245625e7e78a41837992cb",
+    "storedPath": ".audit-cache/objects/60907d9d9a14e5c4e6a1cc2564cf57e772e0515444245625e7e78a41837992cb.log"
+  },
+  "guest": {
+    "path": "build/network-audit/guest.log",
+    "sha256": "5603ac25ad7a4fe5cd3a164aa5fe9e1eddbd5410b426fa23b72da996fe4ab4af",
+    "storedPath": ".audit-cache/objects/5603ac25ad7a4fe5cd3a164aa5fe9e1eddbd5410b426fa23b72da996fe4ab4af.log"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapRejoinNetworkAudit.java",
+    "sha256": "c81282ed503d6738b187b0cdc7bc4cde26b2cdac2c2c4863aa716610f31aebdb",
+    "storedPath": ".audit-cache/objects/c81282ed503d6738b187b0cdc7bc4cde26b2cdac2c2c4863aa716610f31aebdb.java"
+  },
+  "controller": {
+    "path": "src/gameTest/java/com/cooptest/gametest/NetworkVerification.java",
+    "sha256": "b513b27e05dcc04ef793356f8fb02ea2c06a862497bc404d4cc1f64fd32f5e7d",
+    "storedPath": ".audit-cache/objects/b513b27e05dcc04ef793356f8fb02ea2c06a862497bc404d4cc1f64fd32f5e7d.java"
+  },
+  "client": {
+    "path": "src/main/java/com/cooptest/client/StrongSlapClientHandler.java",
+    "sha256": "47f765c9fd3f9863bd9028a238bd9c09fb7ac4d100807a90d43969ed3eeec787",
+    "storedPath": ".audit-cache/objects/47f765c9fd3f9863bd9028a238bd9c09fb7ac4d100807a90d43969ed3eeec787.java"
+  },
+  "actualReconnect": true,
+  "originalEarnedStatusDurationMs": 180000,
+  "firstExpiryClockSeeded": false,
+  "enchantedCureStatusSeeded": true,
+  "fullGameplayParityCertified": false,
+  "limitation": "The initial development controller issued a host acknowledgement before disconnect and reissued phase 121 after rejoin; packaged follow-up waits to issue the phase until the new ServerPlayer exists."
+}

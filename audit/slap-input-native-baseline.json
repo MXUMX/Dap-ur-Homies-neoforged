@@ -1,0 +1,103 @@
+{
+  "checked": "2026-12-03T13:30:14.052Z",
+  "scope": "Pre-fix installable NeoForge 26.2, actual bound-G held-COD input, two native loopback clients",
+  "artifactSha512": "222caa21445869c1b2775c44860bed781de4a09f87c7c292a167952b4aac23f97ae3519c9e26411dbadef8781bb5aa595283c7c6f16b8eded67115a4f860068b",
+  "artifact": {
+    "path": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+    "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+    "bytes": 15172962
+  },
+  "installations": {
+    "Host": {
+      "artifact": {
+        "path": "build/packaged-audit/SlapHeldCodOldHost/mods/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+        "bytes": 15172962
+      },
+      "pal": {
+        "path": "build/packaged-audit/SlapHeldCodOldHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+        "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+        "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+        "bytes": 420246
+      },
+      "config": {
+        "path": "build/packaged-audit/SlapHeldCodOldHost/config/coopmoves.json",
+        "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+        "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+        "bytes": 5042
+      },
+      "classpath": {
+        "path": "build/packaged-audit/SlapHeldCodOldHost/launch-classpath.json",
+        "storedPath": ".audit-cache/objects/20e093fa1b1d41635c8a7a7a2b23ba3c056174b2e83723627387d19e5f99d3bb.json",
+        "sha256": "20e093fa1b1d41635c8a7a7a2b23ba3c056174b2e83723627387d19e5f99d3bb",
+        "bytes": 22720
+      }
+    },
+    "Guest": {
+      "artifact": {
+        "path": "build/packaged-audit/SlapHeldCodOldGuest/mods/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+        "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+        "bytes": 15172962
+      },
+      "pal": {
+        "path": "build/packaged-audit/SlapHeldCodOldGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+        "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+        "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+        "bytes": 420246
+      },
+      "config": {
+        "path": "build/packaged-audit/SlapHeldCodOldGuest/config/coopmoves.json",
+        "storedPath": ".audit-cache/objects/dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51.json",
+        "sha256": "dc92b8678e5ae9d7ca7954b30b410460d5f4b7e14de670bd5c5f14573c46ed51",
+        "bytes": 5042
+      },
+      "classpath": {
+        "path": "build/packaged-audit/SlapHeldCodOldGuest/launch-classpath.json",
+        "storedPath": ".audit-cache/objects/5c4265a4255d3e68a03b05e039c446e66d00de302628558d7df34f89a0d6252b.json",
+        "sha256": "5c4265a4255d3e68a03b05e039c446e66d00de302628558d7df34f89a0d6252b",
+        "bytes": 22721
+      }
+    }
+  },
+  "host": {
+    "path": "build/packaged-audit/SlapHeldCodOldHost.log",
+    "storedPath": ".audit-cache/objects/7dddc21ae2475e02b361b062c1ff0781aa0b094f77922ab0908770dfdb1082eb.log",
+    "sha256": "7dddc21ae2475e02b361b062c1ff0781aa0b094f77922ab0908770dfdb1082eb",
+    "bytes": 48140
+  },
+  "guest": {
+    "path": "build/packaged-audit/SlapHeldCodOldGuest.log",
+    "storedPath": ".audit-cache/objects/6a8a7bfd3f2762df980a445c40b0286ebf65e4d2c87ade2e2592e0c6aceffeb8.log",
+    "sha256": "6a8a7bfd3f2762df980a445c40b0286ebf65e4d2c87ade2e2592e0c6aceffeb8",
+    "bytes": 34947
+  },
+  "crash": {
+    "path": "build/packaged-audit/SlapHeldCodOldHost/crash-reports/crash-2026-12-03_08.21.18-client.txt",
+    "storedPath": ".audit-cache/objects/b624cfcda411e8b08ee5671988b59885e3845a7d4350f1a64cbb37b637ac7578.txt",
+    "sha256": "b624cfcda411e8b08ee5671988b59885e3845a7d4350f1a64cbb37b637ac7578",
+    "bytes": 12389
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapNetworkAudit.java",
+    "storedPath": ".audit-cache/objects/048561d93a6c197de58017199cf824799a3b48759089a041c6bf8ce6a13b432e.java",
+    "sha256": "048561d93a6c197de58017199cf824799a3b48759089a041c6bf8ce6a13b432e",
+    "bytes": 12270
+  },
+  "driver": {
+    "path": "scripts/verify-packaged.gradle",
+    "storedPath": ".audit-cache/objects/cca84ee0bab4ca44b8505ccee116bec0d46e3b481249c6618823607c32e57aae.gradle",
+    "sha256": "cca84ee0bab4ca44b8505ccee116bec0d46e3b481249c6618823607c32e57aae",
+    "bytes": 23202
+  },
+  "idlePhasePassed": 129,
+  "failedPhase": 130,
+  "nativeClientChargeEntryRejected": true,
+  "chargeClockSeeded": false,
+  "complete": false,
+  "limitations": [
+    "This is a focused old-JAR regression reproduction, not a new full gameplay matrix."
+  ]
+}

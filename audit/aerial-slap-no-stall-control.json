@@ -1,0 +1,26 @@
+{
+  "checked": "2026-12-04T00:09:51.797Z",
+  "scope": "NeoForge 26.2 development server; original aerial completion assertion with timing observation and no deliberate stall",
+  "requiredTests": 321,
+  "installableServer": false,
+  "log": {
+    "path": "build/reports/ordinary-slap-server.log",
+    "storedPath": ".audit-cache/objects/7e83c8d5e57519861fbb71782ea840ca26ada6ef0152e49d9cd37a2cc9faa75e.log",
+    "sha256": "7e83c8d5e57519861fbb71782ea840ca26ada6ef0152e49d9cd37a2cc9faa75e",
+    "bytes": 579797
+  },
+  "xml": {
+    "path": "build/reports/ordinary-slap-server.xml",
+    "storedPath": ".audit-cache/objects/8ae4602bce568ec81f4576aa99674d5968cdbddc0c0a357b2067124a78ce5919.xml",
+    "sha256": "8ae4602bce568ec81f4576aa99674d5968cdbddc0c0a357b2067124a78ce5919",
+    "bytes": 33688
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapTests.java",
+    "storedPath": ".audit-cache/objects/5e6cdfd87b8c0dc097e9b912ae0efc2a4a07bc8c26a3614acdaa5e1518721ba9.java",
+    "sha256": "5e6cdfd87b8c0dc097e9b912ae0efc2a4a07bc8c26a3614acdaa5e1518721ba9",
+    "bytes": 10815
+  },
+  "stallMs": 0,
+  "originalAssertionPassed": true
+}

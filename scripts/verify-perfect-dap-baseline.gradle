@@ -1,0 +1,65 @@
+// Current fixture code against the preceding installable ready-charge checkpoint.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyPerfectDapBaseline') {
+        dependsOn 'gameTestClasses', 'prepareGameTestServerRun'
+        doLast {
+            def previous = new groovy.json.JsonSlurper().parse(project.file('audit/ready-charge-verification.json'))
+            def artifact = new File('/private/tmp/dap-before-perfect-dap.jar')
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (digest(artifact) != previous.matrix['neoforge-26.2'].sha512) throw new GradleException('Incorrect pre-perfect-dap artifact')
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = new File('/private/tmp/dap-pal-distribution-26.2.jar')
+            if (digest(pal) != release.sha512) throw new GradleException('PAL checksum mismatch')
+            def directory = project.layout.buildDirectory.dir('perfect-dap-baseline').get().asFile
+            directory.mkdirs()
+            project.sync { spec -> spec.from(artifact); spec.from(pal) { rename { release.filename } }; spec.into(new File(directory, 'mods')) }
+            def run = project.tasks.getByName('runGameTestServer')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file ->
+                !loose.contains(file.absolutePath) && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/',
+                    '/org.redlance.mochafloats/', '/org.redlance.common-utils/services/'].any { file.path.contains(it) }
+            }
+            def log = new File(directory, 'baseline.log')
+            def report = new File(directory, 'results.xml')
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm +
+                ['-cp', cp.asPath, run.mainClass.get()] + run.args + run.argumentProviders.collectMany { it.asArguments() } +
+                ['--tests', 'coopmoves_tests:perfect_dap_*', '--report', report.absolutePath]
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(2, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Perfect-dap baseline timed out: ${log}")
+                def failed = ['cleanup', 'position_cancel', 'reentry', 'newer_freeze', 'superseded_animation',
+                    'missing_player', 'dead', 'spectator', 'dimension', 'stale_actor', 'mount_cancel']
+                def controls = ['complete', 'charge_rejected', 'facing_control']
+                def markers = ['[Packaged Audit] Origins verified', '11 required tests failed'] +
+                    failed.collect { "- coopmoves_tests:perfect_dap_${it}:" } + controls.collect { "[Perfect Dap Audit] ${it} passed" }
+                if (process.exitValue() != 11 || markers.any { !log.text.contains(it) }) throw new GradleException("Unexpected perfect-dap baseline: ${log}")
+                def document = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+                def tests = document.getElementsByTagName('testcase')
+                def actual = [:]
+                for (int i = 0; i < tests.length; i++) {
+                    def test = tests.item(i), name = test.getAttribute('name')
+                    if (actual.containsKey(name) || test.getElementsByTagName('error').length != 0 || test.getElementsByTagName('skipped').length != 0)
+                        throw new GradleException('Unexpected perfect baseline XML')
+                    actual[name] = test.getElementsByTagName('failure').length
+                }
+                def expected = [:]
+                failed.each { expected["coopmoves_tests:perfect_dap_${it}".toString()] = 1 }
+                controls.each { expected["coopmoves_tests:perfect_dap_${it}".toString()] = 0 }
+                if (actual != expected) throw new GradleException("Incorrect perfect baseline cases: ${actual}")
+                new File(directory, 'result.json').text = groovy.json.JsonOutput.toJson([
+                    artifact: artifact.absolutePath, artifactSha512: digest(artifact), palSha512: digest(pal),
+                    reproducedCases: failed, requiredFailures: failed.size(), positiveControls: controls,
+                    exactXmlCaseSetVerified: true, installableBaseline: true, developmentMainAndPalRemoved: true, log: log.absolutePath]) + '\n'
+                logger.lifecycle("Reproduced eleven perfect-dap failures with three positive controls: ${log}")
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

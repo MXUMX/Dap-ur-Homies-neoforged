@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-03T12:33:10.992Z",
+  "scope": "NeoForge QTE probe exited during pre-world startup; Fabric development server startup later continued",
+  "gameplayOrQteDefectEstablished": false,
+  "neoforgeLog": {
+    "path": "build/packaged-audit/StrongTimingStallRedHost.log",
+    "storedPath": ".audit-cache/objects/1eb8db359ca02f0db7b8aaba661da2cc3233a12ae1def495fc51877c21553d48.log",
+    "sha256": "1eb8db359ca02f0db7b8aaba661da2cc3233a12ae1def495fc51877c21553d48"
+  },
+  "fabricThreadDump": {
+    "path": "build/runtime-diagnostics/qte-startup-fabric-threads.txt",
+    "storedPath": ".audit-cache/objects/bd35d01258011c161725114418ebe38bed6b6c5e90ad7dd30596076106a4f94d.txt",
+    "sha256": "bd35d01258011c161725114418ebe38bed6b6c5e90ad7dd30596076106a4f94d"
+  },
+  "limitations": [
+    "The earlier NeoForge thread print observed main in BsdNativeDispatcher.getfsstat called by Files.getFileStore and vanilla SystemReport storage probing during CrashReport.preload. That complete first thread dump was displayed but not retained before the process exited; it is not represented by the later Fabric dump.",
+    "The offending filesystem or mount is unknown; no system mount or production code was modified. Fabric later progressed without a restart."
+  ]
+}

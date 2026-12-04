@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:dap_item_reject_source_fish_swap",
+  "environment": "coopmoves_tests:dap_item_configuration",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000
+}

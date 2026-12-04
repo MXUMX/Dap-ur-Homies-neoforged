@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "coopmoves",
+  "version": "${version}",
+  "name": "Coop Moves",
+  "description": "Cooperative player interactions, animations and effects.",
+  "authors": ["Anteryo"],
+  "license": "MIT",
+  "icon": "assets/testcoop/icon.png",
+  "environment": "*",
+  "accessWidener": "coopmoves.classtweaker",
+  "entrypoints": {
+    "main": ["com.cooptest.fabric.CoopMovesFabric"],
+    "client": ["com.cooptest.fabric.CoopMovesFabricClient"]
+  },
+  "mixins": ["coopmod.mixins.json", "coopmod.fabric.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${minecraft}",
+    "java": ">=25",
+    "fabric-api": ">=${fabricApi}",
+    "player_animation_library": "${pal}"
+  }
+}

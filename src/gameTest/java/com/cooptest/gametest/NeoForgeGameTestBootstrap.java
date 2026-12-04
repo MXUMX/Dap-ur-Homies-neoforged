@@ -1,0 +1,32 @@
+package com.cooptest.gametest;
+
+import java.util.function.Consumer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+@Mod("coopmoves_tests")
+public final class NeoForgeGameTestBootstrap {
+    public NeoForgeGameTestBootstrap(IEventBus bus) {
+        boolean client = net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT;
+        if (Boolean.getBoolean("coopmoves.packagedAudit")) CoopMovesGameTests.verifyPackagedOrigins(client);
+        if (System.getProperty("coopmoves.networkAudit") != null) NetworkVerification.init();
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+            (net.neoforged.neoforge.event.server.ServerStartedEvent event) -> {
+                if (event.getServer() instanceof net.minecraft.gametest.framework.GameTestServer
+                        && event.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
+            });
+        if (client && Boolean.getBoolean("coopmoves.visualAudit")) {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> ClientVerification.tick());
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) -> ClientVerification.frame());
+            System.out.println("[Client Audit] Registered verification callbacks");
+        }
+        DeferredRegister<Consumer<GameTestHelper>> registry = DeferredRegister.create(Registries.TEST_FUNCTION, "coopmoves_tests");
+        CoopMovesGameTests.functions().forEach((name, function) -> registry.register(name, () -> function));
+        registry.register(bus);
+    }
+}

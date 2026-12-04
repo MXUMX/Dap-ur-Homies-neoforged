@@ -1,0 +1,108 @@
+{
+  "checked": "2026-12-01T20:54:31.885Z",
+  "scope": "Interim direct-disconnect cleanup revision, before main-thread/empty-world hardening",
+  "targets": {
+    "neoforge-26.2": {
+      "artifactSha512": "512b974e17204deba619b39b64208facbef14ef483ad81fa6a5ad19f58bb89fc2ff7ee49d42625b026ea8d47507d4c4da948561836fca1aee9e5ba3d32695ec9",
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+        "sha256": "86d3ddd52e890390828d36ec2347739d032ce1b19b12b6a9fc95aed2a0db0014",
+        "storedPath": ".audit-cache/objects/86d3ddd52e890390828d36ec2347739d032ce1b19b12b6a9fc95aed2a0db0014.jar"
+      },
+      "fullResult": {
+        "path": "build/packaged-audit/result.json",
+        "sha256": "bfa5cb634efff2448bbe5d07c119c94f50510a2685600301ee89f2b5b0bd395d",
+        "storedPath": ".audit-cache/objects/bfa5cb634efff2448bbe5d07c119c94f50510a2685600301ee89f2b5b0bd395d.json"
+      },
+      "rejoinResult": {
+        "path": "build/packaged-audit/strong-rejoin-result.json",
+        "sha256": "ab344b45f9d08e65b22997c4e1eda1f32529472b46c1bdeab70646dd61db5f91",
+        "storedPath": ".audit-cache/objects/ab344b45f9d08e65b22997c4e1eda1f32529472b46c1bdeab70646dd61db5f91.json"
+      },
+      "client": {
+        "path": "build/packaged-audit/ClientVerification.log",
+        "sha256": "88ebd12a28c19006f8037c0d49b7bebe295ce42bb0851bf9813f7f1256fe2df9",
+        "storedPath": ".audit-cache/objects/88ebd12a28c19006f8037c0d49b7bebe295ce42bb0851bf9813f7f1256fe2df9.log"
+      },
+      "host": {
+        "path": "build/packaged-audit/StrongRejoinHost.log",
+        "sha256": "2bc2c4f5144860232711a90656f1e7a66971f998d3a20f542712631b23a8f052",
+        "storedPath": ".audit-cache/objects/2bc2c4f5144860232711a90656f1e7a66971f998d3a20f542712631b23a8f052.log"
+      },
+      "guest": {
+        "path": "build/packaged-audit/StrongRejoinGuest.log",
+        "sha256": "acae8bdd02c1219e1cd472d7c9df210b981be66ff264b1bee1a2f99a27e8609b",
+        "storedPath": ".audit-cache/objects/acae8bdd02c1219e1cd472d7c9df210b981be66ff264b1bee1a2f99a27e8609b.log"
+      }
+    },
+    "neoforge-26.1.2": {
+      "artifactSha512": "da31d7c964f0375d91666cce7afb4e7afbde28d1e11b34de412a1713aa470b2bdbc7a1bc13ec6ed45e52b0489f500ff609de4e7e4fa97461e1da33a218ceecb5",
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+        "sha256": "9d8ffa7b3d3524bd80daa30a4ec4eceff0a133cbd18f747cb3dc1737412bcfcf",
+        "storedPath": ".audit-cache/objects/9d8ffa7b3d3524bd80daa30a4ec4eceff0a133cbd18f747cb3dc1737412bcfcf.jar"
+      },
+      "fullResult": {
+        "path": "build/versions/26.1.2/packaged-audit/result.json",
+        "sha256": "91ea7d5596c12bcc7ee08b037916a03dd3f3eedde619b3b5070788838c6e04d0",
+        "storedPath": ".audit-cache/objects/91ea7d5596c12bcc7ee08b037916a03dd3f3eedde619b3b5070788838c6e04d0.json"
+      },
+      "rejoinResult": {
+        "path": "build/versions/26.1.2/packaged-audit/strong-rejoin-result.json",
+        "sha256": "a9c1195865e9988f4a5550f80c7b7031b902e038046e849ce4e1075101b5f634",
+        "storedPath": ".audit-cache/objects/a9c1195865e9988f4a5550f80c7b7031b902e038046e849ce4e1075101b5f634.json"
+      },
+      "client": {
+        "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+        "sha256": "7c523e8c466c86be292a2cbc0ce4a6dbe052a8f3b8ed41005117eedb01125bdb",
+        "storedPath": ".audit-cache/objects/7c523e8c466c86be292a2cbc0ce4a6dbe052a8f3b8ed41005117eedb01125bdb.log"
+      },
+      "host": {
+        "path": "build/versions/26.1.2/packaged-audit/StrongRejoinHost.log",
+        "sha256": "3b6b1ea2e9fd1daf5e3bca6c640bcd16678c3de2bd67a800d0b78d636d9e0242",
+        "storedPath": ".audit-cache/objects/3b6b1ea2e9fd1daf5e3bca6c640bcd16678c3de2bd67a800d0b78d636d9e0242.log"
+      },
+      "guest": {
+        "path": "build/versions/26.1.2/packaged-audit/StrongRejoinGuest.log",
+        "sha256": "f25b821987025de1011d5050080379ed6332adb832229ae288b3c72adbac8c62",
+        "storedPath": ".audit-cache/objects/f25b821987025de1011d5050080379ed6332adb832229ae288b3c72adbac8c62.log"
+      }
+    },
+    "fabric-26.2": {
+      "artifactSha512": "1392e817507d5e8ef95363cfeadef5ac3f5a8c9b94d9cf269b0fdd9118b104a0bbe6685f9cd47816644d7ff953894c57893d86faf77d7eee98b84b44183b5a38",
+      "artifact": {
+        "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+        "sha256": "b674192bb134250ad4541149a7684935874ece624c51f3360ace180f91b4297a",
+        "storedPath": ".audit-cache/objects/b674192bb134250ad4541149a7684935874ece624c51f3360ace180f91b4297a.jar"
+      },
+      "fullResult": {
+        "path": "build/fabric/26.2/packaged-audit/result.json",
+        "sha256": "46fb832795929b235860924c6fb28c19cd0b13df5f94f780e745ac4a2b90e888",
+        "storedPath": ".audit-cache/objects/46fb832795929b235860924c6fb28c19cd0b13df5f94f780e745ac4a2b90e888.json"
+      },
+      "rejoinResult": {
+        "path": "build/fabric/26.2/packaged-audit/strong-rejoin-result.json",
+        "sha256": "e450a139a1f4d136e0e8b91f9e00a2dfbcf1d9bf2c49d38ebad813d58222b79a",
+        "storedPath": ".audit-cache/objects/e450a139a1f4d136e0e8b91f9e00a2dfbcf1d9bf2c49d38ebad813d58222b79a.json"
+      },
+      "client": {
+        "path": "build/fabric/26.2/packaged-audit/client.log",
+        "sha256": "15ff32daaae4f43c5b1dc7a1fee17d5deaae3056608d51a066ae1094163973ba",
+        "storedPath": ".audit-cache/objects/15ff32daaae4f43c5b1dc7a1fee17d5deaae3056608d51a066ae1094163973ba.log"
+      },
+      "host": {
+        "path": "build/fabric/26.2/packaged-audit/strong-rejoin-host.log",
+        "sha256": "fdc39c265f8ce25f47cb74f02ecbae85d19ca9416ca4beca4b9b0c7bffc06d16",
+        "storedPath": ".audit-cache/objects/fdc39c265f8ce25f47cb74f02ecbae85d19ca9416ca4beca4b9b0c7bffc06d16.log"
+      },
+      "guest": {
+        "path": "build/fabric/26.2/packaged-audit/strong-rejoin-guest.log",
+        "sha256": "68579f42ac7394d5052e959366612df2dafc2584bf357466f2b9fca32aac6f29",
+        "storedPath": ".audit-cache/objects/68579f42ac7394d5052e959366612df2dafc2584bf357466f2b9fca32aac6f29.log"
+      }
+    }
+  },
+  "fullNewSixTargetMatrixPassed": false,
+  "currentThreadSafeRevisionCertified": false,
+  "fullGameplayParityCertified": false
+}

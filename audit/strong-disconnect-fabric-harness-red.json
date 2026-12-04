@@ -1,0 +1,52 @@
+{
+  "checked": "2026-12-01T20:31:29.116Z",
+  "scope": "Fabric 26.2 client GameTest scheduler stall, not a demonstrated production stall",
+  "rawThreadDumpRetained": false,
+  "threadDumpObservedAt": "2026-12-01 11:05:38 America/Toronto",
+  "observedFrameExcerpts": {
+    "render": [
+      "BlockableEventLoop.executeBlocking",
+      "IntegratedServer.halt",
+      "Minecraft.disconnect",
+      "StrongSlapDisconnectClientAudit.tick"
+    ],
+    "test": [
+      "Phaser.arriveAndAwaitAdvance",
+      "ThreadingImpl.enterPhase",
+      "ClientGameTestContextImpl.waitFor"
+    ],
+    "server": [
+      "Phaser.arriveAndAwaitAdvance",
+      "ThreadingImpl.enterPhase",
+      "MinecraftServer.handler$zoe000$fabric-client-gametest-api-v1$postRunTasks"
+    ]
+  },
+  "provenance": "Excerpts transcribed from the successful jcmd tool result. A later raw-file capture attempt failed after the timed-out JVM exited; no raw dump checksum is claimed.",
+  "log": {
+    "path": "build/fabric/26.2/packaged-audit/client.log",
+    "sha256": "acecf2be2bb7c459337971268d15a4275a553cb0d8e681937f4789e888703b4e",
+    "storedPath": ".audit-cache/objects/acecf2be2bb7c459337971268d15a4275a553cb0d8e681937f4789e888703b4e.log"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapDisconnectClientAudit.java",
+    "sha256": "84d829687f3cf17d17f7042342d1b02e39f7376028aadbfd099d71d4ea8a5460",
+    "storedPath": ".audit-cache/objects/84d829687f3cf17d17f7042342d1b02e39f7376028aadbfd099d71d4ea8a5460.java"
+  },
+  "driver": {
+    "path": "fabric/src/gametest/java/com/cooptest/fabric/test/FabricVisualVerification.java",
+    "sha256": "05e1ccf08baf35c613bc352b72a68533020a49e53db49855aed66328f29baef6",
+    "storedPath": ".audit-cache/objects/05e1ccf08baf35c613bc352b72a68533020a49e53db49855aed66328f29baef6.java"
+  },
+  "nativeApiJar": {
+    "path": "/Users/mx/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-client-gametest-api-v1/6.0.2+0f4f1dca9e/f54e52e7af5a41fdcf6715f87d09282b2dc9b0f2/fabric-client-gametest-api-v1-6.0.2+0f4f1dca9e.jar",
+    "sha256": "6284f9946eab0aea38db8238067e1e15f731e98ba3aa759d3ccd31592105db0f",
+    "storedPath": ".audit-cache/objects/6284f9946eab0aea38db8238067e1e15f731e98ba3aa759d3ccd31592105db0f.jar"
+  },
+  "nativeCloseDisassembly": {
+    "path": "fabric-native-world-close.txt",
+    "sha256": "1ad4aafe13b71e721d39fb49aa6493196a9ec6022c2015b48b78dc5922baafab",
+    "storedPath": ".audit-cache/objects/1ad4aafe13b71e721d39fb49aa6493196a9ec6022c2015b48b78dc5922baafab.txt"
+  },
+  "finding": "Move actual teardown from client tick to the GameTest world owners close operation so the scheduler can coordinate its threads.",
+  "gameplayDefectEstablished": false
+}

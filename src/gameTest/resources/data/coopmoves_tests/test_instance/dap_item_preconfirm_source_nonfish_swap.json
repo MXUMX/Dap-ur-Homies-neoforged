@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:dap_item_preconfirm_source_nonfish_swap",
+  "environment": "coopmoves_tests:dap_item_configuration",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000
+}

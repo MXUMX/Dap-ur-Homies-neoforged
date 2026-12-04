@@ -1,0 +1,39 @@
+{
+  "checked": "2026-12-03T11:56:11.523Z",
+  "scope": "NeoForge 26.1.2 rendered client fixed-tick Spin Yeet/fusion delivery assertion failed before two-client scenario",
+  "gameplayDefectEstablished": false,
+  "actualDeliveryAtAssertionEstablished": false,
+  "host": {
+    "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+    "storedPath": ".audit-cache/objects/273efab5a4fed7a43249a62b3e4f78ee98ef059d0ee3c2eb93f1f2f5292ec377.log",
+    "sha256": "273efab5a4fed7a43249a62b3e4f78ee98ef059d0ee3c2eb93f1f2f5292ec377"
+  },
+  "crash": {
+    "path": "build/versions/26.1.2/packaged-audit/ClientVerification/crash-reports/crash-2026-12-03_06.54.39-client.txt",
+    "storedPath": ".audit-cache/objects/14effd20f7ceaa1b71b84bcf9665155981528c2ac9ab08c253c3f5a88d5abac9.txt",
+    "sha256": "14effd20f7ceaa1b71b84bcf9665155981528c2ac9ab08c253c3f5a88d5abac9"
+  },
+  "artifact": {
+    "path": "build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+    "storedPath": ".audit-cache/objects/3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f.jar",
+    "sha256": "3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/ClientVerification.java",
+    "storedPath": ".audit-cache/objects/0c025e97fd87d0329360b74c578a8fcca0001c12d4443927bfcd8f5c62c7247e.java",
+    "sha256": "0c025e97fd87d0329360b74c578a8fcca0001c12d4443927bfcd8f5c62c7247e"
+  },
+  "spin": {
+    "path": "src/main/java/com/cooptest/meme/SpinYeetClientHandler.java",
+    "storedPath": ".audit-cache/objects/8c18172a2ac85493d2303ab693e7c1d6a57d2fb1a1608877d20a0e2999933f75.java",
+    "sha256": "8c18172a2ac85493d2303ab693e7c1d6a57d2fb1a1608877d20a0e2999933f75"
+  },
+  "fusion": {
+    "path": "src/main/java/com/cooptest/client/FusionClientHandler.java",
+    "storedPath": ".audit-cache/objects/94b3a9f1e45e822a36f0086e857abf265347c6df3b8904ce33312c66536c0f40.java",
+    "sha256": "94b3a9f1e45e822a36f0086e857abf265347c6df3b8904ce33312c66536c0f40"
+  },
+  "limitations": [
+    "No native delivery fence was recorded for the original assertion, so its actual delivery state is unknown. The original fixed-tick test and complete log are retained; a fenced rerun must still assert both states and cancellation."
+  ]
+}

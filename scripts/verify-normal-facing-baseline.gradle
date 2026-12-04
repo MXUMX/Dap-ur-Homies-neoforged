@@ -1,0 +1,63 @@
+// Current normal-facing fixtures against the retained, preceding installable perfect checkpoint.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyNormalFacingBaseline') {
+        dependsOn 'gameTestClasses', 'prepareGameTestServerRun'
+        doLast {
+            def previous = new groovy.json.JsonSlurper().parse(project.file('audit/perfect-dap-current-matrix.json'))
+            def checkpoint = previous.matrix['neoforge-26.2']
+            def artifact = project.file(checkpoint.retainedArtifact.storedPath)
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (digest(artifact) != checkpoint.sha512) throw new GradleException('Incorrect pre-normal-facing artifact')
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = project.file(".audit-cache/dependencies/${release.filename}")
+            if (digest(pal) != release.sha512) throw new GradleException('PAL checksum mismatch')
+            def directory = project.layout.buildDirectory.dir('normal-facing-baseline').get().asFile
+            directory.mkdirs()
+            project.sync { spec -> spec.from(artifact); spec.from(pal) { rename { release.filename } }; spec.into(new File(directory, 'mods')) }
+            def run = project.tasks.getByName('runGameTestServer')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file ->
+                !loose.contains(file.absolutePath) && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/',
+                    '/org.redlance.mochafloats/', '/org.redlance.common-utils/services/'].any { file.path.contains(it) }
+            }
+            def log = new File(directory, 'baseline.log'), report = new File(directory, 'results.xml')
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm +
+                ['-cp', cp.asPath, run.mainClass.get()] + run.args + run.argumentProviders.collectMany { it.asArguments() } +
+                ['--tests', 'coopmoves_tests:normal_facing_*', '--report', report.absolutePath]
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(2, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Normal-facing baseline timed out: ${log}")
+                def failures = ['cleanup', 'lifecycle', 'spectator', 'stale_actor', 'dimension', 'superseded_animation',
+                    'mount_cancel', 'runtime_disable', 'invalid_same_player', 'stale_hold']
+                def controls = ['start', 'duplicate_start', 'missing_player', 'death']
+                def markers = ['[Packaged Audit] Origins verified', '10 required tests failed'] +
+                    failures.collect { "- coopmoves_tests:normal_facing_${it}:" } + controls.collect { "[Normal Facing Audit] ${it} passed" }
+                if (process.exitValue() != 10 || markers.any { !log.text.contains(it) }) throw new GradleException("Unexpected normal-facing baseline: ${log}")
+                def document = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+                def tests = document.getElementsByTagName('testcase'), actual = [:], expected = [:]
+                for (int i = 0; i < tests.length; i++) {
+                    def test = tests.item(i), name = test.getAttribute('name')
+                    if (actual.containsKey(name) || test.getElementsByTagName('error').length != 0 || test.getElementsByTagName('skipped').length != 0)
+                        throw new GradleException('Unexpected normal-facing baseline XML')
+                    actual[name] = test.getElementsByTagName('failure').length
+                }
+                failures.each { expected["coopmoves_tests:normal_facing_${it}".toString()] = 1 }
+                controls.each { expected["coopmoves_tests:normal_facing_${it}".toString()] = 0 }
+                if (actual != expected) throw new GradleException("Incorrect normal-facing baseline cases: ${actual}")
+                new File(directory, 'result.json').text = groovy.json.JsonOutput.toJson([
+                    artifact: artifact.absolutePath, artifactSha512: digest(artifact), palSha512: digest(pal),
+                    reproducedCases: failures, requiredFailures: failures.size(), positiveControls: controls,
+                    exactXmlCaseSetVerified: true, installableBaseline: true, developmentMainAndPalRemoved: true, log: log.absolutePath]) + '\n'
+                logger.lifecycle("Reproduced ten normal-facing failures with four positive controls: ${log}")
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

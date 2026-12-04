@@ -1,0 +1,10 @@
+// Opt-in observation and bounded callback stall; never changes an installable mod.
+gradle.projectsEvaluated {
+    gradle.rootProject.tasks.withType(JavaExec).configureEach {
+        if (name in ['runGameTestServer', 'runGameTest']) {
+            jvmArgs '-Dcoopmoves.aerialSlapTimingAudit=true'
+            jvmArgs "-Dcoopmoves.aerialSlapLockStallMs=${project.findProperty('aerial_lock_stall_ms') ?: '0'}"
+            if (project.findProperty('aerial_early_cleanup') == 'true') jvmArgs '-Dcoopmoves.aerialSlapEarlyCleanup=true'
+        }
+    }
+}

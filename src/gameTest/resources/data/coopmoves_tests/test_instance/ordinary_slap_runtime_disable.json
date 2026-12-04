@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "coopmoves_tests:ordinary_slap_runtime_disable",
+  "environment": "coopmoves_tests:ordinary_slap_disabled",
+  "structure": "coopmoves_tests:empty",
+  "max_ticks": 20000
+}

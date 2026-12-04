@@ -16,20 +16,20 @@ config = "coopmod.mixins.json"
 [[dependencies.coopmoves]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.2.0.93,26.3)"
+versionRange = "[${neoForgeVersion},${neoForgeUpper})"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.coopmoves]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.2]"
+versionRange = "[${minecraftTarget}]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.coopmoves]]
 modId = "player_animation_library"
 type = "required"
-versionRange = "[1.2.8,)"
+versionRange = "[${palVersion}]"
 ordering = "AFTER"
 side = "BOTH"

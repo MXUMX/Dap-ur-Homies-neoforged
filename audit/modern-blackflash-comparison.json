@@ -1,0 +1,31 @@
+{
+  "checked": "2026-11-30T02:52:21.727Z",
+  "release": "vkFpeIGm",
+  "sha512": "036f10ee68ff65fd6e798ac97723e18ef3c1601075ce28e9d1f21cc628698d4730e8da9ba6a06496cc56d081e81daecff71bfcd296178e09ba1de9f977f33f9f",
+  "effects": {
+    "chrome_frame": {
+      "shaderCalculationsAndParameterLayoutMatch": true,
+      "configurationMatchesAfterNamespaceAndBlockRename": true,
+      "shaders": [
+        "src/main/resources/assets/testcoop/shaders/post/cooptest_bf_chrome.fsh",
+        "src/versions/26.3/resources/assets/testcoop/shaders/post/cooptest_bf_chrome.fsh"
+      ],
+      "equationSha256": "c0a451102e5c7e91de83ee26a8afd171affdffaed307d8be63743cc43b8d3b9d"
+    },
+    "grade": {
+      "shaderCalculationsAndParameterLayoutMatch": true,
+      "configurationMatchesAfterNamespaceAndBlockRename": true,
+      "shaders": [
+        "src/main/resources/assets/testcoop/shaders/post/cooptest_bf_grade.fsh",
+        "src/versions/26.3/resources/assets/testcoop/shaders/post/cooptest_bf_grade.fsh"
+      ],
+      "equationSha256": "8c746d222b11ee86b311fb82f96396aa6a19f8d7749a2bc4c5655832a0e4c123"
+    }
+  },
+  "finding": "The active chrome/grade shaders and parameter values are already represented by the migrated port resources.",
+  "limits": [
+    "Compares shader equations and post-effect definitions, not the full rendered frame or capture pipeline",
+    "The port uses native PIP compositing on 26.x; GPU evidence is recorded separately",
+    "Extra staged/duotone assets were not found referenced in the inspected decompiled Java; this is not a claim about third-party resource packs"
+  ]
+}

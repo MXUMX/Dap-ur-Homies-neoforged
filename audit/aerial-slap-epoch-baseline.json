@@ -1,0 +1,63 @@
+{
+  "checked": "2026-12-04T00:07:50.157Z",
+  "scope": "Unchanged installable Fabric 26.2; deliberate 500ms test-only callback stall proves the original completion assertion sampled before the valid three-second look deadline",
+  "artifactSha512": "d3c35c5c16e54705ad1d2cbb18511fac325fdcb0a02d9633f91a9276f622065c70a4bf5582c8baa1e9fbe05646d8072e5d74d6e1a8445ec6b5a77cfb8d85c0ba",
+  "artifact": {
+    "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+    "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+    "bytes": 15186352
+  },
+  "installedArtifact": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+    "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+    "bytes": 15186352
+  },
+  "log": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled/../enabled.log",
+    "storedPath": ".audit-cache/objects/e497b7da8d2d2c7e1163d6f5cbd73760acf09df27f6d2b842eb5dc984c9e6ddd.log",
+    "sha256": "e497b7da8d2d2c7e1163d6f5cbd73760acf09df27f6d2b842eb5dc984c9e6ddd",
+    "bytes": 555864
+  },
+  "xml": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+    "storedPath": ".audit-cache/objects/1f77be668fc94213ccae5baba7d436cfa8ef124733c3430a050fbf234b258eaa.xml",
+    "sha256": "1f77be668fc94213ccae5baba7d436cfa8ef124733c3430a050fbf234b258eaa",
+    "bytes": 33816
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapTests.java",
+    "storedPath": ".audit-cache/objects/5e6cdfd87b8c0dc097e9b912ae0efc2a4a07bc8c26a3614acdaa5e1518721ba9.java",
+    "sha256": "5e6cdfd87b8c0dc097e9b912ae0efc2a4a07bc8c26a3614acdaa5e1518721ba9",
+    "bytes": 10815
+  },
+  "driver": {
+    "path": "scripts/verify-fabric-server.gradle",
+    "storedPath": ".audit-cache/objects/f515ca5c9886f6c2f4985073e067bfd426aaaf2fb34f010c2266106990081c68.gradle",
+    "sha256": "f515ca5c9886f6c2f4985073e067bfd426aaaf2fb34f010c2266106990081c68",
+    "bytes": 8206
+  },
+  "timingDriver": {
+    "path": "scripts/verify-aerial-slap-timing.gradle",
+    "storedPath": ".audit-cache/objects/78ca963023ec7541006627763a5cec1f88f915d19006810f08575d5194c1511e.gradle",
+    "sha256": "78ca963023ec7541006627763a5cec1f88f915d19006810f08575d5194c1511e",
+    "bytes": 425
+  },
+  "assertionState": "[19:06:47] [Server thread/INFO] (Minecraft) [STDOUT]: [Aerial Timing Audit] Before original completion assertion; entryAgeNs=3402320416; locked=1; released=0; remainingNs=261433750",
+  "deadlineRemainingNs": 261433750,
+  "stallMs": 500,
+  "testHarnessFalseEarlyAssertionEstablished": true,
+  "gameplayDefectEstablished": false,
+  "originalUninstrumentedFailureDirectlyAttributed": false,
+  "earlierUninstrumentedDiagnostic": {
+    "path": "audit/slap-input-aerial-timer-red.json",
+    "storedPath": ".audit-cache/objects/6fb9af2945289fcb04adb3134458b86d6c9a288c249959ecde3d1b09c535a199.json",
+    "sha256": "6fb9af2945289fcb04adb3134458b86d6c9a288c249959ecde3d1b09c535a199",
+    "bytes": 2684
+  },
+  "limitations": [
+    "The original uninstrumented failure is consistent with, not directly traced to, this timing-epoch mismatch.",
+    "The release logged immediately after the failed assertion is fixture cleanup, not natural timer completion."
+  ]
+}

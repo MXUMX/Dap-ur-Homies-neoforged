@@ -1,0 +1,312 @@
+{
+  "checked": "2026-11-29T21:51:09.113Z",
+  "milestone": "Directional handshake from official Fabric 1.21.11 3.1.0",
+  "sourceSha256": "7a8ce7c54396224fefefa286555f97dedd32c1268ca4b2e6282acda470f515ae",
+  "java": 25,
+  "upstream": "audit/official-loader-comparison.json",
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "209a533e7346522655db08d9469d693fe584d63eb653cab41f1a3337184c29cae0ebb0bfc4e4c60f4488d8a4114cb75f705d1fe5b2b74198cf3c06e9dd524ad5",
+      "dedicatedServer": {
+        "requiredTests": 50,
+        "modTests": 49,
+        "codecRoundTrips": 173
+      },
+      "clientReceivers": 115,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/versions/26.1.2/packaged-audit/ClientVerification/screenshots/handshake_hud.png",
+        "sha256": "8922fb6d1371ec34fe2cd6d9c8561d7f0441e1e99e1dc51b902ed1195dd3836a"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+          "sha256": "a4242197bb6abdd09ba236f65d8a831790607ef56310c07a18d5e0beeda11be4"
+        },
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkHost.log",
+          "sha256": "ee3ae71b7f710af302ff3c07bce0ba7258fd078e6f38b04840c22487bb4bc60c"
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkGuest.log",
+          "sha256": "15ba670e7d8a95dc503aba47cbf09f14b2690202c79fe679fcae4552bd4d99da"
+        },
+        "packaged": {
+          "path": "build/versions/26.1.2/packaged-audit/result.json",
+          "sha256": "e0b60857dbe3dfccd19a70e9ef15fd80f71fec90549047438f902507a1e75b41"
+        },
+        "release": {
+          "path": "build/versions/26.1.2/reports/release-audit.json",
+          "sha256": "46fe10b62bc145e46e13046d08d37b6019eefa08e2af6df8230c0ca636d84ed0"
+        },
+        "server": {
+          "path": "build/versions/26.1.2/packaged-audit/GameTestServer.log",
+          "sha256": "64541b8ee0cf0a4c4add41889c2f737792e69120ab7962bdcc1eac203bc5b1cd"
+        }
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "5eb1667fe62443d9a819336821d48a681d69e72e4faee08d592eb038ce030741020d3d2f9395c7183c85e65c9bb8e802aeb7c7b8a02b29338b581c917771930b",
+      "dedicatedServer": false,
+      "clientReceivers": 115,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/fabric/26.1.2/packaged-audit/client/screenshots/handshake_hud.png",
+        "sha256": "b033657832edee472ef2c4f3b03278ea099a6ac8cdb5da9abf957ecc6a773e2f"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.1.2/packaged-audit/client.log",
+          "sha256": "1b864962521a20e9107847efcc3525b46a19bdf7e86ba949d62652582a0b2a7d"
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-host.log",
+          "sha256": "656ab0c399dbe2d8e10baa070c1b28547cbcc51564ddd5944cb221baa57c8bc4"
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-guest.log",
+          "sha256": "0913b23aed50904e3b14c7c203f0781ceca884507f10e1080b7eacd8db3e088c"
+        },
+        "packaged": {
+          "path": "build/fabric/26.1.2/packaged-audit/result.json",
+          "sha256": "39daf8e2cbd94781ad20daaf01f1bf5c2999d9f8db45e4e4baf910cef577c22c"
+        },
+        "release": {
+          "path": "build/fabric/26.1.2/reports/release-audit.json",
+          "sha256": "511849a908f010e35701c9d05e9cd5159e7741f46d1b6ca320faaca83c1753aa"
+        }
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "2a75c5341df1c31dadce148a258d097a83f64f39a6156fe57258d7dd01dde9a657f80b8431be788361a5576e31dff99afada36942516ac746a54f26f638e9e7e",
+      "dedicatedServer": {
+        "requiredTests": 50,
+        "modTests": 49,
+        "codecRoundTrips": 173
+      },
+      "clientReceivers": 115,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/packaged-audit/ClientVerification/screenshots/handshake_hud.png",
+        "sha256": "ac1b9b6bd79dc966c25b4fb5db7b6e9ae3bbe847a7a3355410d0a9ca2dafb91d"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/packaged-audit/ClientVerification.log",
+          "sha256": "a6e6f9bcbaa1342cc9cb5230b0ec0f23ce1cb7c776a82b8fc28766762c2a0333"
+        },
+        "host": {
+          "path": "build/packaged-audit/NetworkHost.log",
+          "sha256": "37dca866227a50af277c197969d7f4df8f7dcdb4b1804592e57471358f3cfd84"
+        },
+        "guest": {
+          "path": "build/packaged-audit/NetworkGuest.log",
+          "sha256": "81e1c14e0ab91515f2edf6864d17945dd467b13777dfa3c99a1e64f9a5f128d4"
+        },
+        "packaged": {
+          "path": "build/packaged-audit/result.json",
+          "sha256": "c984fcb2a2f3ebd5a8e79573367391433f197ea5a033a38e485d7ddef0503eac"
+        },
+        "release": {
+          "path": "build/reports/release-audit.json",
+          "sha256": "0874b5dc27439f99aedf677f1ac3d3d850471c6730231e0b219af5bcf7c19347"
+        },
+        "server": {
+          "path": "build/packaged-audit/GameTestServer.log",
+          "sha256": "d87c5cf776e3125eba77f4d60617ee8a76b4b5e66e13f80ffc1295022794b5d0"
+        }
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "4ab41aa53e6c9d4d82bb76531862952fab7183f329df3d4f46198d1ada1751c6046b8df3aa41d4f1f69d39ed95adf243c1b7144367fa66bf4f2cb95b053080a8",
+      "dedicatedServer": false,
+      "clientReceivers": 115,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/fabric/26.2/packaged-audit/client/screenshots/handshake_hud.png",
+        "sha256": "276d9841714e81b3b65d7ca05f80c6c3c5f37df5d94ff7aee71528cd6895fc80"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.2/packaged-audit/client.log",
+          "sha256": "03cd180f56cde68a7e01d8fd93a39a32e0c265d91942d04a7aadd4a975f8e235"
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/network-host.log",
+          "sha256": "a97da72bd99dde9a7b9c36d0de1bcec4a0e16a628d3e1f27f4e8d6f77db348b9"
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+          "sha256": "80f87fa200f9c3bc132254c6a018da037fe9ef760c9938d7efce0a7d0463c6e1"
+        },
+        "packaged": {
+          "path": "build/fabric/26.2/packaged-audit/result.json",
+          "sha256": "ff67e9283f1b5b8faccec7d6d5d02d86872a5e5e98e3fc38636c85d5765a365d"
+        },
+        "release": {
+          "path": "build/fabric/26.2/reports/release-audit.json",
+          "sha256": "24bda552488b6af6b4810d19517cd2eef2086ec55f539e8da0442a28d91ad926"
+        }
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "9860d8573542d2ac2e5c22d25b3123aac6c3ce7fb738e12b6bc0ee0546695f9574ee8d4fdba3ecab7c41d4e0423a1ab3cd2fe6a75b4b1a2c8419dd70453925d0",
+      "dedicatedServer": {
+        "requiredTests": 50,
+        "modTests": 49,
+        "codecRoundTrips": 173
+      },
+      "clientReceivers": 115,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/versions/26.3/packaged-audit/ClientVerification/screenshots/handshake_hud.png",
+        "sha256": "6d0b11f1afe71be32784582134c404f8428afa6582ad291b034f26776ebf18e6"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/versions/26.3/packaged-audit/ClientVerification.log",
+          "sha256": "d5d081746813263197091060674cb3724952092b0827dc6ae6385c7dec154d4c"
+        },
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/NetworkHost.log",
+          "sha256": "c2d99097412973cae9939cccbc6c719bad45ff9bec94f457ee2a5b9108fe7dbe"
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/NetworkGuest.log",
+          "sha256": "a636063107e4298f7eee1f3e500919e361b8c1529dd407162d68b7b909788fb8"
+        },
+        "packaged": {
+          "path": "build/versions/26.3/packaged-audit/result.json",
+          "sha256": "659e62e704607b9b17066d50e58417b4a2b5d9bf6c532f2d7278c26574427cd2"
+        },
+        "release": {
+          "path": "build/versions/26.3/reports/release-audit.json",
+          "sha256": "36a70927ed58d99fe675076a1bb12ece15a5a1f02826fae1724db5e851cc795a"
+        },
+        "server": {
+          "path": "build/versions/26.3/packaged-audit/GameTestServer.log",
+          "sha256": "e2dee049ec3864ae8ceaf63d907a1580913de99e38e61aff870381a1ed987f63"
+        }
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "9a7f17758b9b56c0e5e071df7d12d21996e24587b56c957dbbc826950a0b76378523d88aef8fb337ccd29762926ca4914a730750a97f8aa43974966bdc9989aa",
+      "dedicatedServer": false,
+      "clientReceivers": 115,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/fabric/26.3/packaged-audit/client/screenshots/handshake_hud.png",
+        "sha256": "e30bdde25d7f7b8c0379620f9fa5c8540a0d96baa69c94013f29e70c8e564350"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.3/packaged-audit/client.log",
+          "sha256": "0bf5a0d2cc8ce7ba83a6c32944fb188ba3fd6140520b4ea8c7faee61effe404d"
+        },
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/network-host.log",
+          "sha256": "b52948356242e6300f70dad53cc5f4bcf0aa0aa49e4c3d462499f755ca9a4861"
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/network-guest.log",
+          "sha256": "437abd6d791a4ae641beaefdbf249de5d1e568c052d6c44cfa6a3000d05cf54f"
+        },
+        "packaged": {
+          "path": "build/fabric/26.3/packaged-audit/result.json",
+          "sha256": "53ac7926cb6cbf169f3126974e4bae4482f3284a778b0aa111f908099c9f6145"
+        },
+        "release": {
+          "path": "build/fabric/26.3/reports/release-audit.json",
+          "sha256": "e2b686895cd9f528962515c074c5aae40c0f02231204430cd2614482bca2639d"
+        }
+      }
+    }
+  },
+  "fullGameplayParityCertified": false,
+  "limitations": [
+    "This is a source-and-artifact-pinned checkpoint, not a promise about later working-tree changes",
+    "Slap-bury, modern Black Flash VFX and remaining API differences are not yet merged at this checkpoint",
+    "Banked follow-up/perfect handshake branches require additional tests",
+    "Fabric dedicated-server suite and disabled-feature profile still pending",
+    "No physical keyboard, third-observer, cross-loader multiplayer or optional add-on certification",
+    "Packaged runs use loader development launchers with installable mod/PAL jars, not a Prism production installer"
+  ]
+}

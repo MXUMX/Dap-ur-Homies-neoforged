@@ -1,0 +1,42 @@
+{
+  "checked": "2026-12-01T20:44:47.332Z",
+  "scope": "Fabric 26.2 draft low-level guest quit probe",
+  "host": {
+    "path": "build/fabric/26.2/packaged-audit/strong-rejoin-host.log",
+    "sha256": "7c69640cf8e460dfe1f1e294e3f936f0349064f1ccbc678f3a4498f3fcdd83b5",
+    "storedPath": ".audit-cache/objects/7c69640cf8e460dfe1f1e294e3f936f0349064f1ccbc678f3a4498f3fcdd83b5.log"
+  },
+  "guest": {
+    "path": "build/fabric/26.2/packaged-audit/strong-rejoin-guest.log",
+    "sha256": "2dd936607b71ae96832e3e5d68568c75c94fc573fb77e8bc241dbc8a3140c475",
+    "storedPath": ".audit-cache/objects/2dd936607b71ae96832e3e5d68568c75c94fc573fb77e8bc241dbc8a3140c475.log"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapRejoinNetworkAudit.java",
+    "sha256": "e27a168e5d6fbe9a8afa855638ddc2322d7d39b096d78d0ec9becaa24f2fc79b",
+    "storedPath": ".audit-cache/objects/e27a168e5d6fbe9a8afa855638ddc2322d7d39b096d78d0ec9becaa24f2fc79b.java"
+  },
+  "finding": "The normal disconnectFromWorld path passed on the interim revision; the draft low-level teardown was not proof of another gameplay bug. Native API bytecode also permits channelInactive dispatch, motivating main-thread cleanup and an empty-world fallback in the final revision.",
+  "gameplayDefectEstablished": false,
+  "normalQuitRetest": {
+    "path": "audit/strong-disconnect-initial-cleanup-progress.json",
+    "sha256": "66773d15b482cd4cca00a767c98eb5edaaa7f5c446d1e5caa06e6b8fbc2c9d85",
+    "storedPath": ".audit-cache/objects/66773d15b482cd4cca00a767c98eb5edaaa7f5c446d1e5caa06e6b8fbc2c9d85.json"
+  },
+  "networkingApi": {
+    "path": "/Users/mx/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-networking-api-v1/6.3.4+2989c6a09e/608860809ec66fd65ca764c4157e96030f330537/fabric-networking-api-v1-6.3.4+2989c6a09e.jar",
+    "sha256": "10b88a11d0c534810bee2ce10b3e70482200f20ba92f1fa5457ce81b6649b923",
+    "storedPath": ".audit-cache/objects/10b88a11d0c534810bee2ce10b3e70482200f20ba92f1fa5457ce81b6649b923.jar"
+  },
+  "connectionCallbacks": {
+    "path": "fabric-networking-connection-callbacks.txt",
+    "sha256": "e88b34e3c230b9269106f4e11e375f8fd2ebd5a9d806859c93a1d1affa8540ed",
+    "storedPath": ".audit-cache/objects/e88b34e3c230b9269106f4e11e375f8fd2ebd5a9d806859c93a1d1affa8540ed.txt"
+  },
+  "disconnectDispatch": {
+    "path": "fabric-networking-play-disconnect.txt",
+    "sha256": "1b50a99f9de9fead531b942fb4586381d24099e01ce485f664e9ee1d7028e709",
+    "storedPath": ".audit-cache/objects/1b50a99f9de9fead531b942fb4586381d24099e01ce485f664e9ee1d7028e709.txt"
+  },
+  "normalQuitRetestPassed": true
+}

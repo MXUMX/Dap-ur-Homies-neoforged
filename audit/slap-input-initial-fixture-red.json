@@ -1,0 +1,24 @@
+{
+  "checked": "2026-12-03T13:12:16.036Z",
+  "scope": "First 21-case input baseline: 14 failures/7 passes; swap_empty accidentally began empty-handed",
+  "gameplayDefectEstablishedByUnexpectedControl": false,
+  "log": {
+    "path": "build/slap-input-baseline/baseline.log",
+    "storedPath": ".audit-cache/objects/b9c36cd2786277222606c6018f874716bd224ee98d7280e1902d05fbb3174299.log",
+    "sha256": "b9c36cd2786277222606c6018f874716bd224ee98d7280e1902d05fbb3174299"
+  },
+  "xml": {
+    "path": "build/slap-input-baseline/results.xml",
+    "storedPath": ".audit-cache/objects/b4dc8c19404c2b19e0404307d199d136818e5e0897b4a219d4365d1eba0b15ef.xml",
+    "sha256": "b4dc8c19404c2b19e0404307d199d136818e5e0897b4a219d4365d1eba0b15ef"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/SlapInputTests.java",
+    "storedPath": ".audit-cache/objects/d285a396f8781f5964fa7cacd7e60b1c2a4a8469acdccb0291acd8d9dfbe3b1c.java",
+    "sha256": "d285a396f8781f5964fa7cacd7e60b1c2a4a8469acdccb0291acd8d9dfbe3b1c"
+  },
+  "reason": "The fixture used feature.endsWith(_empty), which also matched swap_empty. The intended swap case must begin with fish, then change to an empty hand.",
+  "limitations": [
+    "This is an initial fixture/oracle mismatch, not a separate gameplay bug or the corrected baseline."
+  ]
+}

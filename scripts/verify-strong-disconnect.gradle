@@ -1,0 +1,4 @@
+// Focused native world teardown regression, separate from the full rendered scene.
+gradle.projectsEvaluated {
+    gradle.rootProject.neoForge.runs.clientVerification.systemProperty 'coopmoves.strongDisconnectOnlyAudit', 'true'
+}

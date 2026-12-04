@@ -1,0 +1,488 @@
+{
+  "checked": "2026-11-29T21:13:11.199Z",
+  "sourceSha256": "91f4ac0297f7f2fab1fda160e3be55359a08696818155edff409e2394b3c1271",
+  "java": 25,
+  "baseline": "Official NeoForge 1.21.1 3.1.1",
+  "upstreamComparison": "audit/official-loader-comparison.json",
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "2ed95fc50f990f0e8ed3bc2806662d48148c7e10eea8ba828b302937345de66e4e108cb6cc725e0c8cffdaffbb50d9b5d2db13c3f4ee4a218d7eb98b24f42235",
+      "nativeStartup": true,
+      "creativeInventory": true,
+      "declaredClientReceivers": 109,
+      "integratedGpuScene": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "sustained hand spin"
+      ],
+      "serverSuite": {
+        "required": 42,
+        "mod": 41,
+        "builtIn": 1,
+        "codecs": 164
+      },
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-neo2612-shared-fabric.log",
+          "sha256": "6fd5bf86a7409c1621462287341be137f051620ef3231b57cdf264c465719bee"
+        },
+        "host": {
+          "path": "build/versions/26.1.2/network-audit/host.log",
+          "sha256": "9fd0603f1cfaf654a75d2ebcfb81931a7e624299573534466c362b2fbef16a91"
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/network-audit/guest.log",
+          "sha256": "7905a18f8f4c8cd63fe21e014d2b76589d5c785445973228d3d58c9f1e692802"
+        },
+        "packaging": {
+          "path": "build/versions/26.1.2/reports/release-audit.json",
+          "sha256": "d6251d1229e7bada79d7cd953e42726f281f1eeefd3fb2198cc92fbfac42d7e5"
+        },
+        "sharedNetwork": {
+          "path": "/private/tmp/dap-neo2612-shared-network.log",
+          "sha256": "3ec69f20226722e5d801e36c6fe63fc894f22f62fca5e335fee7095cd70220f3"
+        }
+      },
+      "screenshots": {
+        "baseline.png": "06a298fec5e911e81534b07ac71f63937eb4b87e54894a157e4b4d53f3a6ecfb",
+        "blackflash_animation.png": "fe6b4c3704171b982c4cbd12b379600add900f72285723e9c49cd84ad9471d57",
+        "burst_0.png": "cc16ae6fd9dd6746664e9b19d4ac26cac8932ffe66c9e1714a24fe0b998354ef",
+        "burst_1.png": "ad2fb2e8a6bb12f3b4db511231e864a7aa59c9bf3ae1f65bdb2e62ecfb452408",
+        "burst_2.png": "f13114bb4590d4c14f7e2399345f06b325994cf1bbfdc30f40a67daf9b1f0c9d",
+        "burst_3.png": "7ce6c3c314fa95a8a02bf4a1342f669712f6affc897e1f167135a6cee130df24",
+        "burst_4.png": "c4ce2136ce1488c4169e1c82b9a62c386ca58dac79ef2e48298fafda029edd36",
+        "burst_5.png": "5bd1e3104e9225a24d8336f92ba96d9153ecc7c3245414b573ef161c5ddafa32",
+        "creative_inventory.png": "9cfe72d5c318f47c8aeee4159ad60d5f15839ec22673bceed343e80b33f85b45",
+        "grab_ready.png": "5b16d944cc2d0f229253abc656813df1370379f0ed6916e25238b7213093cd55",
+        "impact_black_chroma.png": "4a8b5c21e7e30424c00fa7aba6f60bc48b8eb188e73087f2694328604fddb0c0",
+        "impact_black_chrome.png": "941c987e03789d84cf698b611cf5be2f8e74d41371da5d00225e347a45618715",
+        "impact_black_grade.png": "9acfa7e0d84f680469c3cd693d34f90800284aca1a01d8e2d9380c88cb72db54",
+        "impact_black_none.png": "2b2ef559bdfe49a35933ea1b87c25282cba0d1cfbf9858b0522702a5ab44bd14",
+        "impact_black_radial.png": "de2cadddbbcf1c3d67f98ac4813657e0786740d23293e40d97d5b2290dec8b2f",
+        "impact_invert_none.png": "0b46c5dc34cc7ed0c07bc1fa12d85c747547a8527507a456db51b6b9a23307c1",
+        "impact_red_none.png": "b095eed5a5071d297078bd53fed0762dec499f3eafb173fcc00a58f1c6a93979",
+        "impact_white_chroma.png": "6a922bbe8e41c079d3286405d4461151cbfb5507d0b2177281737410e6da28c5",
+        "impact_white_chrome.png": "07239736cc90d3c5d8c20c1aeb70052f00cea80ad9f578424ad8fce873681041",
+        "impact_white_none.png": "2b993654a89931fd3551bded512a6e637d503600ccd6e9cd3ae49d99e1a33dd9",
+        "impact_white_radial.png": "690fe3cdcb2d99b415faa905dc7989271368d30f2de2bc43162acc31c1c63327",
+        "startup.png": "128bdaf4c131ebcd4d0fc7068c96797b8198ccf76a0ce38d4f41260a0299b8f5",
+        "todo_slide_590.png": "55f12322c606745e90fd1a28a7a44bf0e24e064c9db220a830ddf00228e43159",
+        "todo_slide_600.png": "8d573c0aeb1ec0fe1a3705cdf8e393f61fdb78f78c54358d50d449bd8662e3eb",
+        "todo_slide_610.png": "8b6a717e283680a435944859ee5ca39951a8b2529882dac0b0510b35322e08cb"
+      },
+      "packagedRuntime": {
+        "evidence": {
+          "path": "build/versions/26.1.2/packaged-audit/result.json",
+          "sha256": "266fa203308c514292a3788571091e8304c1ede65e4f314c695c06586fb5d01a"
+        },
+        "client": true,
+        "dedicatedServer": true,
+        "twoIndependentClients": true,
+        "looseMainAndMavenPalRemoved": true
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "367554b2020ed0eb6af6f7ebba8a417eae55f7a15ad6440f9314dc07dc306bc9411b205555598f07e600b1016fe99a998955826ca7e8d106509e7e1b4ef23d2e",
+      "nativeStartup": true,
+      "creativeInventory": true,
+      "declaredClientReceivers": 109,
+      "integratedGpuScene": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "sustained hand spin"
+      ],
+      "serverSuite": "Not yet ported to Fabric",
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-fabric2612-client-network.log",
+          "sha256": "704c15f0db78f90c3c4dfe71725260fd67e323ef2f94251f9930d7b6e1fe830f"
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/network-audit/host.log",
+          "sha256": "9c4a6897bfe7cce6e7589b54f19b11a9987619eaae1fc73622b9292513ac4ee2"
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/network-audit/guest.log",
+          "sha256": "363f9c4b6bdd800ced9fce84567533834081bc3cc9d532d1511de14b361c901a"
+        },
+        "packaging": {
+          "path": "build/fabric/26.1.2/reports/release-audit.json",
+          "sha256": "5781bfb29c5c147c48ccb460b2b8fdf30996c7c5c06c625ec7322109dadd94c0"
+        }
+      },
+      "screenshots": {
+        "baseline.png": "89f11e72cee7bd7aa638a5e1c7b418555e258b220d0929e728051356d683b454",
+        "blackflash_animation.png": "3be90fdfbce23164ce6ed06ec822e5ee9d5b6b4daceb7c375d3fee71116b6c6c",
+        "burst_0.png": "d2a5046bb059a86955169423f38e453afc52b61185ec17bdd7af214246886ea3",
+        "burst_1.png": "1353d579c88b1bde7d45fdf2d6885498d557f21e98b612c943b2f764f6c16a17",
+        "burst_2.png": "e84de5c821550b16056b8bb5fc2b9bfdc3746b8a16be21897bf383b856d148a8",
+        "burst_3.png": "d2aef7698ae93f7ab8bd69fcbdb0862a72229145f856f376f4f9dcd7bf269c65",
+        "burst_4.png": "420e10c37423d11a0657ff580c43945533d3d15ab58640eba1b4969972161e2e",
+        "burst_5.png": "978116ca1de37a21e60f114439667a5c7d1917421c3ed37f4b6b153bac227c27",
+        "creative_inventory.png": "54f1fb8d99fafabed85cf544076f6b2e85b905829889f9518394a49a4f3c68b7",
+        "grab_ready.png": "49c4c0d014d93cdef9fa2a1b61437a21552d0140d2ad7af2fe468f9f5fb5ba5b",
+        "impact_black_chroma.png": "ba36e30fc7ab7d48c71cac37a8486174a6ac6cfc3579262abfd2df0d58ea17cd",
+        "impact_black_grade.png": "32de5ada0234bf41f0d62f361009ef260cbf1bfa55dcc860fec65c35a3a973e5",
+        "impact_black_none.png": "fbfd33fd42dae15029a1ad1f8e9d4d773a628a0be87f6a66e3abe1d7c17e41cb",
+        "impact_black_radial.png": "7d0879bc0248dd4898e1f9611c41836b42e49a9bfd1654544b1e0bfb161f1131",
+        "impact_invert_none.png": "a62fe0ad43ff556b58d3a1a8824a4523a32454e6e90d307afd7eb0f727a359b5",
+        "impact_red_none.png": "0b620b1dcbc11769b1cc6f61c3b0b5f8d7bae0ec32e8f96bb78128019ea2a286",
+        "impact_white_chroma.png": "93bbfdc00e50a9719a949365b93fa17562f4b553df8e8f96561be609c221ee2c",
+        "impact_white_chrome.png": "815be68b2dc0ca35f021229057db7abb39ca23887339c3fe91c2cbcd281785c1",
+        "impact_white_none.png": "4d56f603c1e3e299351826120f19fdadd1f4f41bc4a0e804220896f794ac8f4e",
+        "impact_white_radial.png": "1480a499cf76df9a87731ef5dcd3d1f1bed7efc065aa9b36110b663121533239",
+        "startup.png": "6a0ad278832b04369dec9b3413768f97a3e525b45a04f92ecc95ac22b05d086c",
+        "todo_slide_590.png": "b4377cfe2999643adf2206a56a37522a4632fd7d0a05607f5c5af8af1db091ea",
+        "todo_slide_600.png": "bd7c498471660f2e746a7a8eb46d13e2d70deaa05f9c835185f1188de7faa7aa",
+        "todo_slide_610.png": "b7d3f99f893c8d327f454ab3d1dd22ffb164204f2b2df08e31c6fcdcc83c0a41"
+      },
+      "packagedRuntime": {
+        "evidence": {
+          "path": "build/fabric/26.1.2/packaged-audit/result.json",
+          "sha256": "e01076a4c3d3b3bd8d86980f96a0b042179f00e795c12dbab6baaf22d62e7131"
+        },
+        "client": true,
+        "dedicatedServer": false,
+        "twoIndependentClients": false,
+        "looseMainAndMavenPalRemoved": true
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "23c6a2cbb060bdacbf37504dbb63d7f549f705b2d71f6f07512b93cd953d4bb8eb6f87952aae119ad375d9393cb2820e5a20281ad89b4055372c62886e1a4005",
+      "nativeStartup": true,
+      "creativeInventory": true,
+      "declaredClientReceivers": 109,
+      "integratedGpuScene": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "sustained hand spin"
+      ],
+      "serverSuite": {
+        "required": 42,
+        "mod": 41,
+        "builtIn": 1,
+        "codecs": 164
+      },
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-neo262-shared-fabric.log",
+          "sha256": "f349eadad33bfb95852e4faf9a6f7384e37773c3a5ea83a9a90c52e51de745cd"
+        },
+        "host": {
+          "path": "build/network-audit/host.log",
+          "sha256": "a5a426b2a53b67a0bcbc7ef1943f1b9b9062ac27b4ad915614227a761fce73eb"
+        },
+        "guest": {
+          "path": "build/network-audit/guest.log",
+          "sha256": "5ba063d81c43e5ac56afb50fbb543269826370c86b2a6ab605a2fb63630f74be"
+        },
+        "packaging": {
+          "path": "build/reports/release-audit.json",
+          "sha256": "00af699779f3bb45e34c51ac762b774316228d2d1e277aaaac5c0fe481943a30"
+        },
+        "sharedNetwork": {
+          "path": "/private/tmp/dap-neo262-shared-network.log",
+          "sha256": "7470e892c11ce4c3fdbbf44083151ae4c47d0725faa74e34d2996a8d09f42473"
+        }
+      },
+      "screenshots": {
+        "baseline.png": "00a777894de0f81010591cba8522ef07102ddcb4453d722119645c7af445d679",
+        "blackflash_animation.png": "9f67f1f99cae4c21f038468611b5eeefa1b62302bc027d5df2044b5480bb3d15",
+        "burst_0.png": "ef94fa6a05d83aeaf464d14ec12da0b96498730cbaba6e2006b839d61f62b8d3",
+        "burst_1.png": "53658ea3e401ca559262a4ab98700aa8e411009b5662792f793b130cefa1e269",
+        "burst_2.png": "342ac2faf7ef61b47e7a38b406efc12e1f0dd2c242bfe6f745af6817282f7178",
+        "burst_3.png": "ea557cc97ff6d63e85b20f838a875dd1d4f86a1e9db2ee3ff6adb4c7044a0d20",
+        "burst_4.png": "ebc4a9111ffb70d483f516d6debcad7968cf1ffa27e7f042bc2f93108b060040",
+        "burst_5.png": "74e91f0ce358564a34faa06b865375020dfd2544b9092a1e2b9d8ee14271109e",
+        "creative_inventory.png": "92a61c14b44eb7be5838e6679f7d9056a20280301cb57a91c2d940da2302a7f7",
+        "grab_ready.png": "4102c0dfcd05c27c20ca2c673d57a8a8ca8263056ad01c7316cdde4fb161fdfd",
+        "impact_black_chroma.png": "374a896894bed24fdaf9ad18b4447bb4b9fa60874b2fdf0c853becef84093d4f",
+        "impact_black_chrome.png": "566c028202aef83613e4907b1786a515e0722972ffdc112bf9cbf9b8113ef0bd",
+        "impact_black_grade.png": "e8b8b8fa35a2cb3eeac902e3d086a32cba417111032e709dbfee8155d170af9b",
+        "impact_black_none.png": "1cdec3a1eb649be9ca736245a2d6adb3b0203494dd7eedfa3bf228acf6f2fc83",
+        "impact_black_radial.png": "3fd95e95af7a37b8a0375490c651fc021aa5522600495e5bfca021f6f617e674",
+        "impact_invert_none.png": "bca2197cd6b849864c8dcdc725d8882519f5daef62924f1ba7213d8ef78679aa",
+        "impact_red_chrome.png": "84a4d7d2e6b0e9a48527d8a30cddb0daaf7a663f1dd3abab2b6331777a152044",
+        "impact_red_none.png": "dca4ceb4c2abec496e4b4c16692fab21590317ad772537a8b7b072e50ec21023",
+        "impact_white_chroma.png": "d25f171f0377e8b15254e11e230143b83a82ecd2f0a5284873f2d720563e4165",
+        "impact_white_chrome.png": "e9a9d7375c81c0f6243da9f594bacac71b11af490b511e9cad00ae2bd44170f6",
+        "impact_white_none.png": "00602fd3b78b107725b9afcb772d551f77817f77a8ac23907bcf82c315746cb8",
+        "impact_white_radial.png": "b4a3f72354f2d9c5168a2b3bd75834ce64ce199f992e0f7004043c63c14961d0",
+        "startup.png": "3757da9848b30d2d0bc98aab961f4dd56727ffba1ca13d9eb7ba5a1b8c6fddb2",
+        "todo_slide_590.png": "11167891f0173852348fa8f3a880ccecaf9f306be7169f79404370cc86bc31cd",
+        "todo_slide_600.png": "d7af8a96f4090991b4814a892cdebd39e3c2be93ba6118deb1bb579abe844740",
+        "todo_slide_610.png": "e4a2244aa1a22324bdc7118c7459e588c7e56b7027fdfeccf1dc5ec539d98a04"
+      },
+      "packagedRuntime": {
+        "evidence": {
+          "path": "build/packaged-audit/result.json",
+          "sha256": "898d6a957889675670ebe071ebb32721119a4141dbe871f7fa1ee19b4078fae8"
+        },
+        "client": true,
+        "dedicatedServer": true,
+        "twoIndependentClients": true,
+        "looseMainAndMavenPalRemoved": true
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "65afde476cac4a83961c0323e72e8ae9d2df733780f25f8411ed6657e2fe94c4a020941348d10dae43bc641d98c594cb1e18562b8afda58e3a4366ebd0a63ef6",
+      "nativeStartup": true,
+      "creativeInventory": true,
+      "declaredClientReceivers": 109,
+      "integratedGpuScene": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "sustained hand spin"
+      ],
+      "serverSuite": "Not yet ported to Fabric",
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-fabric262-client-network.log",
+          "sha256": "3677c033936face0c88a9cc141b4e2c256e838146911b37ee951ba5bfa816431"
+        },
+        "host": {
+          "path": "build/fabric/26.2/network-audit/host.log",
+          "sha256": "266e13c014ab789275d3f78a0ad5a6cd5470051dc1f39accab20bd07155a020d"
+        },
+        "guest": {
+          "path": "build/fabric/26.2/network-audit/guest.log",
+          "sha256": "cd47c645dbe88ec679f9b247001931ba421b3cac48a3d04874c54a956d5ed07a"
+        },
+        "packaging": {
+          "path": "build/fabric/26.2/reports/release-audit.json",
+          "sha256": "ed3b5b807f2ef9fd91d897ffc66589b391e2dc1c325a020eab845bf41f2cab14"
+        }
+      },
+      "screenshots": {
+        "baseline.png": "66d2f565bb162a76db33d181377e9105bf1ea8e8b888f4e7ad70d85c41dc694a",
+        "blackflash_animation.png": "59a01a63c6f6c87426fb20a06a57cf077dc1c1b4f1500b0d88af0c6328a2379b",
+        "burst_0.png": "80f51db46ed811ca02990ffa7026ffbc757aa9b3f266eb62d1769c1f052e9591",
+        "burst_1.png": "2fbbdb8f1f67725b0b89f12043395a1088b329c331dd54d8c5f2a120bcaeb88f",
+        "burst_2.png": "a3d244749dd0cd217ad4103c58253317c1cb43462994cb8e1f581e2a25931ad4",
+        "burst_3.png": "bd417d4d9ed01884cf5b86a02c2a1613770db70216ff905341d63bc39d3c2f47",
+        "burst_4.png": "42c5f4231fd659103e9e99b714f472e01831457e7555c1cc417f006ad562f0e1",
+        "burst_5.png": "23e2ca68b77c60c3f13eab680ecb688ffe2844129d85d85bc155440e53d33b68",
+        "creative_inventory.png": "73688d27705df74c18b6ef3be5c8ace2db67c244fd147b16b976ac73e55be7cf",
+        "grab_ready.png": "60e58e8f9a89ade4e47be4d513ceb086b52372f504ee469bc302d574430e8eb5",
+        "impact_black_chroma.png": "782e6b8d861115b83ed7ddc235a5439d6e8fac98623191cd847b55af5f591f53",
+        "impact_black_chrome.png": "86d91a2b5b77644c7a5cf60d7175d883fac91203f55019244656f15404aafd34",
+        "impact_black_grade.png": "9600edaa08353eb5e961c9c97d89c2900270415e030eb39ad13ff45c4b697dba",
+        "impact_black_none.png": "5da570a6d50e88b556ad6bd4043d78529f587b64dc83766280fb17f974a52189",
+        "impact_black_radial.png": "15652b5382c23dcf221088477fa2b40930987fd753682a141659214f5d3989d6",
+        "impact_invert_none.png": "3311948d72d9692e823dc31a58692a0f1cbc0a5afc80c7a68bfaede34a61c26e",
+        "impact_red_none.png": "2471c410c20899b49dfb5bb63db1a82dd655b260ea01f568d7cb1ff69a7d303c",
+        "impact_white_chroma.png": "787cad995d1216b59e188c49608cb1a3cf491f8ab6e110f028e7913800ccd427",
+        "impact_white_chrome.png": "50c0edbfaba717cff7c60f9a0db5f4fe7856aea68b9579a2bb40b941ddedbe0d",
+        "impact_white_none.png": "4346ad14f563e2692ad52a1a6dbd8a2d09dab33a011fe89ab0a7f8c573cc35d3",
+        "impact_white_radial.png": "4a46d8cf796f2b3ae15d93667590e0a5f84c5cb1490662f615a921bbd212634b",
+        "startup.png": "83c161846712cff8c078ffd877d93df28ce7ceacb846416b95ed4df696b1b2d2",
+        "todo_slide_590.png": "2d81bf26f30d95eb1ea925b30a1fc7fd98295a76e8f2fba832789c5447365bf0",
+        "todo_slide_600.png": "9e39be2b3f4ee677e58dab31325a25a9458420be980ce31c2576fcc13c719e67",
+        "todo_slide_610.png": "65a6086482f4a223be4ef98fb5269760e8568f1acd15e4cdfc9121de91af1db1"
+      },
+      "packagedRuntime": {
+        "evidence": {
+          "path": "build/fabric/26.2/packaged-audit/result.json",
+          "sha256": "a1439957353daab3a028b6ee75b3302a0b51f334a4c8076be26a767554fac810"
+        },
+        "client": true,
+        "dedicatedServer": false,
+        "twoIndependentClients": false,
+        "looseMainAndMavenPalRemoved": true
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "fd1f5c729be3846a9eee59be2b40ef014059e18e708860fe71e2687efb1eec73aca6efb8cb1330e81aa501ba3c26a5fdaa42d8ab3cf93f7429a99904722b4efc",
+      "nativeStartup": true,
+      "creativeInventory": true,
+      "declaredClientReceivers": 109,
+      "integratedGpuScene": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "sustained hand spin"
+      ],
+      "serverSuite": {
+        "required": 42,
+        "mod": 41,
+        "builtIn": 1,
+        "codecs": 164
+      },
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-neo263-shared-fabric.log",
+          "sha256": "b9193725badbb6bd578558bd6145d81b72b68a58f3bbe06ba07fe397fffd67f6"
+        },
+        "host": {
+          "path": "build/versions/26.3/network-audit/host.log",
+          "sha256": "e018ca27ae0719d243d2f14031303f35cdeb8abceb8aa65b086a8bd1abd4c65a"
+        },
+        "guest": {
+          "path": "build/versions/26.3/network-audit/guest.log",
+          "sha256": "d07319c4a2cc149ce07d1457ddedc064fe20e7620a6813858bf2847bec931f75"
+        },
+        "packaging": {
+          "path": "build/versions/26.3/reports/release-audit.json",
+          "sha256": "b58cf387fed7c720a2d604809eaffdb0f007d50332a2f38a29f0ced7fec86231"
+        },
+        "sharedNetwork": {
+          "path": "/private/tmp/dap-neo263-shared-network.log",
+          "sha256": "2c8abad0e9e41ee06ee8ddc8b57b3c361a26687a47b6bca72ae5a74aaf3951b0"
+        }
+      },
+      "screenshots": {
+        "baseline.png": "a66a75830be92cc15bb6d3678c606821408e604d28973ac1f1e2f3adf1a2ba17",
+        "blackflash_animation.png": "43c1ad30247e4e5f6d35bb42df501735c953a33eb7c269d24133df94bcb30e44",
+        "burst_0.png": "278d34f8e113e12ca88d2fa9f7353c39768cacc5e4e69ba06a43719d07ca2cbe",
+        "burst_1.png": "55d3cea105213c5c4b59f3025267d76f0ec4750c9431f82726e1ad68a1859f44",
+        "burst_2.png": "4a312fabec44e85d68a759e5a4734feddec50042ef9e26503506eeb882dd2fb6",
+        "burst_3.png": "f404390d75e5a1fd7900c5d46a25c7f473a8b46a5c20a8c9828789caa3c5951d",
+        "burst_4.png": "60659514022720c1670b0a43a457e2b5a3240f6b086e1a3eecfe8c9d2c635093",
+        "burst_5.png": "a28736c557d48a6bf09d14dbbfbeac39f2989ddc1ccb43922b2069b9b758de81",
+        "creative_inventory.png": "12547d426c907932b238dc9b21a6713384a45777ce291db1ba378f4dd9e6aa0c",
+        "grab_ready.png": "e3e5daf90479962564d64dd2e0ea9daac51a2ccb3baab7ea3f858d8a3b492db7",
+        "impact_black_chroma.png": "a7a8a21cd5c52023ec593e2ec160d40beb2e332a70c3f8c04ea5cd1d945032bf",
+        "impact_black_grade.png": "b24203dea1c750d3005be5cc44189b56e5ee086702501d0c7de14b4d18a809e4",
+        "impact_black_none.png": "d2810c219391d89b3f60cf1527d95dc8bc9d093311440873e8a73ab9377fc113",
+        "impact_black_radial.png": "db8a4fedb0210b8a3d113e628df04ed1def28d1a56955b5380d2e311b70732a3",
+        "impact_invert_none.png": "a944b5af92104c1b5e56c45ec13c0fb9144e600cdeb4bd5e2036cf5e4ae2345a",
+        "impact_red_chrome.png": "db4ce645b5a4a79e4bec78a4dfcfdfb3af6d4ad2accabfe40dd8452e31754091",
+        "impact_red_none.png": "088096d148a9718d4d8390002cebd1c62c0c224a967a8e79b5877aadcb49f6b5",
+        "impact_white_chroma.png": "f174f47978672ef9976dc332bf1b43985b537be99a2f810ac50682f4f1cf851a",
+        "impact_white_chrome.png": "919af5d759c8b93b150abd133747ef2169f48ac95367d729915424c2d7010a69",
+        "impact_white_none.png": "e00b5bc2a9aa0acec4458a80b9979420f376f81c3e3182b523ed1ea0cadc48e2",
+        "impact_white_radial.png": "da22b1fd714d9f83655bbe19525927ae1a1d11df2871c904e97a1f5c48fb1174",
+        "startup.png": "b1dcb0d8f7cda9041f4e8a4a5ce6488b78ed53f57f1ac45cf16971e133fc2a34",
+        "todo_slide_590.png": "22e5648b987050125004eb0f3f5c4b2d6f50bdb94770347699efdac16e7bb983",
+        "todo_slide_600.png": "2fb2caaa3d4c2dad9a6d3061fc19ca3c161f8e32b9d54653cc419576dee8b2d7",
+        "todo_slide_610.png": "59e8b622d71e13440d4e0a2bd8f5fe6a154f98a517f8704a37ab09c3afd74407"
+      },
+      "packagedRuntime": {
+        "evidence": {
+          "path": "build/versions/26.3/packaged-audit/result.json",
+          "sha256": "732d09deae69de4dabad1cfe32e698df622542679c38b83cb21fe94143939fd6"
+        },
+        "client": true,
+        "dedicatedServer": true,
+        "twoIndependentClients": true,
+        "looseMainAndMavenPalRemoved": true
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "c6fb773d30d0ee6bea221fa125682b9e9e5a4e965fa675530129c3adc9c9a8922120901d3e0de56f7587a0d229f5feba46c260185aa872f3a90e802c8baa107e",
+      "nativeStartup": true,
+      "creativeInventory": true,
+      "declaredClientReceivers": 109,
+      "integratedGpuScene": true,
+      "twoIndependentClients": [
+        "mount",
+        "vanilla dismount",
+        "shield round trip",
+        "drop",
+        "escape",
+        "Spin Yeet",
+        "Bros",
+        "sustained hand spin"
+      ],
+      "serverSuite": "Not yet ported to Fabric",
+      "evidence": {
+        "runtime": {
+          "path": "/private/tmp/dap-fabric263-client-network.log",
+          "sha256": "ff168064e1eff8546526ce45e8168c97cdacea6618b893be92e0bc9b84bd3c18"
+        },
+        "host": {
+          "path": "build/fabric/26.3/network-audit/host.log",
+          "sha256": "cf45c8ebdb1f42ac63d9dba7722bc2b846cff39455f5bfa959b3c7df3a436c8b"
+        },
+        "guest": {
+          "path": "build/fabric/26.3/network-audit/guest.log",
+          "sha256": "dbebca8e6a332093e56cae9489554165dc4b18b8305a399624c564d274189923"
+        },
+        "packaging": {
+          "path": "build/fabric/26.3/reports/release-audit.json",
+          "sha256": "1f2ce52e423131f701989a849ee7994456aac5b48411741748391a33e1d8c0c2"
+        }
+      },
+      "screenshots": {
+        "baseline.png": "3d86cbe8e6bc7dbe53fa466013d58de4c927220152be1e62c0183b800bf7a804",
+        "blackflash_animation.png": "9742dec45851b4dcacdab7760d7ffd55af88b363376f5b26d8c8e5db88149ae0",
+        "burst_0.png": "f7f3b08eb77b52a8b01cee4dc2494ef1f10cb9b7cfdb737e59af471ed288e296",
+        "burst_1.png": "d9217a203cff28e7286890ebb0994bb09685eb2bf865e7651fde85918863a008",
+        "burst_2.png": "f2e5fab41d37488c1863b162f41f7f6c473afffa26f8e62520b321b2e97b0a23",
+        "burst_3.png": "666b0b5e4d43de410c1592cbb22b361a6f4000ebf31d6d282f1f5028ebc06e3e",
+        "burst_4.png": "34eaf77b8d023ae17a853dd8b182eacb17d11a10b743c3c716e34c6e24d2758b",
+        "burst_5.png": "a35a32035daca55f85a2fdc846ed0dbb45bd9c3351d16964e7df1f6cf3803634",
+        "creative_inventory.png": "ccfc24b705e46559630074d54efa969df39a8b8b38b51169e7c68f7216dcd85d",
+        "grab_ready.png": "ae27073dafdf89bee2222fac5130802df162e377de85bc9d16aa815d20ce2d22",
+        "impact_black_chroma.png": "6232e88c8f3b5a0d39dd399318025275ce267a48da436648c08a88d3200c446b",
+        "impact_black_grade.png": "9c3037f140c16a155a57680b54d87e9d8ca541b3adb4b754d8e85b8a373a0ff5",
+        "impact_black_none.png": "bfb2eb53bf15b5baa62cefc3a75e52806ec43b7dbda7fa4ec57a5cf58fda79eb",
+        "impact_black_radial.png": "15df9dcab434db81f64586ce628e4498912e454fbb7227206007ea5ffd19d642",
+        "impact_invert_none.png": "2b3734339587605ba0686b3ed35c15070196d32a1795f7617debed1e55defd0a",
+        "impact_red_none.png": "fb0649a015fa49715fa4ce2cfa1ca10ad80a886f0a8c056aa388ac09690efeda",
+        "impact_white_chroma.png": "706de621cb1398d7b2884f7db411e12693f009d1798074f718dfd07af5ba1c50",
+        "impact_white_chrome.png": "d1c6c308ee96b039f60ede03a2f5ed476b488515dce6c215086d3fa70b8aaa01",
+        "impact_white_none.png": "2fe227b6defb30f88d0b3bd1fd14a9ef8cdf2a7fe0d1052a4bcfb7da6c47ff1d",
+        "impact_white_radial.png": "27667606914bbf9fdb1ed198e2b52387e95feff6659eb3fdf5b1dc41ee568795",
+        "startup.png": "bf5524a58570500136da41c4ac755b8fb99197e5575571370f7695609fac3100",
+        "todo_slide_590.png": "d1b66705a7de02a08e0a6c8e0d481689cf0570181f907895e2bf56c9156d6f01",
+        "todo_slide_600.png": "022e806b9f6f3874cd02a6ce535bcc8a4fc5f773603a39ece9bd113678f2a663",
+        "todo_slide_610.png": "ff4008acd6201987d2ce35fbb9fe7aa58cc3e854de773e3f5f199c549c399efc"
+      },
+      "packagedRuntime": {
+        "evidence": {
+          "path": "build/fabric/26.3/packaged-audit/result.json",
+          "sha256": "4a8ed846ae7036d4c4ea623eb296c69de868bdace871721daab43b2540fc7dab"
+        },
+        "client": true,
+        "dedicatedServer": false,
+        "twoIndependentClients": false,
+        "looseMainAndMavenPalRemoved": true
+      }
+    }
+  },
+  "fullGameplayParityCertified": false,
+  "limitations": [
+    "Remaining feature branches in FEATURE_VERIFICATION.md",
+    "Fabric dedicated-server suite and disabled-feature profile still pending",
+    "Official Fabric 1.21.11 variant adds handshake/slap-bury and different Black Flash effects; these differences are not yet merged",
+    "Packaged audit evidence covers only the client/server/network fields explicitly recorded per profile",
+    "No cross-loader multiplayer compatibility certification",
+    "Physical input, complete audio and optional add-on playthroughs incomplete"
+  ]
+}

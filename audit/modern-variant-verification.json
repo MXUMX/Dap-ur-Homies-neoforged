@@ -1,0 +1,473 @@
+{
+  "checked": "2026-11-30T02:58:09.390Z",
+  "milestone": "Official Fabric 1.21.11 handshake/slap-bury and native 26.x fixes",
+  "sourceSha256": "35f5100263349e3e662107997231472cee9df363e5de2dd1f417ca9b58fe8461",
+  "java": 25,
+  "comparisons": [
+    {
+      "path": "audit/official-loader-comparison.json",
+      "sha256": "5f121ec3523d0b796672a905a19e8e3f10450c4944a3f8839db662aebcb14ee6"
+    },
+    {
+      "path": "audit/modern-blackflash-comparison.json",
+      "sha256": "f1c9b29713f60ca5e941ae019fecf3d6d9db02b30cbec73bfc82562717b7bd87"
+    },
+    {
+      "path": "audit/modern-dap-sounds.json",
+      "sha256": "e930cfa51f6c37ed53d612e02f0a114cc9c44958dd7f2beaa37de740ff31be12"
+    }
+  ],
+  "additionalChecks": {
+    "disabledProtocol": {
+      "loader": "neoforge",
+      "minecraft": "26.2",
+      "disabledGates": 15,
+      "codecRoundTrips": 175,
+      "evidence": {
+        "path": "/private/tmp/dap-bury-neo262-disabled.log",
+        "sha256": "d130d2646e3d80ac72eeccc732ef6b5d9298bc4fbab520e476e31823d2895add"
+      }
+    },
+    "nativeResourceHarnesses": {
+      "path": "/private/tmp/dap-bury-neo262-packaged3.log",
+      "sha256": "fecd3da6b1a195d84f3eaa8450e1f695fac99a32c9e113bb0bd2c41b40566eeb"
+    }
+  },
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "35dadc83c65232beaf7e6a5c0bf7a1ed2d1e82bb8278ab29c042ad8088b8ca2a203ef71803daf647b6582bb9da480fc90c187d003ac0a55e74d25f1598e1ad63",
+      "dedicatedServer": {
+        "requiredTests": 58,
+        "modTests": 57,
+        "codecRoundTrips": 175
+      },
+      "clientReceivers": 116,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "slapBury": [
+        "actual aerial-slap entry",
+        "buried state on victim only",
+        "bound jump escape",
+        "creative mining rescue",
+        "native push-out suppression/recovery"
+      ],
+      "inheritedClothing": [
+        "wide and slim models",
+        "grabbed",
+        "thrown",
+        "raised hand"
+      ],
+      "nativeMovementFreezeAndRecovery": [
+        "Bros",
+        "hand spin",
+        "handshake"
+      ],
+      "officialDapRecordings": [
+        "assets/testcoop/sounds/clean_dap.ogg",
+        "assets/testcoop/sounds/dap_follow.ogg"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/versions/26.1.2/packaged-audit/ClientVerification/screenshots/handshake_hud.png",
+        "sha256": "368064a6aacc6c69c7b38b453128949b2d4a12d08fbe833c9db5baf0e9374129"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+          "sha256": "d9d069ee2391ef44a33d770b757bf6103fca16a0c029724dd6b66ee69b396e3b"
+        },
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkHost.log",
+          "sha256": "2f3ed73e99eddcc7661c9b36200b2d4ab14dee399f6e1fe174cb21bec4c566de"
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkGuest.log",
+          "sha256": "9d46ef132aa8de63538b9f2ad8006c642d7c64c9ed253b735975cb995b9a7ec7"
+        },
+        "packaged": {
+          "path": "build/versions/26.1.2/packaged-audit/result.json",
+          "sha256": "5424b18d23b022a1eef8639f82316106cf7a1f176c02deb691318794698cdfd0"
+        },
+        "release": {
+          "path": "build/versions/26.1.2/reports/release-audit.json",
+          "sha256": "c1b0ce97f63d50d0f546ab5d567b652d08ba0fd0e47e293a309a935f9354d0b2"
+        },
+        "server": {
+          "path": "build/versions/26.1.2/packaged-audit/GameTestServer.log",
+          "sha256": "17439eca6da3fdb73ecccafb67bee0a3a94b9c9b03bff660b03720f8353d323b"
+        }
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "a49f3b7e73da5a7dfebdced8d9910423041efb6957fb5eb0a7eebad2ef1793f0b8d3cc47ab0197e420b788b5033d26a38d8a00b456ef12db15bb7173d71dc229",
+      "dedicatedServer": false,
+      "clientReceivers": 116,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "slapBury": [
+        "actual aerial-slap entry",
+        "buried state on victim only",
+        "bound jump escape",
+        "creative mining rescue",
+        "native push-out suppression/recovery"
+      ],
+      "inheritedClothing": [
+        "wide and slim models",
+        "grabbed",
+        "thrown",
+        "raised hand"
+      ],
+      "nativeMovementFreezeAndRecovery": [
+        "Bros",
+        "hand spin",
+        "handshake"
+      ],
+      "officialDapRecordings": [
+        "assets/testcoop/sounds/clean_dap.ogg",
+        "assets/testcoop/sounds/dap_follow.ogg"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/fabric/26.1.2/packaged-audit/client/screenshots/handshake_hud.png",
+        "sha256": "bf97f3de02f14f78d01c4b79ed1f2653666e7f8f9226eb1f382c6695cc1c0aca"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.1.2/packaged-audit/client.log",
+          "sha256": "fbf6399beca8fc36616fe4d592ee642e4fd0c5d3bd6bb71d89be02f4aeed391c"
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-host.log",
+          "sha256": "fdf8d05cc0944a0bdc5820c024c9f4464c535ed76d5f621775a5405679f4894e"
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-guest.log",
+          "sha256": "061d75425e2d9d25c9cb6fe028b672e859ded14a0a8d2f2330f3d52bae7e7be8"
+        },
+        "packaged": {
+          "path": "build/fabric/26.1.2/packaged-audit/result.json",
+          "sha256": "641178301e4801ad5c5c9a2e307cc93350c8af677e90e4e9bff27d37846e55a9"
+        },
+        "release": {
+          "path": "build/fabric/26.1.2/reports/release-audit.json",
+          "sha256": "f137ef678bccf6bfa29bd72feb1eaf015a467f7c0479dc28c16f68319d3e4c4f"
+        }
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "58fb4ee335ae7269d4d50da7e8831c1603b254e7dee7d0c7ee7753b336df9fc9c255bca286d6b00875a07644505133b07609b249f8bd35bfa9a4682c9ace42bb",
+      "dedicatedServer": {
+        "requiredTests": 58,
+        "modTests": 57,
+        "codecRoundTrips": 175
+      },
+      "clientReceivers": 116,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "slapBury": [
+        "actual aerial-slap entry",
+        "buried state on victim only",
+        "bound jump escape",
+        "creative mining rescue",
+        "native push-out suppression/recovery"
+      ],
+      "inheritedClothing": [
+        "wide and slim models",
+        "grabbed",
+        "thrown",
+        "raised hand"
+      ],
+      "nativeMovementFreezeAndRecovery": [
+        "Bros",
+        "hand spin",
+        "handshake"
+      ],
+      "officialDapRecordings": [
+        "assets/testcoop/sounds/clean_dap.ogg",
+        "assets/testcoop/sounds/dap_follow.ogg"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/packaged-audit/ClientVerification/screenshots/handshake_hud.png",
+        "sha256": "aa6da0e071ba62c3b0857d45e00d6ffb2e9f14e2cd55c8401f71508f7d245e3b"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/packaged-audit/ClientVerification.log",
+          "sha256": "dc9878ea562186c31439e9581139f8c87fae8d361bf3ad0b603b955fe981e107"
+        },
+        "host": {
+          "path": "build/packaged-audit/NetworkHost.log",
+          "sha256": "df33f716a6eeca19a610b3053f8b537dea986a02802da257246724da1151b40b"
+        },
+        "guest": {
+          "path": "build/packaged-audit/NetworkGuest.log",
+          "sha256": "65393ac420ed808330c2f55432b3c42dfda801a3d9d6ac965b37ce461ca8aedc"
+        },
+        "packaged": {
+          "path": "build/packaged-audit/result.json",
+          "sha256": "cc238e98ec5a993d84fb42061c83d43d9c122ee414aba3eaf94b5e326fd27066"
+        },
+        "release": {
+          "path": "build/reports/release-audit.json",
+          "sha256": "f8a344abac62b8672f75106425003934218ac84680c220005167a8f5b96becc7"
+        },
+        "server": {
+          "path": "build/packaged-audit/GameTestServer.log",
+          "sha256": "c797cd6d8e790bc7c39ec540f8e33ee2182a4b81aebe208d8a7e00a559945e33"
+        }
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "a72bba6b0f743abb4b7d0b570be7bdb2b3a4d64a59c7ae3331729cfca52adcc5f31442be543ab06d3e3d0348d33de1f04ef41f9936b0fa0010d3bedfb5336a15",
+      "dedicatedServer": false,
+      "clientReceivers": 116,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "slapBury": [
+        "actual aerial-slap entry",
+        "buried state on victim only",
+        "bound jump escape",
+        "creative mining rescue",
+        "native push-out suppression/recovery"
+      ],
+      "inheritedClothing": [
+        "wide and slim models",
+        "grabbed",
+        "thrown",
+        "raised hand"
+      ],
+      "nativeMovementFreezeAndRecovery": [
+        "Bros",
+        "hand spin",
+        "handshake"
+      ],
+      "officialDapRecordings": [
+        "assets/testcoop/sounds/clean_dap.ogg",
+        "assets/testcoop/sounds/dap_follow.ogg"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/fabric/26.2/packaged-audit/client/screenshots/handshake_hud.png",
+        "sha256": "3c51caab3506d8893e496de64e6e4ae7ec42725da7a2e70107a4a8e301be7dd1"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.2/packaged-audit/client.log",
+          "sha256": "3c75f5b11a273227d6ea27b698d2b90ca34ae2ded4fd4ba7e894b46a48667aa2"
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/network-host.log",
+          "sha256": "a582b9968b4fae582b2f5be64bf3b566cd17ce75db275aa7057b978603e4a58d"
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+          "sha256": "b2d796b7ea70925a539c7709e9d907158e8c48bad5da605ce974a1dbdb811436"
+        },
+        "packaged": {
+          "path": "build/fabric/26.2/packaged-audit/result.json",
+          "sha256": "9f9af53e3c4416130172c94a81f9af8b959ed9d212ef765f124eb7781b83c68c"
+        },
+        "release": {
+          "path": "build/fabric/26.2/reports/release-audit.json",
+          "sha256": "22abd75918434b0b82a42931c57421a3a91162538969efe5609390d54bddafa5"
+        }
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "6564a72680c102c15d724fb747d61d71409d3b91e65bfbcf755b7f7944182ca686540fa076c3253e2da3828e41d1099f5f42955ed1e7f2afe8fefc60a6e40d48",
+      "dedicatedServer": {
+        "requiredTests": 58,
+        "modTests": 57,
+        "codecRoundTrips": 175
+      },
+      "clientReceivers": 116,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "slapBury": [
+        "actual aerial-slap entry",
+        "buried state on victim only",
+        "bound jump escape",
+        "creative mining rescue",
+        "native push-out suppression/recovery"
+      ],
+      "inheritedClothing": [
+        "wide and slim models",
+        "grabbed",
+        "thrown",
+        "raised hand"
+      ],
+      "nativeMovementFreezeAndRecovery": [
+        "Bros",
+        "hand spin",
+        "handshake"
+      ],
+      "officialDapRecordings": [
+        "assets/testcoop/sounds/clean_dap.ogg",
+        "assets/testcoop/sounds/dap_follow.ogg"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/versions/26.3/packaged-audit/ClientVerification/screenshots/handshake_hud.png",
+        "sha256": "5580875af7860d65fb8c5a7a777c27ab75274d1e92a602246fbd978e6fc9f284"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/versions/26.3/packaged-audit/ClientVerification.log",
+          "sha256": "1490a5d2c1a6cd7514e962325e607309b726d8cacd97afc3996897c1628f8b9a"
+        },
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/NetworkHost.log",
+          "sha256": "23362536b554e8596d903327c5b8fdd54179ebe99f9398c79ddfce5ce6a360d2"
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/NetworkGuest.log",
+          "sha256": "8b422d6d6f006bca4950e4eb13433fd2948f11edc05d1ffa2710af5bd5979ce7"
+        },
+        "packaged": {
+          "path": "build/versions/26.3/packaged-audit/result.json",
+          "sha256": "72c69df98ab1ca0397a8fc2c210e5e2349f336d91d0159515a331140d92d589d"
+        },
+        "release": {
+          "path": "build/versions/26.3/reports/release-audit.json",
+          "sha256": "145c05df1222904329162bab0cd17b1645bf45b6a0846edc62ff367dd9a243a1"
+        },
+        "server": {
+          "path": "build/versions/26.3/packaged-audit/GameTestServer.log",
+          "sha256": "9c619a3473833917095dc13396de9f117d9c519aaf014cabc83ed75f0ffcac55"
+        }
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "2c94bd544c71a8462975832497c202029e2cba897e48adea6520fd36a85d204fb4e9ae471c514c25de1a65ea9a4eca1889143f33148dd6c75899194b8543c34c",
+      "dedicatedServer": false,
+      "clientReceivers": 116,
+      "packagedPalAnimation": "shake_up_down",
+      "cameraDirectionInvariant": true,
+      "handshake": [
+        "armed state",
+        "paired start",
+        "bound movement-key input",
+        "streak",
+        "animation",
+        "movement freeze",
+        "cancellation"
+      ],
+      "slapBury": [
+        "actual aerial-slap entry",
+        "buried state on victim only",
+        "bound jump escape",
+        "creative mining rescue",
+        "native push-out suppression/recovery"
+      ],
+      "inheritedClothing": [
+        "wide and slim models",
+        "grabbed",
+        "thrown",
+        "raised hand"
+      ],
+      "nativeMovementFreezeAndRecovery": [
+        "Bros",
+        "hand spin",
+        "handshake"
+      ],
+      "officialDapRecordings": [
+        "assets/testcoop/sounds/clean_dap.ogg",
+        "assets/testcoop/sounds/dap_follow.ogg"
+      ],
+      "developmentMainAndMavenPalRemoved": true,
+      "twoIndependentClients": true,
+      "screenshot": {
+        "path": "build/fabric/26.3/packaged-audit/client/screenshots/handshake_hud.png",
+        "sha256": "7ddecff9571ecb178c362fa111b6df1864617a7bfb5f334f0f971154471648e1"
+      },
+      "evidence": {
+        "client": {
+          "path": "build/fabric/26.3/packaged-audit/client.log",
+          "sha256": "9beb0b39e7fd71e1631bb2da7b805db2963ae9ecf88d6c44e55ae536ca06aa07"
+        },
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/network-host.log",
+          "sha256": "149c9bd8dbfcba9ce7d39436c973c8bc8c4b8351ca031e9438ae0b313cb6c2ec"
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/network-guest.log",
+          "sha256": "15d27ca8c815520a77d8fd59d44d5b76cc35f4580a30b54ce7ff2b52e7573db6"
+        },
+        "packaged": {
+          "path": "build/fabric/26.3/packaged-audit/result.json",
+          "sha256": "642394df19dc2e367328d4749ac442f9376eceaf56b59f5886134f02b97d7d8d"
+        },
+        "release": {
+          "path": "build/fabric/26.3/reports/release-audit.json",
+          "sha256": "8d0b1c23af186eeb01b52f1426aab3a06171b17b34e2b8c3585a39f515010da1"
+        }
+      }
+    }
+  },
+  "fullGameplayParityCertified": false,
+  "limitations": [
+    "This is a source-and-artifact-pinned checkpoint, not a promise about later working-tree changes",
+    "Remaining gameplay branches in FEATURE_VERIFICATION.md are not certified",
+    "Banked follow-up/perfect handshake and monke-flight input branches need additional runtime tests",
+    "Fabric dedicated-server suite and disabled-feature profile still pending",
+    "No complete physical keyboard, third-observer, cross-loader multiplayer, audio or optional add-on certification",
+    "Packaged runs use loader development launchers with installable mod/PAL jars, not a Prism production installer"
+  ]
+}

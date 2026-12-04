@@ -1,0 +1,20 @@
+// Daps disabled at startup; independent high-five/slap features retain shared QTE input.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def target = project.providers.gradleProperty('target_minecraft').getOrElse(project.minecraft_version)
+    def directory = project.layout.buildDirectory.dir("run-${target}/qte-independent").get().asFile
+    def run = project.neoForge.runs.gameTestServer
+    run.gameDirectory = directory
+    run.programArgument '--tests'
+    run.programArgument 'coopmoves_tests:qte_routing_*'
+    run.programArgument '--report'
+    run.programArgument new File(directory, 'qte-results.xml').absolutePath
+    project.tasks.named('prepareGameTestServerRun').configure {
+        outputs.upToDateWhen { false }
+        doFirst {
+            def config = new File(directory, 'config/coopmoves.json')
+            config.parentFile.mkdirs()
+            config.text = groovy.json.JsonOutput.toJson([enableDap: false, enableHighFive: true, enableSlap: true])
+        }
+    }
+}

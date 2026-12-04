@@ -1,0 +1,49 @@
+// Real client world teardown against the preceding installable mod, without swapping sources.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyStrongDisconnectBaseline') {
+        dependsOn 'gameTestClasses', 'prepareClientVerificationRun', 'downloadAssets'
+        doLast {
+            def checkpoint = new groovy.json.JsonSlurper().parse(project.file('audit/strong-workflow-current-matrix.json')).matrix['neoforge-26.2']
+            def artifact = project.file(checkpoint.retainedArtifact.storedPath)
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = project.file(".audit-cache/dependencies/${release.filename}")
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (digest(artifact) != checkpoint.sha512 || digest(pal) != release.sha512) throw new GradleException('Incorrect disconnect baseline mod/PAL')
+            def base = project.layout.buildDirectory.dir('strong-disconnect-baseline').get().asFile
+            base.mkdirs()
+            project.sync { spec -> spec.from(artifact); spec.from(pal) { rename { release.filename } }; spec.into(new File(base, 'mods')) }
+            def world = project.file('build/packaged-audit/GameTestServer/gametestserver/gametestworld')
+            if (!new File(world, 'level.dat').isFile()) throw new GradleException('Packaged fixture world missing')
+            project.sync { spec -> spec.from(world); spec.into(new File(base, 'saves/port-verification')) }
+            new File(base, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
+            def run = project.tasks.getByName('runClientVerification')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', '-Dcoopmoves.strongDisconnectOnlyAudit=true',
+                "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file -> !loose.contains(file.absolutePath)
+                && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/', '/org.redlance.mochafloats/', '/org.redlance.common-utils/services/'].any { file.path.contains(it) } }
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm +
+                ['-cp', cp.asPath, run.mainClass.get()] + run.args + run.argumentProviders.collectMany { it.asArguments() }
+            def log = new File(base, 'baseline.log')
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(base).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(2, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Disconnect baseline timed out: ${log}")
+                def markers = ['[Packaged Audit] Origins verified', '[Strong Disconnect Audit] Native effects and movement fence verified',
+                    'Strong disconnect retained local state; restored=false; neck=true, frozen=true, look=true, deafened=true, saved=10']
+                if (process.exitValue() == 0 || markers.any { !log.text.contains(it) }) throw new GradleException("Unexpected disconnect baseline: ${log}")
+                new File(base, 'result.json').text = groovy.json.JsonOutput.toJson([
+                    artifact: artifact.absolutePath, artifactSha512: digest(artifact), palSha512: digest(pal),
+                    installableBaseline: true, developmentMainAndPalRemoved: true, nativeDisconnect: true,
+                    assertionReproduced: 'neck/movement/look/audio state survives actual disconnect', exit: process.exitValue(), log: log.absolutePath]) + '\n'
+                logger.lifecycle("Reproduced strong-slap state leakage after actual disconnect: ${log}")
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

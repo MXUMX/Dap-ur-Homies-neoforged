@@ -4,20 +4,16 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 
-
 public class MahitoEffect extends MobEffect {
+   public MahitoEffect() {
+      super(MobEffectCategory.HARMFUL, 10040012);
+   }
 
-    public MahitoEffect() {
-        super(MobEffectCategory.HARMFUL, 0x9932CC);
-    }
+   public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+      return duration % 10 == 0;
+   }
 
-    @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return duration % 10 == 0;
-    }
-
-    @Override
-    public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
-        return true;
-    }
+   public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+      return true;
+   }
 }

@@ -64,13 +64,13 @@
     "sounds": [
       "testcoop:miss"
     ],
-    "subtitle": "Dap missed"
+    "subtitle": "subtitles.testcoop.dap_miss"
   },
   "dap.weak": {
     "sounds": [
       "testcoop:dap1"
     ],
-    "subtitle": "Weak dap"
+    "subtitle": "subtitles.testcoop.dap_weak"
   },
   "snap": {
     "sounds": [
@@ -80,14 +80,15 @@
       }
     ]
   },
-
   "dap.hit": {
     "sounds": [
-      "testcoop:dap_hit"
+      {
+        "name": "testcoop:dap2",
+        "stream": false
+      }
     ],
-    "subtitle": "Dap hit"
+    "subtitle": "subtitles.testcoop.dap_hit"
   },
-
   "aura": {
     "sounds": [
       {
@@ -95,16 +96,130 @@
         "stream": false
       }
     ],
-    "subtitle": "Aura"
+    "subtitle": "subtitles.testcoop.aura"
   },
-
-  "clap1": { "sounds": [{ "name": "testcoop:clap1", "stream": false }] },
-  "clap2": { "sounds": [{ "name": "testcoop:clap2", "stream": false }] },
-  "clap3": { "sounds": [{ "name": "testcoop:clap3", "stream": false }] },
-  "clap4": { "sounds": [{ "name": "testcoop:clap4", "stream": false }] },
-  "clap5": { "sounds": [{ "name": "testcoop:clap5", "stream": false }] },
-  "clap6": { "sounds": [{ "name": "testcoop:clap6", "stream": false }] },
-  "heli": { "sounds": [{ "name": "testcoop:heli", "stream": false }], "subtitle": "Helicopter spin" },
-  "cooldap": { "sounds": [{ "name": "testcoop:cooldap", "stream": false }] },
-  "slap": { "sounds": [{ "name": "testcoop:slap", "stream": false }] }
+  "clap1": {
+    "sounds": [
+      {
+        "name": "testcoop:clap1",
+        "stream": false
+      }
+    ]
+  },
+  "clap2": {
+    "sounds": [
+      {
+        "name": "testcoop:clap2",
+        "stream": false
+      }
+    ]
+  },
+  "clap3": {
+    "sounds": [
+      {
+        "name": "testcoop:clap3",
+        "stream": false
+      }
+    ]
+  },
+  "clap4": {
+    "sounds": [
+      {
+        "name": "testcoop:clap4",
+        "stream": false
+      }
+    ]
+  },
+  "clap5": {
+    "sounds": [
+      {
+        "name": "testcoop:clap5",
+        "stream": false
+      }
+    ]
+  },
+  "clap6": {
+    "sounds": [
+      {
+        "name": "testcoop:clap6",
+        "stream": false
+      }
+    ]
+  },
+  "heli": {
+    "sounds": [
+      {
+        "name": "testcoop:heli",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.testcoop.heli"
+  },
+  "cooldap": {
+    "sounds": [
+      {
+        "name": "testcoop:cooldap",
+        "stream": false
+      }
+    ]
+  },
+  "slap": {
+    "sounds": [
+      {
+        "name": "testcoop:slap",
+        "stream": false
+      }
+    ]
+  },
+  "totrute": {
+    "sounds": [
+      {
+        "name": "testcoop:totrute",
+        "stream": false
+      }
+    ]
+  },
+  "fahh": {
+    "sounds": [
+      {
+        "name": "testcoop:fahh",
+        "stream": false
+      }
+    ]
+  },
+  "clap_swap": {
+    "sounds": [
+      {
+        "name": "testcoop:clap_swap",
+        "stream": false
+      }
+    ]
+  },
+  "clean_dap": {
+    "sounds": [
+      {
+        "name": "testcoop:clean_dap",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.testcoop.clean_dap"
+  },
+  "dap_follow": {
+    "sounds": [
+      {
+        "name": "testcoop:dap_follow",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.testcoop.dap_follow"
+  },
+  "clean_dap2": {
+    "sounds": [
+      {
+        "name": "testcoop:clean_dap2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.testcoop.clean_dap2"
+  }
 }

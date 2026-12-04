@@ -1,0 +1,14 @@
+{
+  "blend": { "func": "add", "srcrgb": "one", "dstrgb": "zero" },
+  "vertex": "cooptest_bf_chrome",
+  "fragment": "cooptest_bf_chrome",
+  "attributes": ["Position", "UV"],
+  "samplers": [ { "name": "DiffuseSampler" } ],
+  "uniforms": [
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1] },
+    { "name": "OutSize", "type": "float", "count": 2, "values": [1.0, 1.0] },
+    { "name": "Split",   "type": "float", "count": 1, "values": [0.022] },
+    { "name": "Blur",    "type": "float", "count": 1, "values": [0.08] },
+    { "name": "Invert",  "type": "float", "count": 1, "values": [1.0] }
+  ]
+}

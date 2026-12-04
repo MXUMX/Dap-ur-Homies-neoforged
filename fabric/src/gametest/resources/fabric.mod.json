@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "coopmoves_fabric_tests",
+  "version": "1.0.0",
+  "name": "Coop Moves Fabric Verification",
+  "environment": "*",
+  "mixins": ["coopmoves.fabric-tests.mixins.json", "coopmoves.tests.storage.mixins.json"],
+  "entrypoints": {
+    "main": ["com.cooptest.gametest.FabricGameTestBootstrap"],
+    "client": ["com.cooptest.fabric.test.FabricNetworkVerification"],
+    "fabric-client-gametest": ["com.cooptest.fabric.test.FabricVisualVerification"]
+  },
+  "depends": { "coopmoves": "*" }
+}

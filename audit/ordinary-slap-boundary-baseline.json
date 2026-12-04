@@ -1,0 +1,94 @@
+{
+  "checked": "2026-12-02T02:16:24.090Z",
+  "scope": "Pinned installable aerial-look/handoff baseline with six failures and a mounted-victim control",
+  "installableArtifactSha512": "fd7f4c38ccc53d46451d8bd470736d8856c75bb9df5cc52ee6be179f9eee10d00aefeef5d7dc2cbe9d437a05e7641b28e907810c811e7a82b1ed5cc9ec71425f",
+  "failedCases": [
+    "coopmoves_tests:slap_boundary_charge_handoff",
+    "coopmoves_tests:slap_boundary_look_cleanup",
+    "coopmoves_tests:slap_boundary_look_dead_player",
+    "coopmoves_tests:slap_boundary_look_replaced",
+    "coopmoves_tests:slap_boundary_look_stale_player",
+    "coopmoves_tests:slap_boundary_pair_reentry"
+  ],
+  "controls": [
+    "coopmoves_tests:slap_boundary_mounted_victim"
+  ],
+  "gameplayFailures": [
+    "coopmoves_tests:slap_boundary_charge_handoff",
+    "coopmoves_tests:slap_boundary_look_cleanup",
+    "coopmoves_tests:slap_boundary_look_dead_player",
+    "coopmoves_tests:slap_boundary_look_replaced",
+    "coopmoves_tests:slap_boundary_look_stale_player",
+    "coopmoves_tests:slap_boundary_pair_reentry"
+  ],
+  "initialAerialDamageFixtureFailure": false,
+  "exactXmlCaseSetVerified": true,
+  "result": {
+    "path": "build/ordinary-slap-boundary-baseline/result.json",
+    "storedPath": ".audit-cache/objects/479f3ada69738425723cc0a0f75548a27059137582758219acf953e394d5476f.json",
+    "sha256": "479f3ada69738425723cc0a0f75548a27059137582758219acf953e394d5476f",
+    "bytes": 1052
+  },
+  "log": {
+    "path": "build/ordinary-slap-boundary-baseline/baseline.log",
+    "storedPath": ".audit-cache/objects/2b88647640a2ef1d433e20b525b65807b2d90d62f76a7c6e0b23e7335d9327ed.log",
+    "sha256": "2b88647640a2ef1d433e20b525b65807b2d90d62f76a7c6e0b23e7335d9327ed",
+    "bytes": 29055
+  },
+  "xml": {
+    "path": "build/ordinary-slap-boundary-baseline/results.xml",
+    "storedPath": ".audit-cache/objects/4b1cf330946f464bde1b09f0d8c73cac73661186fd12d85554e42a0a96dda50b.xml",
+    "sha256": "4b1cf330946f464bde1b09f0d8c73cac73661186fd12d85554e42a0a96dda50b",
+    "bytes": 1695
+  },
+  "artifact": {
+    "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/.audit-cache/objects/9c992cd411b60624de3ad19dc9962d0614d1d06fa801d199705e408ecca048c5.jar",
+    "storedPath": ".audit-cache/objects/9c992cd411b60624de3ad19dc9962d0614d1d06fa801d199705e408ecca048c5.jar",
+    "sha256": "9c992cd411b60624de3ad19dc9962d0614d1d06fa801d199705e408ecca048c5",
+    "bytes": 15168883
+  },
+  "installedArtifact": {
+    "path": "build/ordinary-slap-boundary-baseline/mods/9c992cd411b60624de3ad19dc9962d0614d1d06fa801d199705e408ecca048c5.jar",
+    "storedPath": ".audit-cache/objects/9c992cd411b60624de3ad19dc9962d0614d1d06fa801d199705e408ecca048c5.jar",
+    "sha256": "9c992cd411b60624de3ad19dc9962d0614d1d06fa801d199705e408ecca048c5",
+    "bytes": 15168883
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/OrdinarySlapBoundaryTests.java",
+    "storedPath": ".audit-cache/objects/9e982366dc4fc538d900dd4d3725802c59c480817be42511fed678c58e868866.java",
+    "sha256": "9e982366dc4fc538d900dd4d3725802c59c480817be42511fed678c58e868866",
+    "bytes": 6984
+  },
+  "preFixSource": {
+    "path": "src/main/java/com/cooptest/SlapHandler.java",
+    "storedPath": ".audit-cache/objects/537f401f9886f6fa0ec7ea74f6590bb8593d4f61b623f7a693d5b6ac266f2b07.java",
+    "sha256": "537f401f9886f6fa0ec7ea74f6590bb8593d4f61b623f7a693d5b6ac266f2b07",
+    "bytes": 17950
+  },
+  "nativeGameBytecode": {
+    "path": "minecraft-26.2-slap-fixture-bytecode.txt",
+    "storedPath": ".audit-cache/objects/742cfb45e30687693f42556852f39c8711ad740befb559d40de3ce59fd7e5841.txt",
+    "sha256": "742cfb45e30687693f42556852f39c8711ad740befb559d40de3ce59fd7e5841",
+    "bytes": 1089779
+  },
+  "officialSources": [
+    {
+      "path": ".audit-cache/upstream/neoforge1211-cfr-0.152/com/cooptest/SlapHandler.java",
+      "storedPath": ".audit-cache/objects/aa5dac8a2a1f61f1a35d37c7ccb623206de13b458070803b389f1c3214da1969.java",
+      "sha256": "aa5dac8a2a1f61f1a35d37c7ccb623206de13b458070803b389f1c3214da1969",
+      "bytes": 19942
+    },
+    {
+      "path": ".audit-cache/upstream/fabric12111-cfr-0.152/com/cooptest/slap/SlapHandler.java",
+      "storedPath": ".audit-cache/objects/a66b607126eb3a61e1e650196bab0715b5eaade853e5f662ea2e594a27bec2fc.java",
+      "sha256": "a66b607126eb3a61e1e650196bab0715b5eaade853e5f662ea2e594a27bec2fc",
+      "bytes": 20679
+    }
+  ],
+  "limitations": [
+    "Direct public slap-release entry, not the complete bound-G charge/release or held-fish input workflow.",
+    "Logout is the native registered event boundary; identity/dimension tests replace fixture lookup entries, not actual socket reconnect or world travel.",
+    "The aerial fixture explicitly acknowledges native client loading before damage; it does not change production damage or bypass native PVP checks.",
+    "This negative baseline is NeoForge 26.2 only, not a passing six-target runtime certification."
+  ]
+}

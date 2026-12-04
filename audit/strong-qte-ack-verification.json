@@ -1,0 +1,1121 @@
+{
+  "checked": "2026-12-03T12:57:42.843Z",
+  "scope": "Test-only window-specific input acknowledgement: six unchanged installable mods, focused 13-phase natural strong workflows with a 350ms post-acceptance stall; two quiet controls and fresh Fabric development server suites",
+  "sourceSha256": "a26ae2483fac8b988344ba16f7eefb4ed416d8041b465e3cd4c1ed9ccccb3b54",
+  "priorPackagedCheckpoint": {
+    "path": "audit/ordinary-slap-current-matrix.json",
+    "sha256": "171abd983b9f8de6f4c94a972850354d2940cde3b3b625c6cb89438297d2b22b",
+    "storedPath": ".audit-cache/objects/171abd983b9f8de6f4c94a972850354d2940cde3b3b625c6cb89438297d2b22b.json",
+    "bytes": 219982
+  },
+  "baseline": {
+    "path": "audit/strong-qte-ack-baseline.json",
+    "sha256": "6df8568a62a56a9fe6f0c18d8cc409bb15c1769d058c58a5cb97dafbb768f6a2",
+    "storedPath": ".audit-cache/objects/6df8568a62a56a9fe6f0c18d8cc409bb15c1769d058c58a5cb97dafbb768f6a2.json",
+    "bytes": 3472
+  },
+  "missedInputControl": {
+    "path": "audit/strong-qte-miss-control.json",
+    "sha256": "a98f81934b687fdd8a2a8d61c237baaee02f42422f4d9a65a987513199c2d117",
+    "storedPath": ".audit-cache/objects/a98f81934b687fdd8a2a8d61c237baaee02f42422f4d9a65a987513199c2d117.json",
+    "bytes": 2271
+  },
+  "diagnostics": {
+    "audit/strong-qte-startup-wait.json": {
+      "path": "audit/strong-qte-startup-wait.json",
+      "sha256": "33a0a7cadcc5df92edea615be8c77cd5b86acdc3b5c05962186839de82471a2c",
+      "storedPath": ".audit-cache/objects/33a0a7cadcc5df92edea615be8c77cd5b86acdc3b5c05962186839de82471a2c.json",
+      "bytes": 1269
+    },
+    "audit/strong-qte-storage-suite-red.json": {
+      "path": "audit/strong-qte-storage-suite-red.json",
+      "sha256": "abff34cc43245616ef2c25034737a71839b871b36f200f18cbfebb30a1c90def",
+      "storedPath": ".audit-cache/objects/abff34cc43245616ef2c25034737a71839b871b36f200f18cbfebb30a1c90def.json",
+      "bytes": 1682
+    },
+    "audit/ordinary-slap-rejoin-qte-red.json": {
+      "path": "audit/ordinary-slap-rejoin-qte-red.json",
+      "sha256": "7e84fe6ebf44b5778f8dd7a8347877dc78c3cf28db6e1f4c032fab7a05c56ca7",
+      "storedPath": ".audit-cache/objects/7e84fe6ebf44b5778f8dd7a8347877dc78c3cf28db6e1f4c032fab7a05c56ca7.json",
+      "bytes": 2493
+    }
+  },
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "75b7da5f23bde6aaed658082220d00b248f15e136141525a16e42a03fc7ce4ced73539c5a7ebe1a5265c5483485c39456277ec5094decefb120db0df11ef1a3c",
+      "evidence": {
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/StrongTimingStallFixedHost.log",
+          "sha256": "94377a8143f0a8d0ffb4afd492380e59c3619468561b5468b695ee987d1a8d1a",
+          "storedPath": ".audit-cache/objects/94377a8143f0a8d0ffb4afd492380e59c3619468561b5468b695ee987d1a8d1a.log",
+          "bytes": 51773
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/StrongTimingStallFixedGuest.log",
+          "sha256": "2b431278edf30bfec24422c5f5c3d3d32cd7acce4a05b7fce3620f891615c303",
+          "storedPath": ".audit-cache/objects/2b431278edf30bfec24422c5f5c3d3d32cd7acce4a05b7fce3620f891615c303.log",
+          "bytes": 22881
+        }
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "15f3d17529c22dbada2c068c05dc583bc4864eee507e6bf9943aad9d0b2a3ab0f552042573f726974b7e939f9aea1906463ada19e5341e8f6850f01580810a39",
+      "evidence": {
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/StrongTimingStallFixedHost.log",
+          "sha256": "ab11ae1ce5406285b38c92f777cdd4ae37d2a7e821a560934c0ed47e60967543",
+          "storedPath": ".audit-cache/objects/ab11ae1ce5406285b38c92f777cdd4ae37d2a7e821a560934c0ed47e60967543.log",
+          "bytes": 51715
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/StrongTimingStallFixedGuest.log",
+          "sha256": "ae96c9005695b962f88a3890a544c7293f1c6de36b8511cd8d909d04afdc065d",
+          "storedPath": ".audit-cache/objects/ae96c9005695b962f88a3890a544c7293f1c6de36b8511cd8d909d04afdc065d.log",
+          "bytes": 20649
+        }
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "222caa21445869c1b2775c44860bed781de4a09f87c7c292a167952b4aac23f97ae3519c9e26411dbadef8781bb5aa595283c7c6f16b8eded67115a4f860068b",
+      "evidence": {
+        "host": {
+          "path": "build/packaged-audit/StrongTimingStallFixedHost.log",
+          "sha256": "97cd7e1ab9488f2877d79bf8bc6ba4a131fc8c64e0ae0e29bdfaf65df45b5090",
+          "storedPath": ".audit-cache/objects/97cd7e1ab9488f2877d79bf8bc6ba4a131fc8c64e0ae0e29bdfaf65df45b5090.log",
+          "bytes": 50126
+        },
+        "guest": {
+          "path": "build/packaged-audit/StrongTimingStallFixedGuest.log",
+          "sha256": "af53b385c45d0b9800a9e21efddd8f2141a4eb7d81af809a27aae3cfb6f3ed18",
+          "storedPath": ".audit-cache/objects/af53b385c45d0b9800a9e21efddd8f2141a4eb7d81af809a27aae3cfb6f3ed18.log",
+          "bytes": 21443
+        }
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "e389549c8eeb2f2002eb1ce8f352abb29662f7d64748bce8fa22f5f6393ee13e84ca4b8910de5efe1f0a6a1b1bdda4120e62ef52bf3474e12e43dd3f042dc7d9",
+      "evidence": {
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/StrongTimingStallFixedHost.log",
+          "sha256": "1e42a1f878540d15b9cfbffb3dca2aa336b13d5fadcc5113878fe2b4efbce60f",
+          "storedPath": ".audit-cache/objects/1e42a1f878540d15b9cfbffb3dca2aa336b13d5fadcc5113878fe2b4efbce60f.log",
+          "bytes": 51800
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/StrongTimingStallFixedGuest.log",
+          "sha256": "7c293a726ff56fdd1945e85fe9609603d25402743f417439a90d8d41ec06302d",
+          "storedPath": ".audit-cache/objects/7c293a726ff56fdd1945e85fe9609603d25402743f417439a90d8d41ec06302d.log",
+          "bytes": 19667
+        }
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "2eb3718a92bb7b944d7cbc2fe1bca151a924ebb12c1c9958b8aa8e190d949757da72657d7717a710d67184b397477f3a124ed0d9ed51d114a86de754dd6db5ae",
+      "evidence": {
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/StrongTimingStallFixedHost.log",
+          "sha256": "f0dc1b705309f2513eb440c8323dce5c60f00f87df85fc52e50f2df5628ca066",
+          "storedPath": ".audit-cache/objects/f0dc1b705309f2513eb440c8323dce5c60f00f87df85fc52e50f2df5628ca066.log",
+          "bytes": 58719
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/StrongTimingStallFixedGuest.log",
+          "sha256": "f143d0bd73ed5381b3a2cad55f78c8b9c2d199d0d1156224fc7e94fb7ee2ee6f",
+          "storedPath": ".audit-cache/objects/f143d0bd73ed5381b3a2cad55f78c8b9c2d199d0d1156224fc7e94fb7ee2ee6f.log",
+          "bytes": 30353
+        }
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "86f3481916ab738d8358045ef88bcc7935617c01ad2782b49f4c4b3cd647f710bc805ba66c364917fa17998f2984852964d4282ca7b9c334110a0ee58f001517",
+      "evidence": {
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/StrongTimingStallFixedHost.log",
+          "sha256": "cac9bce254908c04aac60063e5024b801c6a6b08efd4f503a96e80826e394cc4",
+          "storedPath": ".audit-cache/objects/cac9bce254908c04aac60063e5024b801c6a6b08efd4f503a96e80826e394cc4.log",
+          "bytes": 59063
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/StrongTimingStallFixedGuest.log",
+          "sha256": "74478ea070415895aa50a4e46071f59ef71222bbee7392b93270ec5b0093de64",
+          "storedPath": ".audit-cache/objects/74478ea070415895aa50a4e46071f59ef71222bbee7392b93270ec5b0093de64.log",
+          "bytes": 28050
+        }
+      }
+    }
+  },
+  "quiet": {
+    "neoforge-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "222caa21445869c1b2775c44860bed781de4a09f87c7c292a167952b4aac23f97ae3519c9e26411dbadef8781bb5aa595283c7c6f16b8eded67115a4f860068b",
+      "evidence": {
+        "host": {
+          "path": "build/packaged-audit/StrongTimingQuietHost.log",
+          "sha256": "88d8f1d2884cc6f1498c3e3dddb3b8b21917d1c29fd1b784108013be316d9f4c",
+          "storedPath": ".audit-cache/objects/88d8f1d2884cc6f1498c3e3dddb3b8b21917d1c29fd1b784108013be316d9f4c.log",
+          "bytes": 42984
+        },
+        "guest": {
+          "path": "build/packaged-audit/StrongTimingQuietGuest.log",
+          "sha256": "ea5f5a4ee62970c713edf4857041a80bd5635560e6891d1ae33acb6f3ec61544",
+          "storedPath": ".audit-cache/objects/ea5f5a4ee62970c713edf4857041a80bd5635560e6891d1ae33acb6f3ec61544.log",
+          "bytes": 21205
+        }
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "e389549c8eeb2f2002eb1ce8f352abb29662f7d64748bce8fa22f5f6393ee13e84ca4b8910de5efe1f0a6a1b1bdda4120e62ef52bf3474e12e43dd3f042dc7d9",
+      "evidence": {
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/StrongTimingQuietHost.log",
+          "sha256": "8690c714a9f6f853578ceba8146013f1b83f3350ed44ab0ed11f3e5adadb4e09",
+          "storedPath": ".audit-cache/objects/8690c714a9f6f853578ceba8146013f1b83f3350ed44ab0ed11f3e5adadb4e09.log",
+          "bytes": 40988
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/StrongTimingQuietGuest.log",
+          "sha256": "4a7e6cd1a68f085ca1bcdcc14d7c86002edd09a571cb3f4c38990f5b99c87dc5",
+          "storedPath": ".audit-cache/objects/4a7e6cd1a68f085ca1bcdcc14d7c86002edd09a571cb3f4c38990f5b99c87dc5.log",
+          "bytes": 19371
+        }
+      }
+    }
+  },
+  "checks": {
+    "neoforge-26.1.2/StrongTimingStallFixed": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": true,
+      "postAcceptedStallMs": 350,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "callbackOrder": {
+        "auditIndex": 0,
+        "inputIndex": 9,
+        "auditBeforeInput": true,
+        "nextWindowResetBeforeAcknowledgement": true,
+        "acknowledgementState": {
+          "now": 1796302083785,
+          "key": true,
+          "wasKey": true,
+          "open": true,
+          "pressed": false,
+          "type": 1,
+          "stage": 3,
+          "greenStart": 1796302084383,
+          "greenEnd": 1796302084833,
+          "screen": "none"
+        }
+      },
+      "result": {
+        "path": "build/versions/26.1.2/packaged-audit/StrongTimingStallFixed-result.json",
+        "sha256": "72469d18b170a4488b9be152f7bcbef1b0c74ad7b8a0beefb099b4255e4edcc6",
+        "storedPath": ".audit-cache/objects/72469d18b170a4488b9be152f7bcbef1b0c74ad7b8a0beefb099b4255e4edcc6.json",
+        "bytes": 638
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/StrongTimingStallFixedHost/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "sha256": "3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f",
+            "storedPath": ".audit-cache/objects/3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f.jar",
+            "bytes": 15173419
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/StrongTimingStallFixedHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "bytes": 420035
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/versions/26.1.2/packaged-audit/StrongTimingStallFixedGuest/mods/coopmod-3.1.1-port.1+mc26.1.2.jar",
+            "sha256": "3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f",
+            "storedPath": ".audit-cache/objects/3bfa48af1b00e4c63cb0fcca081c6401dc60662f4c0b331bdc337c47fab27b0f.jar",
+            "bytes": 15173419
+          },
+          "pal": {
+            "path": "build/versions/26.1.2/packaged-audit/StrongTimingStallFixedGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "bytes": 420035
+          }
+        }
+      }
+    },
+    "fabric-26.1.2/StrongTimingStallFixed": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": true,
+      "postAcceptedStallMs": 350,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "callbackOrder": {
+        "auditIndex": 34,
+        "inputIndex": 8,
+        "auditBeforeInput": false,
+        "nextWindowResetBeforeAcknowledgement": false,
+        "acknowledgementState": {
+          "now": 1796302481500,
+          "key": true,
+          "wasKey": true,
+          "open": false,
+          "pressed": true,
+          "type": 1,
+          "stage": 2,
+          "greenStart": 1796302480956,
+          "greenEnd": 1796302481406,
+          "screen": "none"
+        }
+      },
+      "result": {
+        "path": "build/fabric/26.1.2/packaged-audit/StrongTimingStallFixed-result.json",
+        "sha256": "c64ca6397c130aeb126fce1e02f56f5c3a7fe6f0a3a17a8009dd44c5948299ac",
+        "storedPath": ".audit-cache/objects/c64ca6397c130aeb126fce1e02f56f5c3a7fe6f0a3a17a8009dd44c5948299ac.json",
+        "bytes": 641
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-audit/StrongTimingStallFixedHost/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "sha256": "6e1ba0a088d7728ab12c5262c350ab1f07e695a81d163e0206538ce3122b4085",
+            "storedPath": ".audit-cache/objects/6e1ba0a088d7728ab12c5262c350ab1f07e695a81d163e0206538ce3122b4085.jar",
+            "bytes": 15185778
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-audit/StrongTimingStallFixedHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "bytes": 420035
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/fabric/26.1.2/packaged-audit/StrongTimingStallFixedGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+            "sha256": "6e1ba0a088d7728ab12c5262c350ab1f07e695a81d163e0206538ce3122b4085",
+            "storedPath": ".audit-cache/objects/6e1ba0a088d7728ab12c5262c350ab1f07e695a81d163e0206538ce3122b4085.jar",
+            "bytes": 15185778
+          },
+          "pal": {
+            "path": "build/fabric/26.1.2/packaged-audit/StrongTimingStallFixedGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar",
+            "sha256": "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51",
+            "storedPath": ".audit-cache/objects/6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51.jar",
+            "bytes": 420035
+          }
+        }
+      }
+    },
+    "neoforge-26.2/StrongTimingStallFixed": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": true,
+      "postAcceptedStallMs": 350,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "callbackOrder": {
+        "auditIndex": 0,
+        "inputIndex": 9,
+        "auditBeforeInput": true,
+        "nextWindowResetBeforeAcknowledgement": true,
+        "acknowledgementState": {
+          "now": 1796302439619,
+          "key": true,
+          "wasKey": true,
+          "open": true,
+          "pressed": false,
+          "type": 1,
+          "stage": 3,
+          "greenStart": 1796302440218,
+          "greenEnd": 1796302440668,
+          "screen": "none"
+        }
+      },
+      "result": {
+        "path": "build/packaged-audit/StrongTimingStallFixed-result.json",
+        "sha256": "d4441d7da539774f3250c0683fd90cfdee17104785bc0f51337d952e4cf092d6",
+        "storedPath": ".audit-cache/objects/d4441d7da539774f3250c0683fd90cfdee17104785bc0f51337d952e4cf092d6.json",
+        "bytes": 618
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/packaged-audit/StrongTimingStallFixedHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+            "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+            "bytes": 15172962
+          },
+          "pal": {
+            "path": "build/packaged-audit/StrongTimingStallFixedHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/packaged-audit/StrongTimingStallFixedGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+            "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+            "bytes": 15172962
+          },
+          "pal": {
+            "path": "build/packaged-audit/StrongTimingStallFixedGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        }
+      }
+    },
+    "fabric-26.2/StrongTimingStallFixed": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": true,
+      "postAcceptedStallMs": 350,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "callbackOrder": {
+        "auditIndex": 0,
+        "inputIndex": 9,
+        "auditBeforeInput": true,
+        "nextWindowResetBeforeAcknowledgement": true,
+        "acknowledgementState": {
+          "now": 1796302358310,
+          "key": true,
+          "wasKey": true,
+          "open": true,
+          "pressed": false,
+          "type": 1,
+          "stage": 3,
+          "greenStart": 1796302358909,
+          "greenEnd": 1796302359359,
+          "screen": "none"
+        }
+      },
+      "result": {
+        "path": "build/fabric/26.2/packaged-audit/StrongTimingStallFixed-result.json",
+        "sha256": "d34867f4458647b7aa72ca144a0fa162890c0de3ee58aa2d8b5188c6fb52ece1",
+        "storedPath": ".audit-cache/objects/d34867f4458647b7aa72ca144a0fa162890c0de3ee58aa2d8b5188c6fb52ece1.json",
+        "bytes": 635
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingStallFixedHost/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295",
+            "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+            "bytes": 15184137
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingStallFixedHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingStallFixedGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295",
+            "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+            "bytes": 15184137
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingStallFixedGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        }
+      }
+    },
+    "neoforge-26.3/StrongTimingStallFixed": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": true,
+      "postAcceptedStallMs": 350,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "callbackOrder": {
+        "auditIndex": 0,
+        "inputIndex": 9,
+        "auditBeforeInput": true,
+        "nextWindowResetBeforeAcknowledgement": true,
+        "acknowledgementState": {
+          "now": 1796302315587,
+          "key": true,
+          "wasKey": true,
+          "open": true,
+          "pressed": false,
+          "type": 1,
+          "stage": 3,
+          "greenStart": 1796302316186,
+          "greenEnd": 1796302316636,
+          "screen": "none"
+        }
+      },
+      "result": {
+        "path": "build/versions/26.3/packaged-audit/StrongTimingStallFixed-result.json",
+        "sha256": "8ad2cbbdc4a3c30e24ac0dca037d374ef0428a84b1d9a7d96f37d577e07e4f44",
+        "storedPath": ".audit-cache/objects/8ad2cbbdc4a3c30e24ac0dca037d374ef0428a84b1d9a7d96f37d577e07e4f44.json",
+        "bytes": 632
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/StrongTimingStallFixedHost/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "sha256": "a47fa1234e23748ee4ace22a13733e5aab0f117deb9cabb0063e7446b4f0512a",
+            "storedPath": ".audit-cache/objects/a47fa1234e23748ee4ace22a13733e5aab0f117deb9cabb0063e7446b4f0512a.jar",
+            "bytes": 15174605
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/StrongTimingStallFixedHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "bytes": 406793
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/versions/26.3/packaged-audit/StrongTimingStallFixedGuest/mods/coopmod-3.1.1-port.1+mc26.3.jar",
+            "sha256": "a47fa1234e23748ee4ace22a13733e5aab0f117deb9cabb0063e7446b4f0512a",
+            "storedPath": ".audit-cache/objects/a47fa1234e23748ee4ace22a13733e5aab0f117deb9cabb0063e7446b4f0512a.jar",
+            "bytes": 15174605
+          },
+          "pal": {
+            "path": "build/versions/26.3/packaged-audit/StrongTimingStallFixedGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "bytes": 406793
+          }
+        }
+      }
+    },
+    "fabric-26.3/StrongTimingStallFixed": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": true,
+      "postAcceptedStallMs": 350,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "callbackOrder": {
+        "auditIndex": 34,
+        "inputIndex": 8,
+        "auditBeforeInput": false,
+        "nextWindowResetBeforeAcknowledgement": false,
+        "acknowledgementState": {
+          "now": 1796302127340,
+          "key": true,
+          "wasKey": true,
+          "open": false,
+          "pressed": true,
+          "type": 1,
+          "stage": 2,
+          "greenStart": 1796302126822,
+          "greenEnd": 1796302127272,
+          "screen": "none"
+        }
+      },
+      "result": {
+        "path": "build/fabric/26.3/packaged-audit/StrongTimingStallFixed-result.json",
+        "sha256": "2ee863c2d8ca63fc8612548943b8d1cca15a04518c180fab219687780132d5c7",
+        "storedPath": ".audit-cache/objects/2ee863c2d8ca63fc8612548943b8d1cca15a04518c180fab219687780132d5c7.json",
+        "bytes": 635
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/fabric/26.3/packaged-audit/StrongTimingStallFixedHost/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "sha256": "dd4da44f0703fe043f25049cda5f8fc5926f51169803298dd06ce40c589fde36",
+            "storedPath": ".audit-cache/objects/dd4da44f0703fe043f25049cda5f8fc5926f51169803298dd06ce40c589fde36.jar",
+            "bytes": 15185810
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-audit/StrongTimingStallFixedHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "bytes": 406793
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/fabric/26.3/packaged-audit/StrongTimingStallFixedGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+            "sha256": "dd4da44f0703fe043f25049cda5f8fc5926f51169803298dd06ce40c589fde36",
+            "storedPath": ".audit-cache/objects/dd4da44f0703fe043f25049cda5f8fc5926f51169803298dd06ce40c589fde36.jar",
+            "bytes": 15185810
+          },
+          "pal": {
+            "path": "build/fabric/26.3/packaged-audit/StrongTimingStallFixedGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.3.jar",
+            "sha256": "7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409",
+            "storedPath": ".audit-cache/objects/7d0454a358cd86a1ec1a0054e335be6adb6da5b2844893c74226282b489d5409.jar",
+            "bytes": 406793
+          }
+        }
+      }
+    },
+    "neoforge-26.2/StrongTimingQuiet": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": false,
+      "postAcceptedStallMs": 0,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "result": {
+        "path": "build/packaged-audit/StrongTimingQuiet-result.json",
+        "sha256": "015e834d3511a2fa6534b56029084fbfa2c95be983c270591ea2ad83a498999a",
+        "storedPath": ".audit-cache/objects/015e834d3511a2fa6534b56029084fbfa2c95be983c270591ea2ad83a498999a.json",
+        "bytes": 617
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/packaged-audit/StrongTimingQuietHost/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+            "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+            "bytes": 15172962
+          },
+          "pal": {
+            "path": "build/packaged-audit/StrongTimingQuietHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/packaged-audit/StrongTimingQuietGuest/mods/coopmod-3.1.1-port.1+mc26.2.jar",
+            "sha256": "21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa",
+            "storedPath": ".audit-cache/objects/21e67f7f086f4b6778f58aba5b784ff03d0b02f42aba342f6ea31d716c6f30fa.jar",
+            "bytes": 15172962
+          },
+          "pal": {
+            "path": "build/packaged-audit/StrongTimingQuietGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        }
+      }
+    },
+    "fabric-26.2/StrongTimingQuiet": {
+      "productionJarUnchanged": true,
+      "phases": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "nativeConsumptionTracing": false,
+      "postAcceptedStallMs": 0,
+      "beforeInputStallMs": 0,
+      "localStorageProbeOptIn": true,
+      "releaseContainsAuditCode": false,
+      "result": {
+        "path": "build/fabric/26.2/packaged-audit/StrongTimingQuiet-result.json",
+        "sha256": "86b333c2a92e6263519f606789f443f2bf004b5724aa94b486f13330b2529c71",
+        "storedPath": ".audit-cache/objects/86b333c2a92e6263519f606789f443f2bf004b5724aa94b486f13330b2529c71.json",
+        "bytes": 634
+      },
+      "installations": {
+        "Host": {
+          "mod": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingQuietHost/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295",
+            "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+            "bytes": 15184137
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingQuietHost/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        },
+        "Guest": {
+          "mod": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingQuietGuest/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+            "sha256": "88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295",
+            "storedPath": ".audit-cache/objects/88cb6978deb8a0c30dcf6d0fb1f3ff332cbd540d636501c19189f5faec822295.jar",
+            "bytes": 15184137
+          },
+          "pal": {
+            "path": "build/fabric/26.2/packaged-audit/StrongTimingQuietGuest/mods/PlayerAnimationLibMerged-1.2.8+mc.26.2.jar",
+            "sha256": "644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8",
+            "storedPath": ".audit-cache/objects/644aa199c5e905f098ead8b3d857e39a04712201871367129b36b144b12d13c8.jar",
+            "bytes": 420246
+          }
+        }
+      }
+    }
+  },
+  "workflow": {
+    "phases": {
+      "108": "strong_flow_idle",
+      "109": "strong_flow_charge",
+      "110": "strong_flow_stage_0",
+      "111": "strong_flow_stage_1",
+      "112": "strong_flow_stage_2",
+      "113": "strong_flow_stage_3",
+      "114": "strong_flow_stage_4",
+      "115": "strong_flow_stage_5",
+      "116": "strong_flow_hit",
+      "117": "strong_flow_status",
+      "118": "strong_flow_recovered",
+      "119": "strong_flow_resisted",
+      "120": "strong_flow_cured"
+    },
+    "checks": {
+      "neoforge-26.1.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          102,
+          113,
+          110,
+          103,
+          106,
+          109
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "fabric-26.1.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          141,
+          102,
+          141,
+          144,
+          144,
+          153
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "neoforge-26.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          132,
+          130,
+          131,
+          146,
+          124,
+          137
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "fabric-26.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          116,
+          112,
+          117,
+          141,
+          117,
+          116
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "neoforge-26.3": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          135,
+          118,
+          135,
+          135,
+          136,
+          135
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "fabric-26.3": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          118,
+          114,
+          117,
+          135,
+          116,
+          117
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      }
+    },
+    "source": {
+      "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+      "sha256": "38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386",
+      "storedPath": ".audit-cache/objects/38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386.java",
+      "bytes": 16340
+    },
+    "healthOnlyFixtureCorrection": {
+      "path": "audit/strong-workflow-resistance-red.json",
+      "sha256": "849d9c69364d82c1d0ddbcc151e8e3aef8d647c65d23fb6f3e760a079a92e69d",
+      "storedPath": ".audit-cache/objects/849d9c69364d82c1d0ddbcc151e8e3aef8d647c65d23fb6f3e760a079a92e69d.json",
+      "bytes": 5006
+    },
+    "nativeSavedPlayerDataReparsed": true,
+    "limitations": [
+      "Programmatic bound-key/command/item inputs, not a physical keyboard or Prism installer playthrough.",
+      "Options are checked per sound category; acoustic output is not measured. Upstream cure occurs on use, not after food-consumption completion.",
+      "Full-duration expiry/rejoin, enchanted apple, packet-loss/flooding and third-observer workflows are not covered here."
+    ]
+  },
+  "quietWorkflow": {
+    "phases": {
+      "108": "strong_flow_idle",
+      "109": "strong_flow_charge",
+      "110": "strong_flow_stage_0",
+      "111": "strong_flow_stage_1",
+      "112": "strong_flow_stage_2",
+      "113": "strong_flow_stage_3",
+      "114": "strong_flow_stage_4",
+      "115": "strong_flow_stage_5",
+      "116": "strong_flow_hit",
+      "117": "strong_flow_status",
+      "118": "strong_flow_recovered",
+      "119": "strong_flow_resisted",
+      "120": "strong_flow_cured"
+    },
+    "checks": {
+      "neoforge-26.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          109,
+          110,
+          107,
+          109,
+          116,
+          113
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      },
+      "fabric-26.2": {
+        "productionJarUnchangedSinceStrongCheckpoint": true,
+        "naturalClientCommand": "/slap",
+        "boundKeyChargeRelease": true,
+        "chargeClockSeeded": false,
+        "defaultQteAndChargeLoopClocks": true,
+        "greenAgesMs": [
+          135,
+          133,
+          136,
+          140,
+          140,
+          135
+        ],
+        "nativePalChargeHitRecovery": true,
+        "roleMovementLocks": true,
+        "firstPersonRecovery": true,
+        "noIdleResistanceDamage": true,
+        "realPitchResistanceDamage": 1,
+        "priorDapAbsorptionPreserved": true,
+        "hungerControlledAgainstNaturalRegeneration": true,
+        "nativeGoldenAppleUse": true,
+        "soundCategoryRestoration": true,
+        "curedLookReleased": true
+      }
+    },
+    "source": {
+      "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+      "sha256": "38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386",
+      "storedPath": ".audit-cache/objects/38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386.java",
+      "bytes": 16340
+    },
+    "healthOnlyFixtureCorrection": {
+      "path": "audit/strong-workflow-resistance-red.json",
+      "sha256": "849d9c69364d82c1d0ddbcc151e8e3aef8d647c65d23fb6f3e760a079a92e69d",
+      "storedPath": ".audit-cache/objects/849d9c69364d82c1d0ddbcc151e8e3aef8d647c65d23fb6f3e760a079a92e69d.json",
+      "bytes": 5006
+    },
+    "nativeSavedPlayerDataReparsed": true,
+    "limitations": [
+      "Programmatic bound-key/command/item inputs, not a physical keyboard or Prism installer playthrough.",
+      "Options are checked per sound category; acoustic output is not measured. Upstream cure occurs on use, not after food-consumption completion.",
+      "Full-duration expiry/rejoin, enchanted apple, packet-loss/flooding and third-observer workflows are not covered here."
+    ]
+  },
+  "fabricDevelopment": {
+    "26.1.2": {
+      "tests": 300,
+      "exactXmlCasesVerified": true,
+      "xml": {
+        "path": "build/fabric/26.1.2/run/server-gametest/reports/server-results.xml",
+        "sha256": "34c0d176d87f1a0a03a1829072c65d2c15cd61cc0024d2151cce8f01c3f7f49d",
+        "storedPath": ".audit-cache/objects/34c0d176d87f1a0a03a1829072c65d2c15cd61cc0024d2151cce8f01c3f7f49d.xml",
+        "bytes": 31518
+      },
+      "log": {
+        "path": "build/fabric/26.1.2/run/server-gametest/logs/latest.log",
+        "sha256": "2673d654df84b0acef5060212a37b99ebd5fe916242bcd4cab71790d175e54fd",
+        "storedPath": ".audit-cache/objects/2673d654df84b0acef5060212a37b99ebd5fe916242bcd4cab71790d175e54fd.log",
+        "bytes": 388601
+      },
+      "installableServer": false
+    },
+    "26.2": {
+      "tests": 300,
+      "exactXmlCasesVerified": true,
+      "xml": {
+        "path": "build/fabric/26.2/run/server-gametest/reports/server-results.xml",
+        "sha256": "e0b1836edb517f1e686368753053ae2d67998a8d7a44b59a0bfbf5d0ee667ad8",
+        "storedPath": ".audit-cache/objects/e0b1836edb517f1e686368753053ae2d67998a8d7a44b59a0bfbf5d0ee667ad8.xml",
+        "bytes": 31523
+      },
+      "log": {
+        "path": "build/fabric/26.2/run/server-gametest/logs/latest.log",
+        "sha256": "4939eaf8794f091b23ec47cc0cb2c7296fdad947477065824b7f0ba796d66de8",
+        "storedPath": ".audit-cache/objects/4939eaf8794f091b23ec47cc0cb2c7296fdad947477065824b7f0ba796d66de8.log",
+        "bytes": 408512
+      },
+      "installableServer": false
+    },
+    "26.3": {
+      "tests": 300,
+      "exactXmlCasesVerified": true,
+      "xml": {
+        "path": "build/fabric/26.3/run/server-gametest/reports/server-results.xml",
+        "sha256": "5ba9b4f56e41b9ec3af5c56360c1cfc7b3064ad2066c9142a72dcb7c316eb30e",
+        "storedPath": ".audit-cache/objects/5ba9b4f56e41b9ec3af5c56360c1cfc7b3064ad2066c9142a72dcb7c316eb30e.xml",
+        "bytes": 31522
+      },
+      "log": {
+        "path": "build/fabric/26.3/run/server-gametest/logs/latest.log",
+        "sha256": "08c9496cc8f624a2c77d8aa82cd058e7d5628479807d3913d74c8571a86ac61c",
+        "storedPath": ".audit-cache/objects/08c9496cc8f624a2c77d8aa82cd058e7d5628479807d3913d74c8571a86ac61c.log",
+        "bytes": 471659
+      },
+      "installableServer": false
+    }
+  },
+  "observer": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongQteTimingAudit.java",
+    "sha256": "7d987a7e5e512bfee09baadd445b24437ba8603b77538dac3800a06b11f4e600",
+    "storedPath": ".audit-cache/objects/7d987a7e5e512bfee09baadd445b24437ba8603b77538dac3800a06b11f4e600.java",
+    "bytes": 6520
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java",
+    "sha256": "38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386",
+    "storedPath": ".audit-cache/objects/38e6f39de7743dac45b043a77f050c4d4986aba37c3c8aff4fb7e45c00244386.java",
+    "bytes": 16340
+  },
+  "fullGameplayParityCertified": false,
+  "newFull132PhaseMatrixRerun": false,
+  "limitations": [
+    "This fixes a reproduced false-rejection path in the audit, not a production QTE mechanic. The earlier uninstrumented Fabric failure is consistent with, not directly traced to, that path.",
+    "All six production mod JAR hashes are unchanged from the preceding complete packaged checkpoint. These focused probes are not a new full 132-phase/reconnect matrix.",
+    "The test runtime bypasses global storage diagnostics and queries real world-local usable bytes to avoid a host OS getfsstat wait. No mounts or release code are changed; ordinary Prism startup is not certified by these probes.",
+    "The storage-stalled Fabric suite failure remains a retained diagnostic. A subsequent passing suite is not a demonstrated PerfectDap gameplay fix.",
+    "No physical keyboard, acoustic, optional add-on, cross-loader or broader feature/lifecycle coverage is established by this test-only follow-up."
+  ]
+}

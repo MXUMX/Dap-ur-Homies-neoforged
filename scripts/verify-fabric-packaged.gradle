@@ -1,0 +1,196 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (project.findProperty('packaged_workflow_only') == 'true' && project.findProperty('qte_local_storage') == 'true') {
+        project.tasks.named('runGameTest') { jvmArgs '-Dcoopmoves.auditLocalStorageProbe=true' }
+    }
+    project.tasks.register('verifyPackaged') {
+        dependsOn 'build', 'gametestClasses', 'configureClientLaunch', 'configureLaunch', 'downloadAssets'
+        doLast {
+            def target = project.providers.gradleProperty('target_minecraft').getOrElse('26.2')
+            def release = new groovy.json.JsonSlurper().parse(project.file('../audit/pal-distributions.json')).releases[target]
+            def pal = project.file(project.providers.gradleProperty('pal_distribution')
+                    .getOrElse("../.audit-cache/dependencies/${release.filename}"))
+            def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (!pal.isFile() || digest(pal) != release.sha512) throw new GradleException('PAL distribution checksum mismatch; run node scripts/cache-audit-pal.mjs from the source root')
+            def artifact = project.tasks.getByName('jar').archiveFile.get().asFile
+            if (project.findProperty('packaged_slap_input_only') == 'true' && project.findProperty('slap_input_baseline') == 'true') {
+                def pinned = new groovy.json.JsonSlurper().parse(project.file('../audit/ordinary-slap-current-matrix.json')).matrix["fabric-${target}"]
+                artifact = project.file('../' + pinned.retainedArtifact.storedPath)
+                if (digest(artifact) != pinned.sha512) throw new GradleException('Incorrect held-fish client baseline archive')
+            }
+            def base = project.layout.buildDirectory.dir('packaged-audit').get().asFile
+            def launch = { name, directoryName, options = [:] ->
+            def directory = new File(base, directoryName)
+            def mods = new File(directory, 'mods')
+            mods.mkdirs()
+            project.sync { spec ->
+                spec.from(artifact)
+                spec.from(pal) { rename { release.filename } }
+                spec.into(mods)
+            }
+            if (name == 'NetworkHost') {
+                def world = new File(base, 'client/saves/New World')
+                if (!new File(world, 'level.dat').isFile()) throw new GradleException('Packaged Fabric fixture world is missing')
+                project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/AuditWorld')) }
+            }
+            new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
+            if (options.slapInput) {
+                def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
+            }
+            def run = project.tasks.getByName("run${name}")
+            def classpath = run.classpath.files.findAll { file ->
+                def path = file.absolutePath
+                !path.contains('/classes/java/main') && !path.contains('/resources/main')
+                        && !path.contains('/com.zigythebird.playeranim/') && !path.contains('/com.zigythebird/mochafloats/')
+                        && !path.contains('/org.redlance.common-utils/') && !path.contains('/org.redlance.mochafloats/')
+                        && !file.name.startsWith('PlayerAnimationLib')
+            }.collect { it.absolutePath }.join(File.pathSeparator)
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
+            command.addAll(run.allJvmArgs)
+            command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+            if (options.rejoin) command.add('-Dcoopmoves.strongRejoinOnlyAudit=true')
+            if (options.slapInput) {
+                command.add("-Dcoopmoves.ordinarySlapHeldFishAudit=${project.findProperty('slap_input_fish') ?: 'cod'}")
+                if (project.findProperty('slap_input_local_storage') == 'true') command.add('-Dcoopmoves.auditLocalStorageProbe=true')
+            }
+            if (options.workflow) {
+                command.add('-Dcoopmoves.strongWorkflowOnlyAudit=true')
+                if (project.findProperty('qte_local_storage') == 'true') command.add('-Dcoopmoves.auditLocalStorageProbe=true')
+                if (project.findProperty('qte_trace') == 'true') command.add('-Dcoopmoves.strongQteTimingAudit=true')
+                command.add("-Dcoopmoves.strongQteAcceptedStallMs=${project.findProperty('qte_accept_stall_ms') ?: '0'}")
+                command.add("-Dcoopmoves.strongQteBeforeStallMs=${project.findProperty('qte_before_stall_ms') ?: '0'}")
+            }
+            command.addAll(['-Dcoopmoves.packagedAudit=true', "-Dcoopmoves.expectedArtifact=${artifact.name}",
+                "-Dcoopmoves.expectedPal=${release.filename}", '-cp', classpath, run.mainClass.get()])
+            command.addAll(run.args ?: [])
+            command.addAll(run.argumentProviders.collectMany { it.asArguments() })
+            def log = new File(base, "${directoryName}.log")
+            logger.lifecycle("Launching packaged Fabric ${target} ${name}; log ${log}")
+            [process: new ProcessBuilder(command.collect { it.toString() }).directory(directory)
+                    .redirectErrorStream(true).redirectOutput(log).start(), log: log]
+            }
+            def children = []
+            def complete = { run, minutes, markers, peer = null ->
+                def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(minutes)
+                while (run.process.alive && System.nanoTime() < deadline) {
+                    if (peer != null && !peer.process.alive && peer.process.exitValue() != 0)
+                        throw new GradleException("Fabric peer failed while waiting for ${run.log}: ${peer.log}")
+                    run.process.waitFor(250, java.util.concurrent.TimeUnit.MILLISECONDS)
+                }
+                if (run.process.alive) throw new GradleException("Packaged Fabric run timed out: ${run.log}")
+                if (run.process.exitValue() != 0 || markers.any { !run.log.text.contains(it) }
+                        || !run.log.text.contains('[Packaged Audit] Origins verified; Fabric mod and PAL loaded from installable jars')) {
+                    throw new GradleException("Packaged Fabric run failed: ${run.log}")
+                }
+            }
+            try {
+                if (project.findProperty('packaged_slap_input_only') == 'true') {
+                    def label = project.findProperty('slap_input_label') ?: 'SlapInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid slap input probe label')
+                    def host = launch('NetworkHost', "${label}Host", [slapInput: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fabric slap input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}Guest", [slapInput: true]); children.add(guest)
+                    complete(host, 2, ['[Network Audit] COMPLETE on host',
+                        'Initially held-fish bound G charge/release, native reaction and PAL recovery passed'], guest)
+                    complete(guest, 1, ['[Network Audit] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifact: artifact.absolutePath, artifactSha512: digest(artifact),
+                        palSha512: digest(pal), developmentMainAndPalRemoved: true, phases: (129..132).toList(),
+                        fish: project.findProperty('slap_input_fish') ?: 'cod', enableDap: project.findProperty('slap_input_dap') != 'false',
+                        localStorageProbe: project.findProperty('slap_input_local_storage') == 'true']) + '\n'
+                    logger.lifecycle("Packaged Fabric initially held-fish input passed: ${target}/${label}")
+                    return
+                }
+                if (project.findProperty('packaged_workflow_only') == 'true') {
+                    def label = project.findProperty('qte_probe_label') ?: 'StrongWorkflow'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid workflow probe label')
+                    def host = launch('NetworkHost', "${label}Host", [workflow: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fabric workflow host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}Guest", [workflow: true]); children.add(guest)
+                    complete(host, 3, ['[Network Audit] COMPLETE on host',
+                        'Natural /slap arming, charge release, six bound G stages, hit recovery, neck resistance and golden apple audio restoration reached both clients'], guest)
+                    complete(guest, 1, ['[Network Audit] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifact: artifact.absolutePath, artifactSha512: digest(artifact),
+                        palSha512: digest(pal), developmentMainAndPalRemoved: true, phases: (108..120).toList(),
+                        trace: project.findProperty('qte_trace') == 'true', localStorageProbe: project.findProperty('qte_local_storage') == 'true',
+                        acceptedStallMs: project.findProperty('qte_accept_stall_ms') ?: '0', beforeStallMs: project.findProperty('qte_before_stall_ms') ?: '0']) + '\n'
+                    logger.lifecycle("Packaged Fabric natural strong workflow passed: ${target}/${label}")
+                    return
+                }
+                if (project.findProperty('packaged_rejoin_only') == 'true') {
+                    def host = launch('NetworkHost', 'strong-rejoin-host', [rejoin: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fabric rejoin host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', 'strong-rejoin-guest', [rejoin: true]); children.add(guest)
+                    complete(host, 5, ['[Network Audit] COMPLETE on host',
+                        'Actual strong-slap guest reconnect, unchanged server deadline, full three-minute expiry and native enchanted cure passed'], guest)
+                    complete(guest, 1, ['[Network Audit] COMPLETE on guest',
+                        'Guest actually disconnected; native world absent; sound and controls restored', 'Native enchanted golden apple used'])
+                    new File(base, 'strong-rejoin-result.json').text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifact: artifact.absolutePath, artifactSha512: digest(artifact),
+                        palSha512: digest(pal), developmentMainAndPalRemoved: true, naturalStatusDurationMs: 180000,
+                        phases: (108..118).toList() + (121..124).toList(), nativeReconnect: true, enchantedCureStatusSeeded: true]) + '\n'
+                    logger.lifecycle("Packaged Fabric strong reconnect/full-expiry checks passed: ${target}")
+                    return
+                }
+                def client = launch('ClientGameTest', 'client'); children.add(client)
+                complete(client, 3, ['[Fabric Audit] Shared visual scene passed', 'PAL handshake animation instance verified',
+                    'Wide/slim inherited clothing transforms verified',
+                    'Native/extracted camera direction invariant verified',
+                    'Slap-bury packets, movement freeze and native push-out suppression/recovery verified',
+                    'Slap-bury native delivery fence observed: true', 'Slap-bury native delivery fence observed: false',
+                    'Malformed pose/animation/progress ignored through callbacks and fenced native transport',
+                    'Actual disconnect restored every sound category and cleared movement/look/neck/flash state; player=null; level=null'])
+                def host = launch('NetworkHost', 'network-host'); children.add(host)
+                def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                    if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Packaged Fabric host failed: ${host.log}")
+                    Thread.sleep(500)
+                }
+                def guest = launch('NetworkGuest', 'network-guest'); children.add(guest)
+                complete(host, 3, ['[Network Audit] PASS:', '[Network Audit] COMPLETE on host',
+                    'Directional handshake input, streak, movement freeze and cancellation reached both clients',
+                    'Aerial slap burial, bound jump escape and creative mining rescue reached both clients'])
+                complete(host, 1, ['Bound G charge, unrelated result isolation, pending partner cancellation, rejection and completed tier-1 recovery reached both clients',
+                    'Cooperative movement freeze verified: charge_recovered',
+                    'Pose sender ownership, malformed input rejection and legitimate visual relay reached both clients',
+                    'Shared QTE default-clock G/H completion and timeout cleared both clients with daps disabled',
+                    'Interrupted ordinary dap preserved both clients replacement animation past the old reset deadline and recovered PAL/first-person state',
+                    'Flair prompt cancellation, replacement retention past the old deadline and perfect rewards reached both clients',
+                    'Bound G clean-tier PAL playback, default impact/freeze recovery and interrupted pair cancellation reached both clients',
+                    'Bound G facing-perfect roles, native impact, rejected charge reentry, default recovery and interrupted pair cancellation reached both clients',
+                    'Push-ready bound G handoff, late pose rejection, tier-1 recovery and bound R/G grab-ready rejection restored both clients',
+                    'Bound G non-facing perfect, native impact, PAL/first-person/movement recovery and interrupted replacement retention reached both clients',
+                    'Bound G and vanilla mutual confirmation, normal hold/release PAL and first-person recovery, partner cancellation and replacement retention reached both clients',
+                    'Strong-slap bound G reached the real type-1 QTE and cleared both clients',
+                    'Natural /slap arming, charge release, six bound G stages, hit recovery, neck resistance and golden apple audio restoration reached both clients',
+                    'Bound G weak/front/fish slaps, native inventory closure/camera/flash/entity and PAL/first-person recovery passed'])
+                complete(guest, 1, ['[Network Audit] COMPLETE on guest', 'Cooperative movement freeze verified: charge_recovered'])
+                new File(base, 'result.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    minecraft: target, loader: 'fabric', artifact: artifact.absolutePath, artifactSha512: digest(artifact),
+                    pal: release.filename, palSha512: digest(pal), client: true, nativeCommands: true,
+                    developmentMainAndPalRemoved: true, dedicatedServer: false, network: true, networkPhases: 132, strongDisconnectRecovery: true
+                ])) + '\n'
+                logger.lifecycle("Packaged Fabric client/network audit passed: ${base}")
+            } finally {
+                for (run in children.reverse()) if (run.process.alive) {
+                    run.process.destroy()
+                    if (!run.process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) run.process.destroyForcibly().waitFor()
+                }
+            }
+        }
+    }
+}

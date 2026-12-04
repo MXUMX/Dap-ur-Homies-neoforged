@@ -7,14 +7,31 @@
     "PlayerEntityPassengerOffsetMixin",
     "GrabbedPlayerControlMixin",
     "CraftingScreenMixin",
-    "CraftingResultSlotMixin"
+    "CraftingResultSlotMixin",
+    "SlideFluidWalkMixin",
+    "SuccessfulBlockBreakMixin"
   ],
   "client": [
     "PlayerModelMixin",
     "client.PlayerEntityRendererMixin",
     "client.MovementFreezeMixin",
+    "client.BuriedNoPushOutMixin",
     "client.HeldItemRendererMixin",
-    "client.ImpactRendererMixin"
+    "client.HighFivePassCameraLockMixin",
+    "client.HandSpinCameraLockMixin",
+    "client.impactframemixin.CoopGameRendererMixin",
+    "client.impactframemixin.CoopScreenSquishMixin",
+    "client.impactframemixin.LivingEntityRendererMixin",
+    "client.BrosCameraLockMixin",
+    "client.BrosLimbMixin",
+    "client.EntityLookFreeLookMixin",
+    "client.compat.McaPlayerRendererMixin",
+    "client.SlideCameraMixin",
+    "client.impactframemixin.ItemImpactStateMixin",
+    "client.impactframemixin.ItemImpactMixin",
+    "client.impactframemixin.FirstPersonImpactMixin",
+    "client.impactframemixin.ImpactPictureInPictureMixin",
+    "client.SlideViewBobMixin"
   ],
   "server": [],
   "injectors": {

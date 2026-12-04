@@ -1,0 +1,58 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifySlapInputBaseline') {
+        dependsOn 'gameTestClasses', 'prepareGameTestServerRun'
+        doLast {
+            def prior = new groovy.json.JsonSlurper().parse(project.file('audit/ordinary-slap-current-matrix.json')).matrix['neoforge-26.2']
+            def artifact = project.file(prior.retainedArtifact.storedPath)
+            def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases['26.2']
+            def pal = project.file(".audit-cache/dependencies/${release.filename}")
+            def sha = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
+            if (sha(artifact) != prior.sha512 || sha(pal) != release.sha512) throw new GradleException('Incorrect slap-input baseline archives')
+            def directory = project.layout.buildDirectory.dir('slap-input-baseline').get().asFile
+            directory.mkdirs()
+            project.sync { spec -> spec.from(artifact); spec.from(pal) { rename { release.filename } }; spec.into(new File(directory, 'mods')) }
+            def run = project.tasks.getByName('runGameTestServer')
+            def jvm = (run.allJvmArgs + run.jvmArgumentProviders.collectMany { it.asArguments() }).findAll { !it.startsWith('-Dfml.modFolders=') }
+            jvm.add('-Dfml.modFolders=' + project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }.join(File.pathSeparator))
+            jvm.addAll(['-Dcoopmoves.packagedAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true',
+                "-Dcoopmoves.expectedArtifact=${artifact.name}", "-Dcoopmoves.expectedPal=${release.filename}"])
+            def loose = project.sourceSets.main.output.files*.absolutePath.toSet()
+            def cp = (run.classpath + run.classpathProvider).filter { file -> !loose.contains(file.absolutePath)
+                && !['/com.zigythebird.playeranim/', '/com.zigythebird/mochafloats/', '/org.redlance.mochafloats/',
+                    '/org.redlance.common-utils/services/'].any { file.path.contains(it) } }
+            def log = new File(directory, 'baseline.log'), xml = new File(directory, 'results.xml')
+            def command = [run.javaLauncher.get().executablePath.asFile.absolutePath] + jvm + ['-cp', cp.asPath, run.mainClass.get()] +
+                run.args + run.argumentProviders.collectMany { it.asArguments() } + ['--tests', 'coopmoves_tests:slap_input_*', '--report', xml.absolutePath]
+            def builder = new ProcessBuilder(command.collect { it.toString() }).directory(directory).redirectErrorStream(true).redirectOutput(log)
+            builder.environment().putAll(run.environmentProperty.get()); builder.environment().remove('MOD_CLASSES')
+            def process = builder.start()
+            try {
+                if (!process.waitFor(3, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException('Slap input baseline timed out')
+                def factory = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+                factory.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true)
+                def tests = factory.newDocumentBuilder().parse(xml).getElementsByTagName('testcase'), actual = [:]
+                for (int i = 0; i < tests.length; i++) {
+                    def test = tests.item(i), id = test.getAttribute('name'), failures = test.getElementsByTagName('failure')
+                    if (actual.containsKey(id) || test.getElementsByTagName('error').length || test.getElementsByTagName('skipped').length || failures.length > 1)
+                        throw new GradleException('Incorrect baseline XML shape')
+                    if (failures.length && !failures.item(0).getAttribute('message').contains('Slap input charge start was rejected'))
+                        throw new GradleException("Unexpected baseline failure: ${id}/${failures.item(0).getAttribute('message')}")
+                    actual[id] = failures.length
+                }
+                def controls = ['both_off_empty', 'both_off_fish', 'dap_only_empty', 'dap_only_fish', 'stick', 'cooked'].collect { "coopmoves_tests:slap_input_${it}".toString() }.sort()
+                def expected = project.fileTree('src/gameTest/resources/data/coopmoves_tests/test_instance').matching { include 'slap_input_*.json' }.files
+                    .collect { 'coopmoves_tests:' + it.name.substring(0, it.name.length() - 5) }.toSet()
+                def failed = actual.findAll { key, value -> value == 1 }.keySet().sort(), passed = actual.findAll { key, value -> value == 0 }.keySet().sort()
+                if (actual.keySet() != expected || actual.size() != 21 || failed.size() != 15 || passed != controls || process.exitValue() != 15
+                    || !log.text.contains('[Packaged Audit] Origins verified')) throw new GradleException('Incorrect slap input failure/control oracle')
+                new File(directory, 'result.json').text = groovy.json.JsonOutput.toJson([artifact: artifact.absolutePath, artifactSha512: sha(artifact),
+                    palSha512: sha(pal), requiredCases: 21, failures: failed, controls: passed, fixedFailureOracle: true,
+                    installableBaseline: true, developmentMainAndPalRemoved: true, localStorageProbeOptIn: true]) + '\n'
+                logger.lifecycle('Reproduced 15 slap input failures with 6 controls against the retained installable mod')
+            } finally {
+                if (process.alive) { process.destroy(); if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor() }
+            }
+        }
+    }
+}

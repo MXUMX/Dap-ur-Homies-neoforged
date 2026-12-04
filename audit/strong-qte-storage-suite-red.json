@@ -1,0 +1,29 @@
+{
+  "checked": "2026-12-03T12:39:06.845Z",
+  "scope": "Fabric development suite during the blocked-storage episode: one perfect_dap_newer_freeze failure; packaged QTE probe did not run",
+  "gameplayDefectEstablished": false,
+  "causeOfAssertionEstablished": false,
+  "serverLog": {
+    "path": "build/fabric/26.2/run/server-gametest/logs/latest.log",
+    "storedPath": ".audit-cache/objects/2ad2f57397c87473a80af2feab2380e4cd9a31a4a06b1d76d39dc5ed3a43c77e.log",
+    "sha256": "2ad2f57397c87473a80af2feab2380e4cd9a31a4a06b1d76d39dc5ed3a43c77e"
+  },
+  "xml": {
+    "path": "build/fabric/26.2/run/server-gametest/reports/server-results.xml",
+    "storedPath": ".audit-cache/objects/d56d91bd56959a039e279c945b24f3a6d75bc815efeb70856fbf9dadc02f7e3c.xml",
+    "sha256": "d56d91bd56959a039e279c945b24f3a6d75bc815efeb70856fbf9dadc02f7e3c"
+  },
+  "blockedAutosaveThreadDump": {
+    "path": "build/runtime-diagnostics/qte-startup-fabric-second-threads.txt",
+    "storedPath": ".audit-cache/objects/3fc4c258a10098b7a9b6767fc203f09f222f5152747730261751106f745dbd4c.txt",
+    "sha256": "3fc4c258a10098b7a9b6767fc203f09f222f5152747730261751106f745dbd4c"
+  },
+  "fixture": {
+    "path": "src/gameTest/java/com/cooptest/gametest/PerfectDapTests.java",
+    "storedPath": ".audit-cache/objects/3e3eb2511f78c31fbc486648831b71f4aa9b61e4a4aa474bc4fc806b8ba54eec.java",
+    "sha256": "3e3eb2511f78c31fbc486648831b71f4aa9b61e4a4aa474bc4fc806b8ba54eec"
+  },
+  "limitations": [
+    "The retained thread dump proves a Files.getFileStore/getfsstat wait in autosave. The suite took 5.669 minutes instead of its previous roughly 33 seconds. That does not on its own identify the failing assertion cause."
+  ]
+}

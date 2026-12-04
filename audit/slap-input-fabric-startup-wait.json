@@ -1,0 +1,57 @@
+{
+  "checked": "2026-12-04T00:01:19.604Z",
+  "scope": "Unmodified dedicated Fabric 26.2 installable startup timed out before gameplay in vanilla CrashReport.preload storage enumeration",
+  "artifactSha512": "d3c35c5c16e54705ad1d2cbb18511fac325fdcb0a02d9633f91a9276f622065c70a4bf5582c8baa1e9fbe05646d8072e5d74d6e1a8445ec6b5a77cfb8d85c0ba",
+  "artifact": {
+    "path": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+    "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+    "bytes": 15186352
+  },
+  "installedArtifact": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled/mods/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+    "storedPath": ".audit-cache/objects/3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640.jar",
+    "sha256": "3cb98ad0c6a05ebc865efc1a79f5e59b9fe1ab4188b6724c2ac483ad88ca8640",
+    "bytes": 15186352
+  },
+  "log": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+    "storedPath": ".audit-cache/objects/c7dee9864536876cc5a107ed36e4b2a751f1dc65f1f73f1edced970559c4c47d.log",
+    "sha256": "c7dee9864536876cc5a107ed36e4b2a751f1dc65f1f73f1edced970559c4c47d",
+    "bytes": 2780
+  },
+  "threadDump": {
+    "path": "/private/tmp/dap-slap-input-fabric262-server-startup.txt",
+    "storedPath": ".audit-cache/objects/650b833bb338a1983bd6c19ef7b671430a12ee09792e941e9f470a7fa53c050f.txt",
+    "sha256": "650b833bb338a1983bd6c19ef7b671430a12ee09792e941e9f470a7fa53c050f",
+    "bytes": 9269
+  },
+  "config": {
+    "path": "build/fabric/26.2/packaged-server-audit/enabled/config/coopmoves.json",
+    "storedPath": ".audit-cache/objects/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a.json",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "bytes": 2
+  },
+  "driver": {
+    "path": "scripts/verify-fabric-server.gradle",
+    "storedPath": ".audit-cache/objects/f515ca5c9886f6c2f4985073e067bfd426aaaf2fb34f010c2266106990081c68.gradle",
+    "sha256": "f515ca5c9886f6c2f4985073e067bfd426aaaf2fb34f010c2266106990081c68",
+    "bytes": 8206
+  },
+  "terminalChunk": {
+    "chunk_id": "c75441",
+    "wall_time_seconds": 0.000013875,
+    "exit_code": 1,
+    "original_token_count": 201,
+    "output": "\n\nFAILURE: Build failed with an exception.\n> Task :verifyPackagedServer FAILED\n\n* Where:\nInitialization script '/Users/mx/Desktop/Programmings/Dap-ur-homie-main/scripts/verify-fabric-server.gradle' line: 62\n\n* What went wrong:\nExecution failed for task ':verifyPackagedServer' (registered in initialization script '../scripts/verify-fabric-server.gradle').\n> Fabric server timed out: /Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/packaged-server-audit/enabled.log\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n> Get more help at https://help.gradle.org.\n\n11 actionable tasks: 1 executed, 10 up-to-date\nBUILD FAILED in 3m 6s\n"
+  },
+  "terminalChunkIsFullBuildStdout": false,
+  "gameplayTestsExecuted": false,
+  "vanillaGetfsstatWaitEstablished": true,
+  "offendingMountIdentified": false,
+  "productionCodeChanged": false,
+  "limitations": [
+    "This complete startup stack does not replace missing dumps from earlier diagnostics.",
+    "The retry opts into an existing test-only storage workaround; ordinary Prism startup is not thereby certified."
+  ]
+}

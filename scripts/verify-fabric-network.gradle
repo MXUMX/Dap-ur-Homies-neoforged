@@ -1,0 +1,54 @@
+// Run from the Fabric project. Only generated test worlds and loopback clients are used.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    project.tasks.register('verifyNetwork') {
+        dependsOn 'gametestClasses', 'configureClientLaunch', 'configureLaunch', 'downloadAssets'
+        doLast {
+            def build = project.layout.buildDirectory.get().asFile
+            def fixture = new File(build, 'run/client-gametest/saves/New World')
+            if (!new File(fixture, 'level.dat').isFile()) throw new GradleException('Run runClientGameTest for this Fabric target first to create its isolated world.')
+            def logs = new File(build, 'network-audit')
+            logs.mkdirs()
+            def hostLog = new File(logs, 'host.log'), guestLog = new File(logs, 'guest.log')
+            def launch = { role, output ->
+                def name = "Network${role.capitalize()}"
+                def run = project.tasks.getByName("run${name}")
+                def directory = new File(build, "run/network-${role}")
+                directory.mkdirs()
+                if (role == 'host') project.sync { spec -> spec.from(fixture); spec.into(new File(directory, 'saves/AuditWorld')) }
+                new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
+                def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
+                command.addAll(run.allJvmArgs)
+                command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+                if (project.findProperty('ordinary_slap_only') == 'true') command.add('-Dcoopmoves.ordinarySlapOnlyAudit=true')
+                command.addAll(['-cp', run.classpath.asPath, run.mainClass.get()])
+                command.addAll(run.args ?: [])
+                command.addAll(run.argumentProviders.collectMany { it.asArguments() })
+                def builder = new ProcessBuilder(command.collect { it.toString() })
+                builder.directory(directory)
+                builder.environment().putAll(project.loom.runs.getByName("network${role.capitalize()}").environmentVars.get().collectEntries { key, value -> [(key): value.toString()] })
+                builder.redirectErrorStream(true).redirectOutput(output).start()
+            }
+            Process host, guest
+            try {
+                host = launch('host', hostLog)
+                def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                while (!hostLog.text.contains('[Network Audit] Listening on loopback')) {
+                    if (!host.alive || System.nanoTime() > deadline) throw new GradleException("Fabric host failed to start: ${hostLog}")
+                    Thread.sleep(500)
+                }
+                guest = launch('guest', guestLog)
+                if (!host.waitFor(3, java.util.concurrent.TimeUnit.MINUTES)) throw new GradleException("Fabric host timed out: ${hostLog}")
+                if (!guest.waitFor(20, java.util.concurrent.TimeUnit.SECONDS)) throw new GradleException("Fabric guest timed out: ${guestLog}")
+                if (host.exitValue() != 0 || guest.exitValue() != 0 || !hostLog.text.contains('[Network Audit] PASS:')
+                        || !guestLog.text.contains('[Network Audit] COMPLETE on guest')) throw new GradleException("Fabric network audit failed: ${logs}")
+                logger.lifecycle("Fabric two-client network audit passed. Logs: ${logs}")
+            } finally {
+                for (process in [guest, host]) if (process != null && process.alive) {
+                    process.destroy()
+                    if (!process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) process.destroyForcibly().waitFor()
+                }
+            }
+        }
+    }
+}

@@ -1,217 +1,348 @@
 package com.cooptest;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
+import com.cooptest.client.ChargedDapClientHandler;
+import com.cooptest.client.CoopAnimationHandler;
+import com.cooptest.client.CoopCameraShakeHandler;
+import com.cooptest.client.CoopChromaHandler;
+import com.cooptest.client.CoopImpactHandler;
+import com.cooptest.client.CoopRadialBlurHandler;
+import com.cooptest.client.CoopScreenSquishHandler;
+import com.cooptest.client.CoopShockwaveRenderer;
+import com.cooptest.client.CoopSpeedLinesRenderer;
+import com.cooptest.client.FallDapClientHandler;
+import com.cooptest.client.HighFiveClientHandler;
+import com.cooptest.client.MahitoClientHandler;
+import com.cooptest.client.PushClientHandler;
+import com.cooptest.platform.ClientPlayNetworking;
+import com.cooptest.platform.PayloadTypeRegistry;
+import com.cooptest.platform.ServerPlayNetworking;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import java.util.HashMap;
-import java.util.UUID;
+import net.minecraft.world.phys.Vec3;
+
 public class PoseNetworking {
-    public static final HashMap<UUID, PoseState> poseStates = new HashMap<>();
-    public static final HashMap<UUID, Float> chargeProgress = new HashMap<>();
-    public record PoseSyncPayload(UUID playerId, int poseOrdinal) implements CustomPacketPayload {
-        public static final Type<PoseSyncPayload> ID = new Type<>(Identifier.fromNamespaceAndPath("cooptest", "pose_sync"));
-        public static final StreamCodec<FriendlyByteBuf, PoseSyncPayload> CODEC = StreamCodec.ofMember(
-                (payload, buf) -> {
-                    buf.writeUUID(payload.playerId);
-                    buf.writeInt(payload.poseOrdinal);
-                },
-                buf -> new PoseSyncPayload(buf.readUUID(), buf.readInt())
-        );
-        @Override
-        public Type<? extends CustomPacketPayload> type() { return ID; }
-    }
-    public record ChargeSyncPayload(UUID playerId, float progress) implements CustomPacketPayload {
-        public static final Type<ChargeSyncPayload> ID = new Type<>(Identifier.fromNamespaceAndPath("cooptest", "charge_sync"));
-        public static final StreamCodec<FriendlyByteBuf, ChargeSyncPayload> CODEC = StreamCodec.ofMember(
-                (payload, buf) -> {
-                    buf.writeUUID(payload.playerId);
-                    buf.writeFloat(payload.progress);
-                },
-                buf -> new ChargeSyncPayload(buf.readUUID(), buf.readFloat())
-        );
-        @Override
-        public Type<? extends CustomPacketPayload> type() { return ID; }
-    }
-    public record ThrowAnimPayload(UUID playerId) implements CustomPacketPayload {
-        public static final Type<ThrowAnimPayload> ID = new Type<>(Identifier.fromNamespaceAndPath("cooptest", "throw_anim"));
-        public static final StreamCodec<FriendlyByteBuf, ThrowAnimPayload> CODEC = StreamCodec.ofMember(
-                (payload, buf) -> buf.writeUUID(payload.playerId),
-                buf -> new ThrowAnimPayload(buf.readUUID())
-        );
-        @Override
-        public Type<? extends CustomPacketPayload> type() { return ID; }
-    }
-    public record AnimStateSyncPayload(UUID playerId, int animStateOrdinal) implements CustomPacketPayload {
-        public static final Type<AnimStateSyncPayload> ID = new Type<>(Identifier.fromNamespaceAndPath("cooptest", "anim_state_sync"));
-        public static final StreamCodec<FriendlyByteBuf, AnimStateSyncPayload> CODEC = StreamCodec.ofMember(
-                (payload, buf) -> {
-                    buf.writeUUID(payload.playerId);
-                    buf.writeInt(payload.animStateOrdinal);
-                },
-                buf -> new AnimStateSyncPayload(buf.readUUID(), buf.readInt())
-        );
-        @Override
-        public Type<? extends CustomPacketPayload> type() { return ID; }
-    }
-    public static void registerPayloads() {
-        PayloadTypeRegistry.playC2S().register(PoseSyncPayload.ID, PoseSyncPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(PoseSyncPayload.ID, PoseSyncPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(ChargeSyncPayload.ID, ChargeSyncPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(ChargeSyncPayload.ID, ChargeSyncPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(ThrowAnimPayload.ID, ThrowAnimPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(ThrowAnimPayload.ID, ThrowAnimPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(AnimStateSyncPayload.ID, AnimStateSyncPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(AnimStateSyncPayload.ID, AnimStateSyncPayload.CODEC);
-    }
-    public static void registerServerReceiver() {
-        ServerPlayNetworking.registerGlobalReceiver(PoseSyncPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
+   public static final HashMap<UUID, PoseState> poseStates = new HashMap<>();
+   public static final HashMap<UUID, Float> chargeProgress = new HashMap<>();
+   private static final Map<UUID, Integer> serverAnim = new ConcurrentHashMap<>();
+
+   public static void registerPayloads() {
+      PayloadTypeRegistry.playC2S().register(PoseNetworking.PoseSyncPayload.ID, PoseNetworking.PoseSyncPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(PoseNetworking.PoseSyncPayload.ID, PoseNetworking.PoseSyncPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(PoseNetworking.ChargeSyncPayload.ID, PoseNetworking.ChargeSyncPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(PoseNetworking.ChargeSyncPayload.ID, PoseNetworking.ChargeSyncPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(PoseNetworking.ThrowAnimPayload.ID, PoseNetworking.ThrowAnimPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(PoseNetworking.ThrowAnimPayload.ID, PoseNetworking.ThrowAnimPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(PoseNetworking.AnimStateSyncPayload.ID, PoseNetworking.AnimStateSyncPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(PoseNetworking.AnimStateSyncPayload.ID, PoseNetworking.AnimStateSyncPayload.CODEC);
+   }
+
+   public static void registerServerReceiver() {
+      ServerPlayNetworking.registerGlobalReceiver(PoseNetworking.PoseSyncPayload.ID, (payload, context) -> {
+         UUID id = payload.playerId();
+         ServerPlayer sender = context.player();
+         if (!sender.getUUID().equals(id) || !isValidPoseOrdinal(payload.poseOrdinal())) return;
+         context.server().execute(() -> {
+            if (!isCurrentSender(context.server(), sender, id)) return;
             PoseState state = PoseState.values()[payload.poseOrdinal()];
-            context.server().execute(() -> {
-                ServerPlayer requester = context.server().getPlayerList().getPlayer(id);
-                if (state == PoseState.GRAB_READY && HighFiveHandler.isInBlockingState(id)) {
-                    if (requester != null) {
-                        ServerPlayNetworking.send(requester, new PoseSyncPayload(id, PoseState.NONE.ordinal()));
-                    }
-                    return;
-                }
-                if (state == PoseState.PUSH_IDLE) {
-                    if (requester != null && !requester.getMainHandItem().isEmpty()) {
-                        com.cooptest.neoforge.PlayerActions.message(requester, net.minecraft.network.chat.Component.literal("§cHold nothing in your main hand to push!"), true);
-                        ServerPlayNetworking.send(requester, new PoseSyncPayload(id, PoseState.NONE.ordinal()));
-                        return;
-                    }
-                }
-                poseStates.put(id, state);
-                for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
-                    ServerPlayNetworking.send(player, new PoseSyncPayload(id, state.ordinal()));
-                }
-            });
-        });
-        ServerPlayNetworking.registerGlobalReceiver(ChargeSyncPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
-            float progress = payload.progress();
-            context.server().execute(() -> {
-                chargeProgress.put(id, progress);
-                for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
-                    if (!player.getUUID().equals(id)) {
-                        ServerPlayNetworking.send(player, new ChargeSyncPayload(id, progress));
-                    }
-                }
-            });
-        });
-        ServerPlayNetworking.registerGlobalReceiver(ThrowAnimPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
-            context.server().execute(() -> {
-                for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
-                    if (!player.getUUID().equals(id)) {
-                        ServerPlayNetworking.send(player, new ThrowAnimPayload(id));
-                    }
-                }
-            });
-        });
-        ServerPlayNetworking.registerGlobalReceiver(AnimStateSyncPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
-            int animState = payload.animStateOrdinal();
-            context.server().execute(() -> {
-                for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
-                    if (!player.getUUID().equals(id)) {
-                        ServerPlayNetworking.send(player, new AnimStateSyncPayload(id, animState));
-                    }
-                }
-            });
-        });
-    }
-    public static void registerClientReceiver() {
-        ClientPlayNetworking.registerGlobalReceiver(PoseSyncPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
-            PoseState state = PoseState.values()[payload.poseOrdinal()];
-            poseStates.put(id, state);
-            context.client().execute(() -> {
-                if (context.client().level != null) {
-                    for (Player player : context.client().level.players()) {
-                        if (player.getUUID().equals(id)) {
-                            com.cooptest.client.CoopAnimationHandler.updatePlayerAnimation(player, state);
-                            break;
-                        }
-                    }
-                }
-            });
-        });
-        ClientPlayNetworking.registerGlobalReceiver(ChargeSyncPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
-            float progress = payload.progress();
+            ServerPlayer requester = sender;
+            if ((state == PoseState.GRAB_READY || state == PoseState.PUSH_IDLE) && ChargedDapHandler.isCharging(id)) {
+               ServerPlayNetworking.send(requester, new PoseNetworking.PoseSyncPayload(id,
+                   poseStates.getOrDefault(id, PoseState.NONE).ordinal()));
+            } else if ((state == PoseState.GRAB_READY && !CoopMovesConfig.get().enableGrab)
+                  || (state == PoseState.PUSH_IDLE && !CoopMovesConfig.get().enablePush)) {
+               ServerPlayNetworking.send(requester, new PoseNetworking.PoseSyncPayload(id, PoseState.NONE.ordinal()));
+            } else if (state == PoseState.GRAB_READY && HighFiveHandler.isInBlockingState(id)) {
+               if (requester != null) {
+                  ServerPlayNetworking.send(requester, new PoseNetworking.PoseSyncPayload(id, PoseState.NONE.ordinal()));
+               }
+            } else if (state == PoseState.PUSH_IDLE && requester != null && !requester.getMainHandItem().isEmpty()) {
+               com.cooptest.neoforge.PlayerActions.message(requester, Component.literal("§cHold nothing in your main hand to push!"), true);
+               ServerPlayNetworking.send(requester, new PoseNetworking.PoseSyncPayload(id, PoseState.NONE.ordinal()));
+            } else {
+               poseStates.put(id, state);
+
+               for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
+                  ServerPlayNetworking.send(player, new PoseNetworking.PoseSyncPayload(id, state.ordinal()));
+               }
+            }
+         });
+      });
+      ServerPlayNetworking.registerGlobalReceiver(PoseNetworking.ChargeSyncPayload.ID, (payload, context) -> {
+         UUID id = payload.playerId();
+         float progress = payload.progress();
+         ServerPlayer sender = context.player();
+         if (!sender.getUUID().equals(id) || !isValidProgress(progress)) return;
+         context.server().execute(() -> {
+            if (!isCurrentSender(context.server(), sender, id)) return;
             chargeProgress.put(id, progress);
-        });
-        ClientPlayNetworking.registerGlobalReceiver(ThrowAnimPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
-            ArmPoseTracker.throwAnimationStart.put(id, System.currentTimeMillis());
-        });
-        ClientPlayNetworking.registerGlobalReceiver(AnimStateSyncPayload.ID, (payload, context) -> {
-            UUID id = payload.playerId();
-            int animState = payload.animStateOrdinal();
-            context.client().execute(() -> {
-                if (context.client().level != null) {
-                    var localPlayer = context.client().player;
-                    if (animState == 0) {
-                        com.cooptest.client.ChargedDapClientHandler.cleanup(id);
-                        com.cooptest.client.CoopAnimationHandler.cleanup(id);
-                        com.cooptest.client.HighFiveClientHandler.cleanup(id);
-                        com.cooptest.client.PushClientHandler.cleanup(id);
-                        com.cooptest.client.MahitoClientHandler.cleanup(id);
-                        com.cooptest.client.FallDapClientHandler.cleanup(id);
-                        ArmPoseTracker.cleanup(id);
-                    }
-                    Player targetPlayer = null;
-                    for (Player player : context.client().level.players()) {
-                        if (player.getUUID().equals(id)) {
-                            targetPlayer = player;
-                            break;
+
+            for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
+               if (!player.getUUID().equals(id)) {
+                  ServerPlayNetworking.send(player, new PoseNetworking.ChargeSyncPayload(id, progress));
+               }
+            }
+         });
+      });
+      ServerPlayNetworking.registerGlobalReceiver(PoseNetworking.ThrowAnimPayload.ID, (payload, context) -> {
+         UUID id = payload.playerId();
+         ServerPlayer sender = context.player();
+         if (!sender.getUUID().equals(id)) return;
+         context.server().execute(() -> {
+            if (!isCurrentSender(context.server(), sender, id)) return;
+            for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
+               if (!player.getUUID().equals(id)) {
+                  ServerPlayNetworking.send(player, new PoseNetworking.ThrowAnimPayload(id));
+               }
+            }
+         });
+      });
+      ServerPlayNetworking.registerGlobalReceiver(PoseNetworking.AnimStateSyncPayload.ID, (payload, context) -> {
+         UUID id = payload.playerId();
+         int animState = payload.animStateOrdinal();
+         ServerPlayer sender = context.player();
+         if (!sender.getUUID().equals(id) || !isValidAnimationOrdinal(animState)) return;
+         context.server().execute(() -> {
+            if (!isCurrentSender(context.server(), sender, id)) return;
+            // A delayed visual update must not resurrect a rejected or cancelled charge.
+            if (isDapChargeAnimation(animState) && !ChargedDapHandler.isCharging(id)) return;
+            if (HuddleHandler.isInHuddle(id)) {
+               Integer own = serverAnim.get(id);
+               if (own != null && own != animState && sender != null) {
+                  ServerPlayNetworking.send(sender, new PoseNetworking.AnimStateSyncPayload(id, own));
+               }
+            } else {
+               for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
+                  if (!player.getUUID().equals(id)) {
+                     ServerPlayNetworking.send(player, new PoseNetworking.AnimStateSyncPayload(id, animState));
+                  }
+               }
+            }
+         });
+      });
+   }
+
+   private static boolean isCurrentSender(MinecraftServer server, ServerPlayer sender, UUID id) {
+      return server.getPlayerList().getPlayer(id) == sender;
+   }
+
+   private static boolean isValidPoseOrdinal(int ordinal) {
+      return ordinal >= 0 && ordinal < PoseState.values().length;
+   }
+
+   private static boolean isValidAnimationOrdinal(int ordinal) {
+      return ordinal >= 0 && ordinal < CoopAnimationHandler.AnimState.values().length;
+   }
+
+   private static boolean isValidProgress(float value) {
+      return Float.isFinite(value) && (value == -1.0F || (value >= 0.0F && value <= 1.0F));
+   }
+
+   private static boolean isDapChargeAnimation(int state) {
+      return state == CoopAnimationHandler.AnimState.DAP_CHARGING.ordinal()
+         || state == CoopAnimationHandler.AnimState.DAP_CHARGE_IDLE.ordinal()
+         || state == CoopAnimationHandler.AnimState.FIRE_DAP_CHARGING.ordinal()
+         || state == CoopAnimationHandler.AnimState.FIRE_DAP_CHARGE_IDLE.ordinal();
+   }
+
+   public static void registerClientReceiver() {
+      ClientPlayNetworking.registerGlobalReceiver(PoseNetworking.PoseSyncPayload.ID, (payload, context) -> {
+         UUID id = payload.playerId();
+         if (id == null || !isValidPoseOrdinal(payload.poseOrdinal())) return;
+         PoseState state = PoseState.values()[payload.poseOrdinal()];
+         context.client().execute(() -> {
+            PoseState previous = poseStates.put(id, state);
+            if (state == PoseState.NONE && previous == PoseState.NONE && ChargedDapClientHandler.isPlayerCharging(id)
+                  && isDapChargeAnimation(CoopAnimationHandler.getAnimState(id).ordinal())) return;
+            if (context.client().level != null) {
+               for (Player player : context.client().level.players()) {
+                  if (player.getUUID().equals(id)) {
+                     CoopAnimationHandler.updatePlayerAnimationFromNetwork(player, state);
+                     break;
+                  }
+               }
+            }
+         });
+      });
+      ClientPlayNetworking.registerGlobalReceiver(PoseNetworking.ChargeSyncPayload.ID, (payload, context) -> {
+         if (payload.playerId() != null && isValidProgress(payload.progress())) {
+            context.client().execute(() -> chargeProgress.put(payload.playerId(), payload.progress()));
+         }
+      });
+      ClientPlayNetworking.registerGlobalReceiver(PoseNetworking.ThrowAnimPayload.ID, (payload, context) -> {
+         if (payload.playerId() != null) {
+            context.client().execute(() -> ArmPoseTracker.throwAnimationStart.put(payload.playerId(), System.currentTimeMillis()));
+         }
+      });
+      ClientPlayNetworking.registerGlobalReceiver(PoseNetworking.AnimStateSyncPayload.ID, (payload, context) -> {
+         UUID id = payload.playerId();
+         int animState = payload.animStateOrdinal();
+         if (id == null || !isValidAnimationOrdinal(animState)) return;
+         context.client().execute(() -> {
+            if (context.client().level != null) {
+               LocalPlayer localPlayer = context.client().player;
+               if (animState == 0) {
+                  ChargedDapClientHandler.cleanup(id);
+                  CoopAnimationHandler.cleanup(id);
+                  HighFiveClientHandler.cleanup(id);
+                  PushClientHandler.cleanup(id);
+                  MahitoClientHandler.cleanup(id);
+                  FallDapClientHandler.cleanup(id);
+                  ArmPoseTracker.cleanup(id);
+               }
+
+               Player targetPlayer = null;
+
+               for (Player player : context.client().level.players()) {
+                  if (player.getUUID().equals(id)) {
+                     targetPlayer = player;
+                     break;
+                  }
+               }
+
+               if (targetPlayer != null) {
+                  if (localPlayer != null) {
+                     boolean isPerfectDap = animState == 26;
+                     boolean isDapHit = animState == 10;
+                     boolean isParticipant = id.equals(localPlayer.getUUID()) || localPlayer.distanceTo(targetPlayer) < 10.0;
+                     if (isParticipant) {
+                        if (isPerfectDap) {
+                           long shakeDuration = CoopImpactHandler.PERFECT_DAP_SEQUENCE.length * 33L;
+                           CoopImpactHandler.start(CoopImpactHandler.PERFECT_DAP_SEQUENCE, 33L, true);
+                           CoopCameraShakeHandler.shake(1.2F, shakeDuration);
+                           CoopChromaHandler.start();
+                           CoopRadialBlurHandler.start();
+                           CoopSpeedLinesRenderer.start();
+                           CoopScreenSquishHandler.trigger();
+                           if (!localPlayer.getUUID().equals(targetPlayer.getUUID())) {
+                              Vec3 mid = localPlayer.position().add(targetPlayer.position()).scale(0.5).add(0.0, 1.4, 0.0);
+                              CoopShockwaveRenderer.start(mid);
+                           } else {
+                              Vec3 front = localPlayer.position().add(localPlayer.getViewVector(1.0F).scale(1.5)).add(0.0, 1.0, 0.0);
+                              CoopShockwaveRenderer.start(front);
+                           }
+                        } else if (isDapHit && CoopMovesConfig.get().impactFramesEveryDap) {
+                           long shakeDuration = CoopImpactHandler.REGULAR_DAP_SEQUENCE.length * 33L;
+                           CoopImpactHandler.start(CoopImpactHandler.REGULAR_DAP_SEQUENCE, 33L, true);
+                           CoopCameraShakeHandler.shake(0.6F, shakeDuration);
+                           CoopChromaHandler.start();
+                           CoopRadialBlurHandler.start();
+                           CoopSpeedLinesRenderer.start();
+                           CoopScreenSquishHandler.trigger();
+                           if (!localPlayer.getUUID().equals(targetPlayer.getUUID())) {
+                              Vec3 mid = localPlayer.position().add(targetPlayer.position()).scale(0.5).add(0.0, 1.4, 0.0);
+                              CoopShockwaveRenderer.start(mid);
+                           } else {
+                              Vec3 front = localPlayer.position().add(localPlayer.getViewVector(1.0F).scale(1.5)).add(0.0, 1.0, 0.0);
+                              CoopShockwaveRenderer.start(front);
+                           }
                         }
-                    }
-                    if (targetPlayer != null) {
-                        if (localPlayer != null && (animState == 10 || animState == 18)) {
-                            boolean isLocalPlayer = id.equals(localPlayer.getUUID());
-                            String animName = (animState == 10) ? "DAP_HIT" : "PERFECT_DAP_HIT";
-                            String playerName = targetPlayer.getName().getString();
-                        }
-                        com.cooptest.client.CoopAnimationHandler.setAnimStateFromNetwork(targetPlayer, animState);
-                    }
-                }
-            });
-        });
-    }
-    public static void sendPoseToServer(UUID playerId, PoseState state) {
-        ClientPlayNetworking.send(new PoseSyncPayload(playerId, state.ordinal()));
-    }
-    public static void sendChargeProgress(UUID playerId, float progress) {
-        ClientPlayNetworking.send(new ChargeSyncPayload(playerId, progress));
-    }
-    public static void sendThrowAnimation(UUID playerId) {
-        ClientPlayNetworking.send(new ThrowAnimPayload(playerId));
-    }
-    public static void sendAnimState(UUID playerId, int animStateOrdinal) {
-        ClientPlayNetworking.send(new AnimStateSyncPayload(playerId, animStateOrdinal));
-    }
-    public static void broadcastPoseChange(MinecraftServer server, UUID playerId, PoseState state) {
-        poseStates.put(playerId, state);
-        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            ServerPlayNetworking.send(player, new PoseSyncPayload(playerId, state.ordinal()));
-        }
-    }
-    public static void broadcastAnimState(ServerPlayer sourcePlayer, int animStateOrdinal) {
-        var server = sourcePlayer.level().getServer();
-        if (server == null) return;
-        UUID playerId = sourcePlayer.getUUID();
-        AnimStateSyncPayload payload = new AnimStateSyncPayload(playerId, animStateOrdinal);
-        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                     }
+                  }
+
+                  CoopAnimationHandler.setAnimStateFromNetwork(targetPlayer, animState);
+               }
+            }
+         });
+      });
+   }
+
+   public static void sendPoseToServer(UUID playerId, PoseState state) {
+      ClientPlayNetworking.send(new PoseNetworking.PoseSyncPayload(playerId, state.ordinal()));
+   }
+
+   public static void sendChargeProgress(UUID playerId, float progress) {
+      ClientPlayNetworking.send(new PoseNetworking.ChargeSyncPayload(playerId, progress));
+   }
+
+   public static void sendThrowAnimation(UUID playerId) {
+      ClientPlayNetworking.send(new PoseNetworking.ThrowAnimPayload(playerId));
+   }
+
+   public static void sendAnimState(UUID playerId, int animStateOrdinal) {
+      ClientPlayNetworking.send(new PoseNetworking.AnimStateSyncPayload(playerId, animStateOrdinal));
+   }
+
+   public static void broadcastPoseChange(MinecraftServer server, UUID playerId, PoseState state) {
+      poseStates.put(playerId, state);
+
+      for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+         ServerPlayNetworking.send(player, new PoseNetworking.PoseSyncPayload(playerId, state.ordinal()));
+      }
+   }
+
+   public static void broadcastAnimState(ServerPlayer sourcePlayer, int animStateOrdinal) {
+      MinecraftServer server = sourcePlayer.level().getServer();
+      if (server != null) {
+         UUID playerId = sourcePlayer.getUUID();
+         PoseNetworking.AnimStateSyncPayload payload = new PoseNetworking.AnimStateSyncPayload(playerId, animStateOrdinal);
+         serverAnim.put(playerId, animStateOrdinal);
+
+         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             ServerPlayNetworking.send(player, payload);
-        }
-    }
+         }
+      }
+   }
+
+   static int serverAnimation(UUID playerId) {
+      return serverAnim.getOrDefault(playerId, CoopAnimationHandler.AnimState.NONE.ordinal());
+   }
+
+   public record AnimStateSyncPayload(UUID playerId, int animStateOrdinal) implements CustomPacketPayload {
+      public static final Type<PoseNetworking.AnimStateSyncPayload> ID = new Type(Identifier.fromNamespaceAndPath("cooptest", "anim_state_sync"));
+      public static final StreamCodec<FriendlyByteBuf, PoseNetworking.AnimStateSyncPayload> CODEC = StreamCodec.ofMember((payload, buf) -> {
+         buf.writeUUID(payload.playerId);
+         buf.writeInt(payload.animStateOrdinal);
+      }, buf -> new PoseNetworking.AnimStateSyncPayload(buf.readUUID(), buf.readInt()));
+
+      public Type<? extends CustomPacketPayload> type() {
+         return ID;
+      }
+   }
+
+   public record ChargeSyncPayload(UUID playerId, float progress) implements CustomPacketPayload {
+      public static final Type<PoseNetworking.ChargeSyncPayload> ID = new Type(Identifier.fromNamespaceAndPath("cooptest", "charge_sync"));
+      public static final StreamCodec<FriendlyByteBuf, PoseNetworking.ChargeSyncPayload> CODEC = StreamCodec.ofMember((payload, buf) -> {
+         buf.writeUUID(payload.playerId);
+         buf.writeFloat(payload.progress);
+      }, buf -> new PoseNetworking.ChargeSyncPayload(buf.readUUID(), buf.readFloat()));
+
+      public Type<? extends CustomPacketPayload> type() {
+         return ID;
+      }
+   }
+
+   public record PoseSyncPayload(UUID playerId, int poseOrdinal) implements CustomPacketPayload {
+      public static final Type<PoseNetworking.PoseSyncPayload> ID = new Type(Identifier.fromNamespaceAndPath("cooptest", "pose_sync"));
+      public static final StreamCodec<FriendlyByteBuf, PoseNetworking.PoseSyncPayload> CODEC = StreamCodec.ofMember((payload, buf) -> {
+         buf.writeUUID(payload.playerId);
+         buf.writeInt(payload.poseOrdinal);
+      }, buf -> new PoseNetworking.PoseSyncPayload(buf.readUUID(), buf.readInt()));
+
+      public Type<? extends CustomPacketPayload> type() {
+         return ID;
+      }
+   }
+
+   public record ThrowAnimPayload(UUID playerId) implements CustomPacketPayload {
+      public static final Type<PoseNetworking.ThrowAnimPayload> ID = new Type(Identifier.fromNamespaceAndPath("cooptest", "throw_anim"));
+      public static final StreamCodec<FriendlyByteBuf, PoseNetworking.ThrowAnimPayload> CODEC = StreamCodec.ofMember(
+         (payload, buf) -> buf.writeUUID(payload.playerId), buf -> new PoseNetworking.ThrowAnimPayload(buf.readUUID())
+      );
+
+      public Type<? extends CustomPacketPayload> type() {
+         return ID;
+      }
+   }
 }

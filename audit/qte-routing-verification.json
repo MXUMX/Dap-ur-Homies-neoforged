@@ -1,0 +1,812 @@
+{
+  "checked": "2026-11-30T08:56:15.800Z",
+  "sourceSha256": "08501341f09f9596de5a2ab4c7d00adfa8075394a4a5d504ad0f259f3a643524",
+  "priorCheckpoint": {
+    "path": "audit/pose-packet-verification.json",
+    "sha256": "e1d1c4befa5f0c8880a602ab69c8609d1cdeb9d2c21415ebc5f0adfc2959533e"
+  },
+  "expectedModCases": [
+    "coopmoves_tests:blackflash_roll",
+    "coopmoves_tests:bros_cleanup",
+    "coopmoves_tests:canceled_death",
+    "coopmoves_tests:charged_dap_disabled",
+    "coopmoves_tests:charged_dap_entry",
+    "coopmoves_tests:charged_dap_expired_release",
+    "coopmoves_tests:charged_dap_frozen_charge",
+    "coopmoves_tests:charged_dap_handshake",
+    "coopmoves_tests:charged_dap_missing_waiter",
+    "coopmoves_tests:charged_dap_mounted",
+    "coopmoves_tests:charged_dap_null_cancel",
+    "coopmoves_tests:charged_dap_partner_cleanup",
+    "coopmoves_tests:charged_dap_rejection_sync",
+    "coopmoves_tests:charged_dap_released_fire",
+    "coopmoves_tests:charged_dap_repeat_release",
+    "coopmoves_tests:charged_dap_repeat_start",
+    "coopmoves_tests:charged_dap_reserved_pair",
+    "coopmoves_tests:charged_dap_runtime_disable",
+    "coopmoves_tests:charged_dap_spectator",
+    "coopmoves_tests:charged_dap_tier0",
+    "coopmoves_tests:charged_dap_tier1",
+    "coopmoves_tests:charged_dap_tier2",
+    "coopmoves_tests:charged_dap_tier3",
+    "coopmoves_tests:charged_dap_timeout",
+    "coopmoves_tests:charged_dap_triple_entry",
+    "coopmoves_tests:creative_tabs",
+    "coopmoves_tests:daphold_cleanup",
+    "coopmoves_tests:disabled_mahito",
+    "coopmoves_tests:disabled_throw",
+    "coopmoves_tests:drop_escape",
+    "coopmoves_tests:flair_barrier",
+    "coopmoves_tests:fusion_cancel",
+    "coopmoves_tests:grab_dismount",
+    "coopmoves_tests:handshake_arm",
+    "coopmoves_tests:handshake_clashes",
+    "coopmoves_tests:handshake_cleanup",
+    "coopmoves_tests:handshake_combos",
+    "coopmoves_tests:handshake_inputs",
+    "coopmoves_tests:handshake_invalid_input",
+    "coopmoves_tests:handshake_reentry",
+    "coopmoves_tests:handshake_watchdog",
+    "coopmoves_tests:handspin_cleanup",
+    "coopmoves_tests:highfive_cleanup",
+    "coopmoves_tests:holder_death",
+    "coopmoves_tests:holder_dimension",
+    "coopmoves_tests:holder_logout",
+    "coopmoves_tests:huddle_cleanup",
+    "coopmoves_tests:hype_streak",
+    "coopmoves_tests:invalid_throw",
+    "coopmoves_tests:mahito_crafting",
+    "coopmoves_tests:mahito_transfer",
+    "coopmoves_tests:meteor_cleanup",
+    "coopmoves_tests:no_grief",
+    "coopmoves_tests:packet_codecs",
+    "coopmoves_tests:pact_cleanup",
+    "coopmoves_tests:pact_config",
+    "coopmoves_tests:pass_cleanup",
+    "coopmoves_tests:pending_throw_logout",
+    "coopmoves_tests:pose_packet_actor_animation",
+    "coopmoves_tests:pose_packet_actor_pose",
+    "coopmoves_tests:pose_packet_actor_progress",
+    "coopmoves_tests:pose_packet_actor_throw",
+    "coopmoves_tests:pose_packet_animation_ordinals",
+    "coopmoves_tests:pose_packet_disabled",
+    "coopmoves_tests:pose_packet_gates",
+    "coopmoves_tests:pose_packet_pose_ordinals",
+    "coopmoves_tests:pose_packet_progress_values",
+    "coopmoves_tests:pose_packet_roundtrip",
+    "coopmoves_tests:pose_packet_stale_sender",
+    "coopmoves_tests:qte_routing_disabled_routes",
+    "coopmoves_tests:qte_routing_huddle",
+    "coopmoves_tests:qte_routing_invalid_input",
+    "coopmoves_tests:qte_routing_paired",
+    "coopmoves_tests:qte_routing_solo",
+    "coopmoves_tests:qte_routing_stale_sender",
+    "coopmoves_tests:qte_routing_strong_slap",
+    "coopmoves_tests:qte_routing_timeout",
+    "coopmoves_tests:qte_success",
+    "coopmoves_tests:qte_timeout",
+    "coopmoves_tests:readyfive_arm",
+    "coopmoves_tests:readyhug_cleanup",
+    "coopmoves_tests:rider_death",
+    "coopmoves_tests:rider_dimension",
+    "coopmoves_tests:rider_logout",
+    "coopmoves_tests:shield_death",
+    "coopmoves_tests:shield_roundtrip",
+    "coopmoves_tests:slap_bury_cleanup",
+    "coopmoves_tests:slap_bury_disabled",
+    "coopmoves_tests:slap_bury_ground",
+    "coopmoves_tests:slap_bury_jump",
+    "coopmoves_tests:slap_bury_mining",
+    "coopmoves_tests:slap_bury_movement",
+    "coopmoves_tests:slap_bury_targets",
+    "coopmoves_tests:slap_bury_timeout",
+    "coopmoves_tests:slow_login",
+    "coopmoves_tests:spin_yeet_cleanup",
+    "coopmoves_tests:throw",
+    "coopmoves_tests:todo_slide"
+  ],
+  "chargedDapCases": [
+    "coopmoves_tests:charged_dap_disabled",
+    "coopmoves_tests:charged_dap_entry",
+    "coopmoves_tests:charged_dap_expired_release",
+    "coopmoves_tests:charged_dap_frozen_charge",
+    "coopmoves_tests:charged_dap_handshake",
+    "coopmoves_tests:charged_dap_missing_waiter",
+    "coopmoves_tests:charged_dap_mounted",
+    "coopmoves_tests:charged_dap_null_cancel",
+    "coopmoves_tests:charged_dap_partner_cleanup",
+    "coopmoves_tests:charged_dap_rejection_sync",
+    "coopmoves_tests:charged_dap_released_fire",
+    "coopmoves_tests:charged_dap_repeat_release",
+    "coopmoves_tests:charged_dap_repeat_start",
+    "coopmoves_tests:charged_dap_reserved_pair",
+    "coopmoves_tests:charged_dap_runtime_disable",
+    "coopmoves_tests:charged_dap_spectator",
+    "coopmoves_tests:charged_dap_tier0",
+    "coopmoves_tests:charged_dap_tier1",
+    "coopmoves_tests:charged_dap_tier2",
+    "coopmoves_tests:charged_dap_tier3",
+    "coopmoves_tests:charged_dap_timeout",
+    "coopmoves_tests:charged_dap_triple_entry"
+  ],
+  "preFix": {
+    "runtime": "NeoForge 26.2 development classes before the charged-dap fixes",
+    "reproduced": [
+      "expired_release",
+      "frozen_charge",
+      "handshake",
+      "missing_waiter",
+      "mounted",
+      "null_cancel",
+      "partner_cleanup",
+      "released_fire",
+      "repeat_release",
+      "repeat_start",
+      "reserved_pair",
+      "spectator"
+    ],
+    "evidence": {
+      "path": "/private/tmp/dap-charge-neo262-red4.log",
+      "sha256": "fd3dde3ffef9ff3b5f6ea5a696493c6082d1d18a07ed042c4fe6fb3f8a5c5b85"
+    }
+  },
+  "matrix": {
+    "neoforge-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.1.2/libs/coopmod-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "982ef388d2f55a9b0e8170bb5f38d6b132666bc274e30abef908d9c17948da97ffa7ff6e4ce3fd9a7a9a6048d5e459f183350dca43384d5dad6687fc5de924cb",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 99,
+      "modTests": 98,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 43,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": false
+      },
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": false
+      },
+      "evidence": {
+        "result": {
+          "path": "build/versions/26.1.2/packaged-audit/result.json",
+          "sha256": "eb514ae91d36f81dc6c401aa682bd7b4613c78cd5484a514d3861f3739a28612"
+        },
+        "client": {
+          "path": "build/versions/26.1.2/packaged-audit/ClientVerification.log",
+          "sha256": "6dcacc1705812f103692df55bb503a60094b1f9fd8fdf8d104d3d32c8db6212f"
+        },
+        "host": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkHost.log",
+          "sha256": "27a7991f6f2475a38f7347ba4bbdb9a08cd74437e7fb18c36e499ca95f7bdb23"
+        },
+        "guest": {
+          "path": "build/versions/26.1.2/packaged-audit/NetworkGuest.log",
+          "sha256": "c4f3b6c594607b9a22348107a5197d29033d983e66d592d8cb952f3cc9c36cbd"
+        },
+        "server": {
+          "path": "build/versions/26.1.2/packaged-audit/GameTestServer.log",
+          "sha256": "f66482c4f2beb0d6ca3068d7b008d6a29473938d7033894fac15df928b0b520c"
+        },
+        "disabled": {
+          "path": "/private/tmp/dap-qte-neo2612-disabled.log",
+          "sha256": "7e8f5b71ae76bc47c6708004a9e22c95813685ca472b089817d17b10c15bc621"
+        },
+        "disabledXml": {
+          "path": "build/versions/26.1.2/run-26.1.2/protocol-disabled/protocol-results.xml",
+          "sha256": "169048ef7d8d86eef1a954302591983e71d9c0c419fe7e338cf34b1bf3031589",
+          "exactCaseSetVerified": true,
+          "cases": 1
+        },
+        "qteIndependent": {
+          "path": "/private/tmp/dap-qte-neo2612-independent.log",
+          "sha256": "1bff503029c7a12d610d9f66eef35739a0f4c13de8f9e9bef845c45094b0ee64"
+        },
+        "qteIndependentXml": {
+          "path": "build/versions/26.1.2/run-26.1.2/qte-independent/qte-results.xml",
+          "sha256": "ba34909d7e0f04bf570d5bfe89256e434c758640e2dd998263aa39ba0a76ac3d",
+          "exactCaseSetVerified": true,
+          "cases": 8
+        },
+        "qteIndependentConfig": {
+          "path": "build/versions/26.1.2/run-26.1.2/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0"
+        }
+      }
+    },
+    "fabric-26.1.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.1.2/libs/coopmod-fabric-3.1.1-port.1+mc26.1.2.jar",
+      "sha512": "09f20a3b3d148684e8b45ed7f07c0d9277ae8daa57ec1c16c8e280adac15fa4de733f8fe8507d61e6841d656d726cc82f72fa9ce92487d60f0fc887ed524e505",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 99,
+      "modTests": 98,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 43,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/fabric/26.1.2/packaged-audit/result.json",
+          "sha256": "8441edda4857ee4c9b9d0ffd13144f032833d59f1078d3ddb4dd0c0e42641610"
+        },
+        "client": {
+          "path": "build/fabric/26.1.2/packaged-audit/client.log",
+          "sha256": "cf2452c729489b178c1651d43af96b1749b633c1a087c9358bef4a8e565f1dc7"
+        },
+        "host": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-host.log",
+          "sha256": "315904dad51adcf712716edf8133bdbdb5dbae4bb2d7c51786a42fb25fb6a12c"
+        },
+        "guest": {
+          "path": "build/fabric/26.1.2/packaged-audit/network-guest.log",
+          "sha256": "2e763ab5d1d30b095b4b063fc12d26fb0e90195a094ce118b291933ea39951e5"
+        },
+        "serverResult": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/result.json",
+          "sha256": "cda3227a7a25cec5201507ad16eefa737ce0ef45ab058fc9c265d9b6470bc838"
+        },
+        "server": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/enabled.log",
+          "sha256": "1ac54448070f6c1adbf2a604a07e3404ae60184f91ce18a2a196b0746b517408"
+        },
+        "disabled": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/disabled.log",
+          "sha256": "e4b661886289d6a2a5aa0505c5f3b1fcbfc11d8c96f533df26c490ecd93d5665"
+        },
+        "enabledXml": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/enabled/reports/results.xml",
+          "sha256": "d361960305ebb081882f77cccb00cda65a0357b61f0a305b6e5f20ce70c4db52",
+          "exactCaseSetVerified": true,
+          "cases": 99
+        },
+        "disabledXml": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/disabled/reports/results.xml",
+          "sha256": "838afa1ece683711c14bb70c361097831ff999bcf397ba2e34af2481d213c7f2",
+          "exactCaseSetVerified": true,
+          "cases": 1
+        },
+        "qteIndependent": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent.log",
+          "sha256": "c03c2f8f2fa9d8acf3b4eeea54d8da16951ba8528f42ef86426542d783b67d38"
+        },
+        "qteIndependentXml": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/reports/results.xml",
+          "sha256": "8f2b788f9612f36bf459c8dfecca1502fbb89398d390d62a977b7921bc613260",
+          "exactCaseSetVerified": true,
+          "cases": 8
+        },
+        "qteIndependentConfig": {
+          "path": "build/fabric/26.1.2/packaged-server-audit/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0"
+        }
+      }
+    },
+    "neoforge-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/libs/coopmod-3.1.1-port.1+mc26.2.jar",
+      "sha512": "4f4ec6fad6364e0dc86eecdc3cd093640042e200d6e77c11baea02a9379a5dd1308316e064270d6389b2a6206ef0d9880379e8e7707fe21265ce26960f9f371c",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 99,
+      "modTests": 98,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 43,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": false
+      },
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": false
+      },
+      "evidence": {
+        "result": {
+          "path": "build/packaged-audit/result.json",
+          "sha256": "64f4605b6441a4940229d9b59accc8fbe062e42a9d00d4a84e6b8475d2504070"
+        },
+        "client": {
+          "path": "build/packaged-audit/ClientVerification.log",
+          "sha256": "842564136c0af715f659e5f26984cb71e8232b664f187ac1c92665f4b01de140"
+        },
+        "host": {
+          "path": "build/packaged-audit/NetworkHost.log",
+          "sha256": "826e4d07999638f8fd610aad3e302d99ea0fef29d254cb382eb15ec93012ee1e"
+        },
+        "guest": {
+          "path": "build/packaged-audit/NetworkGuest.log",
+          "sha256": "ca8f5643ae25ff5fe35cb71074199608eb4225284e8e5c35af247cf604a7b7f1"
+        },
+        "server": {
+          "path": "build/packaged-audit/GameTestServer.log",
+          "sha256": "f86c9ead66719f112b983507f6ecbb78661f3c90bf50ef267147127e23aa79cf"
+        },
+        "disabled": {
+          "path": "/private/tmp/dap-qte-neo262-disabled.log",
+          "sha256": "43da927f2f57367f9afbd5d19c053bd041b965bdcdc531d588f1b18ef2f5f881"
+        },
+        "disabledXml": {
+          "path": "build/run-26.2/protocol-disabled/protocol-results.xml",
+          "sha256": "9084afe9a7293c401459dd20e25c0f69d5c48b2e9ee0e31ad1e9ddb3e14377ed",
+          "exactCaseSetVerified": true,
+          "cases": 1
+        },
+        "qteIndependent": {
+          "path": "/private/tmp/dap-qte-neo262-independent.log",
+          "sha256": "e14047835f17c9f46f0c6f1182e399ca1f9c7525af9bc8a0d4327122896c5622"
+        },
+        "qteIndependentXml": {
+          "path": "build/run-26.2/qte-independent/qte-results.xml",
+          "sha256": "b38e45e6acc3ab1330f286d9e7b82dc159ffeacc035c849ab906f0e2fddcc59c",
+          "exactCaseSetVerified": true,
+          "cases": 8
+        },
+        "qteIndependentConfig": {
+          "path": "build/run-26.2/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0"
+        }
+      }
+    },
+    "fabric-26.2": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.2/libs/coopmod-fabric-3.1.1-port.1+mc26.2.jar",
+      "sha512": "5eaaf93750b6f93d701ff40a023997b2ce43d60fb5ea91b33b39eeab9ffce9a894e95e40cb1a7ce2e178887be47639427229be044a05ee874a611b8674a4300f",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 99,
+      "modTests": 98,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 43,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/fabric/26.2/packaged-audit/result.json",
+          "sha256": "47f83e7c26de427dbe2c580b989f2b0d985af623b0ae0fd75b5361e2b9699eac"
+        },
+        "client": {
+          "path": "build/fabric/26.2/packaged-audit/client.log",
+          "sha256": "adf4120c10fbb7e23f477133fb5d718a3453a17578ebb6cdfb4d06634230bb52"
+        },
+        "host": {
+          "path": "build/fabric/26.2/packaged-audit/network-host.log",
+          "sha256": "8bf2be97bbd2f6688fa3c1183c4b78f357e45e5801f6c5e8ea8570e5e040fdc8"
+        },
+        "guest": {
+          "path": "build/fabric/26.2/packaged-audit/network-guest.log",
+          "sha256": "eef8ceb91b82fcba7570f1954561eb40a1215b7ed0fecc7be2c9f11efdc1219e"
+        },
+        "serverResult": {
+          "path": "build/fabric/26.2/packaged-server-audit/result.json",
+          "sha256": "344a988bc98b0c5235e1d907095fa913f648c2c46c56a5f5ca9a7a5606c39041"
+        },
+        "server": {
+          "path": "build/fabric/26.2/packaged-server-audit/enabled.log",
+          "sha256": "38f5bf59ddaf585906f6c4d17e847196dcac50659b635f5580dfd77ae9ad3d4a"
+        },
+        "disabled": {
+          "path": "build/fabric/26.2/packaged-server-audit/disabled.log",
+          "sha256": "eed88a2652168a5f8c3d4be95940710ec84feed067d24c7de402febdb94c0cdc"
+        },
+        "enabledXml": {
+          "path": "build/fabric/26.2/packaged-server-audit/enabled/reports/results.xml",
+          "sha256": "e8af19e26b3f265b2565374e16046134353e7b517baed763c86edd0ce5eca326",
+          "exactCaseSetVerified": true,
+          "cases": 99
+        },
+        "disabledXml": {
+          "path": "build/fabric/26.2/packaged-server-audit/disabled/reports/results.xml",
+          "sha256": "b76c52f3e71910190d87f9cfcaabf34677e717b14539de5768eda593dd97048a",
+          "exactCaseSetVerified": true,
+          "cases": 1
+        },
+        "qteIndependent": {
+          "path": "build/fabric/26.2/packaged-server-audit/qte-independent.log",
+          "sha256": "1265ae2e63d642ac7117d6218e29b1804f0cf575e78f44bfcb259bc64b55635e"
+        },
+        "qteIndependentXml": {
+          "path": "build/fabric/26.2/packaged-server-audit/qte-independent/reports/results.xml",
+          "sha256": "d04c06a3a4b0f21cedc4fd9709b124bfe57eb0bd2550bffde3af5ee42b941afa",
+          "exactCaseSetVerified": true,
+          "cases": 8
+        },
+        "qteIndependentConfig": {
+          "path": "build/fabric/26.2/packaged-server-audit/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0"
+        }
+      }
+    },
+    "neoforge-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/versions/26.3/libs/coopmod-3.1.1-port.1+mc26.3.jar",
+      "sha512": "53ff6884fdf985096b24674bd528caf19783bac2e043c94bc95bf8c52aebe3a470476dcf143c8b29e9ebd0656ff3a7eaa8a9b66438d3e03f45e80fa8fc778ef5",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 99,
+      "modTests": 98,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 43,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": false
+      },
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": false
+      },
+      "evidence": {
+        "result": {
+          "path": "build/versions/26.3/packaged-audit/result.json",
+          "sha256": "f15bd0cadb678c3ca0999010045c4f55a09f4f63a9772ea29cf4a7fb664c9fdd"
+        },
+        "client": {
+          "path": "build/versions/26.3/packaged-audit/ClientVerification.log",
+          "sha256": "88c577e9ee264f6d8803fdd45eab0b6ed61682f299c929e168f0add00d945e5b"
+        },
+        "host": {
+          "path": "build/versions/26.3/packaged-audit/NetworkHost.log",
+          "sha256": "7947fd71d22815139ac8e5ff325402bbcd9ac0a5c6b3afeea7b7f5c7e4517b18"
+        },
+        "guest": {
+          "path": "build/versions/26.3/packaged-audit/NetworkGuest.log",
+          "sha256": "40e6ce7fd1f850d6a850d2352076e185221722022f95a923de4646e642f26efd"
+        },
+        "server": {
+          "path": "build/versions/26.3/packaged-audit/GameTestServer.log",
+          "sha256": "0036a503d4e66eb4c172128eba07433f5af74e2e15976fb4b631c900c0abbbb4"
+        },
+        "disabled": {
+          "path": "/private/tmp/dap-qte-neo263-disabled.log",
+          "sha256": "3c4cdf6ed18d94a45682bebba28d9e09baa83ded24d8563ad0406e5beaf55056"
+        },
+        "disabledXml": {
+          "path": "build/versions/26.3/run-26.3/protocol-disabled/protocol-results.xml",
+          "sha256": "c3937ee034999858e7faf7525ffabb07dcf9cf6555b16dbe9fc40c9462dc4dea",
+          "exactCaseSetVerified": true,
+          "cases": 1
+        },
+        "qteIndependent": {
+          "path": "/private/tmp/dap-qte-neo263-independent.log",
+          "sha256": "04145f6d7fd7c2da8bf00d41b12be3047a0164ffd4f0022793c75918bd2050b8"
+        },
+        "qteIndependentXml": {
+          "path": "build/versions/26.3/run-26.3/qte-independent/qte-results.xml",
+          "sha256": "9fab4b6894dd482b4025203e2dd6e73c3278ff781c22d08117d650c08a9affd1",
+          "exactCaseSetVerified": true,
+          "cases": 8
+        },
+        "qteIndependentConfig": {
+          "path": "build/versions/26.3/run-26.3/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0"
+        }
+      }
+    },
+    "fabric-26.3": {
+      "artifact": "/Users/mx/Desktop/Programmings/Dap-ur-homie-main/build/fabric/26.3/libs/coopmod-fabric-3.1.1-port.1+mc26.3.jar",
+      "sha512": "da3c45f0e53adf24d0d861e1ccf5b6a63dfbe9f506ff9fbddc1a06e813ecdf7028881e3b9b56b0a9776a4c6ba0dbfcdeeae2b50baf6104220082cec9f9715053",
+      "changedSincePriorServerCheckpoint": true,
+      "requiredTests": 99,
+      "modTests": 98,
+      "builtInTests": 1,
+      "chargedDapCases": 22,
+      "posePacketCases": 11,
+      "networkPhases": 43,
+      "clientMalformedProbeWithDeliveryFence": true,
+      "qteRoutingCases": 8,
+      "independentQteStartup": {
+        "tests": 8,
+        "config": {
+          "enableDap": false,
+          "enableHighFive": true,
+          "enableSlap": true
+        },
+        "packaged": true
+      },
+      "codecRoundTrips": 175,
+      "packagedServerClientNetworkRechecked": true,
+      "disabledProfile": {
+        "gates": 15,
+        "tests": 1,
+        "packaged": true
+      },
+      "evidence": {
+        "result": {
+          "path": "build/fabric/26.3/packaged-audit/result.json",
+          "sha256": "3546f2b889f6e22d434692912c94648848fa8c4a8f515191fd92354725e5d3bc"
+        },
+        "client": {
+          "path": "build/fabric/26.3/packaged-audit/client.log",
+          "sha256": "829f3384991dd56bff929fd6c2a04e49f74e53a64b6c73e69a835dd3d2d8229f"
+        },
+        "host": {
+          "path": "build/fabric/26.3/packaged-audit/network-host.log",
+          "sha256": "62f37626a90cc421bf19249bcbd773a1f4a68a297bf640b2cbb126102cbe150a"
+        },
+        "guest": {
+          "path": "build/fabric/26.3/packaged-audit/network-guest.log",
+          "sha256": "4c94ce32a00d81fddac95ec0a4c3062204af90b8db0992162161bdaf17774c1e"
+        },
+        "serverResult": {
+          "path": "build/fabric/26.3/packaged-server-audit/result.json",
+          "sha256": "cf550bab4a19ebccde23bb9e7262e3d0b7423365d2f3e3670156222c84e71177"
+        },
+        "server": {
+          "path": "build/fabric/26.3/packaged-server-audit/enabled.log",
+          "sha256": "526d0a3330b29e199fd91c37c6afca50333744bd0199cc60cbc71d5888d808d6"
+        },
+        "disabled": {
+          "path": "build/fabric/26.3/packaged-server-audit/disabled.log",
+          "sha256": "60262ca0909f1e87d170704c73a43fb14277c57f093fb3a3d1ec07d82cad8dc6"
+        },
+        "enabledXml": {
+          "path": "build/fabric/26.3/packaged-server-audit/enabled/reports/results.xml",
+          "sha256": "e9064a84047c653f11451bb484774a7cadd1847eab73e8e84edc37debfdb5d5c",
+          "exactCaseSetVerified": true,
+          "cases": 99
+        },
+        "disabledXml": {
+          "path": "build/fabric/26.3/packaged-server-audit/disabled/reports/results.xml",
+          "sha256": "1523a067654e4fefb9a93456ddd888ab0d5e59fefecf6ec0149419d9bb501bf8",
+          "exactCaseSetVerified": true,
+          "cases": 1
+        },
+        "qteIndependent": {
+          "path": "build/fabric/26.3/packaged-server-audit/qte-independent.log",
+          "sha256": "da18b1417f2da93dad62378f3565975987bd772159e08f123a52fa844727907f"
+        },
+        "qteIndependentXml": {
+          "path": "build/fabric/26.3/packaged-server-audit/qte-independent/reports/results.xml",
+          "sha256": "95bc50c4184e48642ee76af1303cc475c70efdd27af9ddf0181339de0a8d68c0",
+          "exactCaseSetVerified": true,
+          "cases": 8
+        },
+        "qteIndependentConfig": {
+          "path": "build/fabric/26.3/packaged-server-audit/qte-independent/config/coopmoves.json",
+          "sha256": "88b944aac80a5a8cbf6e55150ea7b0d06756a3416d25dc3fd0b7a99876d024c0"
+        }
+      }
+    }
+  },
+  "fullGameplayParityCertified": false,
+  "liveCharge": {
+    "programmaticBoundGKey": true,
+    "socketClients": 2,
+    "syntheticObserverPair": true,
+    "pendingCleanupInvoked": true,
+    "serverOnlyCooldownRejection": true,
+    "completedTier": 1,
+    "palChargeAndHitPlayback": true,
+    "firstPersonAndMovementRecovery": true,
+    "phases": {
+      "21": "charge_idle",
+      "22": "charge_active",
+      "23": "charge_observer_kept",
+      "24": "charge_waiting",
+      "25": "charge_cancelled_held",
+      "26": "charge_idle",
+      "27": "charge_rejected_held",
+      "28": "charge_idle",
+      "29": "charge_active",
+      "30": "charge_waiting",
+      "31": "charge_result",
+      "32": "charge_recovered"
+    },
+    "preFix": {
+      "observer": {
+        "host": {
+          "path": "/private/tmp/dap-live-charge-observer-red-host.log",
+          "sha256": "e4b5df514d4b4dac6cd22596dc90e140b8d54dccf65e826325462d62e7b62535"
+        },
+        "guest": {
+          "path": "/private/tmp/dap-live-charge-observer-red-guest.log",
+          "sha256": "643faa5c062920c8cb719b18be1b2aef3625779a5fe9b92217bd6e089c8d98f3"
+        }
+      },
+      "cancel": {
+        "host": {
+          "path": "/private/tmp/dap-live-charge-cancel-red-host.log",
+          "sha256": "b9e0b3d24499fd02e7f24a255e75f0a82f3de1ba8997d1d3bdd17067e4e57938"
+        },
+        "guest": {
+          "path": "/private/tmp/dap-live-charge-cancel-red-guest.log",
+          "sha256": "3014948b7e027f1b6163bac667dab16558129c863d12352020a448a8a39f99f4"
+        }
+      },
+      "rejection": {
+        "host": {
+          "path": "/private/tmp/dap-live-charge-rejection-red-host.log",
+          "sha256": "d0fa03efca643884b246a5d8efa0380f214e5bd5f05894978ad2b188a84c3722"
+        },
+        "guest": {
+          "path": "/private/tmp/dap-live-charge-rejection-red-guest.log",
+          "sha256": "ddc1d5b8ff7bbfb3220f70251861836705fcd9f49a6cbe513c6689b136483da2"
+        }
+      },
+      "late-animation": {
+        "host": {
+          "path": "/private/tmp/dap-live-charge-late-animation-red-host.log",
+          "sha256": "4a95a56eeac9ea5458c10614215a0e36aea425a8524766ee4819dc8964a00ef2"
+        },
+        "guest": {
+          "path": "/private/tmp/dap-live-charge-late-animation-red-guest.log",
+          "sha256": "eeed9a20d9f68bfac9d22ea509f08621a589b7ea0cfa8c450c56b5a3a82393ba"
+        }
+      },
+      "pal": {
+        "host": {
+          "path": "/private/tmp/dap-live-charge-pal-red-host.log",
+          "sha256": "beac8db262b23590c9f306b96d6e4ee78125a7d84e21363b5e9cef7540548345"
+        },
+        "guest": {
+          "path": "/private/tmp/dap-live-charge-pal-red-guest.log",
+          "sha256": "2fca9ed7f809b1bd02309ec0883da401ae7efbecb3c4f6f7538646937e01ff58"
+        }
+      }
+    }
+  },
+  "poseProtocol": {
+    "serverCases": [
+      "coopmoves_tests:pose_packet_actor_animation",
+      "coopmoves_tests:pose_packet_actor_pose",
+      "coopmoves_tests:pose_packet_actor_progress",
+      "coopmoves_tests:pose_packet_actor_throw",
+      "coopmoves_tests:pose_packet_animation_ordinals",
+      "coopmoves_tests:pose_packet_disabled",
+      "coopmoves_tests:pose_packet_gates",
+      "coopmoves_tests:pose_packet_pose_ordinals",
+      "coopmoves_tests:pose_packet_progress_values",
+      "coopmoves_tests:pose_packet_roundtrip",
+      "coopmoves_tests:pose_packet_stale_sender"
+    ],
+    "socketPhases": {
+      "33": "pose_clean",
+      "34": "pose_clean",
+      "35": "pose_roundtrip",
+      "36": "pose_cancelled"
+    },
+    "preFix": {
+      "server": {
+        "path": "/private/tmp/dap-pose-packets-red2.log",
+        "sha256": "947ae40664a08fba8b2fdabe9a26461197acc016d849648304757834bb3ddeea"
+      },
+      "client": {
+        "path": "/private/tmp/dap-pose-client-red1.log",
+        "sha256": "b02f454ad58bdf55238fb4fc66e673390c457b311febc2632c3cb478d7b186b7"
+      }
+    },
+    "identityCheckedForFourC2STypes": true,
+    "currentPlayerInstanceRequired": true,
+    "boundedPoseAndAnimationOrdinals": true,
+    "progressDomain": "-1 sentinel or finite [0,1]",
+    "clientCallbacksAndFencedTransportChecked": true,
+    "positiveRelayAndCancellationChecked": true
+  },
+  "sharedQte": {
+    "serverCases": [
+      "coopmoves_tests:qte_routing_disabled_routes",
+      "coopmoves_tests:qte_routing_huddle",
+      "coopmoves_tests:qte_routing_invalid_input",
+      "coopmoves_tests:qte_routing_paired",
+      "coopmoves_tests:qte_routing_solo",
+      "coopmoves_tests:qte_routing_stale_sender",
+      "coopmoves_tests:qte_routing_strong_slap",
+      "coopmoves_tests:qte_routing_timeout"
+    ],
+    "socketPhases": {
+      "37": "qte_idle",
+      "38": "qte_g_window",
+      "39": "qte_cleared",
+      "40": "qte_h_window",
+      "41": "qte_cleared",
+      "42": "qte_timeout_window",
+      "43": "qte_cleared"
+    },
+    "preFix": {
+      "runtime": {
+        "path": "/private/tmp/dap-qte-red2.log",
+        "sha256": "a9d30c82037e0b704aae2a01f2ad5e449b60340c5cb1955726e169df0250144e"
+      },
+      "disabledBoot": {
+        "path": "/private/tmp/dap-qte-disabled-red.log",
+        "sha256": "2a85122f581a0256ee2f6a7568d0c56e1c919cde42673b114fd23e3fccbb102e"
+      },
+      "independentBoot": {
+        "path": "/private/tmp/dap-qte-independent-red.log",
+        "sha256": "5dc24eef98429ae9e58e5869d9002d5bb26b9546374d6861cd8b9e139e906e07"
+      }
+    },
+    "registrationIndependentOfDaps": true,
+    "defaultClockPairedAndSoloServerCases": true,
+    "liveBoundGAndH": true,
+    "defaultClockSuccessAndTimeoutHudClear": true,
+    "inputDomain": [
+      "G",
+      "H",
+      "FAIL"
+    ],
+    "currentPlayerInstanceRequired": true
+  },
+  "limitations": [
+    "Most charged-dap cases invoke registered C2S handlers with native server players in fixture lookup/query lists; the null-cancel case calls its helper directly. They do not open sockets or spawn through the entity manager",
+    "Outbound packets are captured for watched charged-dap, generic-pose and shared-QTE fixtures; other server tests discard transport",
+    "Tier 0-3 checks establish matching, tier/result delivery and paired positioning-session creation, not completed delayed animations/effects",
+    "Triple-dap coverage establishes three-player entry, charge cleanup and cooldowns, not full visual/audio playback",
+    "Pending timeouts invoke the registered common end-tick callbacks; clocks are adjusted explicitly without sleeping",
+    "Live charged-dap coverage uses programmatic bound-key state, controlled server charge clocks and invoked pending-partner cleanup; the unrelated observer pair uses synthetic UUIDs, not two additional socket players",
+    "Tier-1 coverage checks result, actual PAL charge/hit playback, both clients animation/first-person cancellation and post-animation/movement recovery, not exact impact audio, knockback strength, damage or every viewpoint",
+    "Pose tests validate ownership, current player instance and data domains, not complete per-ability authorization of every valid self-reported animation/pose",
+    "Stale-session passing regression replaces the lookup entry with a new same-UUID player; it is not a full reconnect/respawn playthrough. The pre-fix reproduction used a replaced lookup entry before that fixture was strengthened",
+    "Malformed tests use syntactically valid encoded payloads with invalid semantic values, not arbitrary byte-stream fuzzing, flooding, or a concurrency stress test",
+    "Strong-slap routing uses its real back-facing start but seeds QTE windows; huddle routing seeds an existing session/window. These are not full ability sequences",
+    "Headless QTE clock tests invoke registered end-tick callbacks synchronously; the separate two-client QTE scenario uses actual server ticks",
+    "Independent QTE startup uses dedicated native servers: development classes on NeoForge, installable mod/PAL jars on Fabric",
+    "Live generic QTE tests disable daps at runtime on the host and both clients, seed expected G/H buttons, and use default delay/window clocks and programmatic key state, not physical key events",
+    "Perfect/legendary/fire/Heaven/combo completion, broader feature branches, full lifecycle playthroughs, physical input, optional add-ons and cross-loader multiplayer remain unverified",
+    "Development loader launchers were used with installable mod/PAL jars, not a production Prism installer"
+  ]
+}
