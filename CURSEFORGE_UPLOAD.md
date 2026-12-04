@@ -2,6 +2,13 @@
 
 Project: [Dap ur Homies (unofficially neoforged)](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies-unofficially-neoforged), ID `1597240`.
 
+**Known-issue gate:** the six prepared Port 1 files are the original published beta, not the
+subsequent local lifecycle-fix candidate. A native probe reproduced old strong-slap neck/deafness
+status being re-applied after the host changes worlds. Keep the warning from the
+[beta release notes](https://github.com/MXUMX/Dap-ur-Homies-neoforged/releases/tag/26x-3.1.1-port.1-beta)
+in any upload changelog; do not advertise that these files contain the world-switch fix or
+promote them to Release while its replacement is still being validated.
+
 ## Files
 
 Upload six normal mod JARs as separate main files, not as sources, development JARs or additional files.

@@ -14,6 +14,43 @@ Final artifacts and their exact test scope are recorded separately in `release-m
 and `audit/dap-item-handoff.json`; they do not claim a new six-target full reconnect/playthrough audit.
 Historical details below retain the counts and limits from their original checkpoint.
 
+## Post-Publication Lifecycle Follow-Up
+
+The six beta JARs and version-specific source branches are published under
+`26x-3.1.1-port.1-beta`; historical `main` is unchanged. Fresh complete rendered-client and
+ordered 132-phase multiplayer reruns now pass on all six exact published artifacts. This
+extends, rather than rewrites, the publication-time manifest. Detailed additional reports
+remain local pending permission to publish them.
+
+A separate native two-world probe then reproduced a real strong-slap lifecycle bug on both
+published 26.2 loaders. It earns the three-minute status through the actual six-stage workflow,
+stops the host's integrated server, opens a different save directory in that same JVM, and
+reconnects the guest using native ConnectScreen. The guest's menu state/audio first recover,
+then the new server re-sends the old unexpired neck/deafness status. No status clocks are seeded.
+The second save is copied from the isolated fixture; this is a different server/storage path,
+not a claim about unrelated seeds or arbitrary user saves.
+
+The local candidate associates neck status with its owning MinecraftServer and clears only
+that server's sessions/status/cooldowns on SERVER_STOPPING. JOIN, tick, resistance and item
+cure respect ownership. Same-server reconnect must keep the original deadline; disconnect
+alone must not cure the effect. All six candidates pass 328 required installed-server tests,
+175 codec round trips, the disabled-feature profile and the eight-case independent-QTE profile.
+All six also pass the real different-world probe, including removal of server-owned status
+and cooldown entries. Both 26.2 loaders separately pass actual same-server guest reconnect,
+the unchanged complete 180000ms expiry, stale-disconnect protection and native enchanted-apple
+cure of a separately seeded second status. The corresponding long probes on the other four
+profiles, and a fresh six-target full 132-phase candidate matrix, remain open.
+
+`scripts/collect-world-switch-progress.mjs` checks exact XML sets, artifact/PAL installation
+hashes, ordered focused acknowledgements, retained negative evidence and production change
+scope. It expects this workspace's retained audit cache. Its additional report stays local
+under `dist/3.1.1-port.1/`, pending publication permission. Collection now reads immutable JAR
+snapshots; an earlier read raced a packaging write and was rerun after both builds finished.
+The final collector succeeds on all six profiles. Only the StrongSlapHandler class family
+changes; seven nested classes per profile retain identical javap instructions/signatures/constants.
+These changes are not in the published beta; its release notes contain a warning. No claim
+is made that the earlier full-matrix results certify this changed candidate.
+
 **Modern-variant addendum:** the official Fabric **1.21.11 3.1.0** archive was checksum-verified,
 remapped and decompiled. Its directional handshake and slap-bury systems are now integrated.
 The earlier 58-test/175-codec suite, clothing fixes, official recordings and cooperative input

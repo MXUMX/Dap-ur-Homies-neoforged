@@ -157,6 +157,7 @@ final class StrongSlapWorkflowNetworkAudit {
             case 118 -> {
                 if (StrongSlapCommand.isArmed(a) || !((Map<?, ?>)field(StrongSlapHandler.class, "sessions")).isEmpty()) throw new AssertionError("Strong completion retained session/arming");
                 if (victim.getHealth() != 20 || ((Map<?, ?>)field(StrongSlapHandler.class, "lastResistDamageMs")).containsKey(b)) throw new AssertionError("Neck lock damaged idle victim without resistance");
+                if (StrongSlapWorldSwitchAudit.enabled()) { StrongSlapWorldSwitchAudit.begin(server, a, b); return; }
                 if (StrongSlapRejoinNetworkAudit.enabled()) { StrongSlapRejoinNetworkAudit.begin(server, a, b); return; }
                 resistancePoolBefore = victim.getHealth() + victim.getAbsorptionAmount();
                 System.out.println("[Strong Workflow Audit] Server resistance baseline health=" + victim.getHealth()

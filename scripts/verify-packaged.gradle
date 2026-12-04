@@ -13,6 +13,12 @@ gradle.projectsEvaluated {
             def sha = java.security.MessageDigest.getInstance('SHA-512').digest(pal.bytes).encodeHex().toString()
             if (sha != release.sha512) throw new GradleException('PAL distribution checksum mismatch')
             def artifact = project.tasks.getByName('jar').archiveFile.get().asFile
+            if (project.findProperty('packaged_world_switch_only') == 'true' && project.findProperty('world_switch_baseline') == 'true') {
+                def retained = new groovy.json.JsonSlurper().parse(project.file('audit/dap-item-handoff.json')).matrix["neoforge-${target}"]
+                artifact = project.file(retained.artifact.storedPath)
+                if (java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString() != retained.sha512)
+                    throw new GradleException('Incorrect published world-switch baseline archive')
+            }
             if (project.findProperty('packaged_slap_input_only') == 'true' && project.findProperty('slap_input_baseline') == 'true') {
                 def pinned = new groovy.json.JsonSlurper().parse(project.file('audit/ordinary-slap-current-matrix.json')).matrix["neoforge-${target}"]
                 artifact = project.file(pinned.retainedArtifact.storedPath)
@@ -44,6 +50,7 @@ gradle.projectsEvaluated {
                     def world = new File(base, 'GameTestServer/gametestserver/gametestworld')
                     if (!new File(world, 'level.dat').exists()) throw new GradleException('Packaged server fixture world is missing')
                     project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/port-verification')) }
+                    if (options.worldSwitch) project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/world-switch-next')) }
                 }
                 new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
                 if (options.slapInput) {
@@ -68,6 +75,10 @@ gradle.projectsEvaluated {
                 def testFolders = project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }
                 jvm.add("-Dfml.modFolders=${testFolders.join(File.pathSeparator)}")
                 jvm.add('-Dcoopmoves.packagedAudit=true')
+                if (options.worldSwitch) {
+                    jvm.add('-Dcoopmoves.strongWorldSwitchAudit=true')
+                    jvm.add("-Dcoopmoves.worldSwitchControl=${new File(base, 'world-switch-control.txt').absolutePath}")
+                }
                 if (options.rejoin) jvm.add('-Dcoopmoves.strongRejoinOnlyAudit=true')
                 if (options.slapInput) {
                     jvm.add("-Dcoopmoves.ordinarySlapHeldFishAudit=${project.findProperty('slap_input_fish') ?: 'cod'}")
@@ -119,6 +130,34 @@ gradle.projectsEvaluated {
                 }
             }
             try {
+                if (project.findProperty('packaged_world_switch_only') == 'true') {
+                    if (project.findProperty('world_switch_baseline') == 'true') {
+                        def pinned = new groovy.json.JsonSlurper().parse(project.file('release-manifest.json')).files.find {
+                            it.loader == 'neoforge' && it.minecraft == target
+                        }
+                        if (java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString() != pinned.sha512)
+                            throw new GradleException('World-switch baseline must use the exact published beta artifact')
+                    }
+                    new File(base, 'world-switch-control.txt').delete()
+                    def host = launch('NetworkHost', [directory: 'WorldSwitchHost', worldSwitch: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("World-switch host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: 'WorldSwitchGuest', worldSwitch: true]); children.add(guest)
+                    complete(host, 4, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on host',
+                        '[World Switch Audit] PASS: naturally earned status did not cross actual server stop, different save and native guest reconnect'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on guest',
+                        '[World Switch Audit] Guest actually disconnected with first server; state/audio restored'])
+                    new File(base, 'world-switch-result.json').text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifact: artifact.absolutePath,
+                        artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, developmentMainAndPalRemoved: true, earnedStatus: true,
+                        actualIntegratedServerStop: true, differentSave: true, nativeGuestReconnect: true]) + '\n'
+                    logger.lifecycle("Packaged strong world-switch checks passed for ${target}")
+                    return
+                }
                 if (project.findProperty('packaged_slap_input_only') == 'true') {
                     def label = project.findProperty('slap_input_label') ?: 'SlapInput'
                     if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid slap input probe label')

@@ -6,7 +6,15 @@ legacy preconfirmation/release cases. The final guard restores them while keepin
 charges out of dap matching (`audit/dap-item-baselines.json`). This is a local correction, not a
 new upstream publication. Historical checkpoint counts below are unchanged.
 
-Latest recheck: 2026-12-03. The live Modrinth catalog retains all pinned release hashes and
+Latest recheck: 2026-12-04. A fresh live Modrinth API comparison returns the same 20 version IDs,
+file hashes, loader/Minecraft tags and publication dates as the retained December 3 catalog.
+There are no added, changed or removed release records. The new raw response/comparison are
+retained locally in `.audit-cache/upstream/`; this is not a fresh independent full CurseForge catalog check.
+The inspected official StrongSlapHandler variants also use UUID-global neck status and JOIN
+resends. The actual different-world leak was reproduced against our published 26.2 binaries,
+not by running the official 1.21.x binaries. The local ownership correction is tracked separately.
+
+Earlier recheck: 2026-12-03. The live Modrinth catalog retains all pinned release hashes and
 returns no newer publication (`audit/upstream-recheck-20261203-ordinary.json`). The CurseForge
 main/recent-file page also lists the November 6 NeoForge 3.1.1 and Fabric 3.1.0 releases;
 the structured observation is `audit/upstream-curseforge-observation-20261203.json`, not a

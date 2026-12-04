@@ -11,6 +11,14 @@ retaining fish-only exclusions. See `audit/dap-item-baselines.json`, `audit/dap-
 and `RELEASE_NOTES_26X.md` for the final artifact scope. Earlier 321/132 and 300/132 reports
 below are frozen checkpoints, not results regenerated against the new source.
 
+Post-publication checks now complete the full rendered-client/132-phase matrix on all six
+unchanged published beta JARs. A separate actual server-stop/different-save/reconnect probe
+then reproduced strong-slap neck/deafness leakage on both published 26.2 loaders. The local
+server-owned-status correction passes all six installed server suites and world-switch probes,
+plus both 26.2 full-duration same-server reconnect/cure controls. The other four long controls
+and a new full client matrix for the changed candidate remain pending. See FULL_PORT_PROGRESS.md;
+this local correction is not included in the uploaded beta or its frozen artifact manifest.
+
 The additional handshake/slap-bury systems from the official Fabric 1.21.11 variant are now
 integrated. Its active Black Flash chrome/grade shader calculations and parameters match our
 migrated resources; unused staged assets are not advertised as active features. See
