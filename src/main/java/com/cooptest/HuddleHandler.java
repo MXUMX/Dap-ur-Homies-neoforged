@@ -95,6 +95,21 @@ public class HuddleHandler {
    public static final long BREAK_WINDOW_MS = 600L;
    private static final int ANIM_HUDDLE_BREAK = 137;
 
+   private static void scheduleEffect(TimerTask effect, long delayMs) {
+      // A completed effect must not retain a timer thread or keep the client JVM alive.
+      Timer timer = new Timer("CoopMoves Huddle Effect", true);
+      timer.schedule(new TimerTask() {
+         @Override
+         public void run() {
+            try {
+               effect.run();
+            } finally {
+               timer.cancel();
+            }
+         }
+      }, delayMs);
+   }
+
    private static String key(UUID a, UUID b) {
       return a.compareTo(b) < 0 ? a + ":" + b : b + ":" + a;
    }
@@ -305,7 +320,7 @@ public class HuddleHandler {
                playerSession.remove(id);
                PoseNetworking.broadcastAnimState(player, 0);
                ServerPlayNetworking.send(player, new HuddleHandler.HuddleBarPayload(0.0F, 0, false));
-               if (s.players.isEmpty()) {
+               if (s.players.size() < 2) {
                   failHuddle(s, server);
                } else {
                   smoothRepositionAll(s, server);
@@ -414,7 +429,7 @@ public class HuddleHandler {
                         }
 
                         final List<UUID> allNow = new ArrayList<>(s.players);
-                        new Timer().schedule(new TimerTask() {
+                        scheduleEffect(new TimerTask() {
                            @Override
                            public void run() {
                               server.execute(() -> {
@@ -427,7 +442,7 @@ public class HuddleHandler {
                               });
                            }
                         }, 120L);
-                        new Timer().schedule(new TimerTask() {
+                        scheduleEffect(new TimerTask() {
                            @Override
                            public void run() {
                               server.execute(() -> {
@@ -441,8 +456,7 @@ public class HuddleHandler {
                            }
                         }, 260L);
                         final ServerPlayer fpj = pj;
-                        new Timer()
-                           .schedule(
+                        scheduleEffect(
                               new TimerTask() {
                                  @Override
                                  public void run() {
@@ -536,7 +550,7 @@ public class HuddleHandler {
       }
 
       final List<UUID> foundersSnap = new ArrayList<>(s.players);
-      new Timer().schedule(new TimerTask() {
+      scheduleEffect(new TimerTask() {
          @Override
          public void run() {
             pa.level().getServer().execute(() -> {
@@ -549,7 +563,7 @@ public class HuddleHandler {
             });
          }
       }, 120L);
-      new Timer().schedule(new TimerTask() {
+      scheduleEffect(new TimerTask() {
          @Override
          public void run() {
             pa.level().getServer().execute(() -> {
@@ -1137,7 +1151,7 @@ public class HuddleHandler {
       flashWorld.playSound(null, center.x, center.y, center.z, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 2.0F, 0.8F);
       flashWorld.playSound(null, center.x, center.y, center.z, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.5F, 1.0F);
       final List<ServerPlayer> liveFinal = new ArrayList<>(live);
-      new Timer().schedule(new TimerTask() {
+      scheduleEffect(new TimerTask() {
          @Override
          public void run() {
             server.execute(() -> {
@@ -1163,7 +1177,7 @@ public class HuddleHandler {
             });
          }
       }, 500L);
-      new Timer().schedule(new TimerTask() {
+      scheduleEffect(new TimerTask() {
          @Override
          public void run() {
             server.execute(() -> {
@@ -1179,7 +1193,7 @@ public class HuddleHandler {
 
                   for (int pulse = 0; pulse < 4; pulse++) {
                      final int pp = pulse;
-                     new Timer().schedule(new TimerTask() {
+                     scheduleEffect(new TimerTask() {
                         @Override
                         public void run() {
                            server.execute(() -> {

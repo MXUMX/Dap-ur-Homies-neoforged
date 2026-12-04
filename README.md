@@ -28,6 +28,13 @@ The final item-boundary correction restores legacy held-item preconfirmation/rel
 while keeping active fish charges out of dap matching. Current and historical verification
 scopes are kept separate in the release notes and audit reports below.
 
+**Published beta warning:** post-publication checks found strong-slap status leaking across
+host world changes, a two-player huddle cancellation crash, and a Fabric 26.3 shutdown failure
+from uncancelled huddle timers. Local ownership/minimum-two/finite-timer corrections are being
+validated and are **not in the published Port 1 downloads**. Avoid huddles in that beta.
+See [current validation progress](FULL_PORT_PROGRESS.md#post-publication-lifecycle-follow-up)
+and the [live beta warnings](https://github.com/MXUMX/Dap-ur-Homies-neoforged/releases/tag/26x-3.1.1-port.1-beta).
+
 Comparison also found additional directional-handshake and slap-bury systems in the official
 Fabric 1.21.11 variant. Both are now integrated into the shared source. Its active Black Flash
 chrome/grade shader calculations and parameters already match our migrated resources; extra
@@ -45,8 +52,9 @@ selected while G is held in that checkpoint. See
 The subsequent held-fish input fix has fresh 321-case development server suites on all six
 targets and focused installable two-client COD probes with `enableDap=false` from startup.
 It accepts raw fish at charge start, maintains slap-only progress without dap fire/Heaven
-readiness, and prevents that charge from pairing into a dap. These changed JARs are not yet
-covered by a fresh six-target full 132-phase/reconnect matrix. See
+readiness, and prevents that charge from pairing into a dap. This earlier scoped report
+predates the final handoff; post-publication full client/network checks now pass on all six
+published binaries. Later local fixes have separate artifact-specific evidence. See
 [held-fish input progress](FULL_PORT_PROGRESS.md#held-fish-and-independent-slap-input).
 Both 26.2 loaders also pass native held-fish input with daps enabled for COD, salmon,
 pufferfish and tropical fish. The exact scoped results, changed-class inventory, old-JAR

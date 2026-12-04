@@ -55,6 +55,10 @@ gradle.projectsEvaluated {
             def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
             command.addAll(run.allJvmArgs)
             command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+            if (project.findProperty('packaged_huddle_probe') == 'true') {
+                command.add('-Dcoopmoves.huddleProbe=true')
+                command.add("-Dcoopmoves.huddleProbeCancel=${project.findProperty('huddle_probe_cancel') ?: 'true'}")
+            }
             if (options.worldSwitch) {
                 command.add('-Dcoopmoves.strongWorldSwitchAudit=true')
                 command.add("-Dcoopmoves.worldSwitchControl=${new File(base, 'world-switch-control.txt').absolutePath}")
@@ -95,6 +99,25 @@ gradle.projectsEvaluated {
                 }
             }
             try {
+                if (project.findProperty('packaged_huddle_probe') == 'true') {
+                    def label = project.findProperty('huddle_label') ?: 'HuddleProbe'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid huddle probe label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Huddle Probe] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Huddle host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Huddle Probe] PASS:', '[Huddle Probe] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Huddle Probe] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        cancellation: project.findProperty('huddle_probe_cancel') != 'false', domainShiftTapBreakInput: true,
+                        nativeBoundGCharge: true, clocksSeeded: false, phases: [1, 2, 3]]) + '\n'
+                    return
+                }
                 if (project.findProperty('packaged_world_switch_only') == 'true') {
                     new File(base, 'world-switch-control.txt').delete()
                     def host = launch('NetworkHost', 'world-switch-host', [worldSwitch: true]); children.add(host)

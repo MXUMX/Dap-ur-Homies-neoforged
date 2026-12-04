@@ -63,7 +63,10 @@ public final class NetworkVerification {
         });
         ServerPlayNetworking.registerGlobalReceiver(Reply.TYPE, (packet, context) -> {
             ServerPlayer player = context.player();
-            if (!packet.success()) throw new AssertionError("Client " + player.getName().getString() + ": " + packet.detail());
+            if (!packet.success()) {
+                if (packet.detail().startsWith("handspin")) System.out.println("[Hand Spin Audit] Failure server gates: " + HandSpinAudit.serverDetail(context.server()));
+                throw new AssertionError("Client " + player.getName().getString() + ": " + packet.detail());
+            }
             if (packet.step() == 0) {
                 ready.add(player.getUUID());
                 System.out.println("[Network Audit] Ready: " + player.getName().getString());
@@ -104,6 +107,7 @@ public final class NetworkVerification {
         if (!command && pending == null) return;
         if (command) commandTicks++; else { pendingTicks++; commandTicks = 0; }
         var request = command ? commands.getFirst() : pending;
+        HandSpinAudit.client(client, request.action());
         if (!command) FlairNetworkAudit.clientTick(request.action());
         var holder = client.level.getPlayerByUUID(request.holder());
         var rider = client.level.getPlayerByUUID(request.rider());
@@ -295,6 +299,7 @@ public final class NetworkVerification {
             if (StrongSlapWorkflowNetworkAudit.isState(request.action())) detail += "; " + StrongSlapWorkflowNetworkAudit.detail(client, request.holder(), request.rider());
             if (StrongSlapRejoinNetworkAudit.isState(request.action())) detail += "; " + StrongSlapRejoinNetworkAudit.detail(client);
             if (StrongSlapWorldSwitchAudit.isState(request.action())) detail += "; " + StrongSlapWorldSwitchAudit.detail(client);
+            if (request.action().equals("handspin") || request.action().equals("handspin_ended")) detail += "; " + HandSpinAudit.clientDetail(client);
             ClientPlayNetworking.send(new Reply(request.step(), matched, detail));
             if (!matched) throw new AssertionError(detail);
             pending = null;
@@ -303,6 +308,7 @@ public final class NetworkVerification {
 
     private static void serverTick(MinecraftServer server) {
         StrongQteTimingAudit.serverTick();
+        HandSpinAudit.server(server, step);
         if (StrongSlapWorldSwitchAudit.serverTick(server)) return;
         StrongSlapRejoinNetworkAudit.serverTick(server);
         if (!listening || server.getPlayerList().getPlayerCount() < 2) return;
@@ -409,6 +415,7 @@ public final class NetworkVerification {
                     // The server keeps the pair through the end animation after releasing camera control.
                     return;
                 }
+                if (Boolean.getBoolean("coopmoves.handSpinOnlyAudit")) { finish(server); return; }
                 prepare(server);
                 for (var id : new UUID[]{holderId, riderId}) {
                     var player = server.getPlayerList().getPlayer(id);

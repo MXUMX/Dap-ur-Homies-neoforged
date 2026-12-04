@@ -75,6 +75,12 @@ gradle.projectsEvaluated {
                 def testFolders = project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }
                 jvm.add("-Dfml.modFolders=${testFolders.join(File.pathSeparator)}")
                 jvm.add('-Dcoopmoves.packagedAudit=true')
+                if (project.findProperty('packaged_huddle_probe') == 'true') {
+                    jvm.add('-Dcoopmoves.huddleProbe=true')
+                    jvm.add("-Dcoopmoves.huddleProbeCancel=${project.findProperty('huddle_probe_cancel') ?: 'true'}")
+                }
+                if (project.findProperty('handspin_trace') == 'true') jvm.add('-Dcoopmoves.handSpinTrace=true')
+                if (project.findProperty('packaged_handspin_only') == 'true') jvm.add('-Dcoopmoves.handSpinOnlyAudit=true')
                 if (options.worldSwitch) {
                     jvm.add('-Dcoopmoves.strongWorldSwitchAudit=true')
                     jvm.add("-Dcoopmoves.worldSwitchControl=${new File(base, 'world-switch-control.txt').absolutePath}")
@@ -130,6 +136,44 @@ gradle.projectsEvaluated {
                 }
             }
             try {
+                if (project.findProperty('packaged_huddle_probe') == 'true') {
+                    def label = project.findProperty('huddle_label') ?: 'HuddleProbe'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid huddle probe label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Huddle Probe] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Huddle host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Huddle Probe] PASS:', '[Huddle Probe] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Huddle Probe] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, cancellation: project.findProperty('huddle_probe_cancel') != 'false',
+                        domainShiftTapBreakInput: true, nativeBoundGCharge: true, clocksSeeded: false, phases: [1, 2, 3]]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_handspin_only') == 'true') {
+                    def label = project.findProperty('handspin_label') ?: 'HandSpinProbe'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid hand-spin probe label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Hand-spin host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Network Audit] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, phases: (1..12).toList(), serverPairRetirementObserved: true,
+                        trace: project.findProperty('handspin_trace') == 'true']) + '\n'
+                    return
+                }
                 if (project.findProperty('packaged_world_switch_only') == 'true') {
                     if (project.findProperty('world_switch_baseline') == 'true') {
                         def pinned = new groovy.json.JsonSlurper().parse(project.file('release-manifest.json')).files.find {
@@ -281,7 +325,8 @@ gradle.projectsEvaluated {
                     artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                     server: true, client: true, network: true, developmentMainAndPalRemoved: true, strongDisconnectRecovery: true,
                     requiredTests: requiredTests, modTests: modTests, builtInTests: 1, codecRoundTrips: 175, networkPhases: 132,
-                    packagedStartupProfiles: true, disabledGates: 15, disabledRequiredTests: 1, qteIndependentRequiredTests: qteTests
+                    packagedStartupProfiles: true, disabledGates: 15, disabledRequiredTests: 1, qteIndependentRequiredTests: qteTests,
+                    handSpinTrace: project.findProperty('handspin_trace') == 'true'
                 ])) + '\n'
                 logger.lifecycle("Packaged JAR server/client/network checks passed for ${target}")
             } finally {

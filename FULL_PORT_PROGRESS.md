@@ -36,20 +36,67 @@ cure respect ownership. Same-server reconnect must keep the original deadline; d
 alone must not cure the effect. All six candidates pass 328 required installed-server tests,
 175 codec round trips, the disabled-feature profile and the eight-case independent-QTE profile.
 All six also pass the real different-world probe, including removal of server-owned status
-and cooldown entries. Both 26.2 loaders separately pass actual same-server guest reconnect,
-the unchanged complete 180000ms expiry, stale-disconnect protection and native enchanted-apple
-cure of a separately seeded second status. The corresponding long probes on the other four
-profiles, and a fresh six-target full 132-phase candidate matrix, remain open.
+and cooldown entries. All six separately pass actual same-server guest reconnect, the unchanged
+complete 180000ms expiry, stale-disconnect protection and native enchanted-apple cure of a
+separately seeded second status. A fresh six-target rendered-client/132-phase candidate matrix
+also passes. The complete strong-only checkpoint is retained locally as
+`dist/3.1.1-port.1/world-switch-complete-matrix.json`; it predates the huddle changes below.
 
 `scripts/collect-world-switch-progress.mjs` checks exact XML sets, artifact/PAL installation
 hashes, ordered focused acknowledgements, retained negative evidence and production change
 scope. It expects this workspace's retained audit cache. Its additional report stays local
 under `dist/3.1.1-port.1/`, pending publication permission. Collection now reads immutable JAR
 snapshots; an earlier read raced a packaging write and was rerun after both builds finished.
-The final collector succeeds on all six profiles. Only the StrongSlapHandler class family
-changes; seven nested classes per profile retain identical javap instructions/signatures/constants.
-These changes are not in the published beta; its release notes contain a warning. No claim
-is made that the earlier full-matrix results certify this changed candidate.
+The frozen collector's `--require-complete` gate succeeded on all six profiles before the
+huddle edit. At that checkpoint only the StrongSlapHandler class family changes; seven nested
+classes per profile retain identical javap instructions/signatures/constants. That collector
+intentionally rejects the later huddle production scope; do not regenerate its frozen matrix.
+These changes are not in the published beta; its release notes contain a warning. This frozen
+matrix certifies its recorded strong-only binaries, not later huddle candidates or full parity.
+
+### Hand-Spin Diagnostic Follow-Up
+
+The first strong-only NeoForge 26.1.2 full run failed before strong slap, at hand-spin phase 11.
+Its original logs, crashes, exact producer and observed test sources are retained in local
+`world-switch-handspin-red.json`. The failure lacked sufficient gate/input observations to
+establish a cause. An opt-in passive receiver/state trace and an unchanged-binary focused
+control then passed; a quiet complete 132-phase rerun also passed. Neither pass proves a
+gameplay fix. The initial focused control also exited before confirming server pair retirement;
+the runner now waits for the existing phase-12 cleanup condition before exiting. This remains
+an unclassified intermittent failure, not a resolved hand-spin defect.
+
+### Huddle Cancellation Follow-Up
+
+A new real two-client probe enters huddle through bound-G charge callbacks and registered
+Shift input, fills the actual bar without seeding clocks, and checks native HUD/camera/freeze
+recovery. Shift, taps and break are domain packets, not physical keyboard events. A positive
+Fabric 26.3 control completes the break and gives both players two XP levels. On the identical
+strong-only artifact, participant cancellation leaves one member filling the bar and crashes
+the integrated server in `successHuddle` with `Index 1 out of bounds for length 1`.
+Both outcomes and exact producer are retained locally in `huddle-completion-control.json`
+and `huddle-cancellation-baseline.json` under the delivery directory. Huddle bytecode was
+unchanged from the published beta, but this particular negative ran on the strong-only candidate.
+
+Comparison found a missed upstream correction: official modern Fabric 1.21.11 uses
+`s.players.size() < 2` after cancellation; the older native NeoForge 1.21.1 uses `isEmpty()`.
+The local source now ports the modern guard exactly. This does not change three-plus-player
+founder semantics, which need separate validation.
+
+The initial guard-only Fabric candidate passed cancellation/completion gameplay assertions
+but failed native shutdown with non-daemon `Timer` threads and the client shutdown watchdog.
+`huddle-timer-shutdown-red.json` retains both failures. Eight huddle effect scheduling sites
+now use a one-shot daemon timer that cancels itself after dispatch, retaining their existing
+delays and server-thread callbacks. The probe waits three real seconds for delayed effects,
+requires zero surviving named huddle timer threads, and still requires clean native process
+exits. All six targets now pass cancellation and normal fill/break/two-level-reward controls
+on the same exact JAR per profile. All six also pass fresh 328-test installed-server suites,
+175 codec round trips, disabled startup and eight-case independent-QTE profiles. The strict
+collector passes both `--require-complete` and `--require-servers`; its local frozen checkpoint
+is `dist/3.1.1-port.1/huddle-two-player-matrix.json`. Only the HuddleHandler class family changes
+relative to the frozen strong-only candidate; twelve packet/stage classes per target retain
+identical javap instructions/signatures/constants. No full 132-phase/runtime/lifecycle rerun
+for these changed huddle binaries is yet claimed. The public beta notes now warn about both
+the singleton crash and observed Fabric shutdown issue. None of these fixes replaces downloads.
 
 **Modern-variant addendum:** the official Fabric **1.21.11 3.1.0** archive was checksum-verified,
 remapped and decompiled. Its directional handshake and slap-bury systems are now integrated.
@@ -989,10 +1036,11 @@ and queued positioning slides/yaw; and complete QTE-consuming ability sequences/
 the shared routing fixtures. Ordinary tier 0-2 cue ownership does not establish those paths.
 An uninterrupted completed tier-1 sequence does not establish those behaviors.
 
-The held-fish/input follow-up above covers all raw fish in the server suites and COD from
-native input with daps disabled on all targets. A new full packaged matrix for its changed
-JARs, broader input/configuration overlaps, and strong-status ownership across separate
-integrated server worlds remain investigation targets beyond the reproduced and fixed cases.
+The published held-fish/input builds now have a full six-target packaged client/network matrix.
+The subsequent strong-only candidate also has complete six-target runtime, world-switch and
+full-duration same-server controls. A fresh full runtime/lifecycle matrix for the newer huddle
+candidate, three-to-ten-player huddles, broader input/configuration overlaps and other world
+state ownership remain open. These checkpoints do not resolve the unclassified hand-spin failure.
 
 The PAL distribution archive/checksum audit is in `audit/pal-distributions.json`. Packaged
 audits passed on all six profiles after the modern-variant additions, with the actual mod/PAL
@@ -1004,12 +1052,22 @@ not a Prism production installer, and are not full feature certification.
 ## Reproduction
 
 The preceding full packaged checkpoint is retained in `audit/ordinary-slap-current-matrix.json`.
-Its collector expects the historical 300-case source/artifacts, not the current 321-case
-input fix. Do not regenerate it using the changed JARs. Cache the pinned animation library with:
+Its collector expects the historical 300-case source/artifacts, not the later 321/328-case
+input fixes. Do not regenerate it using changed JARs. Cache the pinned animation library with:
 
 ```sh
 node scripts/cache-audit-pal.mjs
 ```
+
+The new focused huddle probe uses `-Ppackaged_huddle_probe=true` and
+`-Phuddle_probe_cancel=true` for cancellation or `false` for normal fill/break/reward. Give
+the runs separate `-Phuddle_label=HuddleCancellationTimersFixed` and
+`-Phuddle_label=HuddleCompletionTimersFixed` labels. Use the normal packaged loader init script
+and target property described below; Fabric also needs `-x runGameTest`. The strict local
+collector is `node scripts/collect-huddle-progress.mjs 26.1.2 26.2 26.3 --require-complete
+--require-servers`. It requires the retained local negatives/strong-only checkpoint, installed
+mod/PAL hashes, exact ordered acknowledgements, unchanged protocol instructions, exact server
+XML sets and zero surviving effect-timer markers. It does not run tests or certify full parity.
 
 The six current packaged Gradle launchers require 132 normal socket phases plus actual menu
 disconnect recovery. Run the separate `-Ppackaged_rejoin_only=true` probe afterward for the

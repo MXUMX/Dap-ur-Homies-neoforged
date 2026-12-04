@@ -15,9 +15,17 @@ Post-publication checks now complete the full rendered-client/132-phase matrix o
 unchanged published beta JARs. A separate actual server-stop/different-save/reconnect probe
 then reproduced strong-slap neck/deafness leakage on both published 26.2 loaders. The local
 server-owned-status correction passes all six installed server suites and world-switch probes,
-plus both 26.2 full-duration same-server reconnect/cure controls. The other four long controls
-and a new full client matrix for the changed candidate remain pending. See FULL_PORT_PROGRESS.md;
-this local correction is not included in the uploaded beta or its frozen artifact manifest.
+plus all six full-duration same-server reconnect/cure controls and a fresh six-target complete
+rendered-client/132-phase matrix. The local frozen `world-switch-complete-matrix.json` records
+those strong-only binaries. A later two-client huddle probe reproduced a singleton cancellation
+server crash and then a Fabric native-shutdown timer failure. The modern upstream minimum-two
+guard and finite daemon effect timers now pass cancellation, normal completion/reward,
+client recovery and clean process exits on all six local candidates. Their fresh installed-server
+328-test/175-codec, disabled and independent-QTE suites also pass on all six targets. The local
+frozen `huddle-two-player-matrix.json` records these exact artifacts, not full group validation.
+The preceding full matrix does not certify these changed huddle binaries. An intermittent
+NeoForge 26.1.2 hand-spin failure remains unclassified despite passing unchanged-binary controls.
+See FULL_PORT_PROGRESS.md; these local fixes are not in the uploaded beta or frozen manifest.
 
 The additional handshake/slap-bury systems from the official Fabric 1.21.11 variant are now
 integrated. Its active Black Flash chrome/grade shader calculations and parameters match our
@@ -130,7 +138,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Directional handshake | Eight server cases: arming/expiry, all four combinations, input gates, clashes, watchdog, cleanup, reentry and invalid ordinal; packaged PAL/HUD scene; two-client bound-key/streak/cancellation flow | Banked follow-ups/perfect timing, physical input, third observers and repeated live interruption |
 | Hype streak | Server stack and speed caps | Consecutive real high fives |
 | Ready hug / healing / QTE hug | Server pair cleanup; repaired PAL name | Full healing/timing and first-person views |
-| Huddle / free look | Server group/stand cleanup; seeded existing-session QTE receives both players' input and FAIL cleanup through the shared receiver; native geometry compiles | Full entry, three-client completed sequence, HUD and free look |
+| Huddle / free look | Server group/stand cleanup; seeded shared QTE/FAIL cleanup. Same-artifact Fabric 26.3 control/negative prove a singleton cancellation crash; a guard-only run exposes uncancelled timers at shutdown. Modern upstream minimum-two guard and one-shot timer fixes pass actual two-client entry/fill, cancellation, completion/break/two-level reward, client recovery, settled timers and clean native exits on all six exact candidate JARs. Fresh installed-server suites also pass; local raw evidence stays separate | New complete 132-phase/runtime/lifecycle matrix, three-to-ten players, free look, observers and physical Shift/tap/break input |
 | Kick / drop kick | Inventory | Hit selection, damage, cooldown and camera |
 | Slap / strong slap | All six packaged targets pass 300 tests, retaining sixteen strong core cases (twelve old-JAR failures/four controls) and seventeen delayed/status boundaries. Server completion, interrupted fire/hit/reset, reentry, role exclusion, expiry/cure and loaded-connection resistance cooldown are exercised. Socket phases 108-120 complete actual /slap arming, bound G charge/release, all six green windows, native PAL charge/hit and first-person/role-movement recovery, neck/pitch/muted categories, real resistance damage and native golden-apple use restoring sound settings/look control. This workflow seeds no charge/QTE/charge-loop/hit clocks. Existing dap absorption is retained and included in damage accounting. Actual menu disconnect clears local effects/restores volumes; a separate packaged 15-phase run earns status, reconnects the guest, preserves the original full three-minute expiry and cures a seeded second status through native enchanted-apple use. A synthetic old-connection callback preserves the actual rejoined effect | Completed food consumption, acoustic output, physical input, remaining ordinary-slap variants, other lifecycle/observer/overlap paths, unresolved intermittent QTE input failure and optional add-ons |
 | Ordinary slap follow-up | Preceding full packaged checkpoint: 26 core/seven boundary cases within 300 tests, plus phases 121-132. Owned delayed impacts/look release and front completion preserve newer interactions and recover PAL/first-person state. The changed held-fish input builds pass 321 development tests on all six targets, including 21 receiver/configuration cases with old-JAR fifteen-failure/six-control evidence. All six installable mods pass focused actual held-COD input with daps disabled at startup; both 26.2 loaders pass all four raw fish with daps enabled. Fourteen focused socket probes verify native inventory closure/camera/entity/flash and PAL/first-person/charge recovery. No native probe seeds the charge clock. Fish-only charges cannot pair into daps or build fire/Heaven readiness | Fresh complete six-target packaged/reconnect matrix for the changed input JARs, other fish native input on 26.1.2/26.3, broader configuration/ability overlaps, real lifecycle travel, exact effects/audio, airborne physics and observers |

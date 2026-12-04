@@ -38,7 +38,9 @@ function xml(path, ids) {
 }
 
 const output = 'dist/3.1.1-port.1';
-const versions = process.argv.slice(2).length ? process.argv.slice(2) : ['26.2'];
+const requireComplete = process.argv.includes('--require-complete');
+const requestedVersions = process.argv.slice(2).filter(arg => arg !== '--require-complete');
+const versions = requestedVersions.length ? requestedVersions : ['26.2'];
 if (new Set(versions).size !== versions.length || versions.some(v => !['26.1.2', '26.2', '26.3'].includes(v)))
     throw new Error('Pass distinct Minecraft versions: 26.1.2, 26.2, 26.3');
 const baselinePaths = ['world-switch-baseline.json', 'world-switch-fabric-baseline.json'].map(p => `${output}/${p}`);
@@ -98,6 +100,34 @@ for (const version of versions) for (const loader of ['neoforge', 'fabric']) {
             installed: retain(installed), pal: retain(pal) };
     }
     const network = `${base}/packaged-audit`, focused = {};
+    let fullRuntime = { currentArtifactRerun: false };
+    const runtimePath = `${network}/result.json`;
+    if (existsSync(runtimePath) && json(runtimePath).artifactSha512 === sha512 && !json(runtimePath).handSpinTrace) {
+        const runtime = json(runtimePath);
+        if (!runtime.client || !runtime.network || !runtime.strongDisconnectRecovery || runtime.networkPhases !== 132
+            || !runtime.developmentMainAndPalRemoved || runtime.palSha512 !== palPins[version].sha512)
+            throw new Error(`Incorrect current full runtime result: ${key}`);
+        const hostName = native ? 'NetworkHost' : 'network-host', guestName = native ? 'NetworkGuest' : 'network-guest';
+        const clientName = native ? 'ClientVerification' : 'client';
+        const host = `${network}/${hostName}.log`, guest = `${network}/${guestName}.log`, client = `${network}/${clientName}.log`;
+        phases(host, Array.from({ length: 132 }, (_, i) => i + 1));
+        const installations = {};
+        for (const name of [hostName, guestName, clientName]) {
+            const mod = `${network}/${name}/mods/${basename(artifact)}`, pal = `${network}/${name}/mods/${pin.pal}`;
+            if (hash(mod, 'sha512') !== sha512 || hash(pal, 'sha512') !== palPins[version].sha512)
+                throw new Error(`Incorrect full runtime installation: ${key}/${name}`);
+            installations[name] = { mod: retain(mod), pal: retain(pal) };
+        }
+        fullRuntime = { currentArtifactRerun: true, phasesPerClient: 132, result: retain(runtimePath), installations,
+            host: log(host, ['[Network Audit] COMPLETE on host', '[Packaged Audit] Origins verified',
+                'Natural /slap arming, charge release, six bound G stages, hit recovery, neck resistance and golden apple audio restoration reached both clients',
+                'Bound G weak/front/fish slaps, native inventory closure/camera/flash/entity and PAL/first-person recovery passed']),
+            guest: log(guest, ['[Network Audit] COMPLETE on guest', '[Packaged Audit] Origins verified']),
+            client: log(client, ['[Packaged Audit] Origins verified', '[Client Audit] Completed;', 'Creative inventory opened and rendered',
+                'Wide/slim inherited clothing transforms verified', 'PAL handshake animation instance verified',
+                'Slap-bury packets, movement freeze and native push-out suppression/recovery verified',
+                'Actual disconnect restored every sound category and cleared movement/look/neck/flash state; player=null; level=null']) };
+    }
     for (const kind of ['world-switch', 'strong-rejoin']) {
         const path = `${network}/${kind}-result.json`;
         if (!existsSync(path) || json(path).artifactSha512 !== sha512) { focused[kind] = { currentArtifactRerun: false }; continue; }
@@ -129,17 +159,30 @@ for (const version of versions) for (const loader of ['neoforge', 'fabric']) {
     if (version === '26.2' && Object.values(focused).some(p => !p.currentArtifactRerun)) throw new Error(`Missing 26.2 lifecycle controls: ${key}`);
     if (hash(artifact, 'sha512') !== sha512) throw new Error(`Artifact changed during evidence collection: ${key}; wait for packaging to finish`);
     matrix[key] = { artifact: artifactEvidence, sha512, changedProductionEntries: changed, nestedInstructionsUnchanged,
-        installedServerResult: retain(resultPath), profiles, focused };
+        installedServerResult: retain(resultPath), profiles, focused, fullRuntime };
 }
+const completeFullMatrix = Object.keys(matrix).length === 6 && Object.values(matrix).every(p => p.fullRuntime.currentArtifactRerun);
+const completeLifecycleMatrix = Object.keys(matrix).length === 6
+    && Object.values(matrix).every(p => Object.values(p.focused).every(f => f.currentArtifactRerun));
+if (requireComplete && (!completeFullMatrix || !completeLifecycleMatrix))
+    throw new Error('Complete collection requires all six current full-runtime, world-switch and long-reconnect profiles');
 const sources = ['src/main/java/com/cooptest/StrongSlapHandler.java', 'src/gameTest/java/com/cooptest/gametest/StrongSlapWorldSwitchAudit.java',
     'src/gameTest/java/com/cooptest/gametest/StrongSlapRejoinNetworkAudit.java', 'src/gameTest/java/com/cooptest/gametest/StrongSlapWorkflowNetworkAudit.java',
     'src/gameTest/java/com/cooptest/gametest/NetworkVerification.java', 'scripts/verify-packaged.gradle', 'scripts/verify-fabric-packaged.gradle',
+    'src/gameTest/java/com/cooptest/gametest/HandSpinAudit.java',
+    'src/gameTest/java/com/cooptest/gametest/HuddleCancelAudit.java', 'src/gameTest/java/com/cooptest/gametest/NeoForgeGameTestBootstrap.java',
+    'fabric/src/gametest/java/com/cooptest/fabric/test/FabricNetworkVerification.java',
     'scripts/collect-world-switch-progress.mjs'];
 const report = { checked: new Date().toISOString(), scope: 'Server-owned strong-slap neck status and actual different-world/same-server lifecycle controls',
     baselines: baselinePaths.map(retain), matrix, sources: sources.map(retain), candidatePublished: false,
-    newSixTargetFull132PhaseCandidateRerun: false, fullGameplayParityCertified: false,
+    handSpinDiagnostics: ['world-switch-handspin-red.json', 'world-switch-handspin-trace-control.json']
+        .map(p => `${output}/${p}`).filter(existsSync).map(retain),
+    newSixTargetFull132PhaseCandidateRerun: completeFullMatrix, newSixTargetLifecycleMatrix: completeLifecycleMatrix,
+    fullGameplayParityCertified: false,
     limitations: ['These are local candidate reports, not a new uploaded release or permission to upload machine paths.',
         'A focused result is current only where currentArtifactRerun is true. Older full client matrices remain tied to their published beta hashes.',
+        'The untraced NeoForge 26.1.2 hand-spin failure remains unclassified; a later passing trace or full run is not proof of its cause or a gameplay fix.',
+        'Sources record current collection/test code; retained diagnostic reports separately identify their earlier observed sources.',
         'The different save is a copy of an isolated fixture; arbitrary saves/seeds, third observers, overlaps and add-ons remain unverified.',
         'The earned first status uses native six-stage input and its complete 180000ms deadline. Only the second enchanted-apple cure status is seeded.'] };
 writeFileSync(`${output}/world-switch-candidate-progress.json`, JSON.stringify(report, null, 2) + '\n');

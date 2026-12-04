@@ -14,6 +14,27 @@ The inspected official StrongSlapHandler variants also use UUID-global neck stat
 resends. The actual different-world leak was reproduced against our published 26.2 binaries,
 not by running the official 1.21.x binaries. The local ownership correction is tracked separately.
 
+## Huddle Follow-Up
+
+The December 4 two-client cancellation probe exposed a missed modern-variant correction.
+After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
+`s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.
+Our former source followed the latter. On a strong-only candidate with unchanged published
+huddle bytecode, the remaining player fills the actual bar and crashes `successHuddle` at
+`live.get(1)`. A normal completion/reward control passed on the identical artifact.
+The local source now uses the modern minimum-two guard. This is an upstream fix port, not
+a new official release or evidence that the official 1.21.x game was run here.
+
+Both inspected upstream variants also create uncancelled non-daemon huddle effect timers.
+A local guard-only Fabric 26.3 run passed its gameplay assertions but failed the native client
+shutdown watchdog with those timer threads alive. Local huddle timers are now one-shot,
+daemon-backed and explicitly cancelled after dispatch; delays and server-thread callbacks
+remain unchanged. This additional local fix is not an upstream change. Retained negatives,
+controls and decompiled-source hashes stay local under `dist/3.1.1-port.1/` pending publication
+permission. Focused validation is tracked in FULL_PORT_PROGRESS.md; full parity remains open.
+
+## Earlier Catalog Checks
+
 Earlier recheck: 2026-12-03. The live Modrinth catalog retains all pinned release hashes and
 returns no newer publication (`audit/upstream-recheck-20261203-ordinary.json`). The CurseForge
 main/recent-file page also lists the November 6 NeoForge 3.1.1 and Fabric 3.1.0 releases;
