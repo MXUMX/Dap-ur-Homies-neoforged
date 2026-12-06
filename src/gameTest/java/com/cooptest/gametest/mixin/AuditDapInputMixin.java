@@ -1,0 +1,19 @@
+package com.cooptest.gametest.mixin;
+
+import com.cooptest.gametest.FireDapInputAudit;
+import com.cooptest.platform.ClientInputs;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** Opt-in native input-poll hook, entirely excluded from release JARs. */
+@Mixin(value = ClientInputs.class, remap = false)
+abstract class AuditDapInputMixin {
+    @Inject(method = "keyDown", at = @At("HEAD"), cancellable = true)
+    private static void dapInput(int key, CallbackInfoReturnable<Boolean> callback) {
+        Boolean value = FireDapInputAudit.rawKeyOverride(key);
+        if (value == null) value = com.cooptest.gametest.ReadyHugInputAudit.rawKeyOverride(key);
+        if (value != null) callback.setReturnValue(value);
+    }
+}

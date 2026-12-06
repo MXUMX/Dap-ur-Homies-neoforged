@@ -5,6 +5,7 @@ gradle.projectsEvaluated {
     project.tasks.register('verifyPackaged') {
         dependsOn 'verifyRelease', 'gameTestClasses', 'prepareGameTestServerRun',
                 'prepareClientVerificationRun', 'prepareNetworkHostRun', 'prepareNetworkGuestRun'
+        if (project.findProperty('packaged_huddle_group') == 'true') dependsOn 'prepareNetworkThirdRun'
         doLast {
             def release = new groovy.json.JsonSlurper().parse(project.file('audit/pal-distributions.json')).releases[target]
             def pal = project.file(project.providers.gradleProperty('pal_distribution')
@@ -46,13 +47,14 @@ gradle.projectsEvaluated {
                     spec.from(pal) { copy -> copy.rename { release.filename } }
                     spec.into(new File(directory, 'mods'))
                 }
-                if (!serverProfile && name != 'NetworkGuest') {
+                if (!serverProfile && !['NetworkGuest', 'NetworkThird'].contains(name)) {
                     def world = new File(base, 'GameTestServer/gametestserver/gametestworld')
                     if (!new File(world, 'level.dat').exists()) throw new GradleException('Packaged server fixture world is missing')
                     project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/port-verification')) }
                     if (options.worldSwitch) project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/world-switch-next')) }
                 }
                 new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
+                if (project.findProperty('packaged_huddle_group') == 'true') new File(directory, 'options.txt').append('maxFps:60\n')
                 if (options.slapInput) {
                     def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                     config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
@@ -75,6 +77,21 @@ gradle.projectsEvaluated {
                 def testFolders = project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }
                 jvm.add("-Dfml.modFolders=${testFolders.join(File.pathSeparator)}")
                 jvm.add('-Dcoopmoves.packagedAudit=true')
+                if (project.findProperty('packaged_readyhug_input') == 'true') jvm.add('-Dcoopmoves.readyHugInputAudit=true')
+                if (project.findProperty('packaged_highfive_input') == 'true') jvm.add('-Dcoopmoves.highFiveInputAudit=true')
+                if (project.findProperty('packaged_fire_input') == 'true') {
+                    jvm.add('-Dcoopmoves.fireDapInputAudit=true')
+                    if (project.findProperty('fire_input_rebind') == 'true') jvm.add('-Dcoopmoves.fireDapRebind=true')
+                    if (project.findProperty('fire_input_trace') == 'true') jvm.add('-Dcoopmoves.fireDapTrace=true')
+                    if (project.findProperty('fire_input_entry') == 'charge') jvm.add('-Dcoopmoves.fireDapMovingCharge=true')
+                }
+                if (project.findProperty('packaged_huddle_group') == 'true') {
+                    jvm.add('-Dcoopmoves.huddleGroupAudit=true')
+                    jvm.add("-Dcoopmoves.huddleGroupCancel=${options.groupMode ?: project.findProperty('huddle_group_cancel') ?: 'none'}")
+                    if (project.findProperty('huddle_group_trace') == 'true') jvm.add('-Dcoopmoves.huddleGroupTrace=true')
+                    if (project.findProperty('huddle_group_capture') == 'true') jvm.add('-Dcoopmoves.huddleGroupCapture=true')
+                    if (project.findProperty('huddle_group_yaw') == 'true') jvm.add('-Dcoopmoves.huddleGroupYaw=true')
+                }
                 if (project.findProperty('packaged_huddle_probe') == 'true') {
                     jvm.add('-Dcoopmoves.huddleProbe=true')
                     jvm.add("-Dcoopmoves.huddleProbeCancel=${project.findProperty('huddle_probe_cancel') ?: 'true'}")
@@ -136,6 +153,92 @@ gradle.projectsEvaluated {
                 }
             }
             try {
+                if (project.findProperty('packaged_readyhug_input') == 'true') {
+                    def label = project.findProperty('readyhug_input_label') ?: 'ReadyHugInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid hug input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Ready Hug Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Hug input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Ready Hug Input] PASS:', '[Ready Hug Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Ready Hug Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
+                        clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_highfive_input') == 'true') {
+                    def label = project.findProperty('highfive_input_label') ?: 'HighFiveInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid high five input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[High Five Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("High five input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[High Five Input] PASS:', '[High Five Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[High Five Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_fire_input') == 'true') {
+                    def label = project.findProperty('fire_input_label') ?: 'FireDapInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid fire input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Fire Dap Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fire input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Fire Dap Input] PASS:', '[Fire Dap Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Fire Dap Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: [1, 2, 3], realFireEntryApi: project.findProperty('fire_input_entry') != 'charge',
+                        actualMovingCharge: project.findProperty('fire_input_entry') == 'charge', rawKeyPollShim: true,
+                        rebind: project.findProperty('fire_input_rebind') == 'true', trace: project.findProperty('fire_input_trace') == 'true', clocksSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_huddle_group') == 'true') {
+                    def verifyGroup = { String cancellation, String label ->
+                        if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/) || !['none', 'founder', 'joiner'].contains(cancellation))
+                            throw new GradleException('Invalid huddle group label or mode')
+                        new File(base, "${label}-result.json").delete()
+                        def host = launch('NetworkHost', [directory: "${label}Host", groupMode: cancellation]); children.add(host)
+                        def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                        while (!host.log.text.contains('[Huddle Group] Listening on loopback')) {
+                            if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Huddle group host failed: ${host.log}")
+                            Thread.sleep(500)
+                        }
+                        def guest = launch('NetworkGuest', [directory: "${label}Guest", groupMode: cancellation]); children.add(guest)
+                        def third = launch('NetworkThird', [directory: "${label}Third", groupMode: cancellation]); children.add(third)
+                        complete(host, 3, ['[Packaged Audit] Origins verified', '[Huddle Group] PASS:', '[Huddle Group] COMPLETE on AuditHost'], guest)
+                        complete(guest, 1, ['[Packaged Audit] Origins verified', '[Huddle Group] COMPLETE on AuditGuest'])
+                        complete(third, 1, ['[Packaged Audit] Origins verified', '[Huddle Group] COMPLETE on AuditThird'])
+                        new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                            minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                            palSha512: sha, cancellation: cancellation, clients: 3, phases: (1..7).toList(),
+                            nativeBoundGCharge: true, domainShiftHoldTapBreakInput: true, clocksSeeded: false, membershipsSeeded: false,
+                            trace: project.findProperty('huddle_group_trace') == 'true', renderFpsCap: 60,
+                            capture: project.findProperty('huddle_group_capture') == 'true',
+                            yawAligned: project.findProperty('huddle_group_yaw') == 'true']) + '\n'
+                    }
+                    if (project.findProperty('huddle_group_all') == 'true')
+                        [none: 'HuddleGroupControl', founder: 'HuddleGroupFounder', joiner: 'HuddleGroupJoiner'].each { mode, label -> verifyGroup(mode, label) }
+                    else verifyGroup(project.findProperty('huddle_group_cancel') ?: 'none', project.findProperty('huddle_group_label') ?: 'HuddleGroup')
+                    return
+                }
                 if (project.findProperty('packaged_huddle_probe') == 'true') {
                     def label = project.findProperty('huddle_label') ?: 'HuddleProbe'
                     if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid huddle probe label')
@@ -267,9 +370,9 @@ gradle.projectsEvaluated {
                     return
                 }
                 def server = launch('GameTestServer'); children.add(server)
-                complete(server, 2, ["All ${requiredTests} required tests passed", 'Packet codecs verified: 175', '[Packaged Audit] Origins verified'])
+                complete(server, 2, ["All ${requiredTests} required tests passed", 'Packet codecs verified: 176', '[Packaged Audit] Origins verified'])
                 def disabled = launch('ProtocolDisabled'); children.add(disabled)
-                complete(disabled, 2, ['All 1 required tests passed', 'Packet codecs verified: 175', '[Packaged Audit] Origins verified',
+                complete(disabled, 2, ['All 1 required tests passed', 'Packet codecs verified: 176', '[Packaged Audit] Origins verified',
                     'Standalone sit command, receiver and maintenance verified; enableDap=false',
                     '[Charged Dap Audit] Disabled server acknowledged charge start/release',
                     '[QTE Routing Audit] Shared receiver registered; enableDap=false'])
@@ -278,7 +381,7 @@ gradle.projectsEvaluated {
                     '[QTE Routing Audit] Shared receiver registered; enableDap=false'])
                 new File(base, 'server-result.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
                     minecraft: target, artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
-                    palSha512: sha, requiredTests: requiredTests, modTests: modTests, codecRoundTrips: 175,
+                    palSha512: sha, requiredTests: requiredTests, modTests: modTests, codecRoundTrips: 176,
                     disabledGates: 15, disabledRequiredTests: 1, qteIndependentRequiredTests: qteTests,
                     packagedStartupProfiles: true, developmentMainAndPalRemoved: true
                 ])) + '\n'
@@ -324,7 +427,7 @@ gradle.projectsEvaluated {
                     minecraft: target, artifact: artifact.absolutePath, pal: release.filename, palSha512: sha,
                     artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                     server: true, client: true, network: true, developmentMainAndPalRemoved: true, strongDisconnectRecovery: true,
-                    requiredTests: requiredTests, modTests: modTests, builtInTests: 1, codecRoundTrips: 175, networkPhases: 132,
+                    requiredTests: requiredTests, modTests: modTests, builtInTests: 1, codecRoundTrips: 176, networkPhases: 132,
                     packagedStartupProfiles: true, disabledGates: 15, disabledRequiredTests: 1, qteIndependentRequiredTests: qteTests,
                     handSpinTrace: project.findProperty('handspin_trace') == 'true'
                 ])) + '\n'

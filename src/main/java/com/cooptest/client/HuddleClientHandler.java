@@ -42,6 +42,7 @@ public class HuddleClientHandler {
    private static int barPlayers = 0;
    private static boolean yawLocked = false;
    private static float lockedYaw = 0.0F;
+   private static boolean serverYawPinned = false;
 
    public static float breakLeft() {
       long now = System.currentTimeMillis();
@@ -72,7 +73,20 @@ public class HuddleClientHandler {
          barActive = payload.active();
          if (!payload.active()) {
             yawLocked = false;
+            serverYawPinned = false;
          }
+      }));
+      ClientPlayNetworking.registerGlobalReceiver(HuddleHandler.HuddleYawPayload.ID, (payload, ctx) -> ctx.client().execute(() -> {
+         Minecraft client = ctx.client();
+         if (!Float.isFinite(payload.yaw()) || client.player == null || !CoopAnimationHandler.isInHuddleAnim(client.player.getUUID())) {
+            return;
+         }
+         lockedYaw = payload.yaw();
+         yawLocked = true;
+         serverYawPinned = true;
+         client.player.setYRot(lockedYaw);
+         client.player.setYHeadRot(lockedYaw);
+         client.player.setYBodyRot(lockedYaw);
       }));
       ClientPlayNetworking.registerGlobalReceiver(HuddleHandler.HuddleHoldInfoPayload.ID, (payload, ctx) -> ctx.client().execute(() -> {
          holdingCount = payload.holding();
@@ -101,7 +115,7 @@ public class HuddleClientHandler {
                } else {
                   long win = client.getWindow().handle();
                   boolean inHuddle = CoopAnimationHandler.isInHuddleAnim(client.player.getUUID());
-                  if (inHuddle) {
+                  if (inHuddle || serverYawPinned) {
                      if (!yawLocked) {
                         lockedYaw = client.player.getYRot();
                         yawLocked = true;
@@ -186,6 +200,7 @@ public class HuddleClientHandler {
       barFill = 0.0F;
       barPlayers = 0;
       yawLocked = false;
+      serverYawPinned = false;
       fWasHeld = false;
       shiftWasHeld = false;
       gWasHeld = false;

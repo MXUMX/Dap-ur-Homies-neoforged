@@ -18,6 +18,12 @@ public final class CoopMovesGameTests {
         functions.put("grab_dismount", CoopMovesGameTests::grabDismount);
         functions.put("packet_codecs", CoopMovesGameTests::packetCodecs);
         functions.put("no_grief", TerrainProtectionTests::run);
+        for (String name : DapMotionTests.CASES) {
+            functions.put("dap_motion_" + name, helper -> DapMotionTests.run(helper, name));
+        }
+        for (String name : HuddleMembershipTests.CASES) {
+            functions.put("huddle_membership_" + name, helper -> HuddleMembershipTests.run(helper, name));
+        }
         for (String name : SlapInputTests.CASES) {
             functions.put("slap_input_" + name, helper -> SlapInputTests.run(helper, name));
         }
@@ -78,7 +84,7 @@ public final class CoopMovesGameTests {
         for (String name : SlapBuryTests.CASES) {
             functions.put("slap_bury_" + name, helper -> SlapBuryTests.run(helper, name));
         }
-        for (String name : new String[]{"blackflash_roll", "readyfive_arm", "readyhug_cleanup", "handspin_cleanup",
+        for (String name : new String[]{"blackflash_roll", "readyfive_arm", "readyhug_cleanup", "readyhug_keepalive", "handspin_cleanup",
                 "bros_cleanup", "flair_barrier", "hype_streak", "pact_cleanup", "mahito_crafting", "todo_slide",
                 "pass_cleanup", "pact_config", "spin_yeet_cleanup"}) {
             functions.put(name, helper -> UpstreamFeatureTests.run(helper, name));
@@ -326,7 +332,10 @@ public final class CoopMovesGameTests {
                 stateMap(HuddleHandler.class, "sessions").put(key, session);
                 for (UUID id : ids) stateMap(HuddleHandler.class, "playerSession").put(id, key);
                 PlayerCleanupHandler.cleanup(a);
-                for (UUID id : ids) check(helper, !HuddleHandler.isInHuddle(id), "Huddle member leaked");
+                check(helper, !HuddleHandler.isInHuddle(a.getUUID()) && HuddleHandler.isInHuddle(b.getUUID())
+                        && HuddleHandler.isInHuddle(c.getUUID()), "Founder departure did not preserve two survivors");
+                PlayerCleanupHandler.cleanup(b);
+                for (UUID id : ids) check(helper, !HuddleHandler.isInHuddle(id), "Singleton huddle member leaked");
             } else if (feature.equals("daphold_cleanup")) {
                 stateMap(DapHoldHandler.class, "activePairs").put(a.getUUID(), b.getUUID());
                 stateMap(DapHoldHandler.class, "groupJoiners").put(a.getUUID(),

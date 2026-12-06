@@ -1,6 +1,117 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-04. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-06. Versioned 26.x source handoff; full feature certification remains open.
+
+## Current Priority: Core Gameplay
+
+2026-12-05 follow-up: the user has prioritized completing the main interactions before broader
+optional-mode and edge-case certification. The next work is dap/follow-up chains, high-five
+contact, hug, grab/escape/throw, and push. Existing test inventories must not be described as
+completed playthroughs. The published `port.1` beta remains unchanged.
+
+The local development version is now `3.1.1-port.2`. It includes the modern huddle yaw packet
+and NeoForge protocol version 5. Both 26.2 loaders pass a three-client actual-entry/join,
+accepted-break/reward and settled-recovery control with correctly aligned cameras. Active
+nonfinite and post-end stale yaw packets are rejected. Exact producers, installations,
+captures and runner results are frozen locally in `dist/3.1.1-port.2/huddle-yaw-progress.json`.
+That checkpoint predates the membership and fire-input changes below and is not a six-target
+or full-runtime result.
+
+Thirteen new seeded server membership cases reproduced nine huddle defects: intragroup damage,
+founder death/offline/cleanup, offline joiners and retained departing-member input/glide state.
+Modern membership pruning and friendly-fire protection are now ported while retaining explicit
+server arguments instead of upstream's global server reference. Both founder ordinals retain
+two survivors; dropping below two retires the session. NeoForge 26.2 passes all thirteen new
+cases within 341 installed-server tests, 176 codec round trips and both startup profiles.
+The exact huddle-only checkpoint is `dist/3.1.1-port.2/huddle-membership-neoforge262.json`.
+These are seeded membership fixtures, not native death/disconnect playthroughs or new balance
+certification. Huddle reward scaling remains unchanged pending the separate balance choice.
+
+The keybind audit exposed a core fire-combo input gap: unlike modern official Fabric's client
+initializer, this port did not call `FireComboClientHandler.register()`. A two-native-client
+negative enters the real fire-dap API, receives both normal follow-up windows and pulses the
+bound input, but never transitions into the combo. No follow-up clocks are seeded; raw key
+polls use a test-only shim, not physical keyboard events. The exact producer/logs are retained
+in `dist/3.1.1-port.2/fire-input-red.json`. The missing registration is now restored locally.
+
+Passive, bounded observations then reproduced accepted C2S input followed by missing remote
+PAL playback when native player tracking was lost. A further fixture control observed an actor
+falling on the client before the teleported arena terrain loaded. The probe now waits for actual
+terrain, final landing and ten consecutive grounded ticks on both clients before entry. Both
+26.2 loaders pass quiet rebound-K controls, both PAL role tracks and movement recovery with no
+actor tracking losses on unchanged pre-motion binaries. The frozen checkpoint is
+`dist/3.1.1-port.2/fire-input-grounded-progress.json`. This explains the instrumented fixture
+failure; it does not prove the cause of earlier uninstrumented failures or implement generic
+mid-animation tracking replay. No gameplay window or animation assertion was weakened.
+
+A separate natural walking/held-G negative exposed a production 26.x movement bug: after
+4492ms and over nineteen blocks of actual movement per actor, fire charge remained zero for
+both. Server impulse velocity had zero horizontal components despite accepted player movement.
+`ChargedDapHandler` now uses vanilla `ServerPlayer.getKnownMovement()` instead of impulse
+`getDeltaMovement()`. Four independent direct cases (walking, stationary, accepted movement
+over impulse, mounted delegation) fail on the former installable JAR and pass on the candidate.
+This is a local 26.x API adaptation, not proof that official 1.21.x walking is broken.
+
+Both 26.2 loaders now pass actual vanilla walking and bound-G charging, natural tier-5 release
+at contact, timed G follow-up, both actual PAL role tracks, first-person/movement recovery and
+zero actor tracking losses. No charge/fire/QTE/animation clocks or velocities are seeded.
+Both exact producers also pass 345 installed-server cases, 176 codec round trips, disabled
+startup and eight independent-QTE cases. The strict frozen checkpoint is
+`dist/3.1.1-port.2/fire-moving-progress.json`, retaining negative evidence, exact installations
+and changed-class scope. Programmatic binds/raw-poll shims are not physical keyboard tests.
+All six moving-fire candidates pass release compilation/packaging and shared test compilation.
+The 26.3 test-only key type and removed-entity getter adaptations use the existing input adapter
+and a test-only field accessor. These hooks are excluded from the release JARs. Fresh natural
+workflows on the other four profiles, cancellation/timeout/overlap, acoustic output and full
+mounted fire/Heaven remain open.
+
+### Core High-Five Checkpoint
+
+Both 26.2 loaders pass ordinary paired high-five contact through the actual bound-H handler,
+natural recovery without taking the follow-up, repeat entry without resetting cooldowns, and
+the real timed two-player H combo. Both native clients observe both PAL clips, first-person
+state, ordinary unlocked movement, combo-locked movement and full recovery with no actor
+tracking losses. No contact/combo/session/animation clocks are seeded. No production high-five
+code changed for this checkpoint. Exact producers and logs are frozen locally in
+`dist/3.1.1-port.2/highfive-input-progress.json`; they precede the hug refresh below.
+Physical keys, fast/mixed/explosive and passing variants, ready-five, fake-outs, one-sided/missed
+combos and interruptions are not certified by this ordinary/combo workflow.
+
+### Sustained Hug Follow-Up
+
+Actual R readiness and bound-Shift polling enter a normal paired hug on the moving-fire
+candidate. Around five seconds after entry, both native clients' watchdog clears local hug
+ownership and movement blocking while the server still reports an active hug and PAL continues
+the paired looping clips. The exact negative is `dist/3.1.1-port.2/readyhug-watchdog-red.json`.
+The retained inspected modern official source has the same watchdog/no-refresh pattern;
+the native runtime negative was reproduced only on this port, not official 1.21.x binaries.
+
+The server now refreshes both participants' existing partner-specific HugSessionPayload once
+per ordinary healing pulse. The client watchdog and existing effect timing remain unchanged.
+Both 26.2 loaders pass a sustained 6500ms native loop, actual regeneration, Shift cancellation
+back to both grab-ready idle clips, final bound-R cancellation to NONE, and full first-person/
+movement recovery. An intermediate probe wrongly expected cancellation to return straight to
+NONE; `readyhug-return-fixture-red.json` retains that test-only expectation failure, not a
+second gameplay defect. Both exact producers pass 346 installed-server cases, 176 codecs,
+disabled startup and eight independent-QTE cases. The strict frozen checkpoint is
+`dist/3.1.1-port.2/readyhug-input-progress.json`, including the retained negatives, native
+installations/XML and narrow ReadyHugHandler-only production change since the high-five
+checkpoint. Hug packet/nested-class javap semantics are unchanged. These latest JARs do not
+inherit a full runtime certification from the earlier fire/high-five producers. The other
+versions' native hug workflows and interruption/lifecycle variants remain open.
+
+All six latest hug-refresh artifacts also pass release compilation/packaging and shared
+core-test compilation. Exact current JARs and package reports are retained locally in
+`dist/3.1.1-port.2/core-build-progress.json`. NeoForge class outputs are shared between sequential
+targets, so this does not retain independent per-target test bytecode. This is a build checkpoint,
+not native workflow or server-suite execution on the other four targets.
+
+Grab/escape/throw and push natural-input playthroughs remain next core priorities. Optional
+huddle reward balancing is deferred. Legacy J/L handlers are not activated just because their
+classes exist. `KEYBINDS.md` separates active controls from dormant inputs.
+
+New reports/logs remain local and are not approved for publication. No new six-target full
+132-phase/lifecycle matrix or full gameplay parity is claimed for these changing binaries.
 
 ## Delivery Handoff
 

@@ -2,6 +2,7 @@ package com.cooptest;
 
 import com.cooptest.platform.PayloadTypeRegistry;
 import com.cooptest.platform.ServerPlayNetworking;
+import com.cooptest.platform.ServerLivingEntityEvents;
 import com.cooptest.platform.ServerTickEvents;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -114,6 +115,11 @@ public class HuddleHandler {
       return a.compareTo(b) < 0 ? a + ":" + b : b + ":" + a;
    }
 
+   public static boolean sharingHuddle(UUID a, UUID b) {
+      String session = playerSession.get(a);
+      return session != null && session.equals(playerSession.get(b));
+   }
+
    public static void registerPayloads() {
       PayloadTypeRegistry.playC2S().register(HuddleHandler.HuddleFHoldPayload.ID, HuddleHandler.HuddleFHoldPayload.CODEC);
       PayloadTypeRegistry.playC2S().register(HuddleHandler.HuddleShiftPayload.ID, HuddleHandler.HuddleShiftPayload.CODEC);
@@ -127,6 +133,7 @@ public class HuddleHandler {
       PayloadTypeRegistry.playS2C().register(HuddleHandler.HuddleEndPayload.ID, HuddleHandler.HuddleEndPayload.CODEC);
       PayloadTypeRegistry.playS2C().register(HuddleHandler.HuddleBarPayload.ID, HuddleHandler.HuddleBarPayload.CODEC);
       PayloadTypeRegistry.playS2C().register(HuddleHandler.HuddleShakePayload.ID, HuddleHandler.HuddleShakePayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(HuddleHandler.HuddleYawPayload.ID, HuddleHandler.HuddleYawPayload.CODEC);
    }
 
    public static void register() {
@@ -156,6 +163,13 @@ public class HuddleHandler {
       ServerPlayNetworking.registerGlobalReceiver(HuddleHandler.HuddleTapPayload.ID, (payload, ctx) -> ctx.server().execute(() -> onTap(ctx.player())));
       ServerPlayNetworking.registerGlobalReceiver(HuddleHandler.HuddleCancelPayload.ID, (payload, ctx) -> ctx.server().execute(() -> onCancel(ctx.player())));
       ServerTickEvents.END_SERVER_TICK.register(HuddleHandler::tick);
+      ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+         if (entity instanceof ServerPlayer victim && source.getEntity() instanceof ServerPlayer attacker
+               && !attacker.getUUID().equals(victim.getUUID())) {
+            return !sharingHuddle(victim.getUUID(), attacker.getUUID());
+         }
+         return true;
+      });
    }
 
    private static void onShiftHold(ServerPlayer player, boolean holding) {
@@ -313,13 +327,7 @@ public class HuddleHandler {
             if (server != null) {
                UUID id = player.getUUID();
                com.cooptest.neoforge.PlayerActions.message(player, Component.literal("§7left the huddle"), true);
-               s.players.remove(id);
-               s.holdsF.remove(id);
-               s.cancelArmed.remove(id);
-               s.holdsOpen.remove(id);
-               playerSession.remove(id);
-               PoseNetworking.broadcastAnimState(player, 0);
-               ServerPlayNetworking.send(player, new HuddleHandler.HuddleBarPayload(0.0F, 0, false));
+               removeMember(s, id, server);
                if (s.players.size() < 2) {
                   failHuddle(s, server);
                } else {
@@ -699,6 +707,7 @@ public class HuddleHandler {
             if (g.ticksLeft <= 0) {
                g.player.setYRot(g.yaw);
                g.player.setYBodyRot(g.yaw);
+               ServerPlayNetworking.send(g.player, new HuddleHandler.HuddleYawPayload(g.yaw));
                it.remove();
             }
          } else {
@@ -767,6 +776,7 @@ public class HuddleHandler {
                com.cooptest.neoforge.PlayerActions.teleport(p, (ServerLevel)p.level(), px, p.getY(), pz, yaw, 0.0F);
                p.setYRot(yaw);
                p.setYBodyRot(yaw);
+               ServerPlayNetworking.send(p, new HuddleHandler.HuddleYawPayload(yaw));
             }
          }
       }
@@ -817,20 +827,21 @@ public class HuddleHandler {
          }
       }
 
-      ServerPlayer p1 = server.getPlayerList().getPlayer(s.p1);
-      ServerPlayer p2 = server.getPlayerList().getPlayer(s.p2);
-      if (p1 != null && p2 != null) {
-         List<ServerPlayer> live = new ArrayList<>();
-
-         for (UUID uid : s.players) {
-            ServerPlayer lp = server.getPlayerList().getPlayer(uid);
-            if (lp == null) {
-               failHuddle(s, server);
-               return;
-            }
-
+      List<ServerPlayer> live = new ArrayList<>();
+      boolean pruned = false;
+      for (UUID uid : new ArrayList<>(s.players)) {
+         ServerPlayer lp = server.getPlayerList().getPlayer(uid);
+         if (lp == null || !lp.isAlive()) {
+            removeMember(s, uid, server);
+            pruned = true;
+         } else {
             live.add(lp);
          }
+      }
+      if (live.size() >= 2) {
+         ServerPlayer p1 = live.get(0);
+         ServerPlayer p2 = live.get(1);
+         if (pruned) smoothRepositionAll(s, server);
 
          if (!s.holdsOpen.isEmpty()) {
             s.huddleStart = now - 1L;
@@ -1277,41 +1288,46 @@ public class HuddleHandler {
 
    public static void cleanup(UUID id, MinecraftServer server) {
       fHoldStart.remove(id);
+      joinerEnterMs.remove(id);
+      lastFullCharge.remove(id);
+      pendingGlide.removeIf(glide -> glide.player.getUUID().equals(id));
       String k = playerSession.get(id);
       HuddleHandler.HuddleSession s = k != null ? sessions.get(k) : null;
-      if (s != null && server != null) {
-         if (!id.equals(s.p1) && !id.equals(s.p2) && s.players.size() > 2) {
-            s.players.remove(id);
-            s.holdsF.remove(id);
-            s.cancelArmed.remove(id);
-            s.holdsOpen.remove(id);
-            playerSession.remove(id);
-            joinerEnterMs.remove(id);
-            ServerPlayer leaver = server.getPlayerList().getPlayer(id);
-            if (leaver != null) {
-               PoseNetworking.broadcastAnimState(leaver, 0);
-               ServerPlayNetworking.send(leaver, new HuddleHandler.HuddleBarPayload(0.0F, 0, false));
-               ServerPlayNetworking.send(leaver, new HuddleHandler.HuddleEndPayload(s.p1, s.p2, false));
-               ServerPlayNetworking.send(leaver, new ChargedDapHandler.PerfectDapFreezePayload(false));
-            }
-
-            smoothRepositionAll(s, server);
-         } else {
+      if (s != null) {
+         removeMember(s, id, server);
+         if (s.players.size() < 2) {
             failHuddle(s, server);
+         } else if (server != null) {
+            smoothRepositionAll(s, server);
          }
       } else {
-         cleanup(id);
+         playerSession.remove(id);
       }
    }
 
    public static void cleanup(UUID id) {
+      cleanup(id, null);
+   }
+
+   private static void removeMember(HuddleHandler.HuddleSession s, UUID id, MinecraftServer server) {
+      s.players.remove(id);
+      s.holdsF.remove(id);
+      s.cancelArmed.remove(id);
+      s.holdsOpen.remove(id);
+      s.qteHits.remove(id);
+      s.breakHits.remove(id);
+      s.lastTapByPlayer.remove(id);
+      playerSession.remove(id);
       fHoldStart.remove(id);
-      String k = playerSession.remove(id);
-      if (k != null) {
-         HuddleHandler.HuddleSession s = sessions.remove(k);
-         if (s != null) {
-            playerSession.remove(s.p1.equals(id) ? s.p2 : s.p1);
-         }
+      joinerEnterMs.remove(id);
+      lastFullCharge.remove(id);
+      pendingGlide.removeIf(glide -> glide.player.getUUID().equals(id));
+      ServerPlayer leaver = server != null ? server.getPlayerList().getPlayer(id) : null;
+      if (leaver != null) {
+         PoseNetworking.broadcastAnimState(leaver, 0);
+         ServerPlayNetworking.send(leaver, new HuddleHandler.HuddleBarPayload(0.0F, 0, false));
+         ServerPlayNetworking.send(leaver, new HuddleHandler.HuddleEndPayload(s.p1, s.p2, false));
+         ServerPlayNetworking.send(leaver, new ChargedDapHandler.PerfectDapFreezePayload(false));
       }
    }
 
@@ -1444,6 +1460,17 @@ public class HuddleHandler {
       );
 
       public Type<HuddleHandler.HuddleHoldOpenPayload> type() {
+         return ID;
+      }
+   }
+
+   public record HuddleYawPayload(float yaw) implements CustomPacketPayload {
+      public static final Type<HuddleHandler.HuddleYawPayload> ID = new Type<>(Identifier.fromNamespaceAndPath("testcoop", "huddle_yaw"));
+      public static final StreamCodec<FriendlyByteBuf, HuddleHandler.HuddleYawPayload> CODEC = StreamCodec.ofMember(
+         (payload, buffer) -> buffer.writeFloat(payload.yaw()), buffer -> new HuddleHandler.HuddleYawPayload(buffer.readFloat()));
+
+      @Override
+      public Type<HuddleHandler.HuddleYawPayload> type() {
          return ID;
       }
    }

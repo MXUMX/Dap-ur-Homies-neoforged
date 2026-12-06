@@ -1,0 +1,69 @@
+# Dap ur Homies: Features and Keybinds
+
+Default controls in the current 26.x port source, shared by the NeoForge and Fabric builds. This describes the local `3.1.1-port.2` development snapshot, not a certification that every feature has passed multiplayer playthrough testing. Features can be disabled in the server configuration.
+
+The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Dap ur Homies** in Minecraft's Controls menu. `Shift`, `Space`, `W/A/S/D`, and sprint below mean the default vanilla controls. Some contextual handlers still read physical keys directly; rebinding the main action does not update every contextual shortcut. `F` is a contextual input, not a registered mod binding, and can also trigger vanilla swap-offhand.
+
+*   Charged dap with `G`: hold to charge, then release near your partner with an empty main hand
+*   Dap timing tiers: determined by the players' charge/release timing; no separate key
+*   Dap combo chain: follow the on-screen `G` / `H` timing prompts
+*   Dap hold/group dap: the legacy hold-loop input is currently unbound and unavailable in Controls; releasing `G` sends a nearby group-join request, but the hold-loop controls are not fully wired up
+*   Face-to-face / normal dap: use `G` while facing your partner; both hold `G` during the handshake loop and release to end it
+*   Fire dap: hold `G` while moving to build fire charge, then release near your partner; press `G` again during the fire-combo follow-up prompt. Natural moving charge and the follow-up pass on both 26.2 development builds; the remaining versions and variants still need playthrough verification. The old `J` shortcut is not used
+*   Dap flair and sike follow-up: press `G` during the corresponding on-screen follow-up window
+*   High five with `H`, with an empty main hand
+*   High five combo: both players press `H` again during the combo window
+*   Passing high five: use `H` while passing another player with their hand raised; positioning selects the passing variant
+*   Ready high five: both players enter grab-ready with `R`, then press `H` close together; jumping selects the airborne variant
+*   Sike / fake-out high five: press `H` while holding right-click, outside grab-ready mode
+*   Directional handshake: raise your hand with `H`, then right-click to toggle handshake-ready; use `W/A/S/D` during the handshake and `F` to end it
+*   Friendship pact: both hold `G` during the face-to-face handshake loop to seal it; `/handshake` shows your record, and `/handshake <player> broken` reports a betrayal
+*   Hug: both players enter grab-ready with `R`, face each other nearby, and hold `Shift` for about one second without right-click; release and press `Shift` again to cancel once the hug is established
+*   QTE interactions, including dap chains and fusion: press the displayed `G` / `H` prompt; the old list's separate "QTE hug" is not a separately wired input flow in this snapshot
+*   Post-dap duo pose: both players hold `F` within the short window after a dap/combo; release `F` to finish
+*   Huddle: hold `G` + `Shift` near other players with an empty main hand; hold `G` to keep the group open, release to begin, then tap `G` for the shared bar and final break prompt; press `Shift` again to leave after the initial grace period. Huddle fixes and validation are still in progress; avoid huddles in the published `port.1` beta
+*   Grab players with `R`: toggle grab-ready with empty hands and approach a player in reach; press `R` again to cancel readiness or drop your passenger
+*   Escape another player's grab with `Shift`
+*   Throw grabbed players: hold right-click to charge, then release; `T` is not the throw control
+*   Human shield mode: left-click while holding a player to toggle it; disable shield mode before throwing
+*   Spin after being thrown: press/hold `Shift`; release to stop spinning
+*   Helicopter-style flight: airborne spinning while carrying another player; release `Shift` to transition into a ground pound
+*   Ground pound: press `Shift` again while spinning, or quickly re-press it after releasing spin
+*   Airborne steering after a throw: `W/A/S/D`
+*   Elytra boost after a throw: press `Space` with an elytra equipped
+*   Spear strike / missile steering: hold right-click while airborne after a throw, with an empty main hand and without riding another entity; steer with the mouse
+*   Hand spin: both players enter grab-ready with `R`, face each other, and hold physical `G`; release `G` to exit
+*   Spin Yeet: hold `M` near a living entity to start spinning it, then release `M` to launch it
+*   Push interaction: hold `Shift` and right-click a nearby player to prepare; the other player right-clicks the prepared pusher to launch. The grab-ready variant starts with `R`, then `Shift` + right-click. Jumping just before accepting changes launch strength
+*   Fall catch: enter catch/grab-ready with `R` and position yourself to catch the falling player; catching is proximity-based
+*   Fall dap: hold `G` during a long fall without an elytra; it requires at least 20 blocks of tracked falling distance and additional charge time, and is suppressed while sprinting with a fully charged dap
+*   Squash animation: a contextual fall-dap result; no separate key
+*   Mario jump off another player: press `Space` while on their head
+*   Kick with `T`; while sprinting, hold `T` to charge and release it for a drop kick
+*   Clap with `V`, with an empty main hand while not in a conflicting interaction; `V` is not the human-shield toggle
+*   Todo effect: `V` claps can trigger its swap mechanic; holding right-click with an empty main hand supplies the effect's targeting input
+*   High-five/dap clash: tap physical `Space` during the clash; newly pressing physical `G`, `H`, `R`, or either `Shift` cancels it
+*   Black Flash re-dap: press `G` when prompted; use left-click / Attack during its slide attack
+*   Meteor strike: press physical `G` when the ability is granted and ready; no separate registered meteor key
+*   Slap / fish slap: hold and release `G` while targeting another player; holding a supported raw fish selects fish slap
+*   Strong slap: toggle arming with `/slap`, then charge/release `G` behind another player and follow the QTE prompts
+*   Buried-player escape: press `Space` after the initial stuck period; another player can also dig you out
+*   Broken-neck resistance: attempting to look upward with the mouse triggers the resistance input
+*   Sit mechanic with `/sit`; a nearby helper holds `F` to reach down, then releases `F` within close range to help the sitter up
+*   Black hood: right-click another player while holding the hood to equip it; its original equipper or an operator can `Shift` + right-click the hooded player to remove it
+*   Cuffed-player interactions: `Shift` + right-click with an empty hand to carry a cuffed player; `Shift` + right-click an entity or block to drop them; right-click the cuffed player with food or a potion to administer it. Cuffing itself is command-controlled, not a dedicated key
+*   Bros mode: both players hold `G` + `H` near each other to enter, then release both before using abilities; press `Shift` to leave
+*   Bros Rush: both players tap `G`
+*   Bros Pulse: both players tap `H`
+*   Bros shield recharge: both players hold `G`
+*   Bros Bunker: both players hold `H`
+*   Bros movement: vanilla movement, jump, sprint, and mouse controls
+*   Mahito potion effect: modifies the relevant interaction automatically; no dedicated key
+*   First-person animation support: automatic; no dedicated mod key
+*   Custom sounds: automatic; no dedicated key
+*   Custom player animations through Player Animation Library: automatic; no dedicated key
+*   Client comfort settings with `/dap settings`; `/coopshake` toggles camera shake and `/coopflash` toggles impact frames
+*   Main config file: `config/coopmoves.json`; client comfort config: `config/coopmoves_client.json`
+*   Inactive legacy shortcuts: `J` (Divine Flame) and `L` (Bonk) exist in source handlers but are not registered by the current client initializer; neither is an available mod keybind in this snapshot
+
+Source basis: [client registration](src/main/java/com/cooptest/TestCoopClient.java), [grab/mouse controls](src/main/java/com/cooptest/GrabInputHandler.java), and the registered contextual handlers in [client](src/main/java/com/cooptest/client), [highfive](src/main/java/com/cooptest/highfive/client), [spin](src/main/java/com/cooptest/spin/client), and [bros](src/main/java/com/cooptest/bros/client). Operator/debug commands are outside this gameplay-keybind list.

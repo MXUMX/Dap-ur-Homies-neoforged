@@ -16,6 +16,33 @@ not by running the official 1.21.x binaries. The local ownership correction is t
 
 ## Huddle Follow-Up
 
+Additional retained modern Fabric source differences are now being reconciled locally:
+`HuddleYawPayload`, member-to-member damage protection, live-member pruning and continuation
+after a founder leaves. The 26.2 camera checkpoint and thirteen seeded membership cases are
+documented in `FULL_PORT_PROGRESS.md`; they do not certify every target or real disconnect
+playthroughs. Modern group-scaled huddle rewards have not yet replaced the older fixed rewards.
+
+The same initializer comparison finds `FireComboClientHandler.register()` in official modern
+Fabric but missing from the former port. A two-client negative confirms the absent follow-up
+input; the call is now restored locally. This is distinct from the dormant legacy `J` Divine
+Flame handler and unbound dap-hold loop. Core gameplay validation now takes priority over
+expanding optional-mode certification.
+
+The subsequent natural fire-charge probe found a separate 26.x adaptation gap: accepted walking
+does not appear in server impulse velocity. The local charge/tier helper now uses vanilla
+`ServerPlayer.getKnownMovement()`, including its passenger delegation. Four old-JAR negatives
+and both 26.2 loaders' natural walking/tier-5/G-follow-up workflows are retained locally in
+`dist/3.1.1-port.2/fire-moving-progress.json`. This does not claim a new upstream release or a
+runtime defect in official 1.21.x; only this port's former installed binary was reproduced.
+
+Core ordinary high-five/repeat/timed-combo input now passes on both 26.2 loaders without
+changing production high-five code. A separate sustained-hug probe reproduces local watchdog
+release after roughly five seconds while the actual server session and PAL loop remain active.
+The retained modern official source also has the watchdog with no periodic session refresh;
+only our installable 26.x runtime was reproduced. The local fix refreshes both existing
+partner-specific session packets during normal healing pulses, preserving the watchdog,
+regeneration and effect cadence. Exact scope and negative evidence are in FULL_PORT_PROGRESS.md.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

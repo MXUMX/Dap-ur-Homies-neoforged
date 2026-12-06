@@ -145,16 +145,16 @@ and [historical feature audit](FEATURE_AUDIT.md).
 - Charged dap with `G`  
 - Dap timing tiers  
 - Dap combo chain  
-- Dap hold/group dap  
+- Dap hold/group dap (legacy hold input is unbound; not certified reachable)
 - Face-to-face / normal dap  
-- Fire dap combo using `J`  
+- Fire dap and combo follow-up using `G`
 - High five with `H`  
 - Directional handshake with timed movement-key combinations
-- High five combo/hug/QTE hug  
+- High five combo and ready hug; no separate active QTE-hug input
 - Huddle  
 - Grab players with `R`  
-- Throw grabbed players with `T`  
-- Human shield mode with `V`  
+- Throw grabbed players by holding and releasing right-click
+- Human shield mode with left-click while carrying a player
 - Spin/helicopter-style grab  
 - Ground pound  
 - Push interaction  
@@ -164,7 +164,7 @@ and [historical feature audit](FEATURE_AUDIT.md).
 - Mario jump off another player  
 - Kick/drop kick  
 - Clap  
-- Hug with `F`  
+- Hug by both entering grab-ready with `R`, then holding `Shift` face-to-face
 - Sit mechanic with `/sit`  
 - Mahito (potion effect)  
 - First-person animation support  
@@ -180,6 +180,14 @@ and [historical feature audit](FEATURE_AUDIT.md).
 - Pact records, rally revival and flair barriers
 - Black hood and cuffs
 - Updated huddle, free look, impact compositing and optional compatibility hooks
+
+See [the complete keybind list](KEYBINDS.md) for contextual controls and inactive legacy inputs.
+The current local `port.2` candidate fixes moving fire charge and restores the G follow-up;
+both 26.2 loaders pass the focused two-player workflow. Core ordinary/repeat/combo high fives
+also pass on both loaders. A later local candidate fixes sustained-hug watchdog desynchronization
+and passes both 26.2 loaders' native entry/healing/cancellation recovery and 346 installed-server
+tests. These checkpoints cover their own exact binaries, not every feature or other versions'
+playthroughs. None of these fixes is in the published `port.1` beta.
 
 ### Requirements
 
@@ -213,7 +221,7 @@ compatibility is not certified.
 ### Building
 
 With JDK 25 selected in `JAVA_HOME`, run `./gradlew build`.
-The mod JAR is written to `build/libs/coopmod-3.1.1-port.1+mc26.2.jar`.
+The current development JAR is written to `build/libs/coopmod-3.1.1-port.2+mc26.2.jar`.
 Development clients and servers use separate directories under `build/run-26.2/`.
 
 Run `./gradlew runGameTestServer` for the server regression suite. It checks grab/dismount,
@@ -232,8 +240,10 @@ the NeoForge wrapper remains on Gradle 9.2.1.
 
 `sh fabric/gradlew runClientGameTest` runs the native command, creative inventory and GPU scene.
 Then run `sh fabric/gradlew -I ../scripts/verify-fabric-network.gradle verifyNetwork` for two
-independent loopback clients. `node scripts/audit-fabric-release.mjs <version>` inspects its
-packaged metadata, mixins, effects and absence of NeoForge/test bytecode.
+independent loopback clients. `sh fabric/gradlew verifyRelease` checks the exact current
+artifact's metadata, mixins, effects and absence of NeoForge/test bytecode. It also runs during
+Fabric builds. The underlying `node scripts/audit-fabric-release.mjs <minecraft> <mod-version+mcSuffix> [jar]`
+supports explicitly checking retained artifacts without selecting an older JAR accidentally.
 
 The geometry, mixin, post-effect and PAL parsing checks are available as
 `verifyGeometry verifyMixinTargets verifyPostEffects verifyAnimations` Gradle tasks.
