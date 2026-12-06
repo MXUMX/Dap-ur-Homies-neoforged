@@ -99,7 +99,33 @@ public final class CoopMovesGameTests {
                 "disabled_mahito", "highfive_cleanup"}) {
             functions.put(name, helper -> audit(helper, name));
         }
+        functions.put("shield_return_visuals", helper -> grabVisuals(helper, false));
+        functions.put("throw_visuals", helper -> grabVisuals(helper, true));
         return functions;
+    }
+
+    private static void grabVisuals(GameTestHelper helper, boolean throwing) {
+        try (var actors = new TestPlayers(helper, "grab-visual")) {
+            var a = actors.first; var b = actors.second;
+            grab(helper, a, b);
+            if (throwing) {
+                TestPackets.watch(a.getUUID());
+                check(helper, GrabMechanic.tryThrow(a, 1), "Actual throw did not start");
+                check(helper, TestPackets.received(a.getUUID(), PoseNetworking.AnimStateSyncPayload.class).stream()
+                    .anyMatch(packet -> packet.playerId().equals(a.getUUID())
+                        && packet.animStateOrdinal() == com.cooptest.client.CoopAnimationHandler.AnimState.GRAB_THROWING.ordinal()),
+                    "Accepted throw clears the thrower's animation instead of acknowledging throw playback");
+            } else {
+                check(helper, GrabMechanic.toggleShieldMode(a), "Shield entry failed");
+                GrabMechanic.shieldSwapCooldown.remove(a.getUUID());
+                TestPackets.watch(b.getUUID());
+                check(helper, GrabMechanic.toggleShieldMode(a) && b.getVehicle() == a, "Shield exit did not remount holder");
+                check(helper, TestPackets.received(b.getUUID(), PoseNetworking.AnimStateSyncPayload.class).stream()
+                    .anyMatch(packet -> packet.playerId().equals(b.getUUID()) && packet.animStateOrdinal() == 0),
+                    "Shield return does not send the passenger's animation reset");
+            }
+            helper.succeed();
+        }
     }
 
     public static void verifyPackagedOrigins(boolean client) {

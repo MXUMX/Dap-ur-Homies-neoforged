@@ -22,7 +22,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   QTE interactions, including dap chains and fusion: press the displayed `G` / `H` prompt; the old list's separate "QTE hug" is not a separately wired input flow in this snapshot
 *   Post-dap duo pose: both players hold `F` within the short window after a dap/combo; release `F` to finish
 *   Huddle: hold `G` + `Shift` near other players with an empty main hand; hold `G` to keep the group open, release to begin, then tap `G` for the shared bar and final break prompt; press `Shift` again to leave after the initial grace period. Huddle fixes and validation are still in progress; avoid huddles in the published `port.1` beta
-*   Grab players with `R`: toggle grab-ready with empty hands and approach a player in reach; press `R` again to cancel readiness or drop your passenger
+*   Grab players with `R`: toggle grab-ready with empty hands; the other player right-clicks you within reach to be picked up. Press `R` again to cancel readiness or drop your passenger
 *   Escape another player's grab with `Shift`
 *   Throw grabbed players: hold right-click to charge, then release; `T` is not the throw control
 *   Human shield mode: left-click while holding a player to toggle it; disable shield mode before throwing
@@ -34,7 +34,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Spear strike / missile steering: hold right-click while airborne after a throw, with an empty main hand and without riding another entity; steer with the mouse
 *   Hand spin: both players enter grab-ready with `R`, face each other, and hold physical `G`; release `G` to exit
 *   Spin Yeet: hold `M` near a living entity to start spinning it, then release `M` to launch it
-*   Push interaction: hold `Shift` and right-click a nearby player to prepare; the other player right-clicks the prepared pusher to launch. The grab-ready variant starts with `R`, then `Shift` + right-click. Jumping just before accepting changes launch strength
+*   Push interaction: enter grab-ready with `R`, then hold `Shift` + right-click for about 1.5 seconds to prepare. Keep holding `Shift`; the other player right-clicks you to launch. Release `Shift` to leave push-ready mode. Jumping just before accepting selects the high boost; the old push handler without `R` readiness is not initialized
 *   Fall catch: enter catch/grab-ready with `R` and position yourself to catch the falling player; catching is proximity-based
 *   Fall dap: hold `G` during a long fall without an elytra; it requires at least 20 blocks of tracked falling distance and additional charge time, and is suppressed while sprinting with a fully charged dap
 *   Squash animation: a contextual fall-dap result; no separate key

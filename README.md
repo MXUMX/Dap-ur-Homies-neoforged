@@ -152,7 +152,7 @@ and [historical feature audit](FEATURE_AUDIT.md).
 - Directional handshake with timed movement-key combinations
 - High five combo and ready hug; no separate active QTE-hug input
 - Huddle  
-- Grab players with `R`  
+- Grab readiness with `R`; the partner right-clicks to be picked up
 - Throw grabbed players by holding and releasing right-click
 - Human shield mode with left-click while carrying a player
 - Spin/helicopter-style grab  
@@ -188,6 +188,11 @@ also pass on both loaders. A later local candidate fixes sustained-hug watchdog 
 and passes both 26.2 loaders' native entry/healing/cancellation recovery and 346 installed-server
 tests. These checkpoints cover their own exact binaries, not every feature or other versions'
 playthroughs. None of these fixes is in the published `port.1` beta.
+
+The subsequent shield/throw visual fixes pass a twenty-phase natural grab/escape/drop,
+shield/return, full charged throw/landing and ready-push/landing/recovery workflow on all six
+targets. Each exact candidate also passes 348 installed-server tests and both startup profiles.
+This remains focused core-workflow evidence, not every ability variant or compatibility add-on.
 
 ### Requirements
 

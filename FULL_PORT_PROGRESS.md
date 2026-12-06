@@ -106,9 +106,49 @@ core-test compilation. Exact current JARs and package reports are retained local
 targets, so this does not retain independent per-target test bytecode. This is a build checkpoint,
 not native workflow or server-suite execution on the other four targets.
 
-Grab/escape/throw and push natural-input playthroughs remain next core priorities. Optional
-huddle reward balancing is deferred. Legacy J/L handlers are not activated just because their
-classes exist. `KEYBINDS.md` separates active controls from dormant inputs.
+### Grab, Throw And Push Core Checkpoint
+
+Natural R readiness and the partner's native right-click interaction, bound-Shift escape and
+bound-R drop now pass in both clients. R alone does not pick up a nearby player; KEYBINDS.md
+now states the required partner interaction. The same probe exposed stale shield playback:
+after a left-click shield round trip, the passenger retains the `shield` PAL clip and first-person
+state despite being remounted. The exact NeoForge 26.2 negative is retained locally in
+`dist/3.1.1-port.2/shield-return-visual-red.json`. Shield exit now explicitly resets the
+passenger's animation, retaining the native remount and carry maps.
+
+A following natural throw reaches actual guest flight, but the former server acknowledgement
+clears the thrower's predicted animation. The accepted throw now acknowledges GRAB_THROWING,
+network playback initializes its existing six-tick timer, and retirement clears both PAL's
+retained trigger and local first-person mode. `grab-throw-observation-red.json` retains the
+earlier missing-host-clip outcome and its exact producer. That uninstrumented negative alone
+does not establish precise frame timing. Its thin grass floor also permits destructive
+fall-through; the final arena has bedrock underneath rather than disabling terrain behavior.
+An initial new server packet check used players outside the native broadcast list; it now uses
+the established TestPlayers fixture. That false capture failure is not a second gameplay bug.
+
+All six current candidates pass the same twenty-phase two-client workflow: R/vanilla pickup,
+Shift escape, R drop, left-click shield and return, fully charged actual mouse-poll throw,
+native flight/landing, PAL and first-person recovery, then default 1500ms ready-push arming,
+native medium launch/landing, Shift disarm and final R recovery. No action clocks, mounts or
+launch velocities are seeded. The native game-mode interaction API targets the known partner;
+this is not physical mouse input or crosshair-acquisition testing. The creative actors and
+between-workflow arena repair/repositioning are explicit fixture setup.
+
+Each exact artifact also passes 348 installed-server cases, 176 codecs, disabled startup and
+eight independent-QTE cases. Two new regressions check the actual shield-reset and accepted-throw
+animation payloads. The strict frozen checkpoint is
+`dist/3.1.1-port.2/grab-push-input-matrix.json`, retaining all six native installations/XML,
+ordered acknowledgements, old negatives and production change scope. Only GrabMechanic and
+CoopAnimationHandler class families change since the pre-grab checkpoint; animation ordinals
+and grab nested protocol/state javap semantics remain unchanged. The earlier 26.2-only
+`grab-input-progress.json` and `grab-push-input-progress.json` retain their original scope.
+
+Push low/high/carried/ceiling variants, survival hunger/damage, shield damage redirection,
+alternate throw powers and interruption/lifecycle combinations remain open. The old push handler
+without R readiness is not initialized in either inspected official variant or this port;
+the active route is R followed by Shift/right-click. Remaining dap/high-five variants are next
+core priorities. Optional huddle reward balancing remains deferred. Legacy J/L handlers are not
+activated just because their classes exist. KEYBINDS.md separates active and dormant controls.
 
 New reports/logs remain local and are not approved for publication. No new six-target full
 132-phase/lifecycle matrix or full gameplay parity is claimed for these changing binaries.

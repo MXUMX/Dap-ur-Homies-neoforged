@@ -14,6 +14,12 @@ abstract class AuditDapInputMixin {
     private static void dapInput(int key, CallbackInfoReturnable<Boolean> callback) {
         Boolean value = FireDapInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.ReadyHugInputAudit.rawKeyOverride(key);
+        if (value == null) value = com.cooptest.gametest.GrabInputAudit.rawKeyOverride(key);
+        if (value != null) callback.setReturnValue(value);
+    }
+    @Inject(method = "mouseDown", at = @At("HEAD"), cancellable = true)
+    private static void grabMouseInput(int button, CallbackInfoReturnable<Boolean> callback) {
+        Boolean value = com.cooptest.gametest.GrabInputAudit.rawMouseOverride(button);
         if (value != null) callback.setReturnValue(value);
     }
 }

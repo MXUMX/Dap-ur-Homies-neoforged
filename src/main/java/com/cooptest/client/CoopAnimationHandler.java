@@ -673,8 +673,10 @@ public class CoopAnimationHandler {
                                           animStates.put(playerId, CoopAnimationHandler.AnimState.GRAB_HOLDING);
                                        }
                                     } else {
+                                       controller.stopTriggeredAnimation();
                                        controller.stop();
                                        if (isLocalPlayer) {
+                                          FirstPersonAnimationTest.stop();
                                           syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                        } else {
                                           animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
@@ -2575,6 +2577,7 @@ public class CoopAnimationHandler {
                   if (client.level != null) {
                      long worldTime = client.level.getGameTime();
                      switch (state) {
+                        case GRAB_THROWING:
                         case DAP_HIT:
                         case FIRE_DAP_HIT:
                         case HIGHFIVE_END:

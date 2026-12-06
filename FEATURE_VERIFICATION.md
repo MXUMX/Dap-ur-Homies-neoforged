@@ -106,16 +106,16 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 
 | Feature | Exercised Evidence | Still To Exercise |
 | --- | --- | --- |
-| Grab ready / player mounting | Server forced-mount regression; network mount on both clients | Physical key input, exact distance boundaries |
+| Grab ready / player mounting | All six current candidates: actual bound R and partner native game-mode right-click create the real server mount, both passenger links/carry maps and carrier PAL/first-person state; no mount seeding. Shared twenty-phase checkpoint: local `dist/3.1.1-port.2/grab-push-input-matrix.json` | Physical key/crosshair acquisition, exact distance/item boundaries and third observers |
 | Manual dismount | Network vanilla shift-input packet; both clients clear passenger links, maps and poses | Third observer, lag and packet loss |
-| Drop / escape | Server and actual C2S/S2C network checks for both participants | Cross-feature overlap |
-| Charged throw | Server detach, velocity, tracking, disabled switch and invalid-power bounds | Charge HUD, trajectory, full flight/landing |
+| Drop / escape | All six current candidates: real registered R drop and bound-Shift escape clear both clients' passenger links, maps, poses, PAL/first-person state and restore movement before natural re-entry | Arbitrary cross-feature overlap, lag and packet loss |
+| Charged throw | All six current candidates: default-clock full right-mouse-poll charge/relay, real release, both-client throw PAL, actual flight and natural landing/control recovery. Accepted throw acknowledgement and network timer/trigger/first-person retirement fixed; new actual-payload regression passes within 348 installed tests. Existing velocity/configuration/power-bound fixtures retained | Physical mouse/HUD pixel inspection, survival hunger/damage, alternate powers/aims, steering, elytra, hazards and interruption/lifecycle variants |
 | Air steering / elytra boost | Inventory | Real airborne input, boost limits and landing |
 | Carrying slowdown | Login/cleanup modifier tests | Movement-speed balance |
-| Human shield | Server entry/cooldown/return; network stand mount and return | Damage redirection, chained shields, projectiles |
+| Human shield | All six current candidates: actual left-mouse polling enters the native stand mount and returns after the real cooldown. Passenger's stale shield PAL/first-person state reproduced and explicitly reset on return; both clients then complete a real charged throw. New actual-reset-payload server regression included | Damage redirection, chained shields, projectiles, physical input and interruptions |
 | Helicopter spin / pickup | Inventory | Full pickup, orbit and launch |
 | Ground pound / mega pound | PAL dive/land resources; actual no-grief impact | Airborne trigger, landing, damage and mega branch |
-| Push / ready push | Inventory and lifecycle wiring | Impulse, contact, cooldown and immunity |
+| Push / ready push | All six current candidates: actual R/Shift/right-mouse-poll default arming, native partner interaction, medium boost with actual flight/landing, both-client PAL, server launch/immunity record, Shift disarm and final R/PAL/first-person/movement recovery. No launch motion or action clocks seeded | Low/high/carried boosts, ceiling cap, repeat/cooldown/immunity boundaries, damage and interruptions; old non-ready handler is dormant upstream and here |
 | Fall catch | Inventory | Falling contact, fall-damage prevention and recovery |
 | Mario jump | Inventory | Bounce, cooldown and partner reaction |
 | Charged dap tiers | 22 input/matching cases; ordinary tier 0-2 delayed impact-sound/reset completion, cleanup and re-entry checks; shared positioning validity/identity/re-entry/timeout cases. Socket clients exercise bound G, unrelated results, pending cleanup/rejection, tier-1 PAL/first-person/movement recovery, and seeded ordinary-entry interruption preserving a replacement visual past the old reset | Default charge-window timing, complete tier 0/2 visual branches and higher-tier effects, exact audio/knockback/damage, broader interruption, physical input and real third observers |

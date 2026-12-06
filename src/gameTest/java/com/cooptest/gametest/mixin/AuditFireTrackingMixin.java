@@ -19,13 +19,15 @@ abstract class AuditFireTrackingMixin {
     @Inject(method = "handleRemoveEntities", at = @At("HEAD"))
     private void remove(ClientboundRemoveEntitiesPacket packet, CallbackInfo callback) {
         var client = Minecraft.getInstance();
-        if ((!FireDapInputAudit.enabled() && !HighFiveInputAudit.enabled() && !com.cooptest.gametest.ReadyHugInputAudit.enabled())
+        if ((!FireDapInputAudit.enabled() && !HighFiveInputAudit.enabled() && !com.cooptest.gametest.ReadyHugInputAudit.enabled()
+                && !com.cooptest.gametest.GrabInputAudit.enabled())
                 || !client.isSameThread() || client.level == null) return;
         for (int id : ((AuditRemovedEntitiesAccessor)(Object)packet).coopmovesAudit$entityIds()) {
             if (client.level.getEntity(id) instanceof Player player) {
                 FireDapInputAudit.recordTrackingLoss();
                 HighFiveInputAudit.recordTrackingLoss();
                 com.cooptest.gametest.ReadyHugInputAudit.recordTrackingLoss();
+                com.cooptest.gametest.GrabInputAudit.recordTrackingLoss();
                 FireInputObservations.record("remove-player", player.getName().getString() + " id=" + id + " pos=" + player.position()
                     + ", viewer=" + (client.player == null ? "none" : client.player.position()));
             }

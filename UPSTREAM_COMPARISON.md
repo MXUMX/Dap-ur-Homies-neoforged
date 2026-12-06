@@ -43,6 +43,19 @@ only our installable 26.x runtime was reproduced. The local fix refreshes both e
 partner-specific session packets during normal healing pulses, preserving the watchdog,
 regeneration and effect cadence. Exact scope and negative evidence are in FULL_PORT_PROGRESS.md.
 
+The core grab follow-up found two further local visual corrections: shield return now resets
+the passenger's former shield animation, and accepted throws acknowledge GRAB_THROWING rather
+than immediately clearing the thrower's predicted playback. Network throw playback now starts
+the existing six-tick timer and retirement clears retained PAL/first-person state. The retained
+official GrabMechanic has the same missing shield reset and immediate throw-NONE patterns;
+native failures were reproduced on this port only, not official 1.21.x runtimes. All six current
+profiles pass the natural twenty-phase grab/throw/medium-push workflow and 348 installed server
+tests. Exact evidence and limits are in FULL_PORT_PROGRESS.md. This is not full feature parity.
+
+Control inventory also confirms that both inspected official initializers register ReadyPushHandler,
+not the older PushInteractionHandler gameplay listener. The active push route requires R readiness
+then Shift/right-click. The old no-R route is not a missing newly enabled mode in this port.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

@@ -158,7 +158,7 @@ public class GrabMechanic {
       PoseNetworking.poseStates.put(holder.getUUID(), PoseState.NONE);
       if (holder.level().getServer() != null) {
          PoseNetworking.broadcastPoseChange(holder.level().getServer(), holder.getUUID(), PoseState.NONE);
-         PoseNetworking.broadcastAnimState(holder, 0);
+         PoseNetworking.broadcastAnimState(holder, com.cooptest.client.CoopAnimationHandler.AnimState.GRAB_THROWING.ordinal());
          GrabNetworking.broadcastGrabState(holder.level().getServer(), holder.getUUID(), held.getUUID(), false);
          ClientboundSetPassengersPacket packet = new ClientboundSetPassengersPacket(holder);
 
@@ -901,6 +901,7 @@ public class GrabMechanic {
 
          PoseNetworking.poseStates.put(heldId, PoseState.GRABBED);
          PoseNetworking.broadcastPoseChange(held.level().getServer(), heldId, PoseState.GRABBED);
+         PoseNetworking.broadcastAnimState(held, 0);
          PoseNetworking.broadcastAnimState(holder, 3);
          holder.removeEffect(MobEffects.SLOWNESS);
          ClientboundSetPassengersPacket holderPacket = new ClientboundSetPassengersPacket(holder);

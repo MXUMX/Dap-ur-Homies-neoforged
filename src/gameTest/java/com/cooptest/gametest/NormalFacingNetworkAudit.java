@@ -33,7 +33,7 @@ final class NormalFacingNetworkAudit {
         interact(client, target);
         return true;
     }
-    private static void interact(Minecraft client, net.minecraft.world.entity.player.Player target) {
+    static void interact(Minecraft client, net.minecraft.world.entity.player.Player target) {
         try {
             java.lang.reflect.Method method;
             try {

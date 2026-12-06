@@ -77,6 +77,8 @@ gradle.projectsEvaluated {
                 def testFolders = project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }
                 jvm.add("-Dfml.modFolders=${testFolders.join(File.pathSeparator)}")
                 jvm.add('-Dcoopmoves.packagedAudit=true')
+                if (project.findProperty('packaged_grab_input') == 'true') jvm.add('-Dcoopmoves.grabInputAudit=true')
+                if (project.findProperty('grab_input_push') == 'true') jvm.add('-Dcoopmoves.grabPushFollowup=true')
                 if (project.findProperty('packaged_readyhug_input') == 'true') jvm.add('-Dcoopmoves.readyHugInputAudit=true')
                 if (project.findProperty('packaged_highfive_input') == 'true') jvm.add('-Dcoopmoves.highFiveInputAudit=true')
                 if (project.findProperty('packaged_fire_input') == 'true') {
@@ -153,6 +155,27 @@ gradle.projectsEvaluated {
                 }
             }
             try {
+                if (project.findProperty('packaged_grab_input') == 'true') {
+                    def label = project.findProperty('grab_input_label') ?: 'GrabInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid grab input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Grab Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Grab input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 3, ['[Packaged Audit] Origins verified', '[Grab Input] PASS:', '[Grab Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Grab Input] COMPLETE on guest'])
+                    if (project.findProperty('grab_input_push') == 'true' && !host.log.text.contains('[Grab Push] PASS:')) throw new GradleException('Push follow-up did not finish')
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: (1..(project.findProperty('grab_input_push') == 'true' ? 20 : 13)).toList(),
+                        pushFollowup: project.findProperty('grab_input_push') == 'true', boundReadiness: true, nativePartnerInteraction: true,
+                        rawMousePollShim: true, clocksSeeded: false, mountsSeeded: false, throwMotionSeeded: false]) + '\n'
+                    return
+                }
                 if (project.findProperty('packaged_readyhug_input') == 'true') {
                     def label = project.findProperty('readyhug_input_label') ?: 'ReadyHugInput'
                     if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid hug input label')
