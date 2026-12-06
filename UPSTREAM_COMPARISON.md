@@ -56,6 +56,18 @@ Control inventory also confirms that both inspected official initializers regist
 not the older PushInteractionHandler gameplay listener. The active push route requires R readiness
 then Shift/right-click. The old no-R route is not a missing newly enabled mode in this port.
 
+High-five follow-up finds the same 26.x accepted-movement adaptation needed by fire charge:
+the former port records zero speed during actual fast walking. Local speed history now uses
+`getKnownMovement()`; three old-JAR regressions and native explosive-tier contact reproduce the
+difference. This does not claim a runtime defect in official 1.21.x. Retained official Fabric
+and NeoForge source also routes dedicated high-five playback through the sending animation
+helper. A local passive native trace independently demonstrates an ordinary-animation echo
+overwriting the authoritative fast clip. Dedicated playback is now receive-only. All six
+current candidates pass native ordinary/mixed/sprint/explosive contacts, repeat/timed combo,
+both PAL tracks and control recovery, plus 351 installed-server cases. Earlier uninstrumented
+misses remain unclassified. Exact scope, fixture adjustments and local evidence are documented
+in FULL_PORT_PROGRESS.md; official 1.21.x runtimes and full feature parity are not certified.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

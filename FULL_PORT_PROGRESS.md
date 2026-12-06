@@ -77,6 +77,42 @@ code changed for this checkpoint. Exact producers and logs are frozen locally in
 Physical keys, fast/mixed/explosive and passing variants, ready-five, fake-outs, one-sided/missed
 combos and interruptions are not certified by this ordinary/combo workflow.
 
+### Moving High-Five Follow-Up
+
+A native moving explosive-tier negative records over 15.7 blocks/second of accepted movement,
+but zero in high-five speed history and tier 2 instead of tier 3. High-five speed recording now
+uses `ServerPlayer.getKnownMovement()`, matching the earlier fire-charge adaptation. Three
+independent native-tick fixtures (walking, stationary impulse, mounted delegation) fail against
+the former installable Fabric JAR and pass on the corrected candidates. These direct fixtures
+seed movement fields independently; the actual contact workflows do not seed launch motion.
+
+A separate bounded passive sprint trace observes a dedicated server hit callback sending
+ordinary animation ordinal 20 back to the server. After authoritative fast ordinal 112 arrives,
+the echoed ordinal 20 replaces the partner's fast PAL clip with the ordinary clip. The four
+dedicated high-five playback helpers now update local animation state without sending it back.
+Existing animation locks, first-person playback and animation ordinals remain unchanged. A
+test-only callback guard fails on any animation echo during native playback.
+
+All six loader/version profiles now pass ordinary tier 0, moving/stationary tier 1, paired
+sprint tier 2 and explosive tier 3 contacts. Ordinary workflows also cover repeat H entry and
+the real two-player timed H combo. Both clients verify their local state, both actual PAL
+clips, first-person state, movement locks and full recovery with zero actor tracking losses.
+The explosive threshold fixture uses a vanilla Speed effect with amplifier 8. Actors are
+creative, with prepared terrain and initial positions; bound H and vanilla movement/sprint
+are programmatic, not physical keyboard events. Contact/combo/animation clocks are not seeded.
+Each exact candidate passes 351 installed-server cases, 176 codec round trips, disabled startup
+and eight independent-QTE cases. The strict frozen matrix is
+`dist/3.1.1-port.2/highfive-motion-matrix.json`; raw evidence remains local and unpublished.
+
+Earlier uninstrumented sprint and timed-combo misses remain unclassified. The later passive
+trace independently demonstrates the animation echo, not the cause of every prior miss. An
+unchanged short-pulse combo control passes with input tracing. The final fixture waits for
+native sampled press/release edges without extending gameplay windows. A terrain-only
+preflight assertion was also separated from the existing ten-grounded-tick input-readiness
+gate; active/recovered movement assertions remain unchanged. Passing, ready-five, fake-outs,
+one-sided/missed combos, lifecycle overlaps and acoustic output remain separate work. This is
+a focused six-target high-five checkpoint, not new certification of every other ability.
+
 ### Sustained Hug Follow-Up
 
 Actual R readiness and bound-Shift polling enter a normal paired hug on the moving-fire

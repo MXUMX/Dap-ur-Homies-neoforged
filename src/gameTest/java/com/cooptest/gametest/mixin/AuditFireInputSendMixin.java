@@ -14,5 +14,11 @@ abstract class AuditFireInputSendMixin {
     @Inject(method = "send", at = @At("HEAD"))
     private static void send(CustomPacketPayload payload, CallbackInfo callback) {
         if (payload instanceof ChargedDapHandler.FireDapJPressPayload) FireDapInputAudit.recordSend();
+        if (payload instanceof com.cooptest.PoseNetworking.AnimStateSyncPayload animation)
+            com.cooptest.gametest.HighFiveInputAudit.recordAnimationSend(animation.playerId(), animation.animStateOrdinal());
+        if (payload instanceof com.cooptest.HighFiveHandler.ComboRequestPayload)
+            com.cooptest.gametest.HighFiveInputAudit.observe("c2s-combo", "request");
+        if (payload instanceof com.cooptest.HighFiveHandler.HighFiveRequestPayload)
+            com.cooptest.gametest.HighFiveInputAudit.observe("c2s-highfive", "request");
     }
 }

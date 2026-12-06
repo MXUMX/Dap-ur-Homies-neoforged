@@ -220,7 +220,7 @@ public class HighFiveHandler {
 
                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                   UUID id = player.getUUID();
-                  Vec3 velocity = player.getDeltaMovement();
+                  Vec3 velocity = player.getKnownMovement();
                   double speed = Math.hypot(velocity.x, velocity.z) * 20.0;
                   LinkedList<Double> history = speedHistory.computeIfAbsent(id, k -> new LinkedList<>());
                   history.addLast(speed);

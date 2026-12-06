@@ -194,6 +194,12 @@ shield/return, full charged throw/landing and ready-push/landing/recovery workfl
 targets. Each exact candidate also passes 348 installed-server tests and both startup profiles.
 This remains focused core-workflow evidence, not every ability variant or compatibility add-on.
 
+The latest local high-five fixes correct 26.x speed detection and prevent client echoes from
+replacing fast animations. All six targets pass native ordinary/mixed/sprint/explosive contacts,
+repeat entry, timed combo and animation/control recovery, with 351 installed-server tests per
+candidate. Passing, ready-five, fake-outs and interruption variants remain separate checks.
+These fixes are not yet in the published beta; see [full progress](FULL_PORT_PROGRESS.md).
+
 ### Requirements
 
 Java 25 is required. Use the matching Minecraft, loader and PAL versions:

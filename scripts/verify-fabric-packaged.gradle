@@ -60,6 +60,7 @@ gradle.projectsEvaluated {
             if (project.findProperty('grab_input_push') == 'true') command.add('-Dcoopmoves.grabPushFollowup=true')
             if (project.findProperty('packaged_readyhug_input') == 'true') command.add('-Dcoopmoves.readyHugInputAudit=true')
             if (project.findProperty('packaged_highfive_input') == 'true') command.add('-Dcoopmoves.highFiveInputAudit=true')
+            if (project.findProperty('highfive_variant')) command.add("-Dcoopmoves.highFiveVariant=${project.findProperty('highfive_variant')}")
             if (project.findProperty('packaged_fire_input') == 'true') {
                 command.add('-Dcoopmoves.fireDapInputAudit=true')
                 if (project.findProperty('fire_input_rebind') == 'true') command.add('-Dcoopmoves.fireDapRebind=true')
@@ -176,7 +177,8 @@ gradle.projectsEvaluated {
                     complete(guest, 1, ['[High Five Input] COMPLETE on guest'])
                     new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
-                        clients: 2, phases: [1, 2, 3, 4, 5], boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                        clients: 2, phases: project.findProperty('highfive_variant') && project.findProperty('highfive_variant') != 'normal' ? [1, 2] : [1, 2, 3, 4, 5],
+                        variant: project.findProperty('highfive_variant') ?: 'normal', boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_fire_input') == 'true') {

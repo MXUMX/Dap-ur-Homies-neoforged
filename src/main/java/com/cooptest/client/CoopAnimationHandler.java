@@ -1467,6 +1467,7 @@ public class CoopAnimationHandler {
       }
    }
 
+   // Dedicated server high-five callbacks must not echo their fallback animation back.
    public static void playHighFiveStart(Player player) {
       if (initialized) {
          if (player instanceof AbstractClientPlayer clientPlayer) {
@@ -1476,7 +1477,7 @@ public class CoopAnimationHandler {
                PlayerAnimationController controller = getController(clientPlayer);
                if (controller != null) {
                   controller.triggerAnimation(HIGHFIVE_START_ANIM);
-                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_START);
+                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_START, false);
                   Minecraft client = Minecraft.getInstance();
                   if (client.player != null && client.player.getUUID().equals(playerId)) {
                      FirstPersonAnimationTest.playHighFiveStart();
@@ -1497,7 +1498,7 @@ public class CoopAnimationHandler {
                PlayerAnimationController controller = getController(clientPlayer);
                if (controller != null) {
                   controller.triggerAnimation(HIGHFIVE_END_ANIM);
-                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_END);
+                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_END, false);
                   chargeStartTime.put(playerId, Minecraft.getInstance().level.getGameTime());
                }
             } catch (Exception var4) {
@@ -1515,7 +1516,7 @@ public class CoopAnimationHandler {
                   PlayerAnimationController controller = getController(clientPlayer);
                   if (controller != null) {
                      controller.triggerAnimation(HIGHFIVE_HIT_ANIM);
-                     syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_HIT);
+                     syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_HIT, false);
                      chargeStartTime.put(playerId, Minecraft.getInstance().level.getGameTime());
                      Minecraft client = Minecraft.getInstance();
                      if (client.player != null && client.player.getUUID().equals(playerId)) {
@@ -2936,7 +2937,7 @@ public class CoopAnimationHandler {
                PlayerAnimationController controller = getController(clientPlayer);
                if (controller != null) {
                   controller.triggerAnimation(HIGHFIVE_SIKE_ANIM);
-                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_SIKE);
+                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_SIKE, false);
                   chargeStartTime.put(playerId, Minecraft.getInstance().level.getGameTime());
                   Minecraft client = Minecraft.getInstance();
                   if (client.player != null && client.player.getUUID().equals(playerId)) {

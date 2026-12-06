@@ -81,6 +81,7 @@ gradle.projectsEvaluated {
                 if (project.findProperty('grab_input_push') == 'true') jvm.add('-Dcoopmoves.grabPushFollowup=true')
                 if (project.findProperty('packaged_readyhug_input') == 'true') jvm.add('-Dcoopmoves.readyHugInputAudit=true')
                 if (project.findProperty('packaged_highfive_input') == 'true') jvm.add('-Dcoopmoves.highFiveInputAudit=true')
+                if (project.findProperty('highfive_variant')) jvm.add("-Dcoopmoves.highFiveVariant=${project.findProperty('highfive_variant')}")
                 if (project.findProperty('packaged_fire_input') == 'true') {
                     jvm.add('-Dcoopmoves.fireDapInputAudit=true')
                     if (project.findProperty('fire_input_rebind') == 'true') jvm.add('-Dcoopmoves.fireDapRebind=true')
@@ -210,7 +211,8 @@ gradle.projectsEvaluated {
                     complete(guest, 1, ['[Packaged Audit] Origins verified', '[High Five Input] COMPLETE on guest'])
                     new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
-                        palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                        palSha512: sha, clients: 2, phases: project.findProperty('highfive_variant') && project.findProperty('highfive_variant') != 'normal' ? [1, 2] : [1, 2, 3, 4, 5],
+                        variant: project.findProperty('highfive_variant') ?: 'normal', boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_fire_input') == 'true') {
