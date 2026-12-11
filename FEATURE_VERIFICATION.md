@@ -4,7 +4,11 @@ Updated 2026-12-11. This replaces neither the historical baseline audit nor hand
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
-The final handoff adds seven registered held-item boundary cases, expanding the suite to 328.
+The latest focused clap/Todo checkpoint passes 367 installed-server cases and a seventeen-phase
+two-client workflow on all six local development builds. It does not replace the older complete
+132-phase runtime checkpoint or certify every other ability on these changed artifacts.
+
+The published beta handoff added seven registered held-item boundary cases, expanding its suite to 328.
 The candidate introduced overly broad empty-hand checks; comparison with the retained legacy
 JAR proves four regressions. The correction restores preconfirmation/non-fish swaps while
 retaining fish-only exclusions. See `audit/dap-item-baselines.json`, `audit/dap-item-handoff.json`
@@ -53,7 +57,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 ## Evidence Levels
 
-- Server: the current 320 mod cases plus one built-in case run in native Minecraft GameTestServers
+- Server: the latest clap checkpoint's 366 mod cases plus one built-in case run in native Minecraft GameTestServers
   on both loaders and all three versions. Watched charged-dap/generic-pose/shared-QTE/ordinary-timeline
   and flair-window/clean-tier/facing-perfect/non-facing-perfect fixtures capture outbound custom packets; ordinary/clean/facing cases also capture vanilla sound
   packets. Other fixture connections discard transport. Fixture players are not socket clients.
@@ -65,8 +69,9 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 - Inventory: static source/resource inventory, compilation and PAL parsing only.
 
 All interaction code is shared across the six loader/version profiles. Native API/render
-adapters are versioned and loader-specific. Both loaders now run the expanded 321-test headless
-development suite with exact enabled XML case sets. The preceding packaged checkpoint also
+adapters are versioned and loader-specific. Both loaders ran the earlier expanded 321-test headless
+development suite with exact enabled XML case sets; the latest clap checkpoint runs 367 packaged cases.
+The preceding packaged checkpoint also
 passes disabled server profiles with exact XML case sets,
 using installable mod/PAL jars and no loose main or Maven PAL classes. The disabled protocol
 check is separate from the full suite: it runs one codec/Sit/charge-rejection case with 15 feature gates off.
@@ -145,7 +150,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Aerial slap burial | Eight server cases: support blocks, drift/suffocation, jump gate, successful/canceled/creative mining, timeout, cleanup, invalid targets and disable; client push-out suppression/recovery; two-client aerial slap/jump/mining rescue | Full physical input, dimensions/respawn/reconnect, rapid repeated slaps and look-lock overlap |
 | Sike / follow-up | Inventory | Complete fake-out and follow-up timing |
 | Spear strike | Inventory; no-grief interaction/fire guards inspected | Steering, collision, impact and return |
-| Clap / synchronized clap / Todo swap | Inventory; Todo slide server/GPU tests | Actual targeted swap and synchronized clap |
+| Clap / synchronized clap / Todo swap | All six: actual bound V normal/medium/strong tiers, native delayed effects, synchronized two-player claps, live animal fear/movement, ray-selected grounded player swap and RMB two-target player/stand swap; both-client PAL/first-person recovery. Ported modern upstream busy guard, with an old-JAR failing grab-readiness control; 367 installed-server cases/176 codecs per target | Todo is granted as a prerequisite, not earned in this workflow; airborne slide/kick, target misses/obstructions, lifecycle combinations, physical input and acoustic/pixel output remain separate checks |
 | Fall dap / squash | Inventory | Damage, drops and recovery |
 | Sit / assisted stand-up | Native server command toggle, original-height restoration and maintenance; receiver checked with daps disabled | Full assisted stand-up sequence and client freeze recovery |
 | Mahito | Server enabled/disabled transfer; real crafting-menu result/take quantities | Drinking, shift-crafting, curse death and removal |

@@ -154,6 +154,48 @@ cause of the measured stalls. Physical keyboard dispatch, acoustic/pixel-level e
 broader lifecycle/overlap playthroughs remain separate checks. The next priority is the remaining
 base controls and interactions, not additional rare ready-five cases.
 
+### Core Clap And Todo Checkpoint
+
+The retained modern official Fabric source rejects busy clap requests through KickHandler;
+the older official NeoForge variant and this port only excluded carrying and hand spin. On
+the preceding installable NeoForge 26.2 JAR, the registered-receiver idle control passes but
+clap incorrectly overwrites GRAB_READY. That negative has 366 passes and one failure. The
+local server now adds the modern busy guard while retaining the existing hand-spin exclusion.
+
+All six loader/version candidates pass a two-native-client, seventeen-phase workflow using
+the actual bound V handler. Natural gaps select all three tiers, both clients observe the
+PAL clips, and passive observations verify the original five/three/two-tick delayed effects.
+Nearby simultaneous V inputs select synchronized effects. A live, ordinarily ticking cow
+receives the strong clap's outward/upward impulse and actually moves away. Gameplay tier
+thresholds, sync range/window, animal behavior, sounds and animation resources are unchanged.
+
+The same clients receive a granted Todo effect as a prerequisite, then use the native eye ray
+and actual V request to exchange grounded player positions. Holding right-click through the
+original client polling path stores a first player target; a second aimed V swaps that player
+and a native armor stand, leaving the caster in place. Both clients observe the exchanged
+positions, PAL and first-person recovery. The original server selection is consumed and
+right-click state is released. No action clocks, target map entries or swap results are seeded.
+This is not proof of earning Todo or executing its airborne slide/kick/reward loop.
+
+Fixture diagnostics remain separate from gameplay fixes. A passive removal trace reproduces
+an early cow unloading to chunk before the arena settles. Moving creation after terrain and
+grounded readiness fixes that setup. A NoAI control receives the correct impulse but does
+not demonstrate displacement; the final fixture uses an ordinary live cow. A Fabric 26.3
+run completes claps but reaches Todo with yaw -24.345455 instead of the intended -90 and its
+native ray misses. The final fixture explicitly maintains local aim and waits before swapping;
+the source of the earlier yaw drift is not independently attributed. No ray or swap assertion
+is relaxed, and none of these fixture changes modifies production animal/targeting behavior.
+
+The strict local matrix is `dist/3.1.1-port.2/clap-core-matrix.json`. It retains the busy-guard
+negative, fixture diagnostics, exact installed archives and native/server logs. Each exact
+candidate passes 367 installed-server cases, 176 codec round trips, disabled startup and eight
+independent-QTE cases. Only ClapHandler changes against the Mario checkpoint's release JARs;
+both clap payloads and animation ordinals remain unchanged. Test hooks are excluded from
+release archives. Prepared arena/entities/effect/aim, programmatic key mappings and a raw-RMB
+poll shim are used, not physical OS input. Target misses/obstacles, earned Todo/airborne attacks,
+other ability/lifecycle combinations and acoustic/pixel output remain separate checks. Raw
+evidence stays local; the published port.1 beta is unchanged and the overall goal remains open.
+
 ### Core Mario-Jump Checkpoint
 
 All six targets now pass two natural W/Space head bounces, the jumper's jumpmario and partner's

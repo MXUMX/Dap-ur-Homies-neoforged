@@ -19,7 +19,8 @@ public final class FabricNetworkVerification implements ClientModInitializer {
             System.out.println("[Packaged Audit] Origins verified; Fabric mod and PAL loaded from installable jars");
         }
         if (System.getProperty("coopmoves.networkAudit") != null) {
-            if (com.cooptest.gametest.MarioInputAudit.enabled()) com.cooptest.gametest.MarioInputAudit.init();
+            if (com.cooptest.gametest.ClapInputAudit.enabled()) com.cooptest.gametest.ClapInputAudit.init();
+            else if (com.cooptest.gametest.MarioInputAudit.enabled()) com.cooptest.gametest.MarioInputAudit.init();
             else if (com.cooptest.gametest.FallCatchInputAudit.enabled()) com.cooptest.gametest.FallCatchInputAudit.init();
             else if (com.cooptest.gametest.KickInputAudit.enabled()) com.cooptest.gametest.KickInputAudit.init();
             else if (com.cooptest.gametest.GrabInputAudit.enabled()) com.cooptest.gametest.GrabInputAudit.init();

@@ -17,6 +17,8 @@ public final class CoopMovesGameTests {
         var functions = new java.util.LinkedHashMap<String, Consumer<GameTestHelper>>();
         functions.put("grab_dismount", CoopMovesGameTests::grabDismount);
         functions.put("packet_codecs", CoopMovesGameTests::packetCodecs);
+        functions.put("clap_idle", helper -> ClapTests.run(helper, false));
+        functions.put("clap_busy_ready", helper -> ClapTests.run(helper, true));
         functions.put("no_grief", TerrainProtectionTests::run);
         for (String name : DapMotionTests.CASES) {
             functions.put("dap_motion_" + name, helper -> DapMotionTests.run(helper, name));

@@ -40,8 +40,8 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Squash animation: a contextual fall-dap result; no separate key
 *   Mario jump off another player: press `Space` while on their head
 *   Kick with `T`; while sprinting, hold `T` to charge and release it for a drop kick. `T` also opens Minecraft chat by default; rebind the mod's `T` action to `K` in Controls to avoid the conflict. Normal kicks, short-charge releases and full dropkicks pass on all six development builds with that rebind
-*   Clap with `V`, with an empty main hand while not in a conflicting interaction; `V` is not the human-shield toggle
-*   Todo effect: `V` claps can trigger its swap mechanic; holding right-click with an empty main hand supplies the effect's targeting input
+*   Clap with `V`, with an empty main hand while not in a conflicting interaction; pressing again within 600 ms selects the medium clap, or within 200 ms selects the strong clap, which frightens nearby animals. Nearby players clapping together can trigger synchronized effects. `V` is not the human-shield toggle
+*   Todo effect: while the effect is active, aim at an entity and press `V` to swap places with it. To swap two other entities instead, hold right-click with an empty main hand, aim at the first entity and press `V`, then aim at the second and press `V` again
 *   High-five/dap clash: tap physical `Space` during the clash; newly pressing physical `G`, `H`, `R`, or either `Shift` cancels it
 *   Black Flash re-dap: press `G` when prompted; use left-click / Attack during its slide attack
 *   Meteor strike: press physical `G` when the ability is granted and ready; no separate registered meteor key

@@ -154,6 +154,11 @@ accepted horizontal movement instead of zeroing it; the original vertical impuls
 and role durations remain unchanged. See the [Mario-jump checkpoint](FULL_PORT_PROGRESS.md#core-mario-jump-checkpoint)
 for exact artifact-specific evidence and remaining checks.
 
+Clap timing tiers, synchronized claps, animal reaction and grounded Todo swaps now pass on all
+six development builds. Clapping also respects active grab/catch readiness on the server,
+matching the modern official busy guard. See the [clap checkpoint](FULL_PORT_PROGRESS.md#core-clap-and-todo-checkpoint)
+for the granted-effect fixture and other limits; this does not certify the earned Todo/airborne attack loop.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

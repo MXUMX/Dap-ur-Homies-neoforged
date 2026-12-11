@@ -127,6 +127,16 @@ The original official runtimes were not reproduced. A separate instrumented END/
 input control is a fixture finding, not a production geometry change or proof of the earlier
 untraced timeout's cause. Exact local scope is recorded in FULL_PORT_PROGRESS.md.
 
+The retained modern Fabric ClapHandler rejects requests through KickHandler.isBusy; the older
+official NeoForge variant and this port lacked that broader guard. A registered-receiver
+negative on the preceding installable port JAR passes idle clap but replaces GRAB_READY with
+CLAP. The local source now retains the hand-spin exclusion and adds the modern busy guard.
+All six candidates pass actual V timing tiers, synchronized effects, native animal reaction,
+grounded Todo self/target and two-target swaps, both-client recovery and 367 server cases.
+Only ClapHandler changes in each release archive; payloads and animation ordinals stay stable.
+The Todo effect is granted for these focused tests, not earned. Fixture-only unload/NoAI/aim
+diagnostics and remaining playthrough limits are recorded in FULL_PORT_PROGRESS.md.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.
