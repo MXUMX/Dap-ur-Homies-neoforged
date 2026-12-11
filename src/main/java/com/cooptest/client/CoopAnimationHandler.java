@@ -897,6 +897,7 @@ public class CoopAnimationHandler {
                                  if (startTime != null && currentTime - startTime >= 20L) {
                                     controller.stop();
                                     if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
                                        syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                     } else {
                                        animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
@@ -909,6 +910,7 @@ public class CoopAnimationHandler {
                                  if (startTime != null && currentTime - startTime >= 35L) {
                                     controller.stop();
                                     if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
                                        syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                     } else {
                                        animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);

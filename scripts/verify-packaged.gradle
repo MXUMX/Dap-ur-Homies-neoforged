@@ -56,6 +56,7 @@ gradle.projectsEvaluated {
                 new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
                 if (project.findProperty('packaged_huddle_group') == 'true') new File(directory, 'options.txt').append('maxFps:60\n')
                 if (project.findProperty('packaged_readyfive_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                if (project.findProperty('packaged_kick_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (options.slapInput) {
                     def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                     config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
@@ -78,6 +79,9 @@ gradle.projectsEvaluated {
                 def testFolders = project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }
                 jvm.add("-Dfml.modFolders=${testFolders.join(File.pathSeparator)}")
                 jvm.add('-Dcoopmoves.packagedAudit=true')
+                if (project.findProperty('packaged_kick_input') == 'true') jvm.add('-Dcoopmoves.kickInputAudit=true')
+                if (project.findProperty('kick_variant')) jvm.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
+                if (project.findProperty('kick_chat_probe') == 'true') jvm.add('-Dcoopmoves.kickChatProbe=true')
                 if (project.findProperty('packaged_grab_input') == 'true') jvm.add('-Dcoopmoves.grabInputAudit=true')
                 if (project.findProperty('grab_input_push') == 'true') jvm.add('-Dcoopmoves.grabPushFollowup=true')
                 if (project.findProperty('packaged_readyhug_input') == 'true') jvm.add('-Dcoopmoves.readyHugInputAudit=true')
@@ -198,6 +202,26 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
                         clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_kick_input') == 'true') {
+                    def label = project.findProperty('kick_input_label') ?: 'KickInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid kick input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Kick Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Kick host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Kick Input] PASS:', '[Kick Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Kick Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, variant: project.findProperty('kick_variant') ?: 'normal',
+                        chatProbe: project.findProperty('kick_chat_probe') == 'true', fullKeyboardDispatch: true,
+                        testRebindK: project.findProperty('kick_chat_probe') != 'true', clocksSeeded: false, sprintSeeded: false, attackMotionSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_readyfive_input') == 'true') {

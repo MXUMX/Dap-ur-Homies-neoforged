@@ -39,7 +39,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Fall dap: hold `G` during a long fall without an elytra; it requires at least 20 blocks of tracked falling distance and additional charge time, and is suppressed while sprinting with a fully charged dap
 *   Squash animation: a contextual fall-dap result; no separate key
 *   Mario jump off another player: press `Space` while on their head
-*   Kick with `T`; while sprinting, hold `T` to charge and release it for a drop kick
+*   Kick with `T`; while sprinting, hold `T` to charge and release it for a drop kick. `T` also opens Minecraft chat by default; rebind the mod's `T` action to `K` in Controls to avoid the conflict. Normal kicks, short-charge releases and full dropkicks pass on all six development builds with that rebind
 *   Clap with `V`, with an empty main hand while not in a conflicting interaction; `V` is not the human-shield toggle
 *   Todo effect: `V` claps can trigger its swap mechanic; holding right-click with an empty main hand supplies the effect's targeting input
 *   High-five/dap clash: tap physical `Space` during the clash; newly pressing physical `G`, `H`, `R`, or either `Shift` cancels it

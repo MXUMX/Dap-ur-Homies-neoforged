@@ -42,6 +42,7 @@ gradle.projectsEvaluated {
             new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
             if (project.findProperty('packaged_huddle_group') == 'true') new File(directory, 'options.txt').append('maxFps:60\n')
             if (project.findProperty('packaged_readyfive_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_kick_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (options.slapInput) {
                 def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                 config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
@@ -57,6 +58,9 @@ gradle.projectsEvaluated {
             def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
             command.addAll(run.allJvmArgs)
             command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+            if (project.findProperty('packaged_kick_input') == 'true') command.add('-Dcoopmoves.kickInputAudit=true')
+            if (project.findProperty('kick_variant')) command.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
+            if (project.findProperty('kick_chat_probe') == 'true') command.add('-Dcoopmoves.kickChatProbe=true')
             if (project.findProperty('packaged_grab_input') == 'true') command.add('-Dcoopmoves.grabInputAudit=true')
             if (project.findProperty('grab_input_push') == 'true') command.add('-Dcoopmoves.grabPushFollowup=true')
             if (project.findProperty('packaged_readyhug_input') == 'true') command.add('-Dcoopmoves.readyHugInputAudit=true')
@@ -164,6 +168,26 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
                         clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_kick_input') == 'true') {
+                    def label = project.findProperty('kick_input_label') ?: 'KickInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid kick input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Kick Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Kick host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Kick Input] PASS:', '[Kick Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Kick Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, variant: project.findProperty('kick_variant') ?: 'normal',
+                        chatProbe: project.findProperty('kick_chat_probe') == 'true', fullKeyboardDispatch: true,
+                        testRebindK: project.findProperty('kick_chat_probe') != 'true', clocksSeeded: false, sprintSeeded: false, attackMotionSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_readyfive_input') == 'true') {

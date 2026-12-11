@@ -154,6 +154,42 @@ cause of the measured stalls. Physical keyboard dispatch, acoustic/pixel-level e
 broader lifecycle/overlap playthroughs remain separate checks. The next priority is the remaining
 base controls and interactions, not additional rare ready-five cases.
 
+### Core Kick And Dropkick Checkpoint
+
+All six targets now pass paired native-client normal kicks, short sprint-charge releases and
+full dropkicks through vanilla `KeyboardHandler.keyPress`. The test explicitly rebinds the mod
+action to K; W and Control produce real sprint movement before charge/release. Charge clocks,
+attack sessions and attack motion are not seeded. The prepared runway uses a creative attacker
+and an unarmored survival player as the target. Native server assertions check the original
+2/10 damage, forward knockback and slowdown retirement; both clients check the actor's PAL
+clip and recovery, with local first-person state and the original two-second cooldown.
+
+The preceding NeoForge 26.2 binary passes the initial normal/drop hit animation but remains in
+first-person interaction mode after the PAL clip ends. A full dropkick against exactly one
+player also sends `hit=false`, despite dealing damage and launching that player. The correction
+stops local first-person mode at each kick animation's normal expiry and separates the special
+single-player explosion branch from the result's hit flag. Damage, reach, charge duration,
+knockback, animation durations and packet formats are unchanged. Retained official source has
+the same missing first-person reset and false-hit patterns; official runtimes were not tested.
+
+The frozen local `dist/3.1.1-port.2/kick-core-matrix.json` checks eighteen successful native
+workflows, exact JAR/PAL installs, 365 installed-server cases and 176 codec round trips per
+target, disabled startup and eight independent-QTE cases. Only KickHandler and
+CoopAnimationHandler executable code changes; enum debug metadata also moves, while javap
+confirms stable animation ordinals and kick payloads. These fixes are not in the published beta.
+
+Two test findings are retained separately, not attributed to production: Fabric rejects
+re-registering an existing receiver, so the passive result observer now wraps initial
+registration; SDL-based 26.3 needs native key constants/keycodes instead of GLFW numeric input.
+The existing keyboard-type adapter is reused. Earlier 26.1.2/26.2 numeric codes had the same
+GLFW values; NeoForge 26.2 and both 26.3 workflows pass the final input adapter.
+
+Default T also opens Minecraft chat, confirmed through a separate full-dispatch native probe.
+It can kick while opening chat. The production default remains unchanged pending the requested
+key preference; rebind the mod's T action to K to avoid that overlap. These checks do not certify
+physical OS input, acoustic/pixel-level feedback, misses, obstacles, armor or all interruptions.
+The broader goal remains open; remaining base interactions take priority over extra kick cases.
+
 ### Sustained Hug Follow-Up
 
 Actual R readiness and bound-Shift polling enter a normal paired hug on the moving-fire

@@ -135,6 +135,13 @@ The [facing-dap](audit/facing-dap-verification.json), [clean-dap](audit/clean-da
 [charged-dap](audit/charged-dap-verification.json), [server-suite](audit/server-suite-verification.json) and
 [modern-variant](audit/modern-variant-verification.json) reports remain historical checkpoints.
 
+Local kick/dropkick fixes now pass normal, short-charge and full-charge native keyboard checks
+on all six targets, including damage, knockback, both-client PAL and first-person/cooldown
+recovery, plus 365 installed-server cases per build. Single-player dropkick hits now acknowledge
+success instead of reporting a miss. Tests rebind the mod action to K: the inherited default T
+also opens Minecraft chat and remains unchanged pending the key preference. See the scoped
+[kick checkpoint](FULL_PORT_PROGRESS.md#core-kick-and-dropkick-checkpoint); this is not full-feature certification.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

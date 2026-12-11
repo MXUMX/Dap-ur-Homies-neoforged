@@ -80,6 +80,16 @@ sources support the inherited patterns, not a claim that official 1.21.x runtime
 This follow-up does not constitute a new live upstream catalog check; exact scope and fixture
 limitations are recorded in FULL_PORT_PROGRESS.md.
 
+Kick comparison finds the same missing first-person reset on normal/drop animation expiry
+and the single-player dropkick branch setting `hitAny=false` in retained official sources.
+Local native probes reproduce both failures on the preceding 26.2 port. The fix restores
+first-person mode on expiry and preserves the actual hit acknowledgement while retaining the
+special single-player explosion effects. All six candidates pass normal/short/full native
+keyboard kicks and 365 installed-server cases; damage and charge timings remain unchanged.
+The probe rebinds K because full vanilla T dispatch also opens chat. Receiver re-registration
+and SDL keycode mistakes in the test harness are documented separately. This is retained-source
+comparison and local runtime evidence, not an official-runtime or new live-catalog check.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.
