@@ -117,6 +117,16 @@ cases. Range, damage rules, assets and packet layouts remain unchanged. Exact lo
 and the untested variants are recorded in FULL_PORT_PROGRESS.md, not treated as official
 runtime verification or a fresh catalog check.
 
+MarioJumpHandler in both retained official variants preserves horizontal components from the
+older impulse getter. On the preceding local 26.x binary, two actual W/Space bounces complete
+but observers measure approximately 0.14868 accepted horizontal motion replaced by zero.
+The local port now uses getKnownMovement() for those components, retaining the 0.68 vertical
+launch and original cooldown/role durations. All six candidates pass two natural bounces,
+two out-of-range input controls, both-client role playback and recovery, plus 365 server cases.
+The original official runtimes were not reproduced. A separate instrumented END/START-tick
+input control is a fixture finding, not a production geometry change or proof of the earlier
+untraced timeout's cause. Exact local scope is recorded in FULL_PORT_PROGRESS.md.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

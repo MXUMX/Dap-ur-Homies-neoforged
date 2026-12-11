@@ -44,6 +44,7 @@ gradle.projectsEvaluated {
             if (project.findProperty('packaged_readyfive_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_kick_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_fallcatch_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (options.slapInput) {
                 def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                 config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
@@ -59,6 +60,9 @@ gradle.projectsEvaluated {
             def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
             command.addAll(run.allJvmArgs)
             command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+            if (project.findProperty('packaged_mario_input') == 'true') command.add('-Dcoopmoves.marioInputAudit=true')
+            if (project.findProperty('mario_miss') == 'true') command.add('-Dcoopmoves.marioMiss=true')
+            if (project.findProperty('mario_end_input') == 'true') command.add('-Dcoopmoves.marioEndInput=true')
             if (project.findProperty('packaged_fallcatch_input') == 'true') command.add('-Dcoopmoves.fallCatchInputAudit=true')
             if (project.findProperty('fallcatch_miss') == 'true') command.add('-Dcoopmoves.fallCatchMiss=true')
             if (project.findProperty('packaged_kick_input') == 'true') command.add('-Dcoopmoves.kickInputAudit=true')
@@ -171,6 +175,25 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
                         clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_mario_input') == 'true') {
+                    def label = project.findProperty('mario_input_label') ?: 'MarioInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid Mario label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Mario Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Mario host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Mario Input] PASS:', '[Mario Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Mario Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
+                        vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_fallcatch_input') == 'true') {

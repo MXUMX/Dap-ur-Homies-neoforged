@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class AuditFireInputSendMixin {
     @Inject(method = "send", at = @At("HEAD"))
     private static void send(CustomPacketPayload payload, CallbackInfo callback) {
+        if (payload instanceof com.cooptest.MarioJumpHandler.MarioJumpRequestPayload) com.cooptest.gametest.MarioInputAudit.recordSend();
         if (payload instanceof ChargedDapHandler.FireDapJPressPayload) FireDapInputAudit.recordSend();
         if (payload instanceof com.cooptest.PoseNetworking.AnimStateSyncPayload animation)
             com.cooptest.gametest.HighFiveInputAudit.recordAnimationSend(animation.playerId(), animation.animStateOrdinal());

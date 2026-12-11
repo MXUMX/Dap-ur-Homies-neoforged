@@ -148,6 +148,12 @@ Readiness reset no longer cancels the catch animation; completion now follows th
 clip's length. See the [fall-catch checkpoint](FULL_PORT_PROGRESS.md#core-fall-catch-checkpoint)
 for the prepared-ledge scope, negative controls and remaining checks.
 
+Mario-style head jumps now also pass actual W/Space approach, repeated bounce, both PAL roles,
+rise/landing/recovery and out-of-range controls on all six targets. The launch preserves
+accepted horizontal movement instead of zeroing it; the original vertical impulse, cooldown
+and role durations remain unchanged. See the [Mario-jump checkpoint](FULL_PORT_PROGRESS.md#core-mario-jump-checkpoint)
+for exact artifact-specific evidence and remaining checks.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

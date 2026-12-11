@@ -154,6 +154,42 @@ cause of the measured stalls. Physical keyboard dispatch, acoustic/pixel-level e
 broader lifecycle/overlap playthroughs remain separate checks. The next priority is the remaining
 base controls and interactions, not additional rare ready-five cases.
 
+### Core Mario-Jump Checkpoint
+
+All six targets now pass two natural W/Space head bounces, the jumper's jumpmario and partner's
+pop PAL tracks observed by both clients, actual rise above the starting ledge, landing and
+normal state recovery. Repeat entry retains the real cooldown record: the fixture repositions
+the actors between attempts but does not clean action state or reset the cooldown. A separate
+two-attempt out-of-range control sends no Mario requests and launches neither player. The
+fixture uses a prepared ledge, creative partner and unarmored survival jumper; bounce motion
+and action/animation clocks are not seeded. Input uses vanilla key mappings, not physical OS events.
+
+The preceding binary already completes both bounces and animation roles, but native observers
+measure accepted horizontal movement of approximately 0.14868 blocks/tick being replaced by
+zero at each launch. The old server impulse field has zero horizontal motion during ordinary
+client-driven walking. MarioJumpHandler now preserves getKnownMovement() horizontal components
+while retaining the original 0.68 vertical launch, 500ms cooldown and 500/417ms role durations.
+Retained official sources use the old getter; this is a reproduced local 26.x adaptation,
+not a claim that official 1.21.x runtimes were tested.
+
+The frozen local `dist/3.1.1-port.2/mario-core-matrix.json` checks twelve paired workflows,
+exact installed JAR/PAL hashes, the two real accepted/applied motion samples per bounce run,
+both clients' complete ordered phases, 365 installed-server cases and 176 codec round trips
+per target, disabled startup and eight independent-QTE cases. Only MarioJumpHandler executable
+code changes; its nested request's debug metadata can also move. Javap verifies the same request
+codec and animation ordinals, and all other packaged classes/assets are unchanged from the
+fall-catch checkpoint. These changes remain outside the published beta.
+
+A separate instrumented test control proves END-tick injected Space is consumed before the
+player enters the head window: its native check runs at Y83.53584 while the partner's head is
+Y82.77. START-tick input allows ordinary player movement first and the actual check succeeds at
+Y83.23152. Neither production geometry nor timing limits were widened. The earlier untraced
+timeout remains separately retained rather than independently attributed to that control.
+Both windows use the existing 60-FPS/VSync-off fixture settings; phase messages mark vanilla
+input activity to avoid throttling the passive observer. This is not a gameplay/performance fix.
+Other directions, sprint/throw/mount overlaps, exact fall-damage balance, lifecycle and
+acoustic/pixel-level output remain broader checks. Remaining base co-op interactions stay first.
+
 ### Core Fall-Catch Checkpoint
 
 All six targets now pass actual R readiness, vanilla-forward movement off a prepared ledge,
