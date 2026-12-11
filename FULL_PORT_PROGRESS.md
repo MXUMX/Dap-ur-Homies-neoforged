@@ -189,6 +189,18 @@ mode was invented as part of this catch fix. Other fall heights, range misses, i
 real lifecycle/ability overlaps and acoustic/pixel-level output remain broader checks. The next
 priority stays the remaining base co-op interactions.
 
+### Official Catalog Refresh
+
+The December 11 live Modrinth API refresh still contains twenty version IDs and no new release
+or changed file identities/hashes, loader/Minecraft tags, release types or publication dates
+against the retained December 4 catalog. JSON object-key ordering alone is not a metadata change;
+the recheck script now optionally compares a prior raw catalog with structural object equality.
+The local raw/comparison files are `.audit-cache/upstream/modrinth-20261211*.json`. No binaries
+were redownloaded. The browser-visible CurseForge index shows the known November releases,
+but its crawler copy is older and a direct fetch returns 403; full independent fresh CurseForge
+catalog verification is not claimed. Exact sources and limitations are in UPSTREAM_COMPARISON.md.
+There is no newly discovered release to displace the remaining core-interaction work.
+
 ### Core Kick And Dropkick Checkpoint
 
 All six targets now pass paired native-client normal kicks, short sprint-charge releases and

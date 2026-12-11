@@ -6,10 +6,16 @@ legacy preconfirmation/release cases. The final guard restores them while keepin
 charges out of dap matching (`audit/dap-item-baselines.json`). This is a local correction, not a
 new upstream publication. Historical checkpoint counts below are unchanged.
 
-Latest recheck: 2026-12-04. A fresh live Modrinth API comparison returns the same 20 version IDs,
-file hashes, loader/Minecraft tags and publication dates as the retained December 3 catalog.
-There are no added, changed or removed release records. The new raw response/comparison are
-retained locally in `.audit-cache/upstream/`; this is not a fresh independent full CurseForge catalog check.
+Latest recheck: 2026-12-11. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
+has the same 20 version IDs, file identities/hashes, loader/Minecraft tags, release types and
+publication dates as the retained December 4 catalog. The structured comparison reports zero
+added, changed or removed records in those fields, and zero releases newer than the pins.
+The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261211.json`
+and `modrinth-20261211-comparison.json`. Hash-object key ordering is compared structurally, not
+as serialized JSON text. Binaries were not downloaded again for this metadata-only refresh.
+The browser-visible [CurseForge files index](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies/files/all)
+shows 13 results with the known November 6 releases, but its crawler copy is two days old and
+a direct fresh fetch returns HTTP 403. This is not an independent fresh full CurseForge catalog check.
 The inspected official StrongSlapHandler variants also use UUID-global neck status and JOIN
 resends. The actual different-world leak was reproduced against our published 26.2 binaries,
 not by running the official 1.21.x binaries. The local ownership correction is tracked separately.
