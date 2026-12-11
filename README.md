@@ -142,6 +142,12 @@ success instead of reporting a miss. Tests rebind the mod action to K: the inher
 also opens Minecraft chat and remains unchanged pending the key preference. See the scoped
 [kick checkpoint](FULL_PORT_PROGRESS.md#core-kick-and-dropkick-checkpoint); this is not full-feature certification.
 
+Local fall-catch fixes also pass ready/unready natural falls on all six targets, including
+damage prevention, catcher PAL observed by both clients, and first-person/state recovery.
+Readiness reset no longer cancels the catch animation; completion now follows the existing
+clip's length. See the [fall-catch checkpoint](FULL_PORT_PROGRESS.md#core-fall-catch-checkpoint)
+for the prepared-ledge scope, negative controls and remaining checks.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

@@ -154,6 +154,41 @@ cause of the measured stalls. Physical keyboard dispatch, acoustic/pixel-level e
 broader lifecycle/overlap playthroughs remain separate checks. The next priority is the remaining
 base controls and interactions, not additional rare ready-five cases.
 
+### Core Fall-Catch Checkpoint
+
+All six targets now pass actual R readiness, vanilla-forward movement off a prepared ledge,
+native falling contact, fall-damage prevention, catch PAL observed on both clients and normal
+first-person/state recovery. Each has an unready control using the same ledge: minimum health
+falls from 20 to 11 without readiness, but remains 20 when caught. The server observes over ten
+blocks of accumulated falling before contact; neither fall motion nor damage is injected.
+The fixture starts a creative catcher and an unarmored survival falling player in a prepared
+arena. R/W are programmatic bound-key/vanilla-key mapping input, not physical OS events.
+
+The preceding binary already prevents damage, but a passive native trace shows catch playback
+immediately followed by the readiness-reset pose clearing it. Sending pose NONE before the
+catch payload restores the animation on both clients. That order-only control then exposes
+the second defect: CATCHING and local first-person mode never retire after the PAL clip ends.
+Catch now starts the existing animation clock and completes at 28 ticks, the first whole tick
+after the unchanged catch.json clip's 1.375 seconds. Range, ready/cooldown rules, fall-damage
+prevention, packet formats and animation ordinals are unchanged. Both preceding failures and
+the passing unready baseline are retained locally.
+
+The frozen local `dist/3.1.1-port.2/fallcatch-core-matrix.json` checks twelve successful paired
+native workflows, exact JAR/PAL installs, 365 installed-server cases and 176 codec round trips
+per target, disabled startup and eight independent-QTE cases. Both clients observe at least four
+catch-playback ticks and later return to NONE with no first-person mode. Successful catches
+retire readiness without a miss cooldown. Only FallCatchHandler and CoopAnimationHandler source
+changes; its generated switch table and enum debug metadata also change, while javap confirms
+stable external payloads/ordinals. These changes remain outside the published beta.
+
+Retained official sources have the same packet order and missing catch completion pattern;
+this is not an official-runtime or new live-catalog check. Separately, the control inventory
+confirms legacy DapHoldHandler entry/hold input is dormant in both inspected official builds
+and here. The active face-to-face G hold loop is a different interaction. No new legacy entry
+mode was invented as part of this catch fix. Other fall heights, range misses, interruptions,
+real lifecycle/ability overlaps and acoustic/pixel-level output remain broader checks. The next
+priority stays the remaining base co-op interactions.
+
 ### Core Kick And Dropkick Checkpoint
 
 All six targets now pass paired native-client normal kicks, short sprint-charge releases and

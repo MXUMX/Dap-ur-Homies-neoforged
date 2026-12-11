@@ -3,6 +3,6 @@
   "package": "com.cooptest.gametest.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": ["AuditSystemStorageMixin", "AuditWorldStorageMixin", "AuditFireInputServerMixin"],
-  "client": ["AuditDapInputMixin", "AuditFireInputSendMixin", "AuditFireTrackingMixin", "AuditRemovedEntitiesAccessor", "AuditHighFiveAnimationMixin", "AuditReadyFiveShakeMixin", "AuditReadyFiveServerMixin", "AuditKickReceiverMixin"],
+  "client": ["AuditDapInputMixin", "AuditFireInputSendMixin", "AuditFireTrackingMixin", "AuditRemovedEntitiesAccessor", "AuditHighFiveAnimationMixin", "AuditReadyFiveShakeMixin", "AuditReadyFiveServerMixin", "AuditKickReceiverMixin", "AuditFallCatchAnimationMixin"],
   "injectors": { "defaultRequire": 1 }
 }

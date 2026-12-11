@@ -90,6 +90,27 @@ The probe rebinds K because full vanilla T dispatch also opens chat. Receiver re
 and SDL keycode mistakes in the test harness are documented separately. This is retained-source
 comparison and local runtime evidence, not an official-runtime or new live-catalog check.
 
+The core-control reachability check also distinguishes the legacy DapHoldHandler from the
+active face-to-face held-G loop. Both retained official variants and this port only call
+`startDapHold` from their own otherwise uncalled `tryDetect`; no external starter caller was
+found in those complete decompiled source inventories. Their `fireDapComboKey` is named
+`key.coopmoves.unused_combo`, is UNKNOWN/unbound and is not registered in Controls. The same
+inactive binding supplies the legacy hold keepalive. G release can request joining an existing
+group, but cannot create one. Restoring this legacy mode as playable would add an entry/control
+flow rather than repair a missing active upstream registration. It is not certified playable
+here; the independently active face-to-face G loop must not be conflated with it.
+
+Retained official FallCatchHandler sources send the catch payload before the readiness-reset
+pose, and their animation handler does not retire CATCHING. Native preceding-port probes
+separate these issues: damage is prevented, but the later pose clears catch playback; an
+order-only correction restores playback and exposes persistent CATCHING/first-person mode.
+The local correction resets readiness first and completes the existing 1.375-second catch
+clip at the next whole tick. All six candidates pass actual R/native falling and unready
+controls, both-client catcher PAL and first-person/state recovery, plus 365 installed-server
+cases. Range, damage rules, assets and packet layouts remain unchanged. Exact local evidence
+and the untested variants are recorded in FULL_PORT_PROGRESS.md, not treated as official
+runtime verification or a fresh catalog check.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

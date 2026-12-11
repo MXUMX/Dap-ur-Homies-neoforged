@@ -200,6 +200,8 @@ public class CoopAnimationHandler {
    private static final int POP_DURATION_TICKS = 8;
    private static final int KICK_DURATION_TICKS = 20;
    private static final int DROP_KICK_DURATION_TICKS = 35;
+   // The catch clip is 1.375s; finish on the first whole tick after it ends.
+   private static final int CATCH_DURATION_TICKS = 28;
    private static final int HIGHFIVE_SIKE_DURATION_TICKS = 29;
    private static final int GROUND_POUND_LAND_DURATION_TICKS = 10;
    private static final int SLAP_DURATION_TICKS = 19;
@@ -574,7 +576,6 @@ public class CoopAnimationHandler {
                               case FIRE_DAP_CHARGE_IDLE:
                               case PUSH_IDLE:
                               case PUSHING:
-                              case CATCHING:
                               case MAHITO:
                               case HIGHFIVE_HIT_COMBO:
                               case DAP_CHARGE_FALL_START:
@@ -882,6 +883,19 @@ public class CoopAnimationHandler {
                                  break;
                               case HIGHFIVE_HUG2:
                                  if (startTime != null && currentTime - startTime >= 51L) {
+                                    controller.stop();
+                                    if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
+                                       syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
+                                    } else {
+                                       animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
+                                    }
+
+                                    chargeStartTime.remove(playerId);
+                                 }
+                                 break;
+                              case CATCHING:
+                                 if (startTime != null && currentTime - startTime >= CATCH_DURATION_TICKS) {
                                     controller.stop();
                                     if (isLocalPlayer) {
                                        FirstPersonAnimationTest.stop();
@@ -1442,6 +1456,7 @@ public class CoopAnimationHandler {
                   controller.triggerAnimation(CATCH_ANIM);
                   syncAnimState(playerId, CoopAnimationHandler.AnimState.CATCHING);
                   Minecraft client = Minecraft.getInstance();
+                  if (client.level != null) chargeStartTime.put(playerId, client.level.getGameTime());
                   if (client.player != null && client.player.getUUID().equals(playerId)) {
                      FirstPersonAnimationTest.showBothHands();
                   }
@@ -2581,6 +2596,7 @@ public class CoopAnimationHandler {
                      long worldTime = client.level.getGameTime();
                      switch (state) {
                         case GRAB_THROWING:
+                        case CATCHING:
                         case DAP_HIT:
                         case FIRE_DAP_HIT:
                         case HIGHFIVE_END:
@@ -2637,7 +2653,6 @@ public class CoopAnimationHandler {
                         case PUSH_START:
                         case PUSH_IDLE:
                         case PUSHING:
-                        case CATCHING:
                         case MAHITO:
                         case HIGHFIVE_START:
                         case HIGHFIVE_HIT_COMBO:
