@@ -295,7 +295,7 @@ public class PoseNetworking {
       }
    }
 
-   static int serverAnimation(UUID playerId) {
+   public static int serverAnimation(UUID playerId) {
       return serverAnim.getOrDefault(playerId, CoopAnimationHandler.AnimState.NONE.ordinal());
    }
 

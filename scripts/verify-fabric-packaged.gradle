@@ -41,6 +41,7 @@ gradle.projectsEvaluated {
             }
             new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
             if (project.findProperty('packaged_huddle_group') == 'true') new File(directory, 'options.txt').append('maxFps:60\n')
+            if (project.findProperty('packaged_readyfive_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (options.slapInput) {
                 def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                 config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
@@ -59,6 +60,9 @@ gradle.projectsEvaluated {
             if (project.findProperty('packaged_grab_input') == 'true') command.add('-Dcoopmoves.grabInputAudit=true')
             if (project.findProperty('grab_input_push') == 'true') command.add('-Dcoopmoves.grabPushFollowup=true')
             if (project.findProperty('packaged_readyhug_input') == 'true') command.add('-Dcoopmoves.readyHugInputAudit=true')
+            if (project.findProperty('packaged_readyfive_input') == 'true') command.add('-Dcoopmoves.readyFiveInputAudit=true')
+            if (project.findProperty('readyfive_air') == 'true') command.add('-Dcoopmoves.readyFiveAir=true')
+            if (project.findProperty('readyfive_cancel') == 'true') command.add('-Dcoopmoves.readyFiveCancel=true')
             if (project.findProperty('packaged_highfive_input') == 'true') command.add('-Dcoopmoves.highFiveInputAudit=true')
             if (project.findProperty('highfive_variant')) command.add("-Dcoopmoves.highFiveVariant=${project.findProperty('highfive_variant')}")
             if (project.findProperty('packaged_fire_input') == 'true') {
@@ -160,6 +164,27 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
                         clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_readyfive_input') == 'true') {
+                    def label = project.findProperty('readyfive_input_label') ?: 'ReadyFiveInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid ready-five input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Ready Five Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Ready-five host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Ready Five Input] PASS:', '[Ready Five Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Ready Five Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: (1..(project.findProperty('readyfive_cancel') == 'true' ? 4 : 6)).toList(), air: project.findProperty('readyfive_air') == 'true',
+                        cancel: project.findProperty('readyfive_cancel') == 'true',
+                        measuredWindowRetries: true, maxWindowAttempts: 3,
+                        boundReadiness: true, boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false, jumpMotionSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_highfive_input') == 'true') {

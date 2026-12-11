@@ -1,6 +1,6 @@
 # Full Port Verification Matrix
 
-Updated 2026-12-06. This replaces neither the historical baseline audit nor hands-on testing.
+Updated 2026-12-11. This replaces neither the historical baseline audit nor hands-on testing.
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
@@ -132,7 +132,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Fusion / unfuse | Server window/pair cleanup; network client control delivery | Complete transformation/defuse; legacy entry is dormant upstream |
 | Meteor strike | Server grant/cleanup; actual no-grief impact | Targeting/countdown, default destructive impact and audio |
 | High five / normal / fast variants | All six current candidates: actual bound-H ordinary tier 0, mixed tier 1, paired sprint tier 2 and explosive tier 3 contacts, repeat ordinary entry, timed two-player H combo, both PAL clips and first-person/movement recovery with zero tracking losses. Accepted locomotion replaces impulse speed; three native-tick movement regressions fail on the old JAR. Passive trace reproduces a dedicated S2C animation echo overwriting fast PAL; receive-only playback fixes it and native callbacks are guarded against echoes. Each exact candidate passes 351 installed-server tests and 176 codecs. Frozen local matrix: `dist/3.1.1-port.2/highfive-motion-matrix.json` | Passing, ready-five, fake-outs, one-sided/missed combo, interruption/lifecycle, acoustic output and physical keys. Earlier uninstrumented sprint/combo misses remain unclassified; later traces/passes alone do not attribute them. Prepared creative arena; explosive fixture uses vanilla Speed amplifier 8 |
-| Ready five | Server readiness gate and arm cleanup | Full contact move |
+| Ready five | All six current candidates: actual R/H grounded contact and vanilla-jump airborne contact, impact callback, natural-cooldown repeat, both PAL clips, ready/final first-person and movement recovery. Early R cancellation at 100-199ms produces no later impact/movement or raised-hand lock. Pair-owned server cues replace detached threads; consumed H clears ordinary hand ownership. Fourteen direct pairing/config/handoff cases, with eleven old-JAR failures and a passing completion control among the original twelve. Each target passes 365 installed-server tests, 176 codecs and both startup profiles. Exact local matrix: `dist/3.1.1-port.2/readyfive-matrix.json` | Physical key dispatch, exact audiovisual output/air-arc balance, real lifecycle/observer and other ability overlaps. One measured out-of-window native attempt expires and retries without clock/state resets; an earlier uninstrumented repeat miss remains unclassified |
 | High-five pass | Disabled switch, scheduled work and both players' slow cleanup | Full passing contact and camera interruption |
 | High-five/dap combo | All declared client receivers installed | Full timed combo and cancellation |
 | Directional handshake | Eight server cases: arming/expiry, all four combinations, input gates, clashes, watchdog, cleanup, reentry and invalid ordinal; packaged PAL/HUD scene; two-client bound-key/streak/cancellation flow | Banked follow-ups/perfect timing, physical input, third observers and repeated live interruption |

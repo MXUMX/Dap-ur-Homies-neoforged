@@ -14,6 +14,7 @@ public final class NeoForgeGameTestBootstrap {
         if (Boolean.getBoolean("coopmoves.packagedAudit")) CoopMovesGameTests.verifyPackagedOrigins(client);
         if (System.getProperty("coopmoves.networkAudit") != null) {
             if (GrabInputAudit.enabled()) GrabInputAudit.init();
+            else if (ReadyFiveInputAudit.enabled()) ReadyFiveInputAudit.init();
             else if (ReadyHugInputAudit.enabled()) ReadyHugInputAudit.init();
             else if (HighFiveInputAudit.enabled()) HighFiveInputAudit.init();
             else if (FireDapInputAudit.enabled()) FireDapInputAudit.init();

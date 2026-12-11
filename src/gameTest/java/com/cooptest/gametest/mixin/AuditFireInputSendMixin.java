@@ -18,7 +18,9 @@ abstract class AuditFireInputSendMixin {
             com.cooptest.gametest.HighFiveInputAudit.recordAnimationSend(animation.playerId(), animation.animStateOrdinal());
         if (payload instanceof com.cooptest.HighFiveHandler.ComboRequestPayload)
             com.cooptest.gametest.HighFiveInputAudit.observe("c2s-combo", "request");
-        if (payload instanceof com.cooptest.HighFiveHandler.HighFiveRequestPayload)
+        if (payload instanceof com.cooptest.HighFiveHandler.HighFiveRequestPayload) {
             com.cooptest.gametest.HighFiveInputAudit.observe("c2s-highfive", "request");
+            com.cooptest.gametest.ReadyFiveInputAudit.observe("c2s-H", "request");
+        }
     }
 }

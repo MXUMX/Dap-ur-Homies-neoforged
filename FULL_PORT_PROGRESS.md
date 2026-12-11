@@ -1,6 +1,6 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-06. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-11. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
@@ -112,6 +112,47 @@ preflight assertion was also separated from the existing ten-grounded-tick input
 gate; active/recovered movement assertions remain unchanged. Passing, ready-five, fake-outs,
 one-sided/missed combos, lifecycle overlaps and acoustic output remain separate work. This is
 a focused six-target high-five checkpoint, not new certification of every other ability.
+
+### Core Ready-Five Completion
+
+Ready-five is the short R-ready/H interaction, including its airborne branch. Actual bound R/H
+and vanilla jump input now pass grounded contact, airborne contact, impact delivery, repeat
+entry after the natural cooldown, return to readiness and final R exit on all six targets.
+Both clients verify both PAL clips, first-person state, ordinary movement and full input-state
+recovery. No action/session/animation clocks or jump velocities are seeded.
+
+The former binary completes a normal round, but an actual early R cancellation still receives
+the old impact and repositioning. Twelve isolated direct pairing cases produce eleven failures
+on that binary, with completion passing: cleanup, pose changes, stale readiness, replacement
+visuals/actors, absent/dead/spectator actors, mounts and re-entry leave delayed work alive.
+The local fix replaces detached ready-five threads with a pair-owned server-tick sequence.
+It checks current player/world/pose/animation ownership and retires both roles together.
+The original 170/420/500/667ms cues, motion constants and 300ms cooldown are retained.
+
+A stronger native check also exposes ordinary raised-hand prediction surviving the ready-five
+handoff. Consumed ready-five H now calls the existing ordinary-hand cleanup/acknowledgement.
+The suite adds runtime-disable and ordinary-to-ready handoff checks, giving fourteen new cases
+within 365 installed-server tests per target. All six also pass 176 codec round trips, disabled
+startup and eight independent-QTE cases. The strict collector checks exact JAR/PAL installs,
+XML case sets and narrow changed-class scope. Packet codecs and animation ordinals are stable;
+the shared animation-state accessor only gains public visibility.
+
+All six native R-cancel controls end readiness before the 420ms impact, at 100-199ms, then
+remain fully recovered beyond the former cue deadlines with zero server/client impacts and
+no delayed horizontal movement. The frozen local matrix is
+`dist/3.1.1-port.2/readyfive-matrix.json`. These changes are not in the published beta.
+
+Fixture findings remain separate: nearby impact broadcasts required serialized direct cases;
+an observer initially loaded a client class on a dedicated server and is now client-process-only.
+Passive traces also measure native H dispatch gaps exceeding the unchanged 400ms pairing rule.
+Final injected keys notify vanilla input activity; repeat entry waits for real server cooldown
+retirement. The concurrent windows use 60 FPS with VSync off. One NeoForge 26.2 airborne
+attempt correctly expires outside the pairing window and retries through genuine H input,
+without cleanup, repositioning or clock resets; the other seventeen workflows need no retry.
+An earlier uninstrumented repeat miss remains unclassified, and AFK is not established as the
+cause of the measured stalls. Physical keyboard dispatch, acoustic/pixel-level effects and
+broader lifecycle/overlap playthroughs remain separate checks. The next priority is the remaining
+base controls and interactions, not additional rare ready-five cases.
 
 ### Sustained Hug Follow-Up
 

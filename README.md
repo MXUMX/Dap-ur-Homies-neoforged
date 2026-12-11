@@ -197,8 +197,13 @@ This remains focused core-workflow evidence, not every ability variant or compat
 The latest local high-five fixes correct 26.x speed detection and prevent client echoes from
 replacing fast animations. All six targets pass native ordinary/mixed/sprint/explosive contacts,
 repeat entry, timed combo and animation/control recovery, with 351 installed-server tests per
-candidate. Passing, ready-five, fake-outs and interruption variants remain separate checks.
+candidate. Passing, fake-outs and broader interruption variants remain separate checks.
 These fixes are not yet in the published beta; see [full progress](FULL_PORT_PROGRESS.md).
+
+Ready-five now also passes grounded/airborne R-ready/H contact, repeat entry and early R
+cancellation on all six targets. The local fixes retire cancelled pair actions and acknowledge
+the ordinary hand state, preventing delayed effects and lingering input ownership. Each exact
+candidate passes 365 installed-server tests. Full-mod validation remains open.
 
 ### Requirements
 

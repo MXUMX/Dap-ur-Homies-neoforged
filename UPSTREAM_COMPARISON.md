@@ -68,6 +68,18 @@ both PAL tracks and control recovery, plus 351 installed-server cases. Earlier u
 misses remain unclassified. Exact scope, fixture adjustments and local evidence are documented
 in FULL_PORT_PROGRESS.md; official 1.21.x runtimes and full feature parity are not certified.
 
+Ready-five comparison retains the same detached-thread cues and early handled-H return in
+both inspected official variants. A local native R-cancel probe receives delayed impact/motion
+after both clients exit; twelve isolated direct cases yield eleven old-JAR failures and a
+passing normal completion control. The local correction owns the cues by their current pair
+and retires both participants on cancellation while retaining the normal timings. A separate
+native probe exposes the unacknowledged ordinary raised-hand prediction; handled ready-five H
+now uses the existing ordinary-hand cleanup/acknowledgement. All six candidates pass grounded,
+airborne, repeat and early-cancellation controls plus 365 installed-server cases. Retained
+sources support the inherited patterns, not a claim that official 1.21.x runtimes were tested.
+This follow-up does not constitute a new live upstream catalog check; exact scope and fixture
+limitations are recorded in FULL_PORT_PROGRESS.md.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

@@ -24,6 +24,9 @@ public final class CoopMovesGameTests {
         for (String name : HighFiveMotionTests.CASES) {
             functions.put("highfive_motion_" + name, helper -> HighFiveMotionTests.run(helper, name));
         }
+        for (String name : ReadyFiveTests.CASES) {
+            functions.put("readyfive_" + name, helper -> ReadyFiveTests.run(helper, name));
+        }
         for (String name : HuddleMembershipTests.CASES) {
             functions.put("huddle_membership_" + name, helper -> HuddleMembershipTests.run(helper, name));
         }

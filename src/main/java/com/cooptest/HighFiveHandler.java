@@ -557,6 +557,8 @@ public class HighFiveHandler {
                }
             }
          }
+      } else {
+         consumeHandRaise(player);
       }
    }
 
