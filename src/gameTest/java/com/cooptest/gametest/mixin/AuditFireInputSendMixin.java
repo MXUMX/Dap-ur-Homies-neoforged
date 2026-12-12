@@ -11,8 +11,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = ClientPlayNetworking.class, remap = false)
 abstract class AuditFireInputSendMixin {
-    @Inject(method = "send", at = @At("HEAD"))
+    @Inject(method = "send", at = @At("HEAD"), cancellable = true)
     private static void send(CustomPacketPayload payload, CallbackInfo callback) {
+        if (com.cooptest.gametest.SpinPoundInputAudit.defer(payload)) { callback.cancel(); return; }
+        com.cooptest.gametest.SpinPoundInputAudit.sent(payload);
         if (payload instanceof com.cooptest.MarioJumpHandler.MarioJumpRequestPayload) com.cooptest.gametest.MarioInputAudit.recordSend();
         if (payload instanceof ChargedDapHandler.FireDapJPressPayload) FireDapInputAudit.recordSend();
         if (payload instanceof com.cooptest.PoseNetworking.AnimStateSyncPayload animation)

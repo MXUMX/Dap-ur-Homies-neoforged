@@ -218,7 +218,6 @@ public class GrabInputHandler {
                   if (isHelicopterMode && !GroundPoundClientHandler.isLocalPlayerDiving()) {
                      if (sneakJustReleased) {
                         spinWasActive = false;
-                        ClientPlayNetworking.send(new SpinHandler.SpinStopPayload());
                         SpinClientHandler.forceStopLocalSpin();
                         ClientPlayNetworking.send(new GroundPoundHandler.GroundPoundStartPayload());
                      }

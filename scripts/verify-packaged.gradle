@@ -14,6 +14,12 @@ gradle.projectsEvaluated {
             def sha = java.security.MessageDigest.getInstance('SHA-512').digest(pal.bytes).encodeHex().toString()
             if (sha != release.sha512) throw new GradleException('PAL distribution checksum mismatch')
             def artifact = project.tasks.getByName('jar').archiveFile.get().asFile
+            if (project.findProperty('spin_pound_baseline') == 'true') {
+                def pinned = new groovy.json.JsonSlurper().parse(project.file('dist/3.1.1-port.2/clap-core-matrix.json')).matrix["neoforge-${target}"]
+                artifact = project.file(pinned.artifact.storedPath)
+                if (java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString() != pinned.sha512)
+                    throw new GradleException('Incorrect preceding spin/pound baseline archive')
+            }
             if (project.findProperty('packaged_world_switch_only') == 'true' && project.findProperty('world_switch_baseline') == 'true') {
                 def retained = new groovy.json.JsonSlurper().parse(project.file('audit/dap-item-handoff.json')).matrix["neoforge-${target}"]
                 artifact = project.file(retained.artifact.storedPath)
@@ -60,6 +66,11 @@ gradle.projectsEvaluated {
                 if (project.findProperty('packaged_fallcatch_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_clap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                if (project.findProperty('packaged_spin_pound') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                if (project.findProperty('packaged_spin_pound') == 'true') {
+                    def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                    config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+                }
                 if (options.slapInput) {
                     def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                     config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
@@ -82,6 +93,12 @@ gradle.projectsEvaluated {
                 def testFolders = project.sourceSets.gameTest.output.files.collect { "coopmoves_tests%%${it.absolutePath}" }
                 jvm.add("-Dfml.modFolders=${testFolders.join(File.pathSeparator)}")
                 jvm.add('-Dcoopmoves.packagedAudit=true')
+                if (project.findProperty('packaged_spin_pound') == 'true') {
+                    jvm.add('-Dcoopmoves.spinPoundInputAudit=true')
+                    jvm.add("-Dcoopmoves.spinPoundMode=${project.findProperty('spin_pound_mode') ?: 'glide'}")
+                    if (project.findProperty('spin_pound_grab_delay')) jvm.add("-Dcoopmoves.spinPoundGrabDelay=${project.findProperty('spin_pound_grab_delay')}")
+                    if (project.findProperty('spin_pound_delay_ready') == 'true') jvm.add('-Dcoopmoves.spinPoundDelayReady=true')
+                }
                 if (project.findProperty('packaged_clap_input') == 'true') jvm.add('-Dcoopmoves.clapInputAudit=true')
                 if (project.findProperty('packaged_mario_input') == 'true') jvm.add('-Dcoopmoves.marioInputAudit=true')
                 if (project.findProperty('mario_miss') == 'true') jvm.add('-Dcoopmoves.marioMiss=true')
@@ -211,6 +228,27 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
                         clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_spin_pound') == 'true') {
+                    def mode = project.findProperty('spin_pound_mode') ?: 'glide'
+                    if (!(mode in ['glide', 'pound', 'helicopter'])) throw new GradleException('Invalid spin/pound mode')
+                    def label = project.findProperty('spin_pound_label') ?: "SpinPound-${mode}"
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid spin/pound label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Spin Pound] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Spin/pound host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 3, ['[Packaged Audit] Origins verified', "[Spin Pound] PASS: mode=${mode}", '[Spin Pound] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Spin Pound] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, mode: mode, phases: (1..8).toList(), boundRShift: true,
+                        nativeInteraction: true, rawMousePollShim: true, fixedThrowAim: true, noGriefFixture: true, grabDelayTicks: (project.findProperty('spin_pound_grab_delay') ?: '1').toInteger(), delayedReadyRelay: project.findProperty('spin_pound_delay_ready') == 'true', motionSeeded: false, clocksSeeded: false, mountsSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_clap_input') == 'true') {

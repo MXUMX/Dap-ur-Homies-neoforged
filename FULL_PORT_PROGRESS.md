@@ -154,6 +154,67 @@ cause of the measured stalls. Physical keyboard dispatch, acoustic/pixel-level e
 broader lifecycle/overlap playthroughs remain separate checks. The next priority is the remaining
 base controls and interactions, not additional rare ready-five cases.
 
+### Core Spin And Ground-Pound Checkpoint
+
+All six loader/version candidates now pass three separate eight-phase two-native-client
+workflows: ordinary glide/release/landing, normal ground pound, and helicopter pickup/launch
+followed by the shared mega dive. Actual bound R, native partner interaction, the default
+mouse-charge duration and bound Shift drive the actions. No launch motion, mounts or action
+clocks are seeded. The arena, initial positions/aim, creative players and a nearby ordinary
+impact animal are fixtures; no-grief mode is explicitly enabled for the floor check.
+
+The unchanged preceding JAR already caps actual descending movement during ordinary spin.
+Its natural glide control passes; SpinHandler and its physics are deliberately unchanged.
+Normal pound performs damage, but both clients miss landing playback. A passive trace records
+landing animation 66 followed by GrabMechanic pose/animation NONE in the same server tick.
+The helicopter control naturally picks up and launches both players above Y=100, but release
+sends stop-spin first, detaching the rider before the dive. Its trace also records the old
+throw timeout clearing the active dive after the longer helicopter flight.
+
+Helicopter release now sends the dive request without the preceding stop request, allowing
+the existing server stopSpinKeepRider path to own the handoff. Ground-pound impact retires the
+thrown pose before broadcasting landing playback. GrabMechanic respects active dive and the
+existing 500ms landing interval, while retaining ordinary throw landing effects and cleanup.
+On all six exact candidates, both clients see dive/landing PAL, at least four landing ticks,
+the actual final grounded positions, no passenger/pose/first-person leftovers and restored
+native input. The helicopter passenger link is checked throughout the server dive and on
+both clients, then detached at impact. Nearby-animal damage/impulse and the no-grief floor
+check pass in both normal and mega branches. Impact strength and animation assets are unchanged.
+
+Four direct server fixtures add collision/height/timeout controls around actual queued throw
+tracking. The initial fixture waited only four ticks, before the existing ten-flight-tick
+landing gate, invalidating its ordinary/expired controls. It now waits fourteen ticks; no
+gameplay threshold changes. On the preceding packaged JAR, landing and dive-timeout cases fail
+while ordinary and expired controls pass (369 passes/two failures among 371). The candidate
+passes these cases. These seeded collision/height/timeout fixtures are not native playthroughs.
+
+Cross-version validation then exposed a mounted/ready-animation mismatch on Fabric 26.1.2:
+the real mount/poses are correct, but the passenger client keeps the carrier's ready-idle PAL.
+Two unchanged-binary diagnostic controls pass, including a four-tick delayed natural acceptance.
+A separate controlled probe holds an actually emitted ready-idle client message until after
+the native mount, then forwards it unchanged. The server relays it despite GRAB_HOLDING and
+the real remote animation is overwritten. Only message delivery is delayed; no action or
+gameplay clock is fabricated. This independently proves a failure mechanism, not the cause
+of every earlier untraced miss. The first mismatch remains unclassified.
+
+PoseNetworking now rejects these two ready-animation frames when the pose is no longer
+GRAB_READY, outside the pre-existing huddle correction branch. Two mounted/dropped receiver
+cases fail on the pre-guard candidate; valid-ready and unrelated-animation controls pass.
+The guarded candidate passes the same delayed real-message probe and complete native flow.
+All six final artifacts pass 374 installed-server cases, 176 codec round trips, disabled
+startup and eight independent-QTE cases. Each also passes all three native workflows.
+
+The strict local report is `dist/3.1.1-port.2/spin-pound-core-matrix.json`, retaining negatives,
+controls, exact installed archives, XML and logs. Compared with the clap checkpoint, only
+GrabInputHandler, GrabMechanic, GroundPoundHandler and PoseNetworking change behavior; changed
+nested-class entries have identical javap instructions/signatures and differ only in debug
+metadata. Assets, packet layouts and animation ordinals stay unchanged. Test hooks are not
+packaged into release JARs. Programmatic binds and a raw-mouse-poll shim are not physical OS
+input. Survival participant outcomes/damage balance, terrain-destructive settings, water,
+fire/elytra combinations, repeated entry, rider escape, other lifecycle/ability overlaps,
+additional observers and acoustic/pixel output remain separate checks. Raw evidence remains
+local and the published port.1 beta is unchanged. The full port goal remains open.
+
 ### Core Clap And Todo Checkpoint
 
 The retained modern official Fabric source rejects busy clap requests through KickHandler;

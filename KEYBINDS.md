@@ -26,9 +26,9 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Escape another player's grab with `Shift`
 *   Throw grabbed players: hold right-click to charge, then release; `T` is not the throw control
 *   Human shield mode: left-click while holding a player to toggle it; disable shield mode before throwing
-*   Spin after being thrown: press/hold `Shift`; release to stop spinning
-*   Helicopter-style flight: airborne spinning while carrying another player; release `Shift` to transition into a ground pound
-*   Ground pound: press `Shift` again while spinning, or quickly re-press it after releasing spin
+*   Spin after being thrown: press and hold `Shift` while airborne to spin and slow your fall; release to stop spinning
+*   Helicopter pickup/flight: while spinning after a throw, brush close to a grounded player to automatically pick them up and launch upward together; release `Shift` to begin the shared mega ground pound
+*   Ground pound: release `Shift` to stop an ordinary spin, then press it again within 0.3 seconds to dive; helicopter mode starts the mega dive directly on release
 *   Airborne steering after a throw: `W/A/S/D`
 *   Elytra boost after a throw: press `Space` with an elytra equipped
 *   Spear strike / missile steering: hold right-click while airborne after a throw, with an empty main hand and without riding another entity; steer with the mouse

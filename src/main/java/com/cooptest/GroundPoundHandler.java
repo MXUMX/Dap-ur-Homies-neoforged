@@ -224,6 +224,8 @@ public class GroundPoundHandler {
          world.playSound(null, pos.x, pos.y, pos.z, ModSounds.EXPLOSION_IMPACT, SoundSource.PLAYERS, 1.0F, 0.8F);
       }
 
+      PoseNetworking.poseStates.put(id, PoseState.NONE);
+      PoseNetworking.broadcastPoseChange(world.getServer(), id, PoseState.NONE);
       PoseNetworking.broadcastAnimState(player, 66);
       landStunEnd.put(player.getUUID(), System.currentTimeMillis() + 500L);
       player.setDeltaMovement(0.0, 0.0, 0.0);
@@ -267,6 +269,10 @@ public class GroundPoundHandler {
 
    public static boolean isDiving(UUID id) {
       return diving.contains(id);
+   }
+
+   public static boolean isLanding(UUID id) {
+      return landStunEnd.containsKey(id);
    }
 
    public static void markMegaPound(UUID id) {

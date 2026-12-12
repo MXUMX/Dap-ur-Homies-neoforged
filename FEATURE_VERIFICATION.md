@@ -4,8 +4,8 @@ Updated 2026-12-11. This replaces neither the historical baseline audit nor hand
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
-The latest focused clap/Todo checkpoint passes 367 installed-server cases and a seventeen-phase
-two-client workflow on all six local development builds. It does not replace the older complete
+The latest focused spin/ground-pound checkpoint passes 374 installed-server cases and three
+eight-phase two-client workflows on all six local development builds. It does not replace the older complete
 132-phase runtime checkpoint or certify every other ability on these changed artifacts.
 
 The published beta handoff added seven registered held-item boundary cases, expanding its suite to 328.
@@ -57,7 +57,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 ## Evidence Levels
 
-- Server: the latest clap checkpoint's 366 mod cases plus one built-in case run in native Minecraft GameTestServers
+- Server: the latest spin/pound checkpoint's 373 mod cases plus one built-in case run in native Minecraft GameTestServers
   on both loaders and all three versions. Watched charged-dap/generic-pose/shared-QTE/ordinary-timeline
   and flair-window/clean-tier/facing-perfect/non-facing-perfect fixtures capture outbound custom packets; ordinary/clean/facing cases also capture vanilla sound
   packets. Other fixture connections discard transport. Fixture players are not socket clients.
@@ -70,7 +70,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 All interaction code is shared across the six loader/version profiles. Native API/render
 adapters are versioned and loader-specific. Both loaders ran the earlier expanded 321-test headless
-development suite with exact enabled XML case sets; the latest clap checkpoint runs 367 packaged cases.
+development suite with exact enabled XML case sets; the latest spin/pound checkpoint runs 374 packaged cases.
 The preceding packaged checkpoint also
 passes disabled server profiles with exact XML case sets,
 using installable mod/PAL jars and no loose main or Maven PAL classes. The disabled protocol
@@ -111,15 +111,15 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 
 | Feature | Exercised Evidence | Still To Exercise |
 | --- | --- | --- |
-| Grab ready / player mounting | All six current candidates: actual bound R and partner native game-mode right-click create the real server mount, both passenger links/carry maps and carrier PAL/first-person state; no mount seeding. Shared twenty-phase checkpoint: local `dist/3.1.1-port.2/grab-push-input-matrix.json` | Physical key/crosshair acquisition, exact distance/item boundaries and third observers |
+| Grab ready / player mounting | Earlier all-six twenty-phase checkpoint: actual bound R/native partner interaction, real passenger/carry links and carrier PAL/first-person state, with no mount seeding (`dist/3.1.1-port.2/grab-push-input-matrix.json`). Latest spin/pound flows repeat native mounting on all six and add a late-ready visual relay guard after holding/drop; a controlled real-message negative and 374 server cases per build cover the correction | Physical key/crosshair acquisition, exact distance/item boundaries and third observers; the first untraced Fabric grab-animation mismatch remains unclassified |
 | Manual dismount | Network vanilla shift-input packet; both clients clear passenger links, maps and poses | Third observer, lag and packet loss |
 | Drop / escape | All six current candidates: real registered R drop and bound-Shift escape clear both clients' passenger links, maps, poses, PAL/first-person state and restore movement before natural re-entry | Arbitrary cross-feature overlap, lag and packet loss |
 | Charged throw | All six current candidates: default-clock full right-mouse-poll charge/relay, real release, both-client throw PAL, actual flight and natural landing/control recovery. Accepted throw acknowledgement and network timer/trigger/first-person retirement fixed; new actual-payload regression passes within 348 installed tests. Existing velocity/configuration/power-bound fixtures retained | Physical mouse/HUD pixel inspection, survival hunger/damage, alternate powers/aims, steering, elytra, hazards and interruption/lifecycle variants |
 | Air steering / elytra boost | Inventory | Real airborne input, boost limits and landing |
 | Carrying slowdown | Login/cleanup modifier tests | Movement-speed balance |
 | Human shield | All six current candidates: actual left-mouse polling enters the native stand mount and returns after the real cooldown. Passenger's stale shield PAL/first-person state reproduced and explicitly reset on return; both clients then complete a real charged throw. New actual-reset-payload server regression included | Damage redirection, chained shields, projectiles, physical input and interruptions |
-| Helicopter spin / pickup | Inventory | Full pickup, orbit and launch |
-| Ground pound / mega pound | PAL dive/land resources; actual no-grief impact | Airborne trigger, landing, damage and mega branch |
+| Thrown-player spin / helicopter pickup | All six: actual R/native interaction/default mouse-charge throw, bound Shift glide with measured falling-speed cap, release/landing recovery, native pickup and upward launch with both clients observing the passenger link; rider remains mounted through the shared dive. Creative actors; SpinHandler physics unchanged | Survival participant outcomes, lateral approaches, repeated entry, rider escape, water/fire/elytra combinations, other interruptions, physical input and acoustic/pixel output |
+| Ground pound / mega pound | All six: actual Shift release/re-press normal dive and helicopter-release mega dive, native nearby-animal damage/impulse and no-grief floor check, both-client dive/landing PAL (at least four landing ticks), ground/pose/first-person/input recovery. Fixed premature rider detachment, throw-timeout/reset interference and missing landing playback; 374 server cases/176 codecs per build | Survival participant damage/balance, terrain-destructive configuration, water/fire/elytra combinations, misses, repeated entry, lifecycle/ability overlaps and physical/acoustic/pixel validation |
 | Push / ready push | All six current candidates: actual R/Shift/right-mouse-poll default arming, native partner interaction, medium boost with actual flight/landing, both-client PAL, server launch/immunity record, Shift disarm and final R/PAL/first-person/movement recovery. No launch motion or action clocks seeded | Low/high/carried boosts, ceiling cap, repeat/cooldown/immunity boundaries, damage and interruptions; old non-ready handler is dormant upstream and here |
 | Fall catch | All six: actual R readiness, W walk off a ledge, native fall/damage hook, health stays 20 versus 11 in unready control; both-client catcher PAL, at least four playback ticks, first-person/state recovery and no miss cooldown. Fixed reset/playback packet order and missing completion; 365 server cases/176 codecs per target | Other heights/range misses, repeated entry, lifecycle/ability overlaps, physical input and acoustic/pixel output |
 | Mario jump | All six: vanilla W/Space head bounce, two entries without clearing cooldown, actual rise/landing, jumper/partner PAL roles and recovery; two out-of-range inputs produce no requests or launches. Fixed loss of accepted horizontal momentum; 365 server cases/176 codecs per target | Other directions, sprint, throws/mounts/ability overlaps, fall-damage balance, physical input, lifecycle and acoustic/pixel output |

@@ -137,6 +137,22 @@ Only ClapHandler changes in each release archive; payloads and animation ordinal
 The Todo effect is granted for these focused tests, not earned. Fixture-only unload/NoAI/aim
 diagnostics and remaining playthrough limits are recorded in FULL_PORT_PROGRESS.md.
 
+The retained official variants also send stop-spin before the helicopter dive request and
+reset ordinary throw visuals during ground-pound landing/timeout. Local native probes reproduce
+premature rider detachment and landing 66 followed by pose/animation NONE in the same tick.
+The port now delegates the helicopter handoff to the existing keep-rider server path and
+protects dive/landing ownership without removing normal throw landing effects. Spin physics,
+impact coefficients, resources and packet layouts remain unchanged.
+
+Both retained official PoseNetworking sources relay ready-animation updates without checking
+whether grab readiness has ended. A controlled local probe delays an actually emitted ready-idle
+update until after a native mount and observes the wrong remote animation. The local relay now
+checks the current pose for these two ready frames, outside the existing huddle correction
+branch. Valid-ready and unrelated visual relays remain controls. The first untraced Fabric
+26.1.2 grab-animation mismatch is not independently attributed by this later reproduction.
+All six candidates pass glide, normal pound and helicopter/mega flows plus 374 server cases;
+the original official runtimes and Survival participant damage were not certified here.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

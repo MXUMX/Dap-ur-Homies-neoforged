@@ -159,6 +159,12 @@ six development builds. Clapping also respects active grab/catch readiness on th
 matching the modern official busy guard. See the [clap checkpoint](FULL_PORT_PROGRESS.md#core-clap-and-todo-checkpoint)
 for the granted-effect fixture and other limits; this does not certify the earned Todo/airborne attack loop.
 
+Thrown-player spin, normal ground pound and helicopter-to-mega-pound flows now pass on all six
+development builds. The rider stays aboard through the shared dive, throw cleanup no longer
+clears dive/landing playback, and late ready-animation relays cannot overwrite a holding or
+released pose. See the [spin/pound checkpoint](FULL_PORT_PROGRESS.md#core-spin-and-ground-pound-checkpoint)
+for the creative-arena scope, controlled relay reproduction and remaining Survival/interruption checks.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations
