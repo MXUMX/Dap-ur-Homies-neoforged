@@ -6,7 +6,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 
 *   Charged dap with `G`: hold to charge, then release near your partner with an empty main hand
 *   Dap timing tiers: determined by the players' charge/release timing; no separate key
-*   Dap combo chain: follow the on-screen `G` / `H` timing prompts
+*   Dap combo chain: fully charge `G` while stationary facing your partner, then release roughly 0.3 seconds apart; follow the `G` / `H` prompts, pressing three times when shown. Enabled by default for new installs; existing configs with `enableDapCombo: false` stay disabled until changed
 *   Dap hold/group dap: the legacy mode has no active starter and its hold-loop input is unbound and unavailable in Controls, matching both inspected official builds; releasing `G` sends a nearby group-join request, but does not start this mode. This is separate from the active face-to-face `G` hold loop below
 *   Face-to-face / normal dap: use `G` while facing your partner; both hold `G` during the handshake loop and release to end it
 *   Fire dap: hold `G` while moving to build fire charge, then release near your partner; press `G` again during the fire-combo follow-up prompt. Natural moving charge and the follow-up pass on all six development builds; mounted/Heaven and other variants still need playthrough verification. The old `J` shortcut is not used

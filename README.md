@@ -181,6 +181,12 @@ See the [fall-dap checkpoint](FULL_PORT_PROGRESS.md#core-fall-dap-and-squash-che
 for the Creative-attacker/Survival-victim fixture and 389-case installed-server evidence;
 Survival-attacker fall damage and broader feature certification remain open.
 
+Ordinary dap combo chains now also pass G-first/H-first complete rapid chains and unanswered
+timeout on all six builds, including paired animation and control recovery. Active combo G
+prompts no longer get consumed as flair on the client or server. New configs enable chains;
+existing explicit disabled settings are preserved. See the [combo checkpoint](FULL_PORT_PROGRESS.md#core-dap-combo-chain-checkpoint)
+for the 395-case installed-server evidence and remaining checks.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

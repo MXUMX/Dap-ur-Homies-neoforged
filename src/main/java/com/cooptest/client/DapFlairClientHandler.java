@@ -72,7 +72,7 @@ public class DapFlairClientHandler {
             promptFrom = 0L;
          } else {
             boolean pressed = isDapKeyDown(client);
-            if (pressed && !wasPressed && armed()) {
+            if (pressed && !wasPressed && armed() && !QTEClientHandler.isActive()) {
                ClientPlayNetworking.send(new DapFlair.FlairPressPayload());
                sentThisWindow = true;
             }

@@ -7,10 +7,61 @@ Updated 2026-12-12. Versioned 26.x source handoff; full feature certification re
 The user has prioritized completing the main interactions before broader optional-mode and
 edge-case certification. The six-target Survival spin/pound, moving-fire and sustained-hug
 follow-ups are complete within their stated scopes. Fall-dap/squash now also passes all six
-within the fixture scope below. The current queue is remaining dap combo entry/outcomes and
-default-input gaps. Existing test inventories
+within the fixture scope below, and the ordinary three-stage dap combo now passes natural
+entry/success/timeout on all six too. The current queue is legendary/Heaven and other remaining
+main interactions plus default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
+
+### Core Dap-Combo Chain Checkpoint
+
+All six local builds pass stationary actual bound-G charge and naturally staggered release,
+outside the 200ms clean window but inside the original 500ms partner window. The native
+ordinary tier-3 callback starts the chain; no action/session/animation clocks or states are
+seeded. Two button-RNG fixtures select G first or H first, covering both rapid-button variants.
+Both clients send the real G/H edges, observe extend roles, shared rapid animation and at
+least four finale ticks, then clear QTE, freeze, PAL and first-person state and recover native
+movement input. A separate no-input control reaches the normal stage-0 timeout and recovers.
+Actors are Creative with prepared terrain; no-grief mode is selected, not Survival balance.
+
+A native G-first negative proves the initial bound press sends `FlairPressPayload`, not
+`QTEButtonPressPayload`, while the first combo prompt overlaps the post-dap flair window.
+The intermediate client-only correction sends QTE correctly but still times out: the server
+router consumes G as flair first. The final correction gives active QTE input client priority,
+suppresses the duplicate raw-input flair send and routes active DapComboChain input ahead of
+flair on the server. Two registered-router fixtures fail against the retained preceding JAR;
+first-H, ordinary flair and disabled-combo controls pass. Rapid counts and stage timings do
+not change. The original default differed: retained NeoForge disables chains, modern Fabric
+enables them. At the user's request, new configs now default true; explicit existing false
+is not migrated or overwritten. A constructor/Gson regression verifies both choices, and
+native launch configs select only no-grief mode, relying on the real new combo default.
+
+An initial fixed Fabric H-first attempt misses entry without release tracing and remains
+unclassified. A separate traced attempt samples its simulated guest key release 877ms after
+the deadline and reaches the server 1186ms after the first release, correctly outside the
+unchanged 500ms matching window. Input-activity notifications alone do not prevent that late
+sample. The audit now waits for 20 consecutive normally spaced charged ticks before the
+timed sequence; it still requires actual default-window success and does not shift action
+clocks. This is fixture readiness, not a gameplay timing fix or attribution of the first
+untraced miss. One NeoForge host also stalls at early loader/datafixer bootstrap before mod
+origin checks or audit startup; the runner terminates it and an unchanged retry passes.
+Its startup log is retained without a thread-dump/cause claim.
+
+Each exact artifact passes 395 installed-server cases, 176 codec round trips, disabled startup
+and eight independent-QTE cases. `dist/3.1.1-port.2/dap-combo-core-matrix.json` strictly retains
+all six JAR/PAL installs, paired G/H/timeout logs, exact XML sets, source, native/router
+negatives and the separate timing/startup diagnostics. Production changes from the fall-dap
+checkpoint are confined to the config default and three client/server routing classes;
+nested-class disassemblies are unchanged apart from debug metadata. No assets, packet formats,
+damage balance, rapid counts or animation/QTE timing change. Survival balance, wrong/one-sided
+input, repeated/lifecycle/overlap and physical/acoustic/pixel checks remain separate. The
+otherwise uncalled PerfectDapComboHandler entry is not certified by this reachable chain.
+
+Use the normal packaged loader init script with `-Ppackaged_dapcombo_input=true`,
+`-Pdapcombo_input_label=DapCombo-g -Pdapcombo_seed=4096` for G first, label `DapCombo-h` and
+seed `0` for H first, or label `DapCombo-timeout`, seed `4096` and `-Pdapcombo_timeout=true`.
+Run installed-server profiles too, then `node scripts/collect-dap-combo-progress.mjs --all`
+with Java 25 in `JAVA_HOME`. This is another scoped local checkpoint, not final publication.
 
 ### Core Fall-Dap And Squash Checkpoint
 

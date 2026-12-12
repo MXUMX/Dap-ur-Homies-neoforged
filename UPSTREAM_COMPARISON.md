@@ -22,6 +22,19 @@ not by running the official 1.21.x binaries. The local ownership correction is t
 
 ## Huddle Follow-Up
 
+The reachable ordinary tier-3 DapComboChain now also passes complete G-first/H-first rapid
+chains and unanswered timeout on all six local targets. Both retained official client sources
+give armed flair priority over shared QTE, and both original charged-dap receivers route flair
+before the chain. Native preceding-port and client-only-correction negatives independently
+demonstrate both input losses. The local correction gives the active prompt client/server
+priority and suppresses duplicate flair input. Stage/rapid counts, damage, clocks and assets
+stay unchanged. Six direct server cases cover routing and configuration within 395 installed
+cases per target. At the user's request, new configs now enable the chain like modern official
+Fabric; explicit existing false values remain intact. The old official NeoForge default is
+false. This is retained-source comparison and local runtime proof, not a new catalog fetch
+or official 1.21.x runtime test; exact fixture scope and separate late-input/startup diagnostics
+are in FULL_PORT_PROGRESS.md. Other combo/Heaven/legendary paths remain separate.
+
 Additional retained modern Fabric source differences are now being reconciled locally:
 `HuddleYawPayload`, member-to-member damage protection, live-member pruning and continuation
 after a founder leaves. The 26.2 camera checkpoint and thirteen seeded membership cases are

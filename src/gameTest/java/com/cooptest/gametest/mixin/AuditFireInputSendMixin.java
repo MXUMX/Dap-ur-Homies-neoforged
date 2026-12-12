@@ -15,6 +15,7 @@ abstract class AuditFireInputSendMixin {
     private static void send(CustomPacketPayload payload, CallbackInfo callback) {
         if (com.cooptest.gametest.SpinPoundInputAudit.defer(payload)) { callback.cancel(); return; }
         com.cooptest.gametest.SpinPoundInputAudit.sent(payload);
+        com.cooptest.gametest.DapComboInputAudit.sent(payload);
         if (payload instanceof com.cooptest.MarioJumpHandler.MarioJumpRequestPayload) com.cooptest.gametest.MarioInputAudit.recordSend();
         if (payload instanceof ChargedDapHandler.FireDapJPressPayload) FireDapInputAudit.recordSend();
         if (payload instanceof com.cooptest.PoseNetworking.AnimStateSyncPayload animation)

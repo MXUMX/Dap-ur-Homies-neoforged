@@ -4,7 +4,14 @@ Updated 2026-12-12. This replaces neither the historical baseline audit nor hand
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
-The latest focused fall-dap/squash checkpoint passes 389 installed-server cases and native hit/miss
+The latest focused dap-combo checkpoint passes 395 installed-server cases and three native
+two-client workflows on all six builds: complete G-first and H-first chains, three rapid
+presses, finale/recovery, and unanswered timeout. Client and server flair priority no longer
+consume the active combo's G prompt. New configs enable chains, as requested; explicit
+existing false values are retained. Strict local evidence: `dist/3.1.1-port.2/dap-combo-core-matrix.json`.
+Creative prepared actors, selected button RNG and simulated keys are not full gameplay certification.
+
+The preceding focused fall-dap/squash checkpoint passes 389 installed-server cases and native hit/miss
 two-client workflows on all six local development builds. It adds swept descent contact detection;
 eight two-tick fixtures distinguish missed crossings from endpoint/range/ascent/history controls.
 Natural G charge, fall readiness, victim damage/drops/effects, full 25-second squash expiry and
@@ -68,7 +75,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 ## Evidence Levels
 
-- Server: the latest fall-dap checkpoint's 388 mod cases plus one built-in case run in native Minecraft GameTestServers
+- Server: the latest dap-combo checkpoint's 394 mod cases plus one built-in case run in native Minecraft GameTestServers
   on both loaders and all three versions. Watched charged-dap/generic-pose/shared-QTE/ordinary-timeline
   and flair-window/clean-tier/facing-perfect/non-facing-perfect fixtures capture outbound custom packets; ordinary/clean/facing cases also capture vanilla sound
   packets. Other fixture connections discard transport. Fixture players are not socket clients.
@@ -81,7 +88,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 All interaction code is shared across the six loader/version profiles. Native API/render
 adapters are versioned and loader-specific. Both loaders ran the earlier expanded 321-test headless
-development suite with exact enabled XML case sets; the latest fall-dap checkpoint runs 389 packaged cases.
+development suite with exact enabled XML case sets; the latest dap-combo checkpoint runs 395 packaged cases.
 The preceding packaged checkpoint also
 passes disabled server profiles with exact XML case sets,
 using installable mod/PAL jars and no loose main or Maven PAL classes. The disabled protocol
@@ -140,7 +147,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Ready pose / charge boundary | All six packaged profiles: 13 server cases cover push-ready handoff/completion, original grab/catch-ready rejection, active-push exclusion, rejected item/cooldown preserving armed readiness, late poses, stale sender instances, arming cleanup and preservation of immunity/jump/cooldown history. Socket phases 73-82 verify bound-G push-ready handoff, actual PAL/first-person recovery, late-pose rejection and bound R/G grab-ready rejection/recovery | Default push-arm hold/input, full push-launch physics, catch execution, high-five readiness overlaps, actual reconnect/travel and physical key input |
 | Non-facing perfect dap | All six packaged targets: 14 core cases (11 packaged-baseline failures plus three controls), five timing/release/turn boundary cases within 267 tests, and socket phases 83-92. Bound G, native impact, both PAL/first-person tracks, recovery and seeded interruption/replacement retention checked. Configuration-mutating QTE tests now use separate native environment batches after a traced interference reproduction | Default charge/release clocks and Black Flash rolls, airborne/underwater/shockwave physics, delayed positioning, real lifecycle travel, third observers and physical input; the first untraced re-entry failure is not directly attributed |
 | Legendary / old extender | Inventory; no-grief explosion source fixes; newer extender freeze survives retirement of a clean sequence and normal extender completion is a control. No direct calls to the old private extender starter found in either inspected official source inventory | Full legendary entry/transition, damage and interruption; extender is not advertised as a reachable new QTE feature |
-| Dap combo chain | Inventory | Complete multistage success and timeout |
+| Dap combo chain | All six: actual stationary held-G full charge and staggered releases on default clocks enter ordinary tier-3 chain; G-first/H-first button RNG controls, actual bound G/H single/three-press prompts, both-client extend/rapid/finale PAL, movement/first-person locks and full recovery; unanswered timeout. Native negative sends flair instead of QTE, client-only correction exposes server flair consumption, and two registered-router negatives isolate that server priority. New-config default enabled by user choice; explicit existing false preserved. Strict local `dap-combo-core-matrix.json`: 395 server cases/176 codecs per build. Input preflight requires 20 steady charged ticks; a separate traced 877ms-late simulated release is not a reason to widen gameplay windows | Survival balance, wrong/one-sided inputs, actual repeat/lifecycle/overlap and physical/acoustic/pixel output. Initial untraced entry miss and early-loader startup timeout remain unclassified. This does not certify the separate otherwise uncalled PerfectDapComboHandler entry |
 | Normal-facing / looping dap | All six packaged targets: fourteen core cases (ten failures/four controls against the prior JAR), plus nine boundaries within 267 tests. A single coincident-player failure was reproduced separately and fixed. Full socket flows observe real vanilla mutual confirmation, held-G loop/ending playback, PAL/first-person/movement recovery and interrupted partner cleanup preserving replacement visuals | Raw physical input, default charge timing, long pact/sealing playthroughs, real reconnect/travel, third observers, optional add-ons and broader concurrency |
 | Dap hold / group dap | Seeded interrupted three-player cleanup; source reachability check finds no external starter caller and an unregistered UNKNOWN hold binding, matching both inspected official builds | Legacy mode is dormant, not an active port-only omission; restoring a normal entry/control flow would be an extension. Native group completion remains unverified |
 | Fire dap / G follow-up | Missing modern client registration and accepted-movement fixes retain their older 26.2 negatives/345-case checkpoint. All six current Survival-checkpoint artifacts now pass actual walking/held-G charge on default clocks, natural tier-5 release, timed G follow-up, both PAL roles and first-person/movement recovery with zero actor tracking losses. Strict local `dist/3.1.1-port.2/core-fire-hug-matrix.json` verifies unchanged 381-case/176-codec producers. Terrain-only movement sampling is deferred to the existing grounded preflight, not removed from gameplay checks | Survival damage/knockback balance, cancellation/timeout/overlap, mounted fire/Heaven, general mid-animation tracking replay, acoustic output and physical keys; earlier untraced misses remain unattributed |

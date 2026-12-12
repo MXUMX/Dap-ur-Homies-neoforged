@@ -45,6 +45,11 @@ gradle.projectsEvaluated {
             if (project.findProperty('packaged_kick_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_fallcatch_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_falldap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_dapcombo_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+            }
             if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_clap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_spin_pound') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
@@ -81,6 +86,9 @@ gradle.projectsEvaluated {
             if (project.findProperty('packaged_fallcatch_input') == 'true') command.add('-Dcoopmoves.fallCatchInputAudit=true')
             if (project.findProperty('packaged_falldap_input') == 'true') command.add('-Dcoopmoves.fallDapInputAudit=true')
             if (project.findProperty('falldap_miss') == 'true') command.add('-Dcoopmoves.fallDapMiss=true')
+            if (project.findProperty('packaged_dapcombo_input') == 'true') command.add('-Dcoopmoves.dapComboInputAudit=true')
+            if (project.findProperty('dapcombo_timeout') == 'true') command.add('-Dcoopmoves.dapComboTimeout=true')
+            if (project.findProperty('dapcombo_seed')) command.add("-Dcoopmoves.dapComboSeed=${project.findProperty('dapcombo_seed')}")
             if (project.findProperty('fallcatch_miss') == 'true') command.add('-Dcoopmoves.fallCatchMiss=true')
             if (project.findProperty('packaged_kick_input') == 'true') command.add('-Dcoopmoves.kickInputAudit=true')
             if (project.findProperty('kick_variant')) command.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
@@ -254,6 +262,25 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_dapcombo_input') == 'true') {
+                    def label = project.findProperty('dapcombo_input_label') ?: 'DapComboInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid dap-combo label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Dap Combo] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Dap-combo host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Dap Combo] PASS:', '[Dap Combo] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Dap Combo] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..3).toList(), timeout: project.findProperty('dapcombo_timeout') == 'true', startupComboDefault: true,
+                        noGriefMode: true, nativeGAndH: true, buttonSeed: project.findProperty('dapcombo_seed'), clocksSeeded: false, comboStateSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_falldap_input') == 'true') {

@@ -25,7 +25,7 @@ public class CoopMovesConfig {
    public boolean enableSpin = true;
    public boolean enableGroundPound = true;
    public boolean enableDap = true;
-   public boolean enableDapCombo = false;
+   public boolean enableDapCombo = true;
    public boolean enableDapFusion = false;
    public boolean enableDapHold = true;
    public boolean enableFallDap = true;
