@@ -6,10 +6,56 @@ Updated 2026-12-12. Versioned 26.x source handoff; full feature certification re
 
 The user has prioritized completing the main interactions before broader optional-mode and
 edge-case certification. The six-target Survival spin/pound, moving-fire and sustained-hug
-follow-ups are complete within their stated scopes. The current queue is unverified fall-dap/
-squash, remaining dap combo entry/outcomes and default-input gaps. Existing test inventories
+follow-ups are complete within their stated scopes. Fall-dap/squash now also passes all six
+within the fixture scope below. The current queue is remaining dap combo entry/outcomes and
+default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
+
+### Core Fall-Dap And Squash Checkpoint
+
+All six local builds pass native held-G charge and W walk-off, natural falling/20-block and
+750ms readiness, both-client fall-start/falling/squash PAL, real Survival victim damage,
+main/offhand/helmet drops and the original Slowness/Jump Boost/Nausea amplifiers. Each hit run
+waits the full 25-second wall-clock squash expiry and checks raw server-state removal,
+client animation/first-person retirement and recovered input. Separate out-of-range controls
+land without a hit, restore ordinary charge and then recover on release. No action clocks,
+falling motion or squash state are seeded. The attacker is non-flying Creative, victim food
+is six to prevent natural healing, and terrain/starting inventory are prepared. Survival
+attacker fall damage and broader balance/lifecycle paths remain unverified.
+
+The initial audits incorrectly required ten remaining health despite the helmet's same-tick
+armor mitigation and required the remote attacker's client to have owner-only victim effect
+packets. Passive damage-request observation plus native `CombatRules` correctly predicts
+10.16 health from the original ten base damage. Effect assertions remain on the victim's
+client/server; both clients still verify squash PAL/health. Complete hit/expiry and miss
+controls pass on the unchanged preceding NeoForge 26.2 JAR. No movement-getter, charge cleanup,
+damage, animation asset, payload or expiry-timing rewrite was needed for those passing paths.
+
+Both retained official FallDapHandler variants query only the current feet-height band.
+Eight new two-tick server fixtures reproduce two missed contacts: vertical and diagonal
+descending segments cross the original circular target band between samples. The old JAR
+fails those two only; endpoint, circular range, rising and landing/cleanup history controls
+pass. The local correction clips the descent segment to the unchanged 0.5-to-3-block band
+and checks closest horizontal approach within the original radius three. History retires on
+landing, cleanup or squash. An earlier sparse native miss is retained without direct
+attribution to its exact skipped tick. The final natural positive runs hit within the old
+endpoint band; the seeded two-tick regressions separately establish the added sweep behavior.
+
+Each exact artifact passes 389 installed-server cases, 176 codec round trips, disabled startup
+and eight independent-QTE cases. The strict local `dist/3.1.1-port.2/fall-dap-core-matrix.json`
+retains all six artifacts/PAL installs, XML case sets, paired logs, unchanged controls,
+negative crossing cases and source. Production archive changes are confined to FallDapHandler;
+nested payload/state disassemblies are unchanged apart from debug metadata. Programmatic binds
+are not physical-key or acoustic/pixel certification. Other abilities' older checkpoints retain
+their original scope; the published beta and overall completion status are unchanged.
+
+Reproduce with `verifyPackaged -I scripts/verify-packaged.gradle` on NeoForge, or
+`verifyPackaged -x runGameTest -I ../scripts/verify-fabric-packaged.gradle` from `fabric/`.
+Add `-Ptarget_minecraft=<version> -Ppackaged_falldap_input=true` and label
+`-Pfalldap_input_label=FallDap-hit`; the separate control uses
+`-Pfalldap_input_label=FallDap-miss -Pfalldap_miss=true`. Run installed-server profiles too,
+then `node scripts/collect-fall-dap-progress.mjs --all` with Java 25 in `JAVA_HOME`.
 
 The local development version is now `3.1.1-port.2`. It includes the modern huddle yaw packet
 and NeoForge protocol version 5. Both 26.2 loaders pass a three-client actual-entry/join,

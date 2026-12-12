@@ -44,6 +44,7 @@ gradle.projectsEvaluated {
             if (project.findProperty('packaged_readyfive_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_kick_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_fallcatch_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_falldap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_clap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
             if (project.findProperty('packaged_spin_pound') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
@@ -78,6 +79,8 @@ gradle.projectsEvaluated {
             if (project.findProperty('mario_miss') == 'true') command.add('-Dcoopmoves.marioMiss=true')
             if (project.findProperty('mario_end_input') == 'true') command.add('-Dcoopmoves.marioEndInput=true')
             if (project.findProperty('packaged_fallcatch_input') == 'true') command.add('-Dcoopmoves.fallCatchInputAudit=true')
+            if (project.findProperty('packaged_falldap_input') == 'true') command.add('-Dcoopmoves.fallDapInputAudit=true')
+            if (project.findProperty('falldap_miss') == 'true') command.add('-Dcoopmoves.fallDapMiss=true')
             if (project.findProperty('fallcatch_miss') == 'true') command.add('-Dcoopmoves.fallCatchMiss=true')
             if (project.findProperty('packaged_kick_input') == 'true') command.add('-Dcoopmoves.kickInputAudit=true')
             if (project.findProperty('kick_variant')) command.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
@@ -251,6 +254,25 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_falldap_input') == 'true') {
+                    def label = project.findProperty('falldap_input_label') ?: 'FallDapInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid fall-dap label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Fall Dap] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fall-dap host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Fall Dap] PASS:', '[Fall Dap] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Fall Dap] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..5).toList(), miss: project.findProperty('falldap_miss') == 'true', nativeGAndForward: true,
+                        creativeAttacker: true, survivalVictim: true, clocksSeeded: false, fallMotionSeeded: false, squashStateSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_fallcatch_input') == 'true') {

@@ -36,6 +36,7 @@ public class FallDapHandler {
    private static final Map<UUID, Long> squashedPlayers = new HashMap<>();
    private static final long SQUASHED_DURATION_MS = 25000L;
    private static final Map<UUID, Double> fallStartY = new HashMap<>();
+   private static final Map<UUID, Vec3> previousFallPositions = new HashMap<>();
    private static final double REQUIRED_FALL_BLOCKS = 20.0;
    private static final long FALL_CHARGE_DURATION_MS = 750L;
 
@@ -102,6 +103,7 @@ public class FallDapHandler {
                      fallStartY.remove(playerId);
                   }
                } else if (currentState == FallDapHandler.FallDapState.CHARGING) {
+                  previousFallPositions.put(playerId, player.position());
                   Long chargeStart = fallChargeStartTime.get(playerId);
                   if (chargeStart != null && now - chargeStart >= 750L) {
                      fallDapPlayers.put(playerId, FallDapHandler.FallDapState.FALLING);
@@ -119,6 +121,7 @@ public class FallDapHandler {
                   }
                } else if (currentState == FallDapHandler.FallDapState.FALLING) {
                   ServerPlayer victim = findSquashTarget(player, 3.0);
+                  previousFallPositions.put(playerId, player.position());
                   if (victim != null) {
                      squashPlayer(player, victim);
                      cleanup(playerId);
@@ -132,6 +135,8 @@ public class FallDapHandler {
                   }
                }
             }
+         } else {
+            previousFallPositions.remove(playerId);
          }
       }
    }
@@ -140,6 +145,7 @@ public class FallDapHandler {
       UUID playerId = player.getUUID();
       fallDapPlayers.put(playerId, FallDapHandler.FallDapState.CHARGING);
       fallChargeStartTime.put(playerId, System.currentTimeMillis());
+      previousFallPositions.put(playerId, player.position());
       broadcastFallDapAnim(player, 1);
       com.cooptest.neoforge.PlayerActions.message(player, Component.literal("§e§l⚡ FALL DAP CHARGING! ⚡"), true);
    }
@@ -149,6 +155,7 @@ public class FallDapHandler {
       fallDapPlayers.remove(playerId);
       fallStartY.remove(playerId);
       fallChargeStartTime.remove(playerId);
+      previousFallPositions.remove(playerId);
       broadcastFallDapAnim(player, 0);
       PoseNetworking.broadcastAnimState(player, CoopAnimationHandler.AnimState.DAP_CHARGE_IDLE.ordinal());
       com.cooptest.neoforge.PlayerActions.message(player, Component.literal("§7Fall dap reset - touched ground"), true);
@@ -221,6 +228,8 @@ public class FallDapHandler {
 
    private static ServerPlayer findSquashTarget(ServerPlayer attacker, double horizontalRange) {
       double attackerY = attacker.getY();
+      Vec3 current = attacker.position();
+      Vec3 previous = previousFallPositions.getOrDefault(attacker.getUUID(), current);
 
       for (ServerPlayer other : attacker.level().players()) {
          if (other != attacker && !isSquashed(other.getUUID())) {
@@ -234,10 +243,31 @@ public class FallDapHandler {
                   return other;
                }
             }
+
+            if (crossesSquashBand(previous, current, other.position(), horizontalRange)) {
+               return other;
+            }
          }
       }
 
       return null;
+   }
+
+   private static boolean crossesSquashBand(Vec3 from, Vec3 to, Vec3 target, double range) {
+      if (from.y <= to.y) return false;
+      double fall = from.y - to.y;
+      double enter = Math.max(0.0, (from.y - target.y - 3.0) / fall);
+      double leave = Math.min(1.0, (from.y - target.y - 0.5) / fall);
+      if (enter > leave) return false;
+
+      // Clip descent to the original height band, then retain its circular horizontal reach.
+      Vec3 first = from.lerp(to, enter), last = from.lerp(to, leave);
+      double x = first.x - target.x, z = first.z - target.z;
+      double dx = last.x - first.x, dz = last.z - first.z;
+      double lengthSquared = dx * dx + dz * dz;
+      double nearest = lengthSquared == 0.0 ? 0.0 : Math.clamp(-(x * dx + z * dz) / lengthSquared, 0.0, 1.0);
+      double nearestX = x + nearest * dx, nearestZ = z + nearest * dz;
+      return nearestX * nearestX + nearestZ * nearestZ <= range * range;
    }
 
    private static ServerPlayer findNearbyPlayer(ServerPlayer player, double range) {
@@ -278,6 +308,7 @@ public class FallDapHandler {
       fallStartY.remove(playerId);
       fallChargeStartTime.remove(playerId);
       squashedPlayers.remove(playerId);
+      previousFallPositions.remove(playerId);
    }
 
    public record FallDapAnimPayload(UUID playerId, int state) implements CustomPacketPayload {

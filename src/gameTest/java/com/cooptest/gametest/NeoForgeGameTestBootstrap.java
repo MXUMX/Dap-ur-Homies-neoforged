@@ -13,7 +13,8 @@ public final class NeoForgeGameTestBootstrap {
         boolean client = net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT;
         if (Boolean.getBoolean("coopmoves.packagedAudit")) CoopMovesGameTests.verifyPackagedOrigins(client);
         if (System.getProperty("coopmoves.networkAudit") != null) {
-            if (SpinPoundInputAudit.enabled()) SpinPoundInputAudit.init();
+            if (FallDapInputAudit.enabled()) FallDapInputAudit.init();
+            else if (SpinPoundInputAudit.enabled()) SpinPoundInputAudit.init();
             else if (ClapInputAudit.enabled()) ClapInputAudit.init();
             else if (MarioInputAudit.enabled()) MarioInputAudit.init();
             else if (FallCatchInputAudit.enabled()) FallCatchInputAudit.init();

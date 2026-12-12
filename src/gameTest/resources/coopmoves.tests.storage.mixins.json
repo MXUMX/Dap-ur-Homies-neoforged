@@ -3,6 +3,6 @@
   "package": "com.cooptest.gametest.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": ["AuditSystemStorageMixin", "AuditWorldStorageMixin", "AuditFireInputServerMixin"],
-  "client": ["AuditDapInputMixin", "AuditFireInputSendMixin", "AuditFireTrackingMixin", "AuditRemovedEntitiesAccessor", "AuditHighFiveAnimationMixin", "AuditReadyFiveShakeMixin", "AuditReadyFiveServerMixin", "AuditKickReceiverMixin", "AuditFallCatchAnimationMixin", "AuditMarioServerMixin", "AuditMarioClientMixin", "AuditClapEffectMixin", "AuditClapServerMixin", "AuditClapAnimalMixin", "AuditSpinPoundMixin", "AuditGroundPoundMixin", "AuditSpinPoseMixin", "AuditSpinAnimationMixin", "AuditSpinPacketMixin"],
+  "client": ["AuditDapInputMixin", "AuditFireInputSendMixin", "AuditFireTrackingMixin", "AuditRemovedEntitiesAccessor", "AuditHighFiveAnimationMixin", "AuditReadyFiveShakeMixin", "AuditReadyFiveServerMixin", "AuditKickReceiverMixin", "AuditFallCatchAnimationMixin", "AuditMarioServerMixin", "AuditMarioClientMixin", "AuditClapEffectMixin", "AuditClapServerMixin", "AuditClapAnimalMixin", "AuditSpinPoundMixin", "AuditGroundPoundMixin", "AuditSpinPoseMixin", "AuditSpinAnimationMixin", "AuditSpinPacketMixin", "AuditFallDapMixin"],
   "injectors": { "defaultRequire": 1 }
 }

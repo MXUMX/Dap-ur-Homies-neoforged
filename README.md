@@ -174,6 +174,13 @@ those same builds, including paired animations, regeneration effects and control
 See the [fire/hug follow-up](FULL_PORT_PROGRESS.md#fire-and-hug-cross-version-follow-up) for
 the creative-fixture scope and the separate audit-input corrections; this is not full parity certification.
 
+Fall dap and squash now pass natural G/walk/fall hit and miss controls on all six development
+builds: victim damage/items/effects, full 25-second expiry and both-client animation/control
+recovery. Fast descending contacts are checked between ticks within the original reach.
+See the [fall-dap checkpoint](FULL_PORT_PROGRESS.md#core-fall-dap-and-squash-checkpoint)
+for the Creative-attacker/Survival-victim fixture and 389-case installed-server evidence;
+Survival-attacker fall damage and broader feature certification remain open.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

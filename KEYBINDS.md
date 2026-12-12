@@ -9,7 +9,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Dap combo chain: follow the on-screen `G` / `H` timing prompts
 *   Dap hold/group dap: the legacy mode has no active starter and its hold-loop input is unbound and unavailable in Controls, matching both inspected official builds; releasing `G` sends a nearby group-join request, but does not start this mode. This is separate from the active face-to-face `G` hold loop below
 *   Face-to-face / normal dap: use `G` while facing your partner; both hold `G` during the handshake loop and release to end it
-*   Fire dap: hold `G` while moving to build fire charge, then release near your partner; press `G` again during the fire-combo follow-up prompt. Natural moving charge and the follow-up pass on both 26.2 development builds; the remaining versions and variants still need playthrough verification. The old `J` shortcut is not used
+*   Fire dap: hold `G` while moving to build fire charge, then release near your partner; press `G` again during the fire-combo follow-up prompt. Natural moving charge and the follow-up pass on all six development builds; mounted/Heaven and other variants still need playthrough verification. The old `J` shortcut is not used
 *   Dap flair and sike follow-up: press `G` during the corresponding on-screen follow-up window
 *   High five with `H`, with an empty main hand
 *   High five combo: both players press `H` again during the combo window
@@ -36,8 +36,8 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Spin Yeet: hold `M` near a living entity to start spinning it, then release `M` to launch it
 *   Push interaction: enter grab-ready with `R`, then hold `Shift` + right-click for about 1.5 seconds to prepare. Keep holding `Shift`; the other player right-clicks you to launch. Release `Shift` to leave push-ready mode. Jumping just before accepting selects the high boost; the old push handler without `R` readiness is not initialized
 *   Fall catch: enter catch/grab-ready with `R` and position yourself to catch the falling player; catching is proximity-based
-*   Fall dap: hold `G` during a long fall without an elytra; it requires at least 20 blocks of tracked falling distance and additional charge time, and is suppressed while sprinting with a fully charged dap
-*   Squash animation: a contextual fall-dap result; no separate key
+*   Fall dap: hold `G` during a long fall without an elytra; it requires at least 20 blocks of tracked falling distance, ordinary dap charge and another 750 ms of fall charge. Descend close above another player to hit; sprinting with a fully charged dap suppresses it
+*   Squash animation: a fall-dap hit squashes the target for 25 seconds, damages them and drops their main-hand/offhand items and helmet; no separate key. Native hit, miss and full recovery pass on all six development builds with a Creative attacker and Survival victim
 *   Mario jump off another player: press `Space` while on their head
 *   Kick with `T`; while sprinting, hold `T` to charge and release it for a drop kick. `T` also opens Minecraft chat by default; rebind the mod's `T` action to `K` in Controls to avoid the conflict. Normal kicks, short-charge releases and full dropkicks pass on all six development builds with that rebind
 *   Clap with `V`, with an empty main hand while not in a conflicting interaction; pressing again within 600 ms selects the medium clap, or within 200 ms selects the strong clap, which frightens nearby animals. Nearby players clapping together can trigger synchronized effects. `V` is not the human-shield toggle

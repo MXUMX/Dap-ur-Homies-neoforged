@@ -86,6 +86,19 @@ sources support the inherited patterns, not a claim that official 1.21.x runtime
 This follow-up does not constitute a new live upstream catalog check; exact scope and fixture
 limitations are recorded in FULL_PORT_PROGRESS.md.
 
+Fall-dap comparison finds the same endpoint-only radius-three/0.5-to-3-block contact band in
+both retained official variants. Two seeded two-tick regressions reproduce vertical/diagonal
+crossing misses on the preceding 26.2 port JAR; six endpoint/range/ascent/history controls pass.
+The local fix sweeps descent through that unchanged band. No charge/damage/effect/expiry timings,
+movement getter, packets or assets change. All six candidates pass native G/walk/fall hit and
+miss controls, Survival victim damage/drops/statuses, actual 25-second expiry and both-client
+PAL/control recovery, plus 389 installed-server cases. The attacker is Creative, not a
+Survival fall-damage check. Native positives hit inside the endpoint band; added crossing
+behavior is established separately by the server fixtures. Official 1.21.x runtimes were not
+run, and the earlier sparse native miss is not attributed to an exact skipped tick. Audit-only
+helmet-mitigation/owner-effect assumptions and unchanged-JAR controls are documented in
+FULL_PORT_PROGRESS.md. This retained-source comparison is not a new live release-catalog check.
+
 Kick comparison finds the same missing first-person reset on normal/drop animation expiry
 and the single-player dropkick branch setting `hitAny=false` in retained official sources.
 Local native probes reproduce both failures on the preceding 26.2 port. The fix restores
