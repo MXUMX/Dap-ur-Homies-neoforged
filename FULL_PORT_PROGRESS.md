@@ -5,9 +5,10 @@ Updated 2026-12-12. Versioned 26.x source handoff; full feature certification re
 ## Current Priority: Core Gameplay
 
 The user has prioritized completing the main interactions before broader optional-mode and
-edge-case certification. The current queue is the six-target Survival spin/pound follow-up,
-fire-dap and sustained-hug workflows on the remaining versions, then unverified fall-dap/squash
-and dap combo entry/outcomes. Existing test inventories must not be described as completed
+edge-case certification. The six-target Survival spin/pound, moving-fire and sustained-hug
+follow-ups are complete within their stated scopes. The current queue is unverified fall-dap/
+squash, remaining dap combo entry/outcomes and default-input gaps. Existing test inventories
+must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 The local development version is now `3.1.1-port.2`. It includes the modern huddle yaw packet
@@ -65,6 +66,51 @@ The 26.3 test-only key type and removed-entity getter adaptations use the existi
 and a test-only field accessor. These hooks are excluded from the release JARs. Fresh natural
 workflows on the other four profiles, cancellation/timeout/overlap, acoustic output and full
 mounted fire/Heaven remain open.
+
+### Fire And Hug Cross-Version Follow-Up
+
+All six completed Survival-checkpoint artifacts now pass natural moving-fire and sustained-hug
+flows. No production code is changed for this follow-up. The earlier 26.2 fire/hug reports keep
+their original scope and artifacts; these fresh runs close the four missing live profiles.
+
+A first NeoForge 26.1.2 hug attempt times out before entry, with both clients/server still
+ready. Its logs do not capture input edges, so that original miss is not causally attributed.
+An unchanged-binary passive trace control completes the full hug and shows a narrow boundary
+between the audit's scheduled R release and its next Shift hold. A separate 240ms actual-R
+pulse reproduces the audit defect: phase 2 begins before R is released, then that scheduled
+release clears Shift after only 100-148ms instead of the required one second. This is an
+independent key-driver reproduction, not proof of the first untraced miss's cause.
+
+The audit now waits for actual R release before advancing to Shift. The same 240ms R-hold
+control completes native entry, the sustained 6500ms paired hug/regeneration and Shift/R exit
+with both-client PAL, first-person and movement recovery. No gameplay clocks, sessions,
+watchdog, animations or timing assertions are changed. A separate first long-R diagnostic
+fails during terrain preflight before any key input; it is retained without attribution and
+is not the timing reproduction. The raw local negatives are `core-hug-entry-negative.json`
+and `core-hug-timing-negative.json` under `dist/3.1.1-port.2/`.
+
+A later detailed hug preflight negative records native input still blocked while the client
+is not grounded, before any R input. The fire driver has the same early movement assertion.
+Terrain-only phase -4 now checks arrival, not gameplay input; movement validation remains
+mandatory at the existing ten-grounded-tick preflight and every interaction phase. Fire's
+terrain-only response explicitly reports movementChecked=false. No movement lock is cleared
+or bypassed, no positioning/gameplay clocks change, and the exact native cause of the transient
+startup input block is not attributed. Both negatives are retained separately as
+`core-hug-preflight-negative.json` and `core-fire-preflight-negative.json`.
+
+The final strict report is `dist/3.1.1-port.2/core-fire-hug-matrix.json`: six actual walking/G
+charge, natural tier-5 release and timed follow-up workflows; six default-120ms-R/Shift hug
+entry, 6500ms sustained regeneration-effect loop and Shift/R exit workflows; and the corrected
+240ms-R control on NeoForge 26.1.2. Both clients verify actual PAL roles, first-person state,
+movement locks/recovery and zero tracking losses. Every hug's phase-2 input starts after actual
+R release. The collector validates exact installable JAR/PAL hashes and rejects any production
+archive change from the six-target Survival/381-case/176-codec checkpoint.
+
+This closes the missing four live fire/hug target runs without changing gameplay to fit the
+audit. Prepared creative terrain/actors, programmatic binds and raw-input shims are fixtures;
+Survival healing/damage, mounted fire/Heaven, timeouts/overlaps, broader lifecycle/observer,
+physical key and acoustic/pixel validation remain separate. The published beta is unchanged
+and the overall goal remains open.
 
 ### Core High-Five Checkpoint
 

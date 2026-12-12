@@ -111,7 +111,10 @@ gradle.projectsEvaluated {
                 if (project.findProperty('kick_chat_probe') == 'true') jvm.add('-Dcoopmoves.kickChatProbe=true')
                 if (project.findProperty('packaged_grab_input') == 'true') jvm.add('-Dcoopmoves.grabInputAudit=true')
                 if (project.findProperty('grab_input_push') == 'true') jvm.add('-Dcoopmoves.grabPushFollowup=true')
-                if (project.findProperty('packaged_readyhug_input') == 'true') jvm.add('-Dcoopmoves.readyHugInputAudit=true')
+                if (project.findProperty('packaged_readyhug_input') == 'true') {
+                    jvm.add('-Dcoopmoves.readyHugInputAudit=true')
+                    if (project.findProperty('readyhug_r_hold')) jvm.add("-Dcoopmoves.readyHugRHoldMs=${project.findProperty('readyhug_r_hold')}")
+                }
                 if (project.findProperty('packaged_readyfive_input') == 'true') jvm.add('-Dcoopmoves.readyFiveInputAudit=true')
                 if (project.findProperty('readyfive_air') == 'true') jvm.add('-Dcoopmoves.readyFiveAir=true')
                 if (project.findProperty('readyfive_cancel') == 'true') jvm.add('-Dcoopmoves.readyFiveCancel=true')
@@ -228,7 +231,7 @@ gradle.projectsEvaluated {
                     new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
-                        clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                        readinessRHoldMs: (project.findProperty('readyhug_r_hold') ?: '120').toInteger(), clocksSeeded: false, sessionsSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_spin_pound') == 'true') {

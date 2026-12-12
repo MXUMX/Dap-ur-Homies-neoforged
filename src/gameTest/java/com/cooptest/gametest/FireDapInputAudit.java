@@ -179,15 +179,16 @@ public final class FireDapInputAudit {
             matched = groundedTicks >= 10;
         }
         if (matched && pendingTicks >= 2 || pendingTicks > 240) {
-            if (matched) {
+            if (matched && pendingPhase != -4) {
                 boolean forward = client.options.keyUp.isDown();
                 client.options.keyUp.setDown(true); client.player.input.tick();
                 boolean blocked = !client.player.input.keyPresses.forward();
                 client.options.keyUp.setDown(forward); client.player.input.tick();
-                if (blocked != (pendingPhase > 0 && pendingPhase != 3)) throw new AssertionError("Fire-dap movement lock did not recover with the interaction");
+                if (blocked != (pendingPhase > 0 && pendingPhase != 3)) throw new AssertionError("Fire-dap movement lock did not recover with the interaction at "
+                    + pendingPhase + "; blocked=" + blocked + ", ground=" + client.player.onGround());
             }
             String detail = "state=" + state + ", armed=" + armed + ", frozen=" + frozen + ", firstPerson=" + FirstPersonAnimationTest.isActive()
-                + ", pal=" + animations + ", movementChecked=" + matched
+                + ", pal=" + animations + ", movementChecked=" + (matched && pendingPhase != -4)
                 + ", pulsed=" + pulsed + ", key=" + KeyBindingHelper.getBoundKeyOf(ChargedDapClientHandler.getChargedDapKey()).getDisplayName().getString()
                 + ", ground=" + client.player.onGround() + ", groundedTicks=" + groundedTicks + ", trackingLosses=" + interactionTrackingLosses
                 + ", pos=" + client.player.position() + ", deltaY=" + client.player.getDeltaMovement().y;

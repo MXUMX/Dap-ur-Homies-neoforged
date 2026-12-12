@@ -1,5 +1,6 @@
 package com.cooptest.gametest;
 
+import com.google.gson.Gson;
 import com.cooptest.GrabInputHandler;
 import com.cooptest.PlayerCleanupHandler;
 import com.cooptest.PoseNetworking;
@@ -17,6 +18,7 @@ import com.cooptest.platform.ServerTickEvents;
 import java.net.InetAddress;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.client.KeyMapping;
@@ -35,10 +37,16 @@ import net.minecraft.world.level.block.Blocks;
 /** Actual R registration and crouch polling; sustained hug and cancellation use default clocks. */
 public final class ReadyHugInputAudit {
     private static final boolean HOST = "host".equals(System.getProperty("coopmoves.networkAudit"));
+    private static final long R_HOLD_MS = Long.getLong("coopmoves.readyHugRHoldMs", 120L);
     private static final Set<UUID> ready = new HashSet<>(), acknowledged = new HashSet<>();
     private static int phase, ticks, clientTicks, pending, pendingTicks, groundedTicks, trackingLosses;
     private static boolean listening, sentReady, pulsed, shiftDown, started;
     private static long releaseAt, sustainSince;
+
+    private static void trace(String event) {
+        System.out.println("[Ready Hug Input] Input: " + new Gson().toJson(Map.of("event", event, "phase", pending,
+            "now", System.currentTimeMillis(), "releaseAt", releaseAt, "shiftDown", shiftDown, "grabDown", grabKey().isDown())));
+    }
 
     public static boolean enabled() { return Boolean.getBoolean("coopmoves.readyHugInputAudit"); }
     public static void recordTrackingLoss() { if (enabled() && started) trackingLosses++; }
@@ -58,6 +66,7 @@ public final class ReadyHugInputAudit {
                 pending = packet.phase; pendingTicks = 0; pulsed = false;
                 if (pending == 1) started = true;
                 if (pending == 3) sustainSince = System.currentTimeMillis();
+                trace("request");
             }
         }));
         ServerPlayNetworking.registerGlobalReceiver(Reply.TYPE, (packet, context) -> {
@@ -88,15 +97,17 @@ public final class ReadyHugInputAudit {
         }
         if (!sentReady) { sentReady = true; ClientPlayNetworking.send(new Reply(0, true, "ready")); }
         if (releaseAt != 0 && System.currentTimeMillis() >= releaseAt) {
+            trace("release");
             grabKey().setDown(false); shiftDown = false; releaseAt = 0;
         }
         if (pending == 0) return;
         pendingTicks++;
         if (!pulsed && (pending == 1 || pending == 5)) {
-            grabKey().setDown(true); pulsed = true; releaseAt = System.currentTimeMillis() + 120;
+            grabKey().setDown(true); pulsed = true; releaseAt = System.currentTimeMillis() + (pending == 1 ? R_HOLD_MS : 120);
+            trace("hold-r");
         }
         if (pending == 2) {
-            if (!pulsed) { shiftDown = true; pulsed = true; }
+            if (!pulsed) { shiftDown = true; pulsed = true; trace("hold-shift"); }
             if (ReadyHugClientHandler.isLocalPlayerInHug()) shiftDown = false;
         }
         if (pending == 4 && !pulsed) { shiftDown = true; pulsed = true; releaseAt = System.currentTimeMillis() + 120; }
@@ -115,7 +126,8 @@ public final class ReadyHugInputAudit {
             case -1 -> client.player.onGround() && actors.size() == 2 && clips.stream().allMatch(String::isEmpty)
                 && actors.stream().allMatch(player -> player.distanceTo(client.player) < 3 && Math.abs(player.getY() - 81) < .1)
                 && client.level.getBlockState(BlockPos.containing(client.player.getX(), client.player.getBoundingBox().minY - .05, client.player.getZ())).is(Blocks.GRASS_BLOCK);
-            case 1 -> pulsed && actors.size() == 2 && actors.stream().allMatch(player -> PoseNetworking.poseStates.get(player.getUUID()) == PoseState.GRAB_READY);
+            case 1 -> pulsed && releaseAt == 0 && !grabKey().isDown() && actors.size() == 2
+                && actors.stream().allMatch(player -> PoseNetworking.poseStates.get(player.getUUID()) == PoseState.GRAB_READY);
             case 2 -> pulsed && !shiftDown && loop;
             case 3 -> sustained >= 6500 && loop && client.player.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
             case 4 -> pulsed && !hugging && ReadyHugClientHandler.getPartnerId() == null && firstPerson
@@ -132,11 +144,13 @@ public final class ReadyHugInputAudit {
             client.options.keyUp.setDown(true); client.player.input.tick();
             boolean blocked = !client.player.input.keyPresses.forward();
             client.options.keyUp.setDown(false); client.player.input.tick();
-            if (matched && (blocked != (pending == 2 || pending == 3) || trackingLosses != 0))
-                throw new AssertionError("Ready hug movement/tracking mismatch at " + pending);
+            if (matched && pending != -4 && (blocked != (pending == 2 || pending == 3) || trackingLosses != 0))
+                throw new AssertionError("Ready hug movement/tracking mismatch at " + pending + "; blocked=" + blocked
+                    + ", trackingLosses=" + trackingLosses + ", actors=" + actors.size() + ", onGround=" + client.player.onGround());
             String detail = "state=" + state + ", pose=" + pose + ", pal=" + clips + ", hugging=" + hugging
                 + ", firstPerson=" + firstPerson + ", movementBlocked=" + blocked + ", trackingLosses=" + trackingLosses
-                + ", sustainedMs=" + sustained + ", clientWatchdogTicks=" + field(ReadyHugClientHandler.class, "ticksSinceSignal");
+                + ", sustainedMs=" + sustained + ", clientWatchdogTicks=" + field(ReadyHugClientHandler.class, "ticksSinceSignal")
+                + ", ground=" + client.player.onGround() + ", groundedTicks=" + groundedTicks;
             ClientPlayNetworking.send(new Reply(pending, matched, detail)); pending = 0;
             if (!matched) throw new AssertionError(detail);
         }

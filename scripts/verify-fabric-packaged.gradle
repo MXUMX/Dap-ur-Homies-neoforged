@@ -84,7 +84,10 @@ gradle.projectsEvaluated {
             if (project.findProperty('kick_chat_probe') == 'true') command.add('-Dcoopmoves.kickChatProbe=true')
             if (project.findProperty('packaged_grab_input') == 'true') command.add('-Dcoopmoves.grabInputAudit=true')
             if (project.findProperty('grab_input_push') == 'true') command.add('-Dcoopmoves.grabPushFollowup=true')
-            if (project.findProperty('packaged_readyhug_input') == 'true') command.add('-Dcoopmoves.readyHugInputAudit=true')
+            if (project.findProperty('packaged_readyhug_input') == 'true') {
+                command.add('-Dcoopmoves.readyHugInputAudit=true')
+                if (project.findProperty('readyhug_r_hold')) command.add("-Dcoopmoves.readyHugRHoldMs=${project.findProperty('readyhug_r_hold')}")
+            }
             if (project.findProperty('packaged_readyfive_input') == 'true') command.add('-Dcoopmoves.readyFiveInputAudit=true')
             if (project.findProperty('readyfive_air') == 'true') command.add('-Dcoopmoves.readyFiveAir=true')
             if (project.findProperty('readyfive_cancel') == 'true') command.add('-Dcoopmoves.readyFiveCancel=true')
@@ -188,7 +191,7 @@ gradle.projectsEvaluated {
                     new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
-                        clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                        readinessRHoldMs: (project.findProperty('readyhug_r_hold') ?: '120').toInteger(), clocksSeeded: false, sessionsSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_spin_pound') == 'true') {

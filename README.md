@@ -169,6 +169,11 @@ builds with rider-only shared-impact protection, an active-dive fall guard, nati
 control recovery and 381 server cases per build. Ordinary spin and detached riders retain
 vanilla fall damage; broader interruption and terrain-destructive checks remain separate.
 
+Natural moving-fire charge/follow-up and sustained R/Shift hugs now also pass on all six of
+those same builds, including paired animations, regeneration effects and control recovery.
+See the [fire/hug follow-up](FULL_PORT_PROGRESS.md#fire-and-hug-cross-version-follow-up) for
+the creative-fixture scope and the separate audit-input corrections; this is not full parity certification.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations
