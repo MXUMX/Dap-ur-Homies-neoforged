@@ -163,7 +163,11 @@ Thrown-player spin, normal ground pound and helicopter-to-mega-pound flows now p
 development builds. The rider stays aboard through the shared dive, throw cleanup no longer
 clears dive/landing playback, and late ready-animation relays cannot overwrite a holding or
 released pose. See the [spin/pound checkpoint](FULL_PORT_PROGRESS.md#core-spin-and-ground-pound-checkpoint)
-for the creative-arena scope, controlled relay reproduction and remaining Survival/interruption checks.
+for the creative-arena scope and controlled relay reproduction. A subsequent
+[Survival checkpoint](FULL_PORT_PROGRESS.md#survival-spin-and-rider-protection) passes all six
+builds with rider-only shared-impact protection, an active-dive fall guard, native animation/
+control recovery and 381 server cases per build. Ordinary spin and detached riders retain
+vanilla fall damage; broader interruption and terrain-destructive checks remain separate.
 
 # Current Port Features
 

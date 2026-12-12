@@ -153,6 +153,26 @@ branch. Valid-ready and unrelated visual relays remain controls. The first untra
 All six candidates pass glide, normal pound and helicopter/mega flows plus 374 server cases;
 the original official runtimes and Survival participant damage were not certified here.
 
+The subsequent local Survival baseline reproduces lethal rider damage from the shared mega
+impact on NeoForge 26.2. Both retained official GroundPoundHandler sources likewise include
+the rider in direct area damage and use an unrestricted entity explosion. The user explicitly
+chose rider protection for this port. GroundPoundHandler now passes the existing pending-rider
+UUID through detachment, excludes only that rider from the direct hit and uses a vanilla
+entity-based explosion calculator with rider-only damage/knockback exclusions. Ordinary
+nearby damage and later unrelated rider damage remain controls. This is an approved local
+behavior change, not a claim about an official runtime fix or an official Survival playthrough.
+
+A later NeoForge 26.1.2 native run also records fall damage to both participants before impact,
+despite the inherited per-tick fallDistance reset. The local handler now rejects FALL damage
+only for an active diver or their actually mounted, matching pending shared-dive rider.
+Detached riders and finished dives retain ordinary falling, and unrelated damage is not
+suppressed. Registered-listener regressions reproduce both missing guards independently of
+the timing-dependent native run; an unchanged-binary native trace control also passes.
+All six current artifacts pass three native Survival flows and 381 installed-server cases per
+build, plus 176 codecs and both startup profiles. The prepared no-grief arena uses unarmored
+participants, not every Survival loadout or default terrain-destructive setting. Impact strength,
+terrain configuration, spin physics, assets, packet layouts and animation ordinals are unchanged.
+
 The December 4 two-client cancellation probe exposed a missed modern-variant correction.
 After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
 `s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.

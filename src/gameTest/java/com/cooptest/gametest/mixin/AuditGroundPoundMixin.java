@@ -16,8 +16,8 @@ abstract class AuditGroundPoundMixin {
     private static void tick(MinecraftServer server, CallbackInfo callback) { SpinPoundInputAudit.beforePound(server); }
     @Inject(method = "broadcastDiveSync", at = @At("HEAD"))
     private static void dive(MinecraftServer server, UUID id, boolean active, CallbackInfo callback) { SpinPoundInputAudit.diveStarted(id, active); }
-    @Inject(method = "executeImpact", at = @At("HEAD"))
-    private static void before(ServerPlayer player, double height, CallbackInfo callback) { SpinPoundInputAudit.beforeImpact(player, height); }
-    @Inject(method = "executeImpact", at = @At("RETURN"))
-    private static void after(ServerPlayer player, double height, CallbackInfo callback) { SpinPoundInputAudit.afterImpact(player); }
+    @Inject(method = "executeImpact(Lnet/minecraft/server/level/ServerPlayer;DLjava/util/UUID;)V", at = @At("HEAD"))
+    private static void before(ServerPlayer player, double height, UUID rider, CallbackInfo callback) { SpinPoundInputAudit.beforeImpact(player, height); }
+    @Inject(method = "executeImpact(Lnet/minecraft/server/level/ServerPlayer;DLjava/util/UUID;)V", at = @At("RETURN"))
+    private static void after(ServerPlayer player, double height, UUID rider, CallbackInfo callback) { SpinPoundInputAudit.afterImpact(player); }
 }

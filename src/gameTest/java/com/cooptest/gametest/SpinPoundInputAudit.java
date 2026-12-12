@@ -47,6 +47,7 @@ public final class SpinPoundInputAudit {
     private static final boolean HOST = "host".equals(System.getProperty("coopmoves.networkAudit"));
     private static final String MODE = System.getProperty("coopmoves.spinPoundMode", "glide");
     private static final boolean DELAY_READY = Boolean.getBoolean("coopmoves.spinPoundDelayReady");
+    private static final boolean SURVIVAL = Boolean.getBoolean("coopmoves.spinPoundSurvival");
     private static final Gson JSON = new Gson();
     private static final Set<UUID> ready = new HashSet<>(), acknowledged = new HashSet<>();
     private static int phase, ticks, clientTicks, pending, pendingTicks, inputTicks, groundedTicks, descendingTicks;
@@ -58,6 +59,17 @@ public final class SpinPoundInputAudit {
     private static PoseNetworking.AnimStateSyncPayload delayedReady;
     private static boolean forwardingReady;
     private static volatile int deferredReadyCount, forwardedReadyCount;
+
+    private static void health(MinecraftServer server, String event) {
+        if (!SURVIVAL) return;
+        for (String name : List.of("AuditHost", "AuditGuest")) {
+            var player = server.getPlayerList().getPlayerByName(name);
+            if (player != null) System.out.println("[Spin Survival] Health: " + JSON.toJson(Map.of("event", event, "actor", name, "phase", phase,
+                "health", player.getHealth(), "alive", player.isAlive(), "food", player.getFoodData().getFoodLevel(),
+                "fallDistance", player.fallDistance, "position", player.position().toString(),
+                "invulnerable", player.isInvulnerable() || player.getAbilities().invulnerable, "absorption", player.getAbsorptionAmount())));
+        }
+    }
 
     public static boolean enabled() { return Boolean.getBoolean("coopmoves.spinPoundInputAudit"); }
     public static boolean defer(CustomPacketPayload packet) {
@@ -153,6 +165,11 @@ public final class SpinPoundInputAudit {
         if (target == null || target.getHealth() >= beforeHealth) throw new AssertionError("Native ground pound did not damage the prepared nearby animal");
         System.out.println("[Spin Pound] Damage: before=" + beforeHealth + ", after=" + target.getHealth() + ", motion=" + target.getDeltaMovement());
         if (!player.level().getBlockState(BlockPos.containing(player.getX(), 80, player.getZ())).is(Blocks.GRASS_BLOCK)) throw new AssertionError("No-grief ground pound removed the arena floor");
+        health(player.level().getServer(), "after-impact");
+        if (SURVIVAL && MODE.equals("helicopter")) {
+            var rider = player.level().getServer().getPlayerList().getPlayerByName("AuditHost");
+            if (rider == null || rider.getHealth() != 20) throw new AssertionError("Helicopter rider still took damage from the shared impact");
+        }
     }
     public static void init() {
         if (!List.of("glide", "pound", "helicopter").contains(MODE)) throw new IllegalArgumentException(MODE);
@@ -178,7 +195,25 @@ public final class SpinPoundInputAudit {
         });
         ClientTickEvents.START_CLIENT_TICK.register(SpinPoundInputAudit::input);
         ClientTickEvents.END_CLIENT_TICK.register(SpinPoundInputAudit::client);
-        if (HOST) ServerTickEvents.END_SERVER_TICK.register(SpinPoundInputAudit::server);
+        if (HOST) {
+            ServerTickEvents.END_SERVER_TICK.register(SpinPoundInputAudit::server);
+            if (SURVIVAL) {
+                com.cooptest.platform.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+                    if (entity instanceof ServerPlayer player && List.of("AuditHost", "AuditGuest").contains(player.getName().getString()))
+                        System.out.println("[Spin Survival] Damage request: " + JSON.toJson(Map.of("actor", player.getName().getString(), "phase", phase,
+                            "source", source.toString(), "amount", amount, "healthBefore", player.getHealth(), "fallDistance", player.fallDistance,
+                            "diving", GroundPoundHandler.isDiving(player.getUUID()),
+                            "vehicle", player.getVehicle() instanceof ServerPlayer vehicle ? vehicle.getName().getString() : "none",
+                            "vehicleDiving", player.getVehicle() instanceof ServerPlayer vehicle && GroundPoundHandler.isDiving(vehicle.getUUID()),
+                            "callers", StackWalker.getInstance().walk(frames -> frames.limit(14).map(frame -> frame.getClassName() + "." + frame.getMethodName()).toList()))));
+                    return true;
+                });
+                com.cooptest.platform.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+                    if (entity instanceof ServerPlayer player && List.of("AuditHost", "AuditGuest").contains(player.getName().getString()))
+                        System.out.println("[Spin Survival] Death: " + JSON.toJson(Map.of("actor", player.getName().getString(), "phase", phase, "source", source.toString())));
+                });
+            }
+        }
     }
     private static void input(Minecraft client) {
         if (client.player == null || pending == 0) return;
@@ -266,6 +301,10 @@ public final class SpinPoundInputAudit {
         if (++ticks > 3600) throw new AssertionError("Spin/pound server timed out at " + phase);
         ServerPlayer a = server.getPlayerList().getPlayerByName("AuditHost"), b = server.getPlayerList().getPlayerByName("AuditGuest");
         if (a == null || b == null || !ready.containsAll(List.of(a.getUUID(), b.getUUID()))) return;
+        if (SURVIVAL && phase >= 1 && (!a.isAlive() || !b.isAlive())) {
+            health(server, "participant-death");
+            throw new AssertionError("Survival participant died during " + MODE + " at phase " + phase);
+        }
         if (phase >= 4) maxY = Math.max(maxY, b.getY());
         if (phase == 0) {
             if (!com.cooptest.CoopMovesConfig.get().noGriefMode) throw new AssertionError("Spin/pound fixture requires no-grief mode");
@@ -274,7 +313,14 @@ public final class SpinPoundInputAudit {
                 a.level().setBlock(new BlockPos(x, 80, z), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
             }
             for (var player : List.of(a, b)) {
-                PlayerCleanupHandler.cleanup(player); player.setGameMode(GameType.CREATIVE); player.removeAllEffects();
+                PlayerCleanupHandler.cleanup(player); player.setGameMode(SURVIVAL ? GameType.SURVIVAL : GameType.CREATIVE); player.removeAllEffects();
+                if (SURVIVAL) {
+                    com.cooptest.platform.EntityActions.invulnerable(player, false);
+                    for (var slot : List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                            net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET)) player.setItemSlot(slot, ItemStack.EMPTY);
+                    player.setHealth(20); player.setAbsorptionAmount(0); player.getFoodData().setFoodLevel(20); player.getFoodData().setSaturation(5);
+                    if (player.getAbilities().invulnerable || player.isInvulnerable()) throw new AssertionError("Survival fixture retained invulnerability");
+                }
                 player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); player.setDeltaMovement(0, 0, 0);
                 player.connection.teleport(player == a ? .5 : 1.9, 81, .5, -90, 0);
             }
@@ -307,6 +353,7 @@ public final class SpinPoundInputAudit {
                     if (DELAY_READY && (deferredReadyCount != 1 || forwardedReadyCount != 1)) throw new AssertionError("Controlled late-ready probe did not capture/forward a real client update");
                     if (MODE.equals("helicopter") && keptDiveTicks < 2) throw new AssertionError("Native shared helicopter dive was not observed across ticks");
                     System.out.println("[Spin Pound] PASS: mode=" + MODE + ", peakY=" + maxY + ", impacts=" + impacts + ", impactHeight=" + impactHeight + ", minAcceptedY=" + minAcceptedY + ", keptDiveTicks=" + keptDiveTicks);
+                    health(server, "complete");
                 }
                 expect(server, phase + 1);
             }
@@ -314,6 +361,7 @@ public final class SpinPoundInputAudit {
     }
     private static void expect(MinecraftServer server, int next) {
         phase = next; acknowledged.clear();
+        health(server, "phase-start");
         for (var player : server.getPlayerList().getPlayers()) ServerPlayNetworking.send(player, new Request(next));
     }
     private static KeyMapping grabKey() { return (KeyMapping)field(GrabInputHandler.class, "grabKey"); }

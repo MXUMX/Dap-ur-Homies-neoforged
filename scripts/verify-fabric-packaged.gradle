@@ -72,6 +72,7 @@ gradle.projectsEvaluated {
                 command.add("-Dcoopmoves.spinPoundMode=${project.findProperty('spin_pound_mode') ?: 'glide'}")
                 if (project.findProperty('spin_pound_grab_delay')) command.add("-Dcoopmoves.spinPoundGrabDelay=${project.findProperty('spin_pound_grab_delay')}")
                 if (project.findProperty('spin_pound_delay_ready') == 'true') command.add('-Dcoopmoves.spinPoundDelayReady=true')
+                if (project.findProperty('spin_pound_survival') == 'true') command.add('-Dcoopmoves.spinPoundSurvival=true')
             }
             if (project.findProperty('packaged_mario_input') == 'true') command.add('-Dcoopmoves.marioInputAudit=true')
             if (project.findProperty('mario_miss') == 'true') command.add('-Dcoopmoves.marioMiss=true')
@@ -208,7 +209,7 @@ gradle.projectsEvaluated {
                     new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
                         mode: mode, phases: (1..8).toList(), boundRShift: true, nativeInteraction: true, rawMousePollShim: true,
-                        fixedThrowAim: true, noGriefFixture: true, grabDelayTicks: (project.findProperty('spin_pound_grab_delay') ?: '1').toInteger(), delayedReadyRelay: project.findProperty('spin_pound_delay_ready') == 'true', motionSeeded: false, clocksSeeded: false, mountsSeeded: false]) + '\n'
+                        fixedThrowAim: true, noGriefFixture: true, survivalFixture: project.findProperty('spin_pound_survival') == 'true', grabDelayTicks: (project.findProperty('spin_pound_grab_delay') ?: '1').toInteger(), delayedReadyRelay: project.findProperty('spin_pound_delay_ready') == 'true', motionSeeded: false, clocksSeeded: false, mountsSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_clap_input') == 'true') {

@@ -20,6 +20,7 @@ public final class CoopMovesGameTests {
         functions.put("clap_idle", helper -> ClapTests.run(helper, false));
         functions.put("clap_busy_ready", helper -> ClapTests.run(helper, true));
         for (String name : PoundLandingTests.CASES) functions.put("pound_landing_" + name, helper -> PoundLandingTests.run(helper, name));
+        for (String name : PoundRiderDamageTests.CASES) functions.put("pound_rider_damage_" + name, helper -> PoundRiderDamageTests.run(helper, name));
         functions.put("no_grief", TerrainProtectionTests::run);
         for (String name : DapMotionTests.CASES) {
             functions.put("dap_motion_" + name, helper -> DapMotionTests.run(helper, name));

@@ -1,13 +1,14 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-11. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-12. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
-2026-12-05 follow-up: the user has prioritized completing the main interactions before broader
-optional-mode and edge-case certification. The next work is dap/follow-up chains, high-five
-contact, hug, grab/escape/throw, and push. Existing test inventories must not be described as
-completed playthroughs. The published `port.1` beta remains unchanged.
+The user has prioritized completing the main interactions before broader optional-mode and
+edge-case certification. The current queue is the six-target Survival spin/pound follow-up,
+fire-dap and sustained-hug workflows on the remaining versions, then unverified fall-dap/squash
+and dap combo entry/outcomes. Existing test inventories must not be described as completed
+playthroughs. The published `port.1` beta remains unchanged.
 
 The local development version is now `3.1.1-port.2`. It includes the modern huddle yaw packet
 and NeoForge protocol version 5. Both 26.2 loaders pass a three-client actual-entry/join,
@@ -214,6 +215,81 @@ input. Survival participant outcomes/damage balance, terrain-destructive setting
 fire/elytra combinations, repeated entry, rider escape, other lifecycle/ability overlaps,
 additional observers and acoustic/pixel output remain separate checks. Raw evidence remains
 local and the published port.1 beta is unchanged. The full port goal remains open.
+
+### Survival Spin And Rider Protection
+
+The unchanged creative-checkpoint NeoForge 26.2 JAR passes natural Survival glide and normal
+pound controls, but the actual helicopter rider dies at the shared mega impact. Passive damage
+observations record both the direct player hit and player explosion; the spinner remains at
+20 health. These amounts are damage requests before mitigation, not a sum of applied damage.
+Both retained official GroundPoundHandler sources also include the rider in their impact;
+the official runtimes were not executed for this comparison. The user explicitly chose to
+protect the helicopter rider, so this is an approved local behavior change, not an upstream fix.
+
+Impact now carries the existing pending-rider UUID through detachment, excludes that UUID from
+the direct area hit, and supplies an entity-based explosion calculator that excludes only that
+rider from damage and knockback. Everyone else delegates to vanilla behavior. Ordinary impacts
+retain the default calculator; damage coefficients, radius, terrain setting, spin physics,
+packet layouts and animation ordinals remain unchanged. There is no immunity flag, potion,
+health restoration or protection timer in production code.
+
+Four new world-managed damage-target fixtures cover rider safety, ordinary nearby damage,
+unrelated later damage and a later impact without the rider marker. Three fail on the old JAR,
+while the ordinary control and preceding 374 cases pass. Both initial impact-only 26.2 builds pass the corrected
+378-case installed-server suite, 176 codecs, disabled startup and independent-QTE profile.
+The initial corrected NeoForge 26.2 native Survival workflows pass all three modes: normal
+and mega finish at 20/20; ordinary glide retains measured vanilla fall damage. This is not
+general fall-damage immunity. Those candidates precede the active-dive guard below.
+
+The initial corrected Fabric 26.2 mega workflow also retains 20/20 immediately after impact,
+but its rider detaches at Y=85.67 and later takes one point of native fall damage on the Y=81
+floor. A first collector expectation that both must still have 20 at final landing was too
+broad for the approved impact-only protection. The collector still requires immediate 20/20
+and rejects every impact damage request; only a separately logged native rider fall after
+that observation may reduce final health. Both participants must remain alive and recover.
+No post-detachment fall-damage rule or fixture outcome is changed for this collector correction.
+
+Cross-version validation then finds a different case on NeoForge 26.1.2: vanilla fall damage
+hits both still-participating players before executeImpact, leaving them at 19/19 despite the
+handler's per-tick fallDistance reset. The native negative is retained in
+`spin-survival-active-fall-native-negative.json`. An unchanged-binary run with passive damage
+stack observations passes, so native reproduction is timing-dependent. Three direct registered
+allow-damage fixtures isolate active diver, actual mounted pending rider and ordinary fall.
+The first two fail before the correction; the ordinary control and existing 378 cases pass.
+
+The current GroundPoundHandler now rejects only FALL damage while the player is in its diving
+set, or is actually mounted on that diver with the matching pending shared-rider UUID. It
+does not suppress other damage, nor fall damage after detachment or dive completion. The
+regression cases retain those positive controls. All six final loader/version artifacts now
+pass 381 installed-server cases, 176 codec round trips, disabled startup and eight independent
+QTE cases. Each passes three eight-phase two-native-client Survival workflows. Normal and mega
+pounds finish at 20/20 in these final runs; ordinary glide finishes at 20/10 with a real native
+fall-damage request. Both-client dive/landing PAL, mounted shared dive, nearby-animal damage/
+impulse, no-grief floor and final passenger/pose/first-person/control recovery are checked.
+
+The strict local report is `dist/3.1.1-port.2/spin-survival-core-matrix.json`. It retains all six
+exact JAR/PAL installs, health observations, native logs, exact XML sets and the separate old
+negatives/unchanged trace control. Only GroundPoundHandler and its new rider-safe calculator
+change production behavior relative to the preceding creative spin/pound checkpoint. Existing
+nested payloads have unchanged javap instructions/signatures; all other archive entries,
+including SpinHandler, assets and animation ordinals, are unchanged. Test hooks are not
+packaged into release JARs. The earlier partial results remain historical, not substituted
+for this fresh six-target evidence.
+
+The first Fabric Survival attempt instead stops during setup, before any interaction. Its
+copied visual-test save has Entity Invulnerable=true, set by ClientVerification; changing game
+mode does not clear this separate flag. The Survival fixture now explicitly disables that
+flag at initial setup and retains its no-invulnerability assertion. No production code changes
+for this diagnostic. Native NBT inspection and the failed logs are retained locally in
+`dist/3.1.1-port.2/spin-survival-fixture-negative.json`; the actual rider-death and three-case
+server negatives are in `spin-survival-baseline.json` and `spin-survival-server-negative.json`.
+
+All Survival actors start unarmored at 20 health with no effects or absorption, full food, and
+no general/ability invulnerability. Health is observed, not forced, after setup. The same real
+R/native-interaction/default mouse-charge/Shift flows and no-grief arena from the creative
+checkpoint are used. Native action clocks, launch motion and mounts are not seeded. Broader
+terrain-destructive, water/fire/elytra, lifecycle and other-ability checks remain separate;
+this fix does not certify every gameplay feature or change the published port.1 beta.
 
 ### Core Clap And Todo Checkpoint
 
