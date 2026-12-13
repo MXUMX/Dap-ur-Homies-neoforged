@@ -199,6 +199,11 @@ accumulates fall damage; ordinary fall damage is retained. See the
 [sit-assist checkpoint](FULL_PORT_PROGRESS.md#core-sit-assist-checkpoint) for 403-case installed-server
 evidence, the range control, fixture details and remaining interruption/lifecycle checks.
 
+Human-shield combat now also passes on all six unchanged builds: native melee and moving-arrow
+redirection, paired animations, normal damage after shield exit and complete drop/control recovery.
+See the [combat checkpoint](FULL_PORT_PROGRESS.md#core-human-shield-combat-checkpoint) for the
+Survival fixtures, inherited server evidence and remaining damage/lifecycle checks.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

@@ -1,6 +1,6 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-12. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-13. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
@@ -11,10 +11,51 @@ within the fixture scope below, and the ordinary three-stage dap combo now passe
 entry/success/timeout on all six too. Natural Heaven entry/return and nonzero/muted sound
 recovery now pass all six within the no-grief Survival fixture below. Native sitting and
 F-assisted stand-up now pass all six too, including a scripted fall-distance correction.
-The current queue includes shield damage/projectiles, airborne controls, legendary outcomes
-and default-input gaps. Existing test inventories
+Basic human-shield melee/projectile redirection and exit/drop recovery now pass all six too.
+The current queue includes airborne controls, legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
+
+### Core Human-Shield Combat Checkpoint
+
+All six exact sit-checkpoint JARs pass a new native two-client unarmored Survival workflow:
+bound R readiness, real partner interaction, polled LMB shield entry, paired hold_shield/shield
+PAL and first-person state through melee/projectile damage, LMB return and R drop. Each phase
+has at least four matching client ticks. A manually-triggered native attack by a world-managed,
+no-AI helmeted zombie forwards four damage to the shield, leaving carrier/shield health 20/16.
+A world-ticked moving arrow then reaches the carrier's collision/damage path and forwards
+four more, leaving 20/12. Passive hurtServer-head records distinguish the outer carrier and
+nested shield requests; the arrow is still a world-managed projectile in both requests.
+Each client's own health packet is checked, not assumed from the other player's health view.
+
+After natural cooldowns, LMB exits shield mode and restores the native carrier mount. A second
+ordinary zombie hit now damages only the carrier (16/12); protection does not persist after
+exit. R drops the rider, retires grab/shield maps and stand, clears both PAL/first-person roles
+and restores actual movement input. No action clocks, grab/shield states or post-setup actor
+motion are seeded. Terrain, initial positions, normal difficulty, four-damage NPC attribute,
+triggered native attack and directed arrow/weapon stacks are explicit fixtures. This is not
+automatic combat AI, physical click/crosshair dispatch or every damage/armor combination.
+
+The first run already passes melee redirection, then fails in test arrow construction:
+vanilla rejects an empty firing-weapon stack before spawning any projectile. A normal bow
+stack fixes that fixture. A later live thread dump captures vanilla world-space estimation
+waiting inside macOS getfsstat. The existing opt-in test-only local-space query avoids global
+mount enumeration while retaining the usable-space guard; all final runs use it. Its mixins
+are excluded from release JARs, and it does not explain earlier untraced startup stalls.
+The 26.3 fixture uses the existing version-aware invulnerability setter for initial setup;
+older-target runs used the equivalent direct setter. No gameplay or health oracle changes.
+
+No production change was needed. Both retained official handlers have the same unconditional
+living-shield forwarding contract; official 1.21.x runtimes were not executed. Strict local
+`dist/3.1.1-port.2/shield-combat-core-matrix.json` pins identical preceding JAR/PAL installs,
+paired logs, five ordered native damage requests, fixture/storage negatives and sources.
+The identical-artifact 403-case/176-codec/disabled/independent-QTE server checkpoint is inherited,
+not rerun or described as new server tests. Shield death/chains, other damage types/directions,
+loadouts, lifecycle, physical input and acoustic/pixel checks remain open; so does the full goal.
+
+Run either packaged loader task with `-Ppackaged_shield_input=true`,
+`-Pshield_input_label=Shield-combat` and `-Pshield_local_storage=true`, then
+`node scripts/collect-shield-progress.mjs --all` after all six native runs.
 
 ### Core Sit-Assist Checkpoint
 

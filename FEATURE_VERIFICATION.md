@@ -1,10 +1,19 @@
 # Full Port Verification Matrix
 
-Updated 2026-12-12. This replaces neither the historical baseline audit nor hands-on testing.
+Updated 2026-12-13. This replaces neither the historical baseline audit nor hands-on testing.
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
-The latest focused sit-assist checkpoint passes 403 installed-server cases and normal/range
+The latest focused human-shield combat checkpoint passes on all six unchanged sit-checkpoint
+JARs: native R/partner interaction/LMB entry, paired shield PAL/first-person playback through
+a triggered native zombie hit and real moving-arrow collision, four-damage carrier-to-shield
+redirection, LMB exit, unprotected carrier-hit control and R-drop/input recovery. Survival
+health is checked separately on both clients. Prepared NPC/projectile fixtures and the existing
+test-only local storage query are explicit, not combat-AI/physical-input certification. Local
+`dist/3.1.1-port.2/shield-combat-core-matrix.json` inherits the identical-artifact 403-case server
+checkpoint; it does not claim a new server-suite run or new production fix.
+
+The preceding focused sit-assist checkpoint passes 403 installed-server cases and normal/range
 native two-client Survival workflows on all six builds. `/sit`, registered F hold/release,
 paired sit/reach/pickup/stand-up PAL, role-specific freezes/first-person state, default-clock
 lift completion, command re-entry/toggle and original-height/full-health recovery pass.
@@ -154,7 +163,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Charged throw | All six current candidates: default-clock full right-mouse-poll charge/relay, real release, both-client throw PAL, actual flight and natural landing/control recovery. Accepted throw acknowledgement and network timer/trigger/first-person retirement fixed; new actual-payload regression passes within 348 installed tests. Existing velocity/configuration/power-bound fixtures retained | Physical mouse/HUD pixel inspection, survival hunger/damage, alternate powers/aims, steering, elytra, hazards and interruption/lifecycle variants |
 | Air steering / elytra boost | Inventory | Real airborne input, boost limits and landing |
 | Carrying slowdown | Login/cleanup modifier tests | Movement-speed balance |
-| Human shield | All six current candidates: actual left-mouse polling enters the native stand mount and returns after the real cooldown. Passenger's stale shield PAL/first-person state reproduced and explicitly reset on return; both clients then complete a real charged throw. New actual-reset-payload server regression included | Damage redirection, chained shields, projectiles, physical input and interruptions |
+| Human shield | Earlier native entry/return/throw checkpoint fixes stale passenger PAL/first-person state. New all-six unarmored Survival workflow verifies native R/interaction/LMB shield, paired hold_shield/shield PAL through actual four-damage zombie-attack and world-ticked arrow redirection (carrier20/shield16 then20/12), local health transport, natural-cooldown exit, ordinary unprotected carrier hit (16/12), R drop/maps/mount/stand/PAL/first-person/input recovery. No new production change; exact preceding sit JARs and their 403-case server evidence retained in `shield-combat-core-matrix.json`. Prepared no-AI mob with triggered native attack, directed arrow/weapon stacks and test-only local-space query are fixtures | Other damage types/armor/source direction, chained shields, shield death/lifecycle, automatic combat AI, physical input and acoustic/pixel inspection |
 | Thrown-player spin / helicopter pickup | All six: creative checkpoint followed by fresh unarmored Survival R/native interaction/default mouse-charge throw, bound Shift glide with measured falling-speed cap, release/landing recovery, native pickup and upward launch with both clients observing the passenger link; rider remains mounted through the shared dive. Ordinary spin release retains real vanilla fall damage; SpinHandler physics unchanged | Other Survival loadouts/balance, lateral approaches, repeated entry, rider escape, water/fire/elytra combinations, other interruptions, physical input and acoustic/pixel output |
 | Ground pound / mega pound | All six: actual Shift normal dive and helicopter-release mega dive, native nearby-animal damage/impulse and no-grief floor check, both-client dive/landing PAL (at least four landing ticks), ground/pose/first-person/input recovery. Survival follow-up adds user-approved rider-only direct/blast/impulse protection and active-diver/mounted-rider FALL guard; immediate impact health 20/20, no seeded immunity/absorption, later unrelated damage and detached/finished fall controls. All six final arena runs finish normal/mega at 20/20; earlier detached-rider native fall loss remains separate. Strict local `spin-survival-core-matrix.json`: 381 server cases/176 codecs per build | Other Survival loadouts/balance, default terrain-destructive configuration, water/fire/elytra combinations, misses, repeated entry, lifecycle/ability overlaps and physical/acoustic/pixel validation |
 | Push / ready push | All six current candidates: actual R/Shift/right-mouse-poll default arming, native partner interaction, medium boost with actual flight/landing, both-client PAL, server launch/immunity record, Shift disarm and final R/PAL/first-person/movement recovery. No launch motion or action clocks seeded | Low/high/carried boosts, ceiling cap, repeat/cooldown/immunity boundaries, damage and interruptions; old non-ready handler is dormant upstream and here |

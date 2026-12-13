@@ -20,6 +20,19 @@ The inspected official StrongSlapHandler variants also use UUID-global neck stat
 resends. The actual different-world leak was reproduced against our published 26.2 binaries,
 not by running the official 1.21.x binaries. The local ownership correction is tracked separately.
 
+## Human-Shield Combat Follow-Up
+
+Both retained official GrabMechanic handlers forward a shield-mode carrier's incoming damage
+to its living shield player and cancel the carrier hit. Modern Fabric calls hurtServer
+directly; the NeoForge-derived port uses the native hurt wrapper. Actual native server requests
+and health changes now verify that forwarding for a triggered zombie attack and world-ticked
+arrow on all six unchanged local candidates. Paired shield PAL/first-person state, natural
+LMB exit, ordinary carrier damage after exit and R-drop/control recovery pass too. No new
+gameplay correction or catalog refresh is implied. Prepared Survival/NPC/projectile and
+test-only OS-storage fixtures, source-adapter detail and inherited 403-case server evidence
+are documented in FULL_PORT_PROGRESS.md. Official 1.21.x runtimes, shield chains/death,
+other loadouts and broader lifecycle/input certification remain unverified.
+
 ## Sit-Assist Follow-Up
 
 Both retained official SitHandler variants use the original half-block offset, F hold/release

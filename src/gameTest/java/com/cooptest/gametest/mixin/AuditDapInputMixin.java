@@ -24,6 +24,7 @@ abstract class AuditDapInputMixin {
         Boolean value = com.cooptest.gametest.GrabInputAudit.rawMouseOverride(button);
         if (value == null) value = com.cooptest.gametest.SpinPoundInputAudit.mouseOverride(button);
         if (value == null) value = com.cooptest.gametest.ClapInputAudit.rawMouseOverride(button);
+        if (value == null) value = com.cooptest.gametest.ShieldInputAudit.mouseOverride(button);
         if (value != null) callback.setReturnValue(value);
     }
 }
