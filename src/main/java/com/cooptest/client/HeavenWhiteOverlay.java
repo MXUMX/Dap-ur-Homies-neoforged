@@ -80,6 +80,8 @@ public class HeavenWhiteOverlay {
                if (progress >= 1.0F) {
                   opacity = 0.0F;
                   currentPhase = HeavenWhiteOverlay.HeavenPhase.DONE;
+                  active = false;
+                  unmuteSounds();
                }
                break;
             case DONE:
@@ -110,6 +112,10 @@ public class HeavenWhiteOverlay {
             soundsMuted = false;
          }
       }
+   }
+
+   public static void restoreSounds() {
+      unmuteSounds();
    }
 
    public static boolean isActive() {

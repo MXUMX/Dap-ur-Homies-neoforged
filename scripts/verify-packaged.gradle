@@ -14,6 +14,12 @@ gradle.projectsEvaluated {
             def sha = java.security.MessageDigest.getInstance('SHA-512').digest(pal.bytes).encodeHex().toString()
             if (sha != release.sha512) throw new GradleException('PAL distribution checksum mismatch')
             def artifact = project.tasks.getByName('jar').archiveFile.get().asFile
+            if (project.findProperty('heaven_return_baseline') == 'true') {
+                def pinned = new groovy.json.JsonSlurper().parse(project.file('dist/3.1.1-port.2/dap-combo-core-matrix.json')).matrix["neoforge-${target}"]
+                artifact = project.file(pinned.artifact.storedPath)
+                if (java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString() != pinned.sha512)
+                    throw new GradleException('Incorrect preceding Heaven-return baseline archive')
+            }
             if (project.findProperty('dapcombo_router_baseline') == 'true') {
                 def pinned = new groovy.json.JsonSlurper().parse(project.file('dist/3.1.1-port.2/fall-dap-core-matrix.json')).matrix["neoforge-${target}"]
                 artifact = project.file(pinned.artifact.storedPath)
@@ -76,6 +82,11 @@ gradle.projectsEvaluated {
                     def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                     config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
                 }
+                if (project.findProperty('packaged_heaven_input') == 'true') {
+                    new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                    def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                    config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+                }
                 if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_clap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_spin_pound') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
@@ -122,6 +133,8 @@ gradle.projectsEvaluated {
                 if (project.findProperty('packaged_dapcombo_input') == 'true') jvm.add('-Dcoopmoves.dapComboInputAudit=true')
                 if (project.findProperty('dapcombo_timeout') == 'true') jvm.add('-Dcoopmoves.dapComboTimeout=true')
                 if (project.findProperty('dapcombo_seed')) jvm.add("-Dcoopmoves.dapComboSeed=${project.findProperty('dapcombo_seed')}")
+                if (project.findProperty('packaged_heaven_input') == 'true') jvm.add('-Dcoopmoves.heavenInputAudit=true')
+                if (project.findProperty('heaven_muted') == 'true') jvm.add('-Dcoopmoves.heavenMuted=true')
                 if (project.findProperty('fallcatch_miss') == 'true') jvm.add('-Dcoopmoves.fallCatchMiss=true')
                 if (project.findProperty('packaged_kick_input') == 'true') jvm.add('-Dcoopmoves.kickInputAudit=true')
                 if (project.findProperty('kick_variant')) jvm.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
@@ -308,6 +321,27 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_heaven_input') == 'true') {
+                    def label = project.findProperty('heaven_input_label') ?: 'HeavenInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid Heaven label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Heaven Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Heaven host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 3, ['[Packaged Audit] Origins verified', '[Heaven Input] PASS:', '[Heaven Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Heaven Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: (1..4).toList(), survival: true, speedAmplifier: 8, speedEndsAtDistance: 10, noGriefMode: true,
+                        initialMasterVolume: project.findProperty('heaven_muted') == 'true' ? 0.0 : 0.375,
+                        contactStopDistance: 2.7, contactSpeedLimit: 0.03,
+                        nativeGAndForward: true, clocksSeeded: false, flightOrHeavenStateSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_dapcombo_input') == 'true') {

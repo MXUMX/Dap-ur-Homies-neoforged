@@ -20,6 +20,24 @@ The inspected official StrongSlapHandler variants also use UUID-global neck stat
 resends. The actual different-world leak was reproduced against our published 26.2 binaries,
 not by running the official 1.21.x binaries. The local ownership correction is tracked separately.
 
+## Heaven Follow-Up
+
+Retained official NeoForge HeavenCrater infers feet from impact Y minus 1.4, while the natural
+charged-dap call uses feet plus 0.5. The debug command uses plus 1.4. The preceding port JAR's
+natural input reproduces return inside an intact no-grief floor and both players' later fall
+deaths; two direct helper regressions isolate the mismatched anchor and retain command/airborne
+controls. The local helper now uses actual participant feet with the existing surface/depth
+rules. Both retained official overlays leave DONE active. NeoForge additionally restores master
+volume to one; modern Fabric lacks that receiver despite its server sending the packet. The
+port now retires DONE and restores its owned original sound settings, including zero, through
+the normal completion and existing restore callback. No phase timings/assets/packet formats
+change. All six candidates pass natural charge/readiness/Heaven flight/return, full overlay and
+volume/control recovery in unarmored Survival, with normal/muted settings and no-grief terrain,
+plus 399 installed-server cases. Granted Speed and fixture approach/observer corrections are
+documented separately in FULL_PORT_PROGRESS.md. Destructive crater, natural disable gating,
+cancellation and broader parity remain unverified. Official 1.21.x runtimes were not run; this
+does not change the last live catalog-recheck date above.
+
 ## Huddle Follow-Up
 
 The reachable ordinary tier-3 DapComboChain now also passes complete G-first/H-first rapid

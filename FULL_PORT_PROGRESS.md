@@ -8,10 +8,68 @@ The user has prioritized completing the main interactions before broader optiona
 edge-case certification. The six-target Survival spin/pound, moving-fire and sustained-hug
 follow-ups are complete within their stated scopes. Fall-dap/squash now also passes all six
 within the fixture scope below, and the ordinary three-stage dap combo now passes natural
-entry/success/timeout on all six too. The current queue is legendary/Heaven and other remaining
-main interactions plus default-input gaps. Existing test inventories
+entry/success/timeout on all six too. Natural Heaven entry/return and nonzero/muted sound
+recovery now pass all six within the no-grief Survival fixture below. The current queue is
+other remaining main interactions, legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
+
+### Core Heaven-Dap Checkpoint
+
+All six local builds pass actual held-G/W moving charge, the unchanged five-second max-fire
+readiness and speed gates, natural Heaven entry, paired Y500 PAL/first-person/temporary flight,
+the original 11.5-second return and the full white-overlay phase sequence. Each target runs
+twice, starting master volume at 0.375 or zero, with music 0.25. Both original settings are
+restored, including remaining muted, and the overlay becomes inactive. Both unarmored Survival
+actors remain at 20 health with flight/session/PAL/first-person/input recovery at the final
+twenty-second check. No action/readiness/cutscene/overlay clocks, motion, flight or Heaven
+session states are seeded. Granted vanilla Speed-8, its removal at distance ten, prepared
+runway and no-grief mode are explicit fixtures, not earned-speed or destructive-terrain proof.
+
+The unchanged preceding JAR already enters Heaven naturally and plays the real cutscene.
+Its normal tier-5 impact midpoint is feet height plus 0.5, but HeavenCrater assumes a hand
+point 1.4 blocks above the feet. Both actors return inside the intact grass floor at Y80,
+then fall to the native lower ground and die. The command's plus-1.4 anchor would hide this
+natural-path defect. Four direct helper cases isolate it: ordinary-impact and carved-floor
+height calculations fail on the old JAR; command-hand and airborne-surface controls pass.
+The correction derives the feet height from actual participants, retaining the existing
+surface clamp and crater-depth calculation. Native final returns are supported air at Y81,
+not a new immunity, health restore or terrain mutation.
+
+Two other native negatives are independent of that return-height defect: the zero-opacity
+DONE overlay stays active, and the delayed restore packet forces the master setting to one.
+DONE now retires and restores its owned sound snapshot; the existing restore packet invokes
+the same idempotent restore instead of setting 100 percent volume. The original phase timings,
+packet formats, animation assets and server cutscene scheduling remain unchanged. Both retained
+official overlays have the unfinished DONE pattern; retained NeoForge has the force-one
+receiver. Modern official Fabric does not register that receiver, although its server still
+sends the restore packet. These are retained-source comparisons, not official-runtime tests.
+
+The first test's high-speed stop overshoots the partner before paired release. A later
+Fabric trace has a valid first release at feet distance 0.70465, then coasts to 0.64028 by the
+second, outside the unchanged facing-hand overlap band. Those are retained fixture controls,
+not reasons to widen reach or matching windows. The final fixture stops at distance 2.7 and
+waits for measured native walking inertia below 0.03 before release. Separately, the new
+observer was initially registered as a common mixin and linked its client audit class on a
+Fabric dedicated server, producing 27 charge-release failures. Moving that test-only observer
+to the client list restores the same unchanged production JAR's complete dedicated suite.
+The retained log/XML/source distinguish this harness error from a shipped client dependency.
+
+Every exact candidate passes 399 installed-server cases, 176 codec round trips, disabled
+startup and eight independent-QTE cases. Strict local `dist/3.1.1-port.2/heaven-core-matrix.json`
+retains all six artifact/PAL installs, paired normal/muted logs, exact XML sets, source,
+native/helper negatives and fixture controls. Production archive changes from the preceding
+combo checkpoint are confined to HeavenCrater and the two Heaven client classes; nested-class
+disassemblies differ only in debug metadata. No other feature's older runtime checkpoint is
+relabelled as current. Default destructive terrain, other loadouts, repeat/lifecycle/overlap,
+natural enableHeavenDap gating, cancellation and physical/acoustic/pixel checks remain open.
+Source inspection currently finds enableHeavenDap guarding command registration, not the
+natural charged-dap branches; that standard configuration path needs a separate check.
+
+Run the normal packaged loader task with `-Ppackaged_heaven_input=true` and
+`-Pheaven_input_label=Heaven-normal`, or label `Heaven-muted` plus `-Pheaven_muted=true`.
+Also run installed-server profiles, then `node scripts/collect-heaven-progress.mjs --all`
+with Java 25 in `JAVA_HOME`. This is a scoped local checkpoint, not final publication.
 
 ### Core Dap-Combo Chain Checkpoint
 

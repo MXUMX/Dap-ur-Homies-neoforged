@@ -187,6 +187,12 @@ prompts no longer get consumed as flair on the client or server. New configs ena
 existing explicit disabled settings are preserved. See the [combo checkpoint](FULL_PORT_PROGRESS.md#core-dap-combo-chain-checkpoint)
 for the 395-case installed-server evidence and remaining checks.
 
+Natural Heaven dap now passes on all six builds in a no-grief Survival fixture, including
+ascent, paired animation, safe return, temporary-flight cleanup and normal/muted sound
+restoration. Returning inside the floor and forcing master volume to 100 percent are fixed;
+the finished overlay also retires. See the [Heaven checkpoint](FULL_PORT_PROGRESS.md#core-heaven-dap-checkpoint)
+for the Speed-effect prerequisite, 399-case server evidence and remaining terrain/cancellation checks.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations
@@ -200,6 +206,7 @@ and [historical feature audit](FEATURE_AUDIT.md).
 - Dap hold/group dap (legacy hold input is unbound; not certified reachable)
 - Face-to-face / normal dap  
 - Fire dap and combo follow-up using `G`
+- Heaven dap through high-speed Heaven-ready `G` contact
 - High five with `H`  
 - Directional handshake with timed movement-key combinations
 - High five combo and ready hug; no separate active QTE-hug input
