@@ -4,7 +4,17 @@ Updated 2026-12-12. This replaces neither the historical baseline audit nor hand
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
-The latest focused Heaven checkpoint passes 399 installed-server cases and two native
+The latest focused sit-assist checkpoint passes 403 installed-server cases and normal/range
+native two-client Survival workflows on all six builds. `/sit`, registered F hold/release,
+paired sit/reach/pickup/stand-up PAL, role-specific freezes/first-person state, default-clock
+lift completion, command re-entry/toggle and original-height/full-health recovery pass.
+Scripted fall debt is cleared at owned position boundaries, without immunity or health
+restores; ordinary standing fall debt/damage remains a server control. Strict local evidence:
+`dist/3.1.1-port.2/sit-core-matrix.json`. Physical F/offhand dispatch, interruption/lifecycle
+and acoustic/pixel inspection remain open. The observer-order and loader-startup negatives
+are retained separately from the preceding-JAR native fall-damage reproduction.
+
+The preceding focused Heaven checkpoint passes 399 installed-server cases and two native
 two-client Survival workflows on all six builds. Actual moving G charge, normal Heaven
 readiness/speed gates, ascent/paired PAL, safe return, temporary-flight removal, full overlay
 retirement and original nonzero/muted sound settings pass. Both players remain at 20 health
@@ -84,7 +94,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 ## Evidence Levels
 
-- Server: the latest Heaven checkpoint's 398 mod cases plus one built-in case run in native Minecraft GameTestServers
+- Server: the latest sit-assist checkpoint's 402 mod cases plus one built-in case run in native Minecraft GameTestServers
   on both loaders and all three versions. Watched charged-dap/generic-pose/shared-QTE/ordinary-timeline
   and flair-window/clean-tier/facing-perfect/non-facing-perfect fixtures capture outbound custom packets; ordinary/clean/facing cases also capture vanilla sound
   packets. Other fixture connections discard transport. Fixture players are not socket clients.
@@ -97,7 +107,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 All interaction code is shared across the six loader/version profiles. Native API/render
 adapters are versioned and loader-specific. Both loaders ran the earlier expanded 321-test headless
-development suite with exact enabled XML case sets; the latest Heaven checkpoint runs 399 packaged cases.
+development suite with exact enabled XML case sets; the latest sit-assist checkpoint runs 403 packaged cases.
 The preceding packaged checkpoint also
 passes disabled server profiles with exact XML case sets,
 using installable mod/PAL jars and no loose main or Maven PAL classes. The disabled protocol
@@ -179,7 +189,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Spear strike | Inventory; no-grief interaction/fire guards inspected | Steering, collision, impact and return |
 | Clap / synchronized clap / Todo swap | All six: actual bound V normal/medium/strong tiers, native delayed effects, synchronized two-player claps, live animal fear/movement, ray-selected grounded player swap and RMB two-target player/stand swap; both-client PAL/first-person recovery. Ported modern upstream busy guard, with an old-JAR failing grab-readiness control; 367 installed-server cases/176 codecs per target | Todo is granted as a prerequisite, not earned in this workflow; airborne slide/kick, target misses/obstructions, lifecycle combinations, physical input and acoustic/pixel output remain separate checks |
 | Fall dap / squash | All six: actual held-G charge and W ledge walk-off, natural 20-block/750ms fall readiness, both PAL tracks, Survival victim's native 10-base-damage result including helmet mitigation, exact main/offhand/helmet drops, original status amplifiers and full 25-second expiry, attacker/victim state/first-person/input recovery; out-of-range miss restores normal charge before release. Creative non-flying attacker, prepared terrain/inventory. Eight two-tick cases prove the swept descent correction while preserving endpoint/circular range/ascent and retired-history controls; old JAR fails vertical/diagonal crossings only. Strict local `fall-dap-core-matrix.json`: 389 server cases/176 codecs per build. Natural positive runs hit within the original endpoint band; added crossing behavior is proven separately by the seeded regressions | Survival-attacker fall damage, other heights/loadouts, jump balance, repeated entry/lifecycle/overlap, physical input and acoustic/pixel output |
-| Sit / assisted stand-up | Native server command toggle, original-height restoration and maintenance; receiver checked with daps disabled | Full assisted stand-up sequence and client freeze recovery |
+| Sit / assisted stand-up | All six: native `/sit` and registered F hold/release, actual paired sit/reach/pickup/stand-up PAL with four observed ticks per phase, role-specific first-person/input freeze, unchanged lift/reset timing, 20/20 health and original-height recovery, command re-entry/toggle. Range control preserves sitting and clears helper reach without pickup. Preceding Fabric JAR reproduces accumulated lift FALL damage; owned fall-distance resets correct it. Four seeded-debt/ordinary-damage server cases within 403 cases/176 codecs per build; strict local `sit-core-matrix.json`. Prepared unarmored Survival actors, native command packets/raw-key shim, no post-setup action clocks/states/motion seeded | Physical F/offhand-swap dispatch, pickup interruption/lifecycle and detached-cue ownership, acoustic/pixel output and third observers |
 | Mahito | Server enabled/disabled transfer; real crafting-menu result/take quantities | Drinking, shift-crafting, curse death and removal |
 | Black Flash | Server chance/zone boundaries; GPU animation registry, lightning and post effects | Complete timed paired/solo/redap chains |
 | Todo slide / kick | Server step-height/fluid walking/cleanup; GPU aura/afterimages and cancellation | Actual moving partner swap, collision/kick and reward loop |

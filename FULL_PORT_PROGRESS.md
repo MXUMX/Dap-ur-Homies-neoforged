@@ -9,10 +9,61 @@ edge-case certification. The six-target Survival spin/pound, moving-fire and sus
 follow-ups are complete within their stated scopes. Fall-dap/squash now also passes all six
 within the fixture scope below, and the ordinary three-stage dap combo now passes natural
 entry/success/timeout on all six too. Natural Heaven entry/return and nonzero/muted sound
-recovery now pass all six within the no-grief Survival fixture below. The current queue is
-other remaining main interactions, legendary outcomes and default-input gaps. Existing test inventories
+recovery now pass all six within the no-grief Survival fixture below. Native sitting and
+F-assisted stand-up now pass all six too, including a scripted fall-distance correction.
+The current queue includes shield damage/projectiles, airborne controls, legendary outcomes
+and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
+
+### Core Sit-Assist Checkpoint
+
+All six local builds pass two native two-client workflows with unarmored Survival actors:
+`/sit`, registered raw-F hold/release, paired SITTING/REACH_DOWN and STAND_UP/REACH_PICKUP
+PAL playback, role-specific first-person/movement freezes, the unchanged lift/reset clocks,
+and original-height/full-health recovery. Both clients observe at least four matching ticks
+per phase. The normal workflow also repeats `/sit` and toggles standing again. In the range
+control, F release outside the original 1.5-block assist distance clears the helper's reach,
+does not start pickup, and preserves sitting until `/sit` exits. No action clocks, sitting or
+pickup states, or post-setup motion are seeded. Prepared terrain/positions and a raw-key shim
+are fixtures, not physical F dispatch or the vanilla offhand-swap interaction.
+
+The preceding unchanged Fabric 26.2 JAR completes the normal animation but loses sitter
+health: the first trace ends at 13/20. A separate passive damage trace records a real FALL
+request for five damage at Y81, with fall distance over eight, just after the final scripted
+lift. Those are separate runs, not the same damage amount. The correction resets fall
+distance only at sitting entry/maintenance, each owned lift teleport and command stand-up.
+It adds no damage cancellation, invulnerability, gravity change or health restoration.
+Every final normal/range run ends at 20/20 health without damage requests. Both retained
+official handlers use the same offset/lift pattern without an explicit fall-distance reset;
+this is not an official 1.21.x runtime reproduction.
+
+Four new server cases seed fall debt at native entry/maintenance/toggle boundaries and check
+ordinary standing debt/damage as a control. The latter initially lacked vanilla's client-load
+acknowledgement on its synthetic connection; adding that acknowledgement makes the native
+damage check meaningful. The timed lift itself is covered by the socket workflows, not by
+these four immediate server fixtures. Every exact candidate passes 403 installed-server
+cases, 176 codec round trips, disabled startup and eight independent-QTE cases.
+
+A native 26.1.2 range attempt rejected instantaneous height before F entry. Its test observer
+was registered during mod construction, with no guaranteed maintenance order. The observer
+now registers after server startup and logs actual maintenance-before-audit indices; the
+original numeric height assertion remains unchanged. All twelve final workflows use that
+ordered observer. A separate NeoForge 26.2 attempt stalls before origins/world/audit startup;
+the host deadline terminates it. No live thread dump proves its cause. The unchanged JAR
+passes on retry; that does not retroactively explain the startup timeout.
+
+Strict local `dist/3.1.1-port.2/sit-core-matrix.json` retains all six JAR/PAL installs, paired
+logs, exact server XML sets, source and negative/control evidence. Archive changes from the
+Heaven checkpoint are confined to SitHandler; nested-class disassemblies are unchanged apart
+from debug metadata. Other abilities' older runtime evidence is not relabelled as current.
+Pickup interruption/lifecycle, detached cue ownership, acoustic/pixel output, physical input
+and broader parity remain open. This is not final publication or full-goal completion.
+
+Run the normal packaged loader task with `-Ppackaged_sit_input=true` and
+`-Psit_input_label=Sit-normal`, or label `Sit-range` plus `-Psit_out_of_range=true`.
+Also run installed-server profiles, then `node scripts/collect-sit-progress.mjs --all`
+with Java 25 in `JAVA_HOME`.
 
 ### Core Heaven-Dap Checkpoint
 

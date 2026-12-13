@@ -87,6 +87,7 @@ gradle.projectsEvaluated {
                     def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                     config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
                 }
+                if (project.findProperty('packaged_sit_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_clap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_spin_pound') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
@@ -135,6 +136,8 @@ gradle.projectsEvaluated {
                 if (project.findProperty('dapcombo_seed')) jvm.add("-Dcoopmoves.dapComboSeed=${project.findProperty('dapcombo_seed')}")
                 if (project.findProperty('packaged_heaven_input') == 'true') jvm.add('-Dcoopmoves.heavenInputAudit=true')
                 if (project.findProperty('heaven_muted') == 'true') jvm.add('-Dcoopmoves.heavenMuted=true')
+                if (project.findProperty('packaged_sit_input') == 'true') jvm.add('-Dcoopmoves.sitInputAudit=true')
+                if (project.findProperty('sit_out_of_range') == 'true') jvm.add('-Dcoopmoves.sitOutOfRange=true')
                 if (project.findProperty('fallcatch_miss') == 'true') jvm.add('-Dcoopmoves.fallCatchMiss=true')
                 if (project.findProperty('packaged_kick_input') == 'true') jvm.add('-Dcoopmoves.kickInputAudit=true')
                 if (project.findProperty('kick_variant')) jvm.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
@@ -321,6 +324,25 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_sit_input') == 'true') {
+                    def label = project.findProperty('sit_input_label') ?: 'SitInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid sit label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Sit Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Sit host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 3, ['[Packaged Audit] Origins verified', '[Sit Input] PASS:', '[Sit Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Sit Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: (1..7).toList(), survival: true, outOfRange: project.findProperty('sit_out_of_range') == 'true',
+                        nativeSitCommands: true, registeredFPoll: true, clocksSeeded: false, sitOrPickupStateSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_heaven_input') == 'true') {

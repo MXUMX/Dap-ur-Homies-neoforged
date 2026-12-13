@@ -50,7 +50,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Strong slap: toggle arming with `/slap`, then charge/release `G` behind another player and follow the QTE prompts
 *   Buried-player escape: press `Space` after the initial stuck period; another player can also dig you out
 *   Broken-neck resistance: attempting to look upward with the mouse triggers the resistance input
-*   Sit mechanic with `/sit`; a nearby helper holds `F` to reach down, then releases `F` within close range to help the sitter up
+*   Sit mechanic with `/sit`; a nearby helper holds `F` to reach down, then releases `F` within 1.5 blocks to help the sitter up. Use `/sit` again to stand normally. Native Survival assist/recovery and out-of-range release pass on all six development builds
 *   Black hood: right-click another player while holding the hood to equip it; its original equipper or an operator can `Shift` + right-click the hooded player to remove it
 *   Cuffed-player interactions: `Shift` + right-click with an empty hand to carry a cuffed player; `Shift` + right-click an entity or block to drop them; right-click the cuffed player with food or a potion to administer it. Cuffing itself is command-controlled, not a dedicated key
 *   Bros mode: both players hold `G` + `H` near each other to enter, then release both before using abilities; press `Shift` to leave

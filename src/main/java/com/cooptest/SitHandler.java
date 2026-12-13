@@ -50,6 +50,8 @@ public class SitHandler {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             if (p != null) {
                double sitY = e.getValue() - 0.5;
+               // The scripted offset must not accumulate a fall between position corrections.
+               p.fallDistance = 0.0;
                p.setDeltaMovement(0.0, 0.0, 0.0);
                com.cooptest.platform.EntityActions.motionSync(p, true);
                if (Math.abs(p.getY() - sitY) > 0.05) {
@@ -83,6 +85,7 @@ public class SitHandler {
       double originalY = player.getY();
       double sitY = originalY - 0.5;
       sittingPlayers.put(id, originalY);
+      player.fallDistance = 0.0;
       com.cooptest.neoforge.PlayerActions.teleport(player, player.level(), player.getX(), sitY, player.getZ(), Set.of(), player.getYRot(), player.getXRot());
       ServerPlayNetworking.send(player, new ChargedDapHandler.PerfectDapFreezePayload(true));
       PoseNetworking.broadcastAnimState(player, CoopAnimationHandler.AnimState.SITTING.ordinal());
@@ -187,6 +190,7 @@ public class SitHandler {
                if (originalY != null) {
                   double t = step / 10.0;
                   double liftY = sitY + (originalY - sitY) * t;
+                  s.fallDistance = 0.0;
                   com.cooptest.neoforge.PlayerActions.teleport(s, s.level(), s.getX(), liftY, s.getZ(), Set.of(), s.getYRot(), s.getXRot());
                }
             }
@@ -235,6 +239,7 @@ public class SitHandler {
       UUID id = player.getUUID();
       Double oy = sittingPlayers.remove(id);
       if (oy != null) {
+         player.fallDistance = 0.0;
          com.cooptest.neoforge.PlayerActions.teleport(player, player.level(), player.getX(), oy, player.getZ(), Set.of(), player.getYRot(), player.getXRot());
       }
 

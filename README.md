@@ -193,6 +193,12 @@ restoration. Returning inside the floor and forcing master volume to 100 percent
 the finished overlay also retires. See the [Heaven checkpoint](FULL_PORT_PROGRESS.md#core-heaven-dap-checkpoint)
 for the Speed-effect prerequisite, 399-case server evidence and remaining terrain/cancellation checks.
 
+Native `/sit` and F-assisted stand-up now pass on all six builds in Survival, including paired
+animations, full control recovery and command re-entry/toggle. The scripted lift no longer
+accumulates fall damage; ordinary fall damage is retained. See the
+[sit-assist checkpoint](FULL_PORT_PROGRESS.md#core-sit-assist-checkpoint) for 403-case installed-server
+evidence, the range control, fixture details and remaining interruption/lifecycle checks.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations

@@ -20,6 +20,20 @@ The inspected official StrongSlapHandler variants also use UUID-global neck stat
 resends. The actual different-world leak was reproduced against our published 26.2 binaries,
 not by running the official 1.21.x binaries. The local ownership correction is tracked separately.
 
+## Sit-Assist Follow-Up
+
+Both retained official SitHandler variants use the original half-block offset, F hold/release
+assist and 3880-5170ms lift without an explicit fall-distance reset. The preceding Fabric
+26.2 port JAR reproduces real accumulated FALL damage after the final lift. Local sitting
+entry/maintenance, owned lift teleports and command stand-up now clear that scripted fall
+debt, without immunity, health restores or changed clocks/reach/assets. All six candidates
+pass native Survival normal/range assist, paired PAL/first-person/input recovery and command
+re-entry/toggle, plus 403 installed-server cases. The four added server cases cover seeded
+debt boundaries and ordinary standing damage; timed lift completion is socket-client evidence.
+Test observer ordering and a separate pre-audit loader timeout are documented in
+FULL_PORT_PROGRESS.md. Official 1.21.x runtimes were not run, no new catalog fetch is implied,
+and pickup lifecycle/cue ownership and broader parity remain separate checks.
+
 ## Heaven Follow-Up
 
 Retained official NeoForge HeavenCrater infers feet from impact Y minus 1.4, while the natural
