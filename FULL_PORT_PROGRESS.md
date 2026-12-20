@@ -1,6 +1,6 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-13. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-20 UTC. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
@@ -12,9 +12,74 @@ entry/success/timeout on all six too. Natural Heaven entry/return and nonzero/mu
 recovery now pass all six within the no-grief Survival fixture below. Native sitting and
 F-assisted stand-up now pass all six too, including a scripted fall-distance correction.
 Basic human-shield melee/projectile redirection and exit/drop recovery now pass all six too.
-The current queue includes airborne controls, legendary outcomes and default-input gaps. Existing test inventories
+Air steering/release and elytra boost/recovery now pass all six within the Creative control
+fixture below. The current queue includes modern spear behavior, legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
+
+**The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
+Normal-use work still includes legendary/Black Flash sequences and rewards, Sike follow-ups,
+modern spear behavior, Mahito drinking/effects, Bros cooperative movement/abilities and the
+earned Todo movement/attack loop. Remaining inventory-only modes in FEATURE_VERIFICATION.md
+also are not certified normal playthroughs. Some have implementation and partial tests;
+that is not a claim that their complete gameplay works. One concrete source gap is modern
+Fabric's held-spear/item eligibility and `spearAnyItem` option: the current client/server still
+use the older empty-hand gate. Porting and checking these core paths takes priority over
+optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
+dap starter is also absent in both inspected official builds; it is not an unimplemented
+active upstream mode to silently promise in the port.
+
+### Core Air Controls Checkpoint
+
+All six packaged loader/version targets pass two native two-client workflows. Actual bound R,
+partner interaction, default full mouse-charge release and native throw precede the airborne
+checks; no action clocks, throw ownership or post-setup actor motion are seeded. Each client
+observes every phase for at least four matching ticks, including readiness/carry PAL and
+first-person state, airborne detach and final movement/animation recovery.
+
+Steering cycles all four bound W/A/S/D directions. Actual C2S packets reach the server and
+native GrabMechanic adds the original .025 horizontal steering acceleration in each direction.
+Releasing the final key now sends one neutral packet. At least four measured zero-added-
+acceleration samples occur while the real throw is still tracked and rider Y is above83;
+landing cleanup cannot satisfy that oracle. This stops further steering, not existing coasting
+momentum. The preceding unchanged NeoForge 26.2 JAR reproduces the fault: the rider acknowledges
+A released while airborne, no neutral packet is sent, and the server keeps the old [0,1]
+input and .025 impulse. The host's phase acknowledgement observes flight, not its peer's keys.
+Only GrabInputHandler changes in each shipped archive; physics, payloads, assets and clocks
+are unchanged.
+
+The elytra workflow equips a real elytra and presses bound Space before vanilla input sampling.
+Passive native command tracing observes vanilla glide start before the mod's original
+1.5-view-vector plus .5-up impulse. Both clients observe actual gliding and a second Space
+pulse; exactly one request/boost occurs and throw ownership retires. Each actor then reaches
+supported ground, clears its own PAL/first-person state and regains actual movement input.
+Authoritative server checks confirm both actors grounded/not-gliding and all air maps retired.
+After paired flight/repeat proof, final recovery checks each actor locally, permitting a peer
+to leave native tracking range only with an observed distant entity-removal callback. Return
+to the starting platform is not an elytra requirement; riders can land on ordinary world terrain.
+
+No elytra gameplay correction was made. Retained same-JAR controls distinguish audit setup
+problems: END-tick Space was sampled by vanilla a tick later and its command cancelled the
+earlier boost; pre-tick Space corrects that order. A four-chunk scene lost the gliding peer
+through actual entity-removal packets, so the elytra fixture uses sixteen chunks. Straight
+flight and an invalid paired/start-height recovery contract also failed before the final
+camera-route/local-recovery fixture. These are explicit fixture changes, not boost fixes.
+
+Fresh exact-artifact suites pass 403 server cases, 176 codec round trips, disabled startup and
+eight independent-QTE cases on every target. The first Fabric 26.3 server run passed 402/403,
+missing the ordinary front-slap screen-close event; the unchanged retry passed. Its first
+elytra run reached full charge but never acknowledged the required airborne stage before
+landing, without pressing Space; the unchanged retry completed. Both failures remain retained
+and unattributed, not erased by retry success or claimed fixed by the air change.
+
+The strict local `dist/3.1.1-port.2/air-controls-core-matrix.json` retains all six JAR/PAL
+installs, both workflows, numerical motion/boost records, actual input sends, exact server XML
+sets, preceding-JAR regression, fixture controls and both unresolved misses. Prepared terrain,
+initial positions/equipment and camera aim, non-flying Creative actors, programmatic bound
+keys/mouse poll and the existing test-only local-space guard are explicit fixtures. This is
+not Survival damage/balance, physical OS input, diagonal steering, pixel/audio inspection,
+third-observer or lifecycle/overlap certification. Official 1.21.x runtimes were not run.
+The base-feature queue above and full goal remain open; the published beta is unchanged.
 
 ### Core Human-Shield Combat Checkpoint
 

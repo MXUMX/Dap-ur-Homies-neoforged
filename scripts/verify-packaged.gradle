@@ -89,6 +89,11 @@ gradle.projectsEvaluated {
                 }
                 if (project.findProperty('packaged_sit_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_shield_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                if (project.findProperty('packaged_air_input') == 'true') {
+                    def view = (project.findProperty('air_view_distance') ?: (project.findProperty('air_input_mode') == 'elytra' ? '16' : '4')).toInteger()
+                    if (view < 2 || view > 32) throw new GradleException('Invalid air scene view distance')
+                    new File(directory, 'options.txt').append("maxFps:60\nenableVsync:false\nrenderDistance:${view}\n")
+                }
                 if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_clap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
                 if (project.findProperty('packaged_spin_pound') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
@@ -141,6 +146,12 @@ gradle.projectsEvaluated {
                 if (project.findProperty('sit_out_of_range') == 'true') jvm.add('-Dcoopmoves.sitOutOfRange=true')
                 if (project.findProperty('packaged_shield_input') == 'true') jvm.add('-Dcoopmoves.shieldInputAudit=true')
                 if (project.findProperty('shield_local_storage') == 'true') jvm.add('-Dcoopmoves.auditLocalStorageProbe=true')
+                if (project.findProperty('packaged_air_input') == 'true') {
+                    jvm.addAll(['-Dcoopmoves.airInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.airInputMode=${project.findProperty('air_input_mode') ?: 'steering'}"])
+                    if (project.findProperty('air_end_tick_jump') == 'true') jvm.add('-Dcoopmoves.airEndTickJump=true')
+                    if (project.findProperty('air_tracking_trace') == 'true') jvm.add('-Dcoopmoves.airTrackingTrace=true')
+                    jvm.add("-Dcoopmoves.airViewDistance=${project.findProperty('air_view_distance') ?: (project.findProperty('air_input_mode') == 'elytra' ? '16' : '4')}")
+                }
                 if (project.findProperty('fallcatch_miss') == 'true') jvm.add('-Dcoopmoves.fallCatchMiss=true')
                 if (project.findProperty('packaged_kick_input') == 'true') jvm.add('-Dcoopmoves.kickInputAudit=true')
                 if (project.findProperty('kick_variant')) jvm.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
@@ -327,6 +338,29 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_air_input') == 'true') {
+                    def label = project.findProperty('air_input_label') ?: 'AirInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid air label')
+                    def mode = project.findProperty('air_input_mode') ?: 'steering'
+                    if (!(mode in ['steering', 'elytra'])) throw new GradleException('Invalid air mode')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Air Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Air host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 3, ['[Packaged Audit] Origins verified', '[Air Input] PASS:', '[Air Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Air Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: (1..7).toList(), mode: mode, creativeNonFlying: true, nativeGrabThrowAndKeys: true,
+                        clocksSeeded: false, motionOrThrowStateSeeded: false, localStorageProbe: true,
+                        startTickJump: project.findProperty('air_end_tick_jump') != 'true',
+                        viewDistance: (project.findProperty('air_view_distance') ?: (mode == 'elytra' ? '16' : '4')).toInteger()]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_shield_input') == 'true') {

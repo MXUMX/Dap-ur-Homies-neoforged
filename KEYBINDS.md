@@ -30,9 +30,9 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Spin after being thrown: press and hold `Shift` while airborne to spin and slow your fall; release to stop spinning. Ordinary spin does not grant fall-damage immunity
 *   Helicopter pickup/flight: while spinning after a throw, brush close to a grounded player to automatically pick them up and launch upward together; release `Shift` to begin the shared mega ground pound. The local `port.2` build protects the rider from that shared impact, not from unrelated damage
 *   Ground pound: release `Shift` to stop an ordinary spin, then press it again within 0.3 seconds to dive; helicopter mode starts the mega dive directly on release
-*   Airborne steering after a throw: `W/A/S/D`
-*   Elytra boost after a throw: press `Space` with an elytra equipped
-*   Spear strike / missile steering: hold right-click while airborne after a throw, with an empty main hand and without riding another entity; steer with the mouse
+*   Airborne steering after a throw: `W/A/S/D`; releasing the keys stops added steering acceleration, not existing momentum. Four-direction steering and release/landing recovery pass on all six development builds
+*   Elytra boost after a throw: press `Space` with an elytra equipped. Native boost, repeat-input handling and landing/control recovery pass on all six development builds with non-flying Creative fixtures
+*   Spear strike / missile steering: hold right-click while airborne after a throw, with an empty main hand and without riding another entity; steer with the mouse. This is the current legacy implementation; newer upstream held-spear/trident behavior and its item option are not ported yet
 *   Hand spin: both players enter grab-ready with `R`, face each other, and hold physical `G`; release `G` to exit
 *   Spin Yeet: hold `M` near a living entity to start spinning it, then release `M` to launch it
 *   Push interaction: enter grab-ready with `R`, then hold `Shift` + right-click for about 1.5 seconds to prepare. Keep holding `Shift`; the other player right-clicks you to launch. Release `Shift` to leave push-ready mode. Jumping just before accepting selects the high boost; the old push handler without `R` readiness is not initialized

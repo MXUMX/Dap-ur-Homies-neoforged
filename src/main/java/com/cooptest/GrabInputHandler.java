@@ -35,6 +35,7 @@ public class GrabInputHandler {
    private static boolean wasThrowKeyPressed = false;
    private static boolean wasSneakPressed = false;
    private static boolean wasJumpPressed = false;
+   private static boolean wasSendingAirMovement = false;
    private static boolean wasShieldKeyPressed = false;
    private static boolean wasYeetPressed = false;
    private static boolean wasShieldClickPressed = false;
@@ -144,9 +145,15 @@ public class GrabInputHandler {
                         strafe--;
                      }
 
-                     if (Math.abs(forward) > 0.01F || Math.abs(strafe) > 0.01F) {
+                     boolean moving = Math.abs(forward) > 0.01F || Math.abs(strafe) > 0.01F;
+                     if (moving || wasSendingAirMovement) {
                         ClientPlayNetworking.send(new GrabNetworking.AirMovementPayload(forward, strafe));
                      }
+
+                     wasSendingAirMovement = moving;
+                  } else if (wasSendingAirMovement) {
+                     ClientPlayNetworking.send(new GrabNetworking.AirMovementPayload(0.0F, 0.0F));
+                     wasSendingAirMovement = false;
                   }
 
                   boolean isHolding = pose == PoseState.GRAB_HOLDING || GrabClientState.isHolding(playerId);
@@ -317,6 +324,8 @@ public class GrabInputHandler {
                      PoseNetworking.poseStates.put(playerId, PoseState.NONE);
                      PoseNetworking.sendPoseToServer(playerId, PoseState.NONE);
                   }
+               } else {
+                  wasSendingAirMovement = false;
                }
             }
          );

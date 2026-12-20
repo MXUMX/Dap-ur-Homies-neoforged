@@ -204,6 +204,14 @@ redirection, paired animations, normal damage after shield exit and complete dro
 See the [combat checkpoint](FULL_PORT_PROGRESS.md#core-human-shield-combat-checkpoint) for the
 Survival fixtures, inherited server evidence and remaining damage/lifecycle checks.
 
+Air steering now sends neutral input when W/A/S/D is released, stopping further steering
+acceleration without cancelling momentum. All six packaged builds pass native charged throw,
+four-direction steering, release and landing recovery, plus the existing elytra/Space boost
+and recovery. The [air-control checkpoint](FULL_PORT_PROGRESS.md#core-air-controls-checkpoint)
+records Creative fixtures, fresh 403-case server suites, audit-only corrections and two
+unresolved first-run Fabric 26.3 misses with unchanged passing retries. Main-feature work
+still remains, including modern spear parity; this is not a finished base-feature release.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations
