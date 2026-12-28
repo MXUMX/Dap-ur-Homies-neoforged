@@ -223,8 +223,14 @@ Sike now distinguishes pre-held right-click plus H from a fresh handshake-arm cl
 Its longer G follow-up also keeps its own freeze when the earlier stun/animation timer ends.
 All six targets pass native follow-up, timeout, mutual fake-out and handshake input controls,
 plus 419 installed-server cases. The [Sike checkpoint](FULL_PORT_PROGRESS.md#core-sike-follow-up-checkpoint)
-records Survival/input fixtures, damage/launch/recovery evidence and limits. Mahito,
-Legendary/Black Flash, Bros/Todo and other inventory-only modes still need normal-use work;
+records Survival/input fixtures, damage/launch/recovery evidence and limits.
+
+Mahito now completes native potion use, G curse transfer, full-duration animation/sound decode,
+death cleanup and vanilla respawn on all six targets; milk-before-dap removal passes too.
+This fixes the normal death crash, early animation reset and incorrectly encoded sound,
+with 425 installed-server cases per target. The [Mahito checkpoint](FULL_PORT_PROGRESS.md#core-mahito-checkpoint)
+records fixtures, exact-JAR evidence and limits. Legendary/Black Flash, Bros/Todo,
+friendship-pact audio and other inventory-only modes still need normal-use work;
 vanilla spear-use coverage and the default T/chat conflict remain open too.
 
 # Current Port Features

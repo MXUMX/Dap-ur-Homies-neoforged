@@ -6,12 +6,12 @@ legacy preconfirmation/release cases. The final guard restores them while keepin
 charges out of dap matching (`audit/dap-item-baselines.json`). This is a local correction, not a
 new upstream publication. Historical checkpoint counts below are unchanged.
 
-Latest recheck: 2026-12-27 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
+Latest recheck: 2026-12-28 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
 has the same 20 version IDs, file identities/hashes, loader/Minecraft tags, release types and
-publication dates as the retained December 19 catalog. The structured comparison reports zero
+publication dates as the retained December 27 catalog. The structured comparison reports zero
 added, changed or removed records in those fields, and zero releases newer than the pins.
-The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261227.json`
-and `modrinth-20261227-comparison.json`. Hash-object key ordering is compared structurally, not
+The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261228.json`
+and `modrinth-20261228-comparison.json`. Hash-object key ordering is compared structurally, not
 as serialized JSON text. Binaries were not downloaded again for this metadata-only refresh.
 The browser-visible [CurseForge files index](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies/files/all)
 shows 13 results with the known November 6 releases, but its current crawler copy is four days
@@ -70,6 +70,26 @@ high-five/Sike modules change; nested-class disassembly remains equivalent. Surv
 terrain/input fixtures and remaining scope are in the
 [Sike checkpoint](FULL_PORT_PROGRESS.md#core-sike-follow-up-checkpoint). These are retained-
 source comparisons and local runtime checks, not official 1.21.x runtime reproductions.
+
+## Mahito Follow-Up
+
+Both retained official JARs contain the exact same `mahito.ogg` bytes as the preceding port:
+an MP3/ID3 stream despite its Ogg extension. Both native clients fail its Vorbis decode.
+The local correction converts that existing asset to actual Ogg Vorbis, retaining its content,
+44.1kHz stereo layout and approximately 4.284-second duration; no replacement music is fetched
+or generated. A separate `true_friendship.ogg` asset still has MP3 encoding and remains core
+friendship-pact work, not a sound already certified by this correction.
+
+Native preceding-port Mahito also reproduces synchronous death cleanup removing the curse
+entry before the tick iterator removes it, crashing with ConcurrentModificationException.
+Removing the entry before lethal damage fixes the ordinary death callback. The old facing-dap
+reset additionally clears the still-active curse animation before death. Giving Mahito the
+existing server animation ownership cancels the old dap timeline; its custom receiver avoids
+restarting an animation already supplied by the normal animation packet. Original two/six-
+second clocks and damage are unchanged. Retained failure/control lineage and the normal/milk
+workflows are detailed in the [Mahito checkpoint](FULL_PORT_PROGRESS.md#core-mahito-checkpoint).
+This compares retained official assets/source with local runtime evidence; original official
+1.21.x runtimes were not run.
 
 ## Human-Shield Combat Follow-Up
 

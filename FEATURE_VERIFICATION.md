@@ -1,17 +1,28 @@
 # Full Port Verification Matrix
 
-Updated 2026-12-27 UTC. This replaces neither the historical baseline audit nor hands-on testing.
+Updated 2026-12-28 UTC. This replaces neither the historical baseline audit nor hands-on testing.
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
 **Base feature completion is still open, not just edge-case certification.** Legendary/Black
-Flash sequences/rewards, Mahito consumption/effects,
-Bros abilities and the earned Todo movement/attack loop still need normal-use completion
-and verification. Vanilla spear use-item coverage and the default T/chat conflict remain
+Flash sequences/rewards, Bros abilities and the earned Todo movement/attack loop still need
+normal-use completion and verification. Vanilla spear use-item coverage and the default T/chat conflict remain
 normal-input gaps too. Modern spear and Sike flows pass within the fixture scopes below.
 Other inventory-only modes below must not be treated as completed gameplay.
 
-The latest Sike checkpoint passes four native workflows on all six packaged JARs: normal G
+The latest Mahito checkpoint passes native potion/G curse transfer, full-duration PAL/marker
+sampling, named native sound decoding, lethal magic damage, death cleanup and actual instance-
+replacing respawn on all six packaged JARs. Milk-before-dap removal keeps both players healthy
+and uncursed beyond the kill deadline. Three native negatives isolate the death-iterator crash,
+MP3-disguised-as-Ogg decoder failure and premature facing-dap animation reset. Every target
+passes 425 installed-server cases/178 codecs, disabled startup and eight separate QTE cases.
+Survival/food/terrain/respawn/input fixtures and all audit corrections are explicit, including
+later test-only random Black Flash exclusion with unchanged production probabilities/default
+dap clocks. This is not acoustic, physical-input, shift-crafting or every-tier certification.
+Strict local evidence: `dist/3.1.1-port.2/mahito-core-matrix.json`. Friendship-pact audio still
+has a separate mislabeled MP3 asset and remains core work.
+
+The preceding Sike checkpoint passes four native workflows on all six then-new packaged JARs: normal G
 follow-up, unanswered timeout, mutual fake-out and fresh-use handshake arm/disarm control.
 Pre-held use no longer accidentally arms handshake after H, and old stun/animation retirement
 cannot clear a newer follow-up freeze. Paired PAL/prompt/flicker, sustained frozen input,
@@ -236,7 +247,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Clap / synchronized clap / Todo swap | All six: actual bound V normal/medium/strong tiers, native delayed effects, synchronized two-player claps, live animal fear/movement, ray-selected grounded player swap and RMB two-target player/stand swap; both-client PAL/first-person recovery. Ported modern upstream busy guard, with an old-JAR failing grab-readiness control; 367 installed-server cases/176 codecs per target | Todo is granted as a prerequisite, not earned in this workflow; airborne slide/kick, target misses/obstructions, lifecycle combinations, physical input and acoustic/pixel output remain separate checks |
 | Fall dap / squash | All six: actual held-G charge and W ledge walk-off, natural 20-block/750ms fall readiness, both PAL tracks, Survival victim's native 10-base-damage result including helmet mitigation, exact main/offhand/helmet drops, original status amplifiers and full 25-second expiry, attacker/victim state/first-person/input recovery; out-of-range miss restores normal charge before release. Creative non-flying attacker, prepared terrain/inventory. Eight two-tick cases prove the swept descent correction while preserving endpoint/circular range/ascent and retired-history controls; old JAR fails vertical/diagonal crossings only. Strict local `fall-dap-core-matrix.json`: 389 server cases/176 codecs per build. Natural positive runs hit within the original endpoint band; added crossing behavior is proven separately by the seeded regressions | Survival-attacker fall damage, other heights/loadouts, jump balance, repeated entry/lifecycle/overlap, physical input and acoustic/pixel output |
 | Sit / assisted stand-up | All six: native `/sit` and registered F hold/release, actual paired sit/reach/pickup/stand-up PAL with four observed ticks per phase, role-specific first-person/input freeze, unchanged lift/reset timing, 20/20 health and original-height recovery, command re-entry/toggle. Range control preserves sitting and clears helper reach without pickup. Preceding Fabric JAR reproduces accumulated lift FALL damage; owned fall-distance resets correct it. Four seeded-debt/ordinary-damage server cases within 403 cases/176 codecs per build; strict local `sit-core-matrix.json`. Prepared unarmored Survival actors, native command packets/raw-key shim, no post-setup action clocks/states/motion seeded | Physical F/offhand-swap dispatch, pickup interruption/lifecycle and detached-cue ownership, acoustic/pixel output and third observers |
-| Mahito | Server enabled/disabled transfer; real crafting-menu result/take quantities | Drinking, shift-crafting, curse death and removal |
+| Mahito | All six: completed native potion use to effect/bottle, real carried-slot and paired G transfer, original two/six-second curse clocks, continuous victim PAL/marker until actual death, both native sound decoders, magic death/reentrant cleanup, vanilla instance-replacing respawn and paired health/input recovery. Native milk use to bucket removes the effect before G and prevents curse/death beyond 6500ms. Three production corrections have retained native failures; six server boundaries within 425 cases/178 codecs per exact build. Earlier real crafting-menu result/take quantities remain historical evidence | Prepared unarmored Survival/food/terrain/respawn/input fixtures; later test-only random Black Flash exclusion is explicit. Physical/crosshair input, acoustic/pixel output, every dap tier, shift-crafting and broader observer/lifecycle/overlap checks are not certified |
 | Black Flash | Server chance/zone boundaries; GPU animation registry, lightning and post effects | Complete timed paired/solo/redap chains |
 | Todo slide / kick | Server step-height/fluid walking/cleanup; GPU aura/afterimages and cancellation | Actual moving partner swap, collision/kick and reward loop |
 | Black Flash rewards / stats | Inventory | Reward thresholds, persistence and reconnect |
@@ -265,7 +276,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Animation resources | PAL parses 153 files / 155 named animations; referenced IDs resolve | Every animation/camera/clothing combination not visually checked |
 | Impact VFX | GPU flat silhouettes, chrome, grade, chroma, radial blur, lightning and aura | Armor/held-item tint, third-party shaderpacks and first-person coverage incomplete |
 | Geometry / mixins | Immutable vertex capture/replay, transforms/attributes; 25 available configured targets; wide/slim inherited clothing transforms checked | Optional MCA target absent; member existence is not complete behavioral proof; clothing checks are not every animation/armor combination |
-| Sound / subtitles | Referenced shipped paths/subtitles resolve; actual modern clean-dap/follow recordings restored with checksum evidence | No comprehensive auditory playthrough; `dap.hit` still uses a documented alias |
+| Sound / subtitles | Referenced shipped paths/subtitles resolve; actual modern clean-dap/follow recordings restored with checksum evidence; Mahito's original mislabeled MP3 converted to Vorbis and decoded by both native clients on all six targets | No comprehensive auditory playthrough; `dap.hit` still uses a documented alias; separate `true_friendship.ogg` remains MP3-encoded and needs the normal pact/audio pass |
 | Configuration | Disabled protocol profiles on both loaders/all versions, with 15 registration gates off; charge start/release explicitly rejected even when daps were disabled at startup; runtime pending-pair disable tested. Shared QTE startup/dispatch is independent of dap enablement | Other feature combinations, full QTE ability sequences and configuration values remain open; `enableDapFusion` remains a dormant upstream setting |
 | Fabric client commands | All three versions execute shake/impact-frame toggles and reset with the native Fabric command source and feedback | Settings-screen mouse/keyboard navigation not fully exercised |
 | No-grief | Actual ground-pound, meteor, thrown fire/wall/trail, Bros rush and Spin Yeet terrain tests | Not a general-purpose claim-protection integration; other mods can mutate terrain |

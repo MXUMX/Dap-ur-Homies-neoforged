@@ -59,7 +59,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Bros shield recharge: both players hold `G`
 *   Bros Bunker: both players hold `H`
 *   Bros movement: vanilla movement, jump, sprint, and mouse controls
-*   Mahito potion effect: modifies the relevant interaction automatically; no dedicated key
+*   Mahito potion effect: drink the Mahito potion, then dap your partner with `G` to consume your effect and curse them. The curse begins after about two seconds and kills its victim after about six seconds; this is intentional. Drinking milk before the dap removes your potion effect and prevents that transfer. No dedicated Mahito key
 *   First-person animation support: automatic; no dedicated mod key
 *   Custom sounds: automatic; no dedicated key
 *   Custom player animations through Player Animation Library: automatic; no dedicated key

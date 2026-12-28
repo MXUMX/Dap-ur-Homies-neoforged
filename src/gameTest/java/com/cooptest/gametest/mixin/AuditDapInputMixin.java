@@ -18,6 +18,7 @@ abstract class AuditDapInputMixin {
         if (value == null) value = com.cooptest.gametest.DapComboInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.SitInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.SikeInputAudit.rawKeyOverride(key);
+        if (value == null) value = com.cooptest.gametest.MahitoInputAudit.rawKeyOverride(key);
         if (value != null) callback.setReturnValue(value);
     }
     @Inject(method = "mouseDown", at = @At("HEAD"), cancellable = true)

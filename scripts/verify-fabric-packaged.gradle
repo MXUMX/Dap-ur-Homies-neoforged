@@ -63,6 +63,11 @@ gradle.projectsEvaluated {
                 config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
             }
             if (project.findProperty('packaged_sike_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+            if (project.findProperty('packaged_mahito_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                def config = new File(directory, 'config/coopmoves_blackflash_config.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([blackFlashChance: 0.0])
+            }
             if (project.findProperty('packaged_air_input') == 'true') {
                 def view = (project.findProperty('air_view_distance') ?: (project.findProperty('air_input_mode') == 'elytra' ? '16' : '4')).toInteger()
                 if (view < 2 || view > 32) throw new GradleException('Invalid air scene view distance')
@@ -119,6 +124,10 @@ gradle.projectsEvaluated {
             }
             if (project.findProperty('packaged_sike_input') == 'true') command.addAll(['-Dcoopmoves.sikeInputAudit=true',
                 '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.sikeInputMode=${project.findProperty('sike_input_mode') ?: 'followup'}"])
+            if (project.findProperty('packaged_mahito_input') == 'true') {
+                command.addAll(['-Dcoopmoves.mahitoInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+                if (project.findProperty('mahito_milk') == 'true') command.add('-Dcoopmoves.mahitoMilkAudit=true')
+            }
             if (project.findProperty('packaged_air_input') == 'true') {
                 command.addAll(['-Dcoopmoves.airInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.airInputMode=${project.findProperty('air_input_mode') ?: 'steering'}"])
                 if (project.findProperty('air_end_tick_jump') == 'true') command.add('-Dcoopmoves.airEndTickJump=true')
@@ -298,6 +307,25 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_mahito_input') == 'true') {
+                    def milk = project.findProperty('mahito_milk') == 'true'
+                    def label = milk ? 'Mahito-milk' : 'Mahito-normal'
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Mahito Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Mahito host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Mahito Input] PASS:', '[Mahito Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Mahito Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: milk ? [1, 2, 20, 21, 22, 3, 4, 6] : (1..6).toList(), milk: milk, survival: true,
+                        nativeConsumables: true, nativeG: true, clocksSeeded: false, curseStateSeeded: false, nativeRespawn: !milk, continuousCurse: !milk]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_sike_input') == 'true') {

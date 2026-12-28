@@ -1,6 +1,6 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-27 UTC. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-28 UTC. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
@@ -15,15 +15,16 @@ Basic human-shield melee/projectile redirection and exit/drop recovery now pass 
 Air steering/release and elytra boost/recovery now pass all six within the Creative control
 fixture below. Modern spear behavior now passes normal/missile flows on all six within the
 Creative input/camera fixture below. Sike entry/follow-up, timeout, mutual fake-out and a fresh-
-use handshake input control now pass all six in Survival too.
+use handshake input control now pass all six in Survival too. Native Mahito potion/curse/
+death/respawn and milk-before-dap removal now pass all six in Survival as well.
 The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
 Normal-use work still includes legendary/Black Flash sequences and rewards,
-Mahito drinking/effects, Bros cooperative movement/abilities and the
-earned Todo movement/attack loop. Remaining inventory-only modes in FEATURE_VERIFICATION.md
+Bros cooperative movement/abilities and the earned Todo movement/attack loop.
+Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
 eligibility and `spearAnyItem` option now replace the older empty-hand gate on both client and
@@ -33,6 +34,81 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Mahito Checkpoint
+
+The next normal-use pass found three concrete Mahito defects. The preceding NeoForge 26.2
+candidate drinks the potion, transfers the effect with actual paired G input, starts the
+curse after two seconds and reaches lethal magic damage at six seconds, then crashes:
+AFTER_DEATH synchronously removes the same map entry the tick iterator is about to remove.
+Retiring that entry before damage fixes the native death callback without changing damage
+or timing. A separate fixture initially expected a different entity ID after respawn;
+vanilla replaces the server-player instance but preserves that ID. The positive check now
+requires the actual new instance, same player identity and native respawn recovery instead.
+
+Both clients also fail to decode the original `mahito.ogg`: its bytes are MP3/ID3, identical
+in both retained official JARs. Converting that existing content to genuine Ogg Vorbis fixes
+the native decoder. The source remains 44.1kHz stereo and approximately 4.284 seconds; no trim,
+gain, timing change, replacement sound or new music generation is involved. The original,
+converted asset, encoder/hash/command and ffprobe metadata are retained. Decoder success is
+not acoustic listening certification. A separate registered `true_friendship.ogg` is also
+MP3-encoded and remains normal friendship-pact work, not fixed by this change.
+
+The first basic native/audio/death/respawn pass did not prove full-duration animation.
+Continuous observation on that unchanged JAR catches the old facing-dap timeline resetting
+the victim's animation while they are still cursed and alive. Mahito now takes the existing
+server animation ownership at curse start, cancelling the old dap owner; the custom receiver
+does not replay an animation already supplied by the normal animation packet. Passive send
+traces require the Mahito takeover on both clients and forbid an animation-zero packet while
+the curse is mapped. Both clients continuously sample the victim PAL/curse marker through
+the original kill deadline, then observe actual death and paired cleanup/recovery.
+
+The normal workflow uses real vanilla use-item processing until potion consumption returns
+a bottle and a 1200-tick effect, native carried-slot selection, actual G press/release and
+effect-to-partner transfer. The milk workflow first equips the milk and waits for both
+clients to observe it, then completes vanilla consumption to a bucket/no effect, daps and
+remains healthy/uncursed beyond 6500ms. An earlier same-tick equip/use fixture consumed milk
+correctly on the server but missed the remote use observation; that negative is retained,
+not attributed to a gameplay bug. An initial invalid spawnpoint rotation argument is also
+retained separately. Normal respawn is requested through LocalPlayer.respawn, not a seeded
+resurrection. Both actors finish at 20 health with supported positions, no curse/PAL/first-
+person residue and real input recovery. Prepared unarmored Survival actors, food 16/zero
+saturation, terrain/respawnpoint, use-item API plus held-use/bound-G shims and the existing
+test-only local-storage guard are fixtures. Dap configuration uses the default 250ms charge,
+500ms release and 85ms perfect windows; no action clock or curse state is seeded.
+
+A Fabric 26.1.2 milk run naturally rolled the separate 5% Black Flash branch: both clients
+observed `black_flash_dap`, while the Mahito hook expected by this focused test never ran.
+The potion/milk steps had completed normally. That negative is retained, not called a milk
+or curse failure. Subsequent focused runs set only the test configuration's `blackFlashChance`
+to zero to select the ordinary dap branch. Earlier positives used the unchanged 0.05 chance;
+the collector retains each client's actual configuration and accepts only those two values.
+No production chance, dap timing or action state is changed. Earning/finishing Black Flash
+is still separate core work, not certified by excluding its random branch here.
+
+Six direct server cases separately cover potion/milk, two carriers, facing animation handoff,
+pre-death boundary, reentrant lethal cleanup and cancellation. Those seed server boundaries;
+they are not a substitute for the native workflows. Exact XML inventory is now 425 cases,
+with 178 codecs, one disabled-profile case and eight independent QTE cases. Native regression
+lineage keeps the original death crash, decoder failure, premature facing reset and all
+fixture corrections. Only the Mahito server/client classes and existing Mahito sound differ
+from the preceding Sike checkpoint; nested-class disassembly remains equivalent. Other
+features' older native evidence is not relabelled as fresh for these JARs.
+
+Both native workflows and the installed-server profiles pass on all six exact targets:
+NeoForge and Fabric 26.1.2, 26.2 and 26.3. Strict local
+`dist/3.1.1-port.2/mahito-core-matrix.json` pins the JAR/PAL installs, client configurations,
+ordered paired observations, native consumption/input/transfer/death/respawn records,
+continuous visual samples, named decoder outcomes and exact server XML sets. The recorded
+negative/control artifacts remain immutable; neither earlier checkpoint results nor the
+published beta are overwritten with this newer evidence.
+
+Physical OS/crosshair dispatch, acoustic/pixel output, every dap-tier overlap, shift crafting,
+third observers and broader lifecycle stress are not certified. Official 1.21.x runtimes
+were not run. The published beta remains unchanged and the full goal remains open. Run either
+packaged loader task with `-Ppackaged_mahito_input=true`, adding `-Pmahito_milk=true` for the
+milk control, plus installed-server profiles. The strict collector is
+`node scripts/collect-mahito-progress.mjs --all` with Java 25.
 
 ### Core Sike Follow-Up Checkpoint
 
