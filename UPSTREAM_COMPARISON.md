@@ -51,6 +51,26 @@ passive no-input ride history, are explicit in the
 [spear checkpoint](FULL_PORT_PROGRESS.md#core-modern-spear-checkpoint). This is retained-source
 comparison and local runtime proof, not an official 1.21.x runtime or full-feature claim.
 
+## Sike Follow-Up
+
+Retained modern Fabric HighFiveClientHandler tracks the right-click edge only while the
+hand is already raised and resets it otherwise. Its Sike stun also retires with unconditional
+false-freeze and animation-zero packets. Native preceding-port negatives reproduce accidental
+handshake arming from pre-held use, then a victim thaw during the longer G/NOYA follow-up.
+A false-freeze-only guard is insufficient because the animation-zero receiver also clears
+HighFive client freeze state. The local correction tracks the actual use edge and guards
+both old retirement packets by active follow-up ownership; completion/cancellation explicitly
+retires the victim animation. No original prompt/damage/animation/slow clocks or assets change.
+
+All six targets pass normal follow-up, unanswered timeout, active mutual fake-out and a
+fresh-use handshake arm/disarm control, with 419 installed-server cases/178 codecs per target.
+Both-client snapshots, actual input sends, sustained input freeze, damage/launch and recovery
+are retained with exact JAR/PAL installs and the three negatives. Only the three documented
+high-five/Sike modules change; nested-class disassembly remains equivalent. Survival/food/
+terrain/input fixtures and remaining scope are in the
+[Sike checkpoint](FULL_PORT_PROGRESS.md#core-sike-follow-up-checkpoint). These are retained-
+source comparisons and local runtime checks, not official 1.21.x runtime reproductions.
+
 ## Human-Shield Combat Follow-Up
 
 Both retained official GrabMechanic handlers forward a shield-mode carrier's incoming damage

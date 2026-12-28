@@ -26,6 +26,7 @@ public final class CoopMovesGameTests {
         for (String name : HeavenReturnTests.CASES) functions.put("heaven_return_" + name, helper -> HeavenReturnTests.run(helper, name));
         for (String name : SitFallDistanceTests.CASES) functions.put("sit_fall_" + name, helper -> SitFallDistanceTests.run(helper, name));
         for (String name : SpearTests.CASES) functions.put("spear_" + name, helper -> SpearTests.run(helper, name));
+        for (String name : SikeFollowUpTests.CASES) functions.put("sike_followup_" + name, helper -> SikeFollowUpTests.run(helper, name));
         functions.put("no_grief", TerrainProtectionTests::run);
         for (String name : DapMotionTests.CASES) {
             functions.put("dap_motion_" + name, helper -> DapMotionTests.run(helper, name));

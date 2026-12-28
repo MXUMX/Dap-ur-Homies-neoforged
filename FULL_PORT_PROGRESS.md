@@ -14,22 +14,72 @@ F-assisted stand-up now pass all six too, including a scripted fall-distance cor
 Basic human-shield melee/projectile redirection and exit/drop recovery now pass all six too.
 Air steering/release and elytra boost/recovery now pass all six within the Creative control
 fixture below. Modern spear behavior now passes normal/missile flows on all six within the
-Creative input/camera fixture below.
+Creative input/camera fixture below. Sike entry/follow-up, timeout, mutual fake-out and a fresh-
+use handshake input control now pass all six in Survival too.
 The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
-Normal-use work still includes legendary/Black Flash sequences and rewards, Sike follow-ups,
+Normal-use work still includes legendary/Black Flash sequences and rewards,
 Mahito drinking/effects, Bros cooperative movement/abilities and the
 earned Todo movement/attack loop. Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
 eligibility and `spearAnyItem` option now replace the older empty-hand gate on both client and
-server. Finishing and checking these core paths takes priority over
+server. Normal vanilla weapon-use coverage for spear and the default T/chat conflict also
+remain open; the completed spear fixture polls the mod's input, not vanilla use-item dispatch.
+Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Sike Follow-Up Checkpoint
+
+The next normal-use pass found two concrete Sike defects, not optional integrations or rare
+overlaps. Pre-held right-click plus H sent the Sike request, then accidentally armed the
+newer directional-handshake mode when the raised-hand flag became true. The preceding packaged
+NeoForge 26.2 JAR never reached Sike contact. Tracking the actual use-button edge instead of
+the combined hand-raised/use predicate restores the intended distinction: RMB-before-H is
+Sike; H-before-a-new-RMB-press arms handshake. A native fresh-press arm/disarm control passes.
+
+After that client-only correction, native G reaches NOYA but the original 1458ms Sike stun
+retires during the longer follow-up, releasing the victim's freeze. Guarding just the false
+freeze packet still fails: the old animation-zero packet also clears HighFive client freeze
+state through PoseNetworking cleanup. Both old retirement packets now respect active NOYA
+ownership. Normal/cancelled follow-up completion explicitly retires its victim animation.
+The original damage, prompt, animation and slow-effect clocks are unchanged.
+
+All six packaged targets pass four native two-client workflows: follow-up, unanswered timeout,
+reachable mutual fake-out, and fresh-use handshake arm/disarm. Both clients repeatedly observe
+the ordered phases; the follow-up checks frozen input across more than 1700ms, past the old
+stun expiry, then native damage/launch and paired animation/first-person/input/health/landing
+recovery. The reachable mutual branch intentionally has damage/launch without Sike animation
+or freeze; this is distinct from an unused legacy mutual branch inside executeSike.
+The final observations retain actual server and each client's own health; the NeoForge 26.2
+follow-up ends at 20/8, while timeout/control end at 20/20 and mutual at 14/14 on every target.
+Damage attempts are logged separately from health loss through vanilla hurt cooldown.
+
+Four new direct server cases check unanswered-prompt ownership, owned stun expiration,
+ordinary stun expiration and cancellation. Every exact JAR passes installed-server 419-case/
+178-codec/disabled/eight-QTE profiles. Strict local `dist/3.1.1-port.2/sike-core-matrix.json`
+pins all six JAR/PAL installs, ordered client observations, actual input sends, damage/health/
+launch records, exact XML sets and retained negatives. Archive changes from the spear checkpoint
+are confined to HighFiveClientHandler, HighFiveHandler and SikeFollowUpHandler; changed nested
+classes have identical disassembly apart from debug metadata. Other features' older native
+evidence is not relabelled as fresh for these JARs.
+Unarmored Survival actors, food 16/zero saturation to prevent regeneration, prepared terrain/
+positions and programmatic bound H/use/G input are fixtures. Early negatives used full food
+and show natural regeneration; that was not an armor or gameplay-damage fix. Physical OS
+input, acoustic/pixel output, every follow-up frame, lifecycle/overlap and late-prompt
+boundaries remain separate. All three original negatives are retained. Full goal remains open.
+
+Retained modern Fabric source also tracks use only in the raised-hand branch and resets the
+edge otherwise; its old stun likewise sends unconditional false-freeze/animation-zero packets.
+This is source comparison and local runtime proof, not an official 1.21.x runtime reproduction.
+The published beta is unchanged. Run either packaged loader task with
+`-Ppackaged_sike_input=true -Psike_input_mode=followup`, `timeout`, `mutual` or `handshake-control`,
+plus installed-server profiles, then `node scripts/collect-sike-progress.mjs --all` with Java 25.
 
 ### Core Modern Spear Checkpoint
 

@@ -16,7 +16,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   High five combo: both players press `H` again during the combo window
 *   Passing high five: use `H` while passing another player with their hand raised; positioning selects the passing variant
 *   Ready high five: both players enter grab-ready with `R`, then press `H` close together; jumping selects the airborne variant
-*   Sike / fake-out high five: press `H` while holding right-click, outside grab-ready mode
+*   Sike / fake-out high five: hold right-click before pressing `H`, outside grab-ready mode; press `G` during the follow-up prompt
 *   Directional handshake: raise your hand with `H`, then right-click to toggle handshake-ready; use `W/A/S/D` during the handshake and `F` to end it
 *   Friendship pact: both hold `G` during the face-to-face handshake loop to seal it; `/handshake` shows your record, and `/handshake <player> broken` reports a betrayal
 *   Hug: both players enter grab-ready with `R`, face each other nearby, and hold `Shift` for about one second without right-click; release and press `Shift` again to cancel once the hug is established

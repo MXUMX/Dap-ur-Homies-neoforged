@@ -219,6 +219,14 @@ fall through into ordinary strikes. The [spear checkpoint](FULL_PORT_PROGRESS.md
 records Creative/input/camera fixtures, failure controls and remaining modes. Main-feature
 work still remains; this is not a finished base-feature release.
 
+Sike now distinguishes pre-held right-click plus H from a fresh handshake-arm click after H.
+Its longer G follow-up also keeps its own freeze when the earlier stun/animation timer ends.
+All six targets pass native follow-up, timeout, mutual fake-out and handshake input controls,
+plus 419 installed-server cases. The [Sike checkpoint](FULL_PORT_PROGRESS.md#core-sike-follow-up-checkpoint)
+records Survival/input fixtures, damage/launch/recovery evidence and limits. Mahito,
+Legendary/Black Flash, Bros/Todo and other inventory-only modes still need normal-use work;
+vanilla spear-use coverage and the default T/chat conflict remain open too.
+
 # Current Port Features
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations
