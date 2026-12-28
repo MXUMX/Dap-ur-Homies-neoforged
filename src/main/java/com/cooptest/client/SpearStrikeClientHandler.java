@@ -6,16 +6,20 @@ import com.cooptest.platform.ClientPlayNetworking;
 import com.cooptest.platform.ClientTickEvents;
 import com.cooptest.platform.EnvType;
 import com.cooptest.platform.Environment;
+import java.util.HashSet;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 @Environment(EnvType.CLIENT)
 public final class SpearStrikeClientHandler {
+   private static final Set<Integer> flying = new HashSet<>();
    private static int targetId = -2;
    private static float speed;
    private static float turn;
    private static boolean missile;
+   private static long lastAckMs;
 
    private SpearStrikeClientHandler() {
    }
@@ -24,6 +28,8 @@ public final class SpearStrikeClientHandler {
       return targetId != -2;
    }
 
+   public static boolean isFlying(int entityId) { return flying.contains(entityId); }
+
    public static void register() {
       ClientPlayNetworking.registerGlobalReceiver(SpearStrikeHandler.SpearLockPayload.ID, (p, ctx) -> {
          targetId = p.targetId();
@@ -31,12 +37,17 @@ public final class SpearStrikeClientHandler {
          turn = p.turn();
          missile = p.missile();
       });
+      ClientPlayNetworking.registerGlobalReceiver(SpearStrikeHandler.SpearPosePayload.ID, (p, ctx) -> {
+         if (p.flying()) flying.add(p.entityId()); else flying.remove(p.entityId());
+      });
       ClientTickEvents.END_CLIENT_TICK.register(SpearStrikeClientHandler::tick);
       ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> clear());
    }
 
    private static void clear() {
       targetId = -2;
+      flying.clear();
+      lastAckMs = 0;
    }
 
    private static void tick(Minecraft mc) {
@@ -72,6 +83,11 @@ public final class SpearStrikeClientHandler {
             Vec3 dir = cur.scale(1.0 - turn).add(want.scale(turn)).normalize();
             mc.player.setDeltaMovement(dir.scale(sp));
             mc.player.resetFallDistance();
+            long now = System.currentTimeMillis();
+            if (now - lastAckMs >= 200) {
+               lastAckMs = now;
+               ClientPlayNetworking.send(new SpearStrikeHandler.SpearAckPayload(true));
+            }
          } else {
             clear();
          }

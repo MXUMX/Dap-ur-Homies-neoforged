@@ -25,7 +25,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class PlatformNeoForge {
-   private static final String NET_VERSION = "5";
+   private static final String NET_VERSION = "6";
 
    public static void init(IEventBus modBus) {
       modBus.addListener(PlatformNeoForge::onRegisterPayloads);

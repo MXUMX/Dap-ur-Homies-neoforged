@@ -6,16 +6,16 @@ legacy preconfirmation/release cases. The final guard restores them while keepin
 charges out of dap matching (`audit/dap-item-baselines.json`). This is a local correction, not a
 new upstream publication. Historical checkpoint counts below are unchanged.
 
-Latest recheck: 2026-12-20 UTC (December 19 locally). A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
+Latest recheck: 2026-12-27 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
 has the same 20 version IDs, file identities/hashes, loader/Minecraft tags, release types and
-publication dates as the retained December 11 catalog. The structured comparison reports zero
+publication dates as the retained December 19 catalog. The structured comparison reports zero
 added, changed or removed records in those fields, and zero releases newer than the pins.
-The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261219.json`
-and `modrinth-20261219-comparison.json`. Hash-object key ordering is compared structurally, not
+The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261227.json`
+and `modrinth-20261227-comparison.json`. Hash-object key ordering is compared structurally, not
 as serialized JSON text. Binaries were not downloaded again for this metadata-only refresh.
 The browser-visible [CurseForge files index](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies/files/all)
-shows 13 results with the known November 6 releases, but its current crawler copy is from last
-week. The December 11 direct fetch returned HTTP 403; no new direct fetch was made in this
+shows 13 results with the known November 6 releases, but its current crawler copy is four days
+old. The December 11 direct fetch returned HTTP 403; no new direct fetch was made in this
 refresh. This is not an independent fresh full CurseForge catalog check.
 The inspected official StrongSlapHandler variants also use UUID-global neck status and JOIN
 resends. The actual different-world leak was reproduced against our published 26.2 binaries,
@@ -34,10 +34,22 @@ server cases pass per target. Creative and input/range/camera/recovery fixtures,
 controls and two unresolved Fabric 26.3 first-run misses with passing unchanged retries are
 recorded in FULL_PORT_PROGRESS.md. This is not an original-1.21.x runtime or full balance claim.
 
-There is still a concrete main-feature parity gap: modern Fabric checks held spear/trident
-items and `spearAnyItem`; this port's client/server still require empty hands. The unused
-legacy `isSpearUnused` helper is not equivalent to the active modern item gate. Porting this
-and testing normal spear flight/impact remain core work, ahead of optional integrations.
+## Modern Spear Follow-Up
+
+Modern Fabric's active held-spear/trident gate, configurable item-ID tokens and `spearAnyItem`
+are now in both port input and server eligibility. New-install aim/turn/speed/hit-radius
+defaults match that source; saved explicit tuning is preserved. The active client now sends
+steering acknowledgements, and the server falls back to its existing steering when no recent
+acknowledgement is available. Networked flying flags feed player-render snapshots, including
+the version-specific 26.3 renderer. Two new payloads raise the NeoForge protocol to 6.
+All six targets pass native ordinary/missile grab/throw/steer/impact/recovery and 415 installed-
+server cases/178 codecs. The local spent-missile guard prevents the legacy branch from falling
+through into an ordinary strike after impact. Retained native extra-attempt and byte-identical
+development negatives distinguish that fix from audit-only target-identity/aim/launch/late-state
+corrections. Creative/input/NPC fixtures, unattributed misses and uncertified modes, including
+passive no-input ride history, are explicit in the
+[spear checkpoint](FULL_PORT_PROGRESS.md#core-modern-spear-checkpoint). This is retained-source
+comparison and local runtime proof, not an official 1.21.x runtime or full-feature claim.
 
 ## Human-Shield Combat Follow-Up
 

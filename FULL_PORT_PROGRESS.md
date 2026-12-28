@@ -1,6 +1,6 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-20 UTC. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-27 UTC. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
@@ -13,21 +13,82 @@ recovery now pass all six within the no-grief Survival fixture below. Native sit
 F-assisted stand-up now pass all six too, including a scripted fall-distance correction.
 Basic human-shield melee/projectile redirection and exit/drop recovery now pass all six too.
 Air steering/release and elytra boost/recovery now pass all six within the Creative control
-fixture below. The current queue includes modern spear behavior, legendary outcomes and default-input gaps. Existing test inventories
+fixture below. Modern spear behavior now passes normal/missile flows on all six within the
+Creative input/camera fixture below.
+The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
 Normal-use work still includes legendary/Black Flash sequences and rewards, Sike follow-ups,
-modern spear behavior, Mahito drinking/effects, Bros cooperative movement/abilities and the
+Mahito drinking/effects, Bros cooperative movement/abilities and the
 earned Todo movement/attack loop. Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
-that is not a claim that their complete gameplay works. One concrete source gap is modern
-Fabric's held-spear/item eligibility and `spearAnyItem` option: the current client/server still
-use the older empty-hand gate. Porting and checking these core paths takes priority over
+that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
+eligibility and `spearAnyItem` option now replace the older empty-hand gate on both client and
+server. Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Modern Spear Checkpoint
+
+Both input and server eligibility now use modern Fabric's active held-spear/trident rule,
+customizable comma-separated item-ID tokens and opt-in any-nonempty-item setting. New config
+defaults use range10, cone55, turn.65, minimum speed1.3 and hit radius2.2; saved explicit values
+remain intact. The client acknowledges steering, with original server steering as the fallback
+when acknowledgements are stale. Flying-pose packets feed actor/observer render snapshots and
+both version-specific renderer transforms. Two new payloads raise NeoForge protocol to 6;
+clients and servers must update together. A recent-player-ride fallback was also ported, but
+passive no-input ride-history retention has a source-review concern and is not certified here.
+
+All six exact packaged targets pass two native two-client workflows: bound R readiness,
+partner interaction, default full mouse-charge throw, held-trident/right-button input,
+paired flying flags/render snapshots, actual client steering and server acknowledgement,
+primary impact, release and supported landing/control recovery. Both clients observe each
+phase for at least four matching ticks. Ordinary primary damage is checked against actual
+server-measured flight speed before mitigation; missile primary damage is 60. Separate native
+explosion requests are logged, not counted as primary hits or assumed to reduce health during
+hurt cooldown. Actual impact state is captured before legitimate landing retirement: ordinary
+chain1 versus spent missile/chain0. No action clocks, throw/spear state or post-setup actor
+motion are seeded. Terrain, level launch, guided camera aim, non-flying Creative actors and a
+world-managed helmeted 100-health no-AI zombie are explicit fixtures.
+
+A real spent-missile defect was reproduced: while right-click stayed held after the primary
+missile impact, the old branch fell through into an ordinary strike. The native negative
+records an extra damage attempt, not a confirmed second health loss; its assertion interrupted
+the production callback. A development case against the byte-identical old handler class
+independently fails the spent/chain check while eleven controls pass. The corrected branch
+keeps spent missiles out of ordinary strike. All six final server/native flows pass. Archive
+comparison confines the guard correction to SpearStrikeHandler; changed nested classes have
+identical disassembly apart from debug metadata. Broader spear changes are confined to the
+documented input/config/network/render modules, with no changed assets or removed entries.
+
+Retained fixtures distinguish other failures: lookup-only synthetic targets were absent from
+native entity queries; native mobs fix those tests. Close missile aim and a target beyond a
+saved six-block range were corrected without widening gameplay reach. A native target was
+unloaded/reloaded as a different object with the same UUID; observing the live UUID fixes only
+the audit's stale health reference. Camera aim now continues until release. An upward launch
+could rise outside aim range, so final runs use pitch0. A late live-state assertion after
+real impact/landing now uses passive impact snapshots and acknowledgement receipt. Earlier
+unclassified trajectory/contact misses remain retained and unattributed; these fixture
+corrections are not claimed to explain every preceding failure.
+
+Every exact JAR passes 415 installed-server cases, 178 codec round trips, disabled startup and
+eight independent-QTE cases. Twelve new server cases cover items/options/defaults, server
+fallback/client acknowledgement, impact/release, missile spent state and direct ride/pose
+helpers. The ride helper starts holding before mounting, so it is not proof of passive ride
+history. Strict local `dist/3.1.1-port.2/spear-core-matrix.json` pins all six JAR/PAL installs,
+ordered paired observations, damage/state traces, exact XML sets, source and negative controls.
+This is not Survival balance, physical OS/vanilla use-item dispatch, every weapon, multi-hit
+chains, jump-only missile entry, fire/nuke, third-observer, lifecycle or acoustic/pixel
+certification. Official 1.21.x runtimes were not run. The remaining base-feature queue and
+whole-mod goal remain open; the published beta is unchanged.
+
+Run either packaged loader task with `-Ppackaged_spear_input=true` and
+`-Pspear_input_label=Spear-normal`, or label `Spear-missile` plus `-Pspear_missile=true`.
+Run installed-server profiles too, then `node scripts/collect-spear-progress.mjs --all`
+with Java 25 in `JAVA_HOME`.
 
 ### Core Air Controls Checkpoint
 

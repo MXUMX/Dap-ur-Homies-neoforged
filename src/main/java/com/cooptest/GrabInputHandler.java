@@ -165,7 +165,7 @@ public class GrabInputHandler {
                   boolean spearHold = !client.player.onGround()
                      && !client.player.isPassenger()
                      && com.cooptest.platform.ClientAccess.screen(client) == null
-                     && client.player.getMainHandItem().isEmpty()
+                     && SpearStrikeHandler.isSpear(client.player.getMainHandItem())
                      && com.cooptest.platform.ClientInputs.mouseDown(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT);
                   if (spearHold != spearHoldSent) {
                      ClientPlayNetworking.send(new SpearStrikeHandler.SpearHoldPayload(spearHold));

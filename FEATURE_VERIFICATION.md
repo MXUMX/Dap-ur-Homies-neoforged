@@ -1,16 +1,25 @@
 # Full Port Verification Matrix
 
-Updated 2026-12-20 UTC. This replaces neither the historical baseline audit nor hands-on testing.
+Updated 2026-12-27 UTC. This replaces neither the historical baseline audit nor hands-on testing.
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
 **Base feature completion is still open, not just edge-case certification.** Legendary/Black
-Flash sequences/rewards, Sike follow-ups, modern spear behavior, Mahito consumption/effects,
+Flash sequences/rewards, Sike follow-ups, Mahito consumption/effects,
 Bros abilities and the earned Todo movement/attack loop still need normal-use completion
-and verification. The spear item gate below is a known upstream parity gap, not merely a
-missing test. Other inventory-only modes below must not be treated as completed gameplay.
+and verification. Modern spear normal/missile flows now pass within the fixture scope below.
+Other inventory-only modes below must not be treated as completed gameplay.
 
-The latest focused air-control checkpoint passes on all six new packaged JARs, with fresh
+The latest modern-spear checkpoint passes on all six packaged JARs, with fresh 415-case/
+178-codec/disabled/eight-independent-QTE server suites. Native grab/charge/throw, held trident,
+paired flying/render snapshots, acknowledged steering, speed-scaled ordinary/missile primary
+damage and release/landing/control recovery pass. Spent missiles no longer fall through into
+ordinary strikes. Creative actors, level launch/guided camera, 100-health helmeted NPC and
+programmatic input are explicit fixtures. The detailed checkpoint retains failed controls,
+audit corrections, unattributed misses and limits, including an uncertified passive ride-
+history source concern. Strict local evidence: `dist/3.1.1-port.2/spear-core-matrix.json`.
+
+The preceding focused air-control checkpoint passes on all six then-new packaged JARs, with fresh
 403-case/176-codec/disabled/independent-QTE server suites. Native R/interaction/full mouse
 charge/throw leads into four-direction bound steering, one final neutral packet and measured
 zero added steering acceleration before landing. Elytra/Space keeps its original native
@@ -212,7 +221,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Ordinary slap follow-up | Preceding full packaged checkpoint: 26 core/seven boundary cases within 300 tests, plus phases 121-132. Owned delayed impacts/look release and front completion preserve newer interactions and recover PAL/first-person state. The changed held-fish input builds pass 321 development tests on all six targets, including 21 receiver/configuration cases with old-JAR fifteen-failure/six-control evidence. All six installable mods pass focused actual held-COD input with daps disabled at startup; both 26.2 loaders pass all four raw fish with daps enabled. Fourteen focused socket probes verify native inventory closure/camera/entity/flash and PAL/first-person/charge recovery. No native probe seeds the charge clock. Fish-only charges cannot pair into daps or build fire/Heaven readiness | Fresh complete six-target packaged/reconnect matrix for the changed input JARs, other fish native input on 26.1.2/26.3, broader configuration/ability overlaps, real lifecycle travel, exact effects/audio, airborne physics and observers |
 | Aerial slap burial | Eight server cases: support blocks, drift/suffocation, jump gate, successful/canceled/creative mining, timeout, cleanup, invalid targets and disable; client push-out suppression/recovery; two-client aerial slap/jump/mining rescue | Full physical input, dimensions/respawn/reconnect, rapid repeated slaps and look-lock overlap |
 | Sike / follow-up | Inventory | Complete fake-out and follow-up timing |
-| Spear strike | Legacy implementation; no-grief interaction/fire guards inspected. Known parity gap: newer Fabric accepts held spears/tridents and has `spearAnyItem`, while this port still checks an empty main hand on client and server | Port modern item eligibility/configuration, then normal throw/steering/collision/impact/return |
+| Spear strike | All six: modern held-spear/trident/item-token and any-item rules, preserved saved tuning, actual grab/charge/throw, normal/missile flight, paired flying/render snapshots, client steering/server acknowledgement, native primary damage, spent-missile guard and release/landing/control recovery; 415 installed-server cases/178 codecs | Creative/input/camera/NPC fixtures are explicit; Survival balance, fire/nuke, jump-only missile entry, physical item-use dispatch, passive ride-history retention, chains and broader lifecycle/observer checks are not certified |
 | Clap / synchronized clap / Todo swap | All six: actual bound V normal/medium/strong tiers, native delayed effects, synchronized two-player claps, live animal fear/movement, ray-selected grounded player swap and RMB two-target player/stand swap; both-client PAL/first-person recovery. Ported modern upstream busy guard, with an old-JAR failing grab-readiness control; 367 installed-server cases/176 codecs per target | Todo is granted as a prerequisite, not earned in this workflow; airborne slide/kick, target misses/obstructions, lifecycle combinations, physical input and acoustic/pixel output remain separate checks |
 | Fall dap / squash | All six: actual held-G charge and W ledge walk-off, natural 20-block/750ms fall readiness, both PAL tracks, Survival victim's native 10-base-damage result including helmet mitigation, exact main/offhand/helmet drops, original status amplifiers and full 25-second expiry, attacker/victim state/first-person/input recovery; out-of-range miss restores normal charge before release. Creative non-flying attacker, prepared terrain/inventory. Eight two-tick cases prove the swept descent correction while preserving endpoint/circular range/ascent and retired-history controls; old JAR fails vertical/diagonal crossings only. Strict local `fall-dap-core-matrix.json`: 389 server cases/176 codecs per build. Natural positive runs hit within the original endpoint band; added crossing behavior is proven separately by the seeded regressions | Survival-attacker fall damage, other heights/loadouts, jump balance, repeated entry/lifecycle/overlap, physical input and acoustic/pixel output |
 | Sit / assisted stand-up | All six: native `/sit` and registered F hold/release, actual paired sit/reach/pickup/stand-up PAL with four observed ticks per phase, role-specific first-person/input freeze, unchanged lift/reset timing, 20/20 health and original-height recovery, command re-entry/toggle. Range control preserves sitting and clears helper reach without pickup. Preceding Fabric JAR reproduces accumulated lift FALL damage; owned fall-distance resets correct it. Four seeded-debt/ordinary-damage server cases within 403 cases/176 codecs per build; strict local `sit-core-matrix.json`. Prepared unarmored Survival actors, native command packets/raw-key shim, no post-setup action clocks/states/motion seeded | Physical F/offhand-swap dispatch, pickup interruption/lifecycle and detached-cue ownership, acoustic/pixel output and third observers |

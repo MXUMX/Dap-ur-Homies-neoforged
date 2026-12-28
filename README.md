@@ -209,8 +209,15 @@ acceleration without cancelling momentum. All six packaged builds pass native ch
 four-direction steering, release and landing recovery, plus the existing elytra/Space boost
 and recovery. The [air-control checkpoint](FULL_PORT_PROGRESS.md#core-air-controls-checkpoint)
 records Creative fixtures, fresh 403-case server suites, audit-only corrections and two
-unresolved first-run Fabric 26.3 misses with unchanged passing retries. Main-feature work
-still remains, including modern spear parity; this is not a finished base-feature release.
+unresolved first-run Fabric 26.3 misses with unchanged passing retries.
+
+Modern spear input now requires a held spear/trident, with configurable item-ID matching and
+an opt-in any-item setting. Client steering acknowledgement and networked flying poses are
+implemented too; saved spear tuning is preserved. All six targets pass native normal/missile
+throw, impact and recovery checks, plus 415 installed-server cases. Spent missiles no longer
+fall through into ordinary strikes. The [spear checkpoint](FULL_PORT_PROGRESS.md#core-modern-spear-checkpoint)
+records Creative/input/camera fixtures, failure controls and remaining modes. Main-feature
+work still remains; this is not a finished base-feature release.
 
 # Current Port Features
 
