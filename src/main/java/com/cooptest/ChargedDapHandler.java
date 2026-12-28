@@ -2565,14 +2565,8 @@ public class ChargedDapHandler {
    }
 
    private static Vec3 getEffectiveVelocity(ServerPlayer player) {
-      if (player.isPassenger()) {
-         Entity vehicle = player.getVehicle();
-         if (vehicle != null) {
-            return vehicle.getDeltaMovement();
-         }
-      }
-
-      return player.isFallFlying() ? player.getDeltaMovement() : player.getDeltaMovement();
+      // Client-driven locomotion is tracked separately from server-side impulses in 26.x.
+      return player.getKnownMovement();
    }
 
    public static float getChargePercent(UUID playerId) {

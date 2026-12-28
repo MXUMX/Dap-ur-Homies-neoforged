@@ -220,7 +220,7 @@ public class HighFiveHandler {
 
                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                   UUID id = player.getUUID();
-                  Vec3 velocity = player.getDeltaMovement();
+                  Vec3 velocity = player.getKnownMovement();
                   double speed = Math.hypot(velocity.x, velocity.z) * 20.0;
                   LinkedList<Double> history = speedHistory.computeIfAbsent(id, k -> new LinkedList<>());
                   history.addLast(speed);
@@ -363,12 +363,14 @@ public class HighFiveHandler {
                      sikeStunIt.remove();
                      ServerPlayer victim = server.getPlayerList().getPlayer(victimId);
                      if (victim != null) {
-                        for (ServerPlayer p : PlayerLookup.all(server)) {
-                           ServerPlayNetworking.send(p, new HighFiveHandler.FreezeStatePayload(victimId, false));
+                        if (!SikeFollowUpHandler.ownsFreeze(victimId)) {
+                           for (ServerPlayer p : PlayerLookup.all(server)) {
+                              ServerPlayNetworking.send(p, new HighFiveHandler.FreezeStatePayload(victimId, false));
+                           }
+                           PoseNetworking.broadcastAnimState(victim, 0);
                         }
 
                         frozenPositions.remove(victimId);
-                        PoseNetworking.broadcastAnimState(victim, 0);
                         syncHandRaised(victim, false);
                         applySikeSlow(victim);
                         sikeSlowEnd.put(victimId, now + 2000L);
@@ -557,6 +559,8 @@ public class HighFiveHandler {
                }
             }
          }
+      } else {
+         consumeHandRaise(player);
       }
    }
 

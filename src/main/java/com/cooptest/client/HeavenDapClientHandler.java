@@ -17,7 +17,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.sounds.SoundSource;
 
 public class HeavenDapClientHandler {
    private static boolean wasPlayingLastTick = false;
@@ -59,11 +58,7 @@ public class HeavenDapClientHandler {
          }
       }));
       ClientPlayNetworking.registerGlobalReceiver(HeavenDapPayloads.HeavenDapEndPayload.ID, (payload, ctx) -> ctx.client().execute(HeavenWhiteOverlay::stop));
-      ClientPlayNetworking.registerGlobalReceiver(HeavenDapPayloads.RestoreVolumePayload.ID, (payload, ctx) -> ctx.client().execute(() -> {
-         if (ctx.client().options != null) {
-            ctx.client().options.getSoundSourceOptionInstance(SoundSource.MASTER).set(1.0);
-         }
-      }));
+      ClientPlayNetworking.registerGlobalReceiver(HeavenDapPayloads.RestoreVolumePayload.ID, (payload, ctx) -> ctx.client().execute(HeavenWhiteOverlay::restoreSounds));
       ClientPlayNetworking.registerGlobalReceiver(HeavenDapPayloads.HeavenImpactPayload.ID, (payload, ctx) -> ctx.client().execute(() -> {
          CoopImpactHandler.start(CoopImpactHandler.HEAVEN_DAP_SEQUENCE, 33L, false);
          CoopCameraShakeHandler.shake(1.5F, CoopImpactHandler.HEAVEN_DAP_SEQUENCE.length * 33L);

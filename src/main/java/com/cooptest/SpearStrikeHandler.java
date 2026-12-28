@@ -3,6 +3,7 @@ package com.cooptest;
 import com.cooptest.bros.BrosHandler;
 import com.cooptest.platform.CommandRegistrationCallback;
 import com.cooptest.platform.PayloadTypeRegistry;
+import com.cooptest.platform.PlayerLookup;
 import com.cooptest.platform.ServerLifecycleEvents;
 import com.cooptest.platform.ServerPlayNetworking;
 import com.cooptest.platform.ServerTickEvents;
@@ -12,6 +13,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -41,6 +43,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -56,10 +59,23 @@ public final class SpearStrikeHandler {
 
    public static void registerPayloads() {
       PayloadTypeRegistry.playC2S().register(SpearStrikeHandler.SpearHoldPayload.ID, SpearStrikeHandler.SpearHoldPayload.CODEC);
+      PayloadTypeRegistry.playC2S().register(SpearAckPayload.ID, SpearAckPayload.CODEC);
       PayloadTypeRegistry.playS2C().register(SpearStrikeHandler.SpearLockPayload.ID, SpearStrikeHandler.SpearLockPayload.CODEC);
+      PayloadTypeRegistry.playS2C().register(SpearPosePayload.ID, SpearPosePayload.CODEC);
    }
 
    public static void register() {
+      ServerTickEvents.END_SERVER_TICK.register(server -> {
+         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (player.isPassenger() && player.getVehicle() instanceof ServerPlayer) {
+               states.computeIfAbsent(player.getUUID(), ignored -> new State()).lastRodePlayerMs = System.currentTimeMillis();
+            }
+         }
+      });
+      ServerPlayNetworking.registerGlobalReceiver(SpearAckPayload.ID, (payload, context) -> {
+         State state = states.get(context.player().getUUID());
+         if (state != null && payload.steering()) state.clientSteerAckMs = System.currentTimeMillis();
+      });
       ServerPlayNetworking.registerGlobalReceiver(SpearStrikeHandler.SpearHoldPayload.ID, (p, ctx) -> {
          SpearStrikeHandler.State s = states.computeIfAbsent(ctx.player().getUUID(), k -> new SpearStrikeHandler.State());
          s.holding = p.holding();
@@ -125,8 +141,31 @@ public final class SpearStrikeHandler {
       return s != null && s.holding && !p.onGround() && !p.isPassenger();
    }
 
-   public static boolean isSpearUnused(ItemStack stack) {
-      return stack != null && !stack.isEmpty() ? BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("spear") : false;
+   public static boolean isSpear(ItemStack stack) {
+      if (stack == null || stack.isEmpty()) return false;
+      CoopMovesConfig config = CoopMovesConfig.get();
+      if (config.spearAnyItem || stack.is(Items.TRIDENT)) return true;
+      String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+      if (config.spearItemMatches == null) return false;
+      for (String token : config.spearItemMatches.split(",")) {
+         String match = token.trim().toLowerCase(Locale.ROOT);
+         if (!match.isEmpty() && path.contains(match)) return true;
+      }
+      return false;
+   }
+
+   private static void setPose(ServerPlayer player, State state, boolean flying) {
+      if (state.poseSent == flying) return;
+      state.poseSent = flying;
+      var payload = new SpearPosePayload(player.getId(), flying);
+      ServerPlayNetworking.send(player, payload);
+      for (ServerPlayer observer : PlayerLookup.tracking(player)) ServerPlayNetworking.send(observer, payload);
+   }
+
+   private static void debug(ServerPlayer player, String message) {
+      if (CoopMovesConfig.get().spearDebug && player.tickCount % 10 == 0) {
+         com.cooptest.neoforge.PlayerActions.message(player, Component.literal("[spear] " + message), true);
+      }
    }
 
    private static int testLaunch(ServerPlayer p, boolean fire) {
@@ -164,17 +203,24 @@ public final class SpearStrikeHandler {
                Vec3 pos = new Vec3(p.getX(), p.getY(), p.getZ());
                s.motion = s.lastPos == null ? Vec3.ZERO : pos.subtract(s.lastPos);
                s.lastPos = pos;
+               if (p.isPassenger() && p.getVehicle() instanceof ServerPlayer) s.lastRodePlayerMs = System.currentTimeMillis();
+               if (p.onGround()) s.lastRodePlayerMs = 0;
                if (s.testThrown && ++s.testTicks > 4 && p.onGround()) {
                   s.testThrown = false;
                }
 
                boolean airborne = !p.isPassenger() && !p.onGround();
-               boolean missileReady = p.getMainHandItem().isEmpty()
-                  && PoseNetworking.poseStates.getOrDefault(p.getUUID(), PoseState.NONE) == PoseState.NONE
-                  && !BrosHandler.isEngaged(p.getUUID());
-               if (missileOn && c.enableSpearStrike && s.holding && airborne && missileReady && !s.missileSpent) {
-                  s.ticks++;
-                  missile(p, s, c);
+               boolean spear = isSpear(p.getMainHandItem());
+               setPose(p, s, c.enableSpearStrike && airborne && s.holding && spear && (missileOn || isThrown(p, s)));
+               boolean missileReady = spear && !BrosHandler.isEngaged(p.getUUID());
+               if (missileOn && c.enableSpearStrike && s.holding && airborne && missileReady) {
+                  if (!s.missileSpent) {
+                     s.ticks++;
+                     missile(p, s, c);
+                  } else {
+                     s.lockedId = -1;
+                     sendLock(p, s, -2, 0.0F, 0.0F, true);
+                  }
                } else {
                   if (!airborne) {
                      s.missileSpent = false;
@@ -191,7 +237,7 @@ public final class SpearStrikeHandler {
                   } else if (BrosHandler.isEngaged(e.getKey())) {
                      s.lockedId = -1;
                      sendLock(p, s, -2, 0.0F, 0.0F, false);
-                  } else if (c.enableSpearStrike && s.holding && p.getMainHandItem().isEmpty()) {
+                  } else if (c.enableSpearStrike && s.holding && spear) {
                      s.ticks++;
                      strike(p, s, c);
                   } else {
@@ -210,7 +256,8 @@ public final class SpearStrikeHandler {
       if (p.isPassenger() || p.onGround()) {
          return false;
       } else {
-         return s.testThrown ? true : PoseNetworking.poseStates.getOrDefault(p.getUUID(), PoseState.NONE) == PoseState.GRABBED;
+         return s.testThrown || PoseNetworking.poseStates.getOrDefault(p.getUUID(), PoseState.NONE) == PoseState.GRABBED
+            || s.lastRodePlayerMs > 0 && System.currentTimeMillis() - s.lastRodePlayerMs < 6000;
       }
    }
 
@@ -220,6 +267,8 @@ public final class SpearStrikeHandler {
          LivingEntity target = pickTarget(w, p, s, c);
          if (target == null) {
             s.lockedId = -1;
+            sendLock(p, s, -2, 0.0F, 0.0F, false);
+            debug(p, "no target in range " + c.spearAimRange);
          } else {
             if (s.lockedId != target.getId()) {
                s.lockedId = target.getId();
@@ -264,6 +313,7 @@ public final class SpearStrikeHandler {
                }
             } else {
                sendLock(p, s, target.getId(), (float)c.spearHomingMinSpeed, (float)c.spearHomingTurn, false);
+               if (!clientIsSteering(s)) serverSteer(p, s, dir, c.spearHomingMinSpeed, c.spearHomingTurn);
                if (s.ticks % 2 == 0) {
                   Vec3 mid = from.add(toTarget.scale(0.5));
                   SimpleParticleType fx = nukeArmed ? ParticleTypes.FLAME : ParticleTypes.ELECTRIC_SPARK;
@@ -296,6 +346,7 @@ public final class SpearStrikeHandler {
          }
 
          Vec3 from = p.getBoundingBox().getCenter();
+         Vec3 wantDir;
          if (target != null) {
             if (target.getBoundingBox().inflate(c.spearMissileHitRadius).intersects(p.getBoundingBox())) {
                Vec3 at = target.getBoundingBox().getCenter();
@@ -317,19 +368,20 @@ public final class SpearStrikeHandler {
                return;
             }
 
-            Vec3 wantDir = target.getBoundingBox().getCenter().subtract(from).normalize();
+            wantDir = target.getBoundingBox().getCenter().subtract(from).normalize();
             if (s.ticks % 5 == 0) {
                double dist = Math.sqrt(target.distanceToSqr(p));
                com.cooptest.neoforge.PlayerActions.message(p, Component.literal((nukeArmed ? "§4§l☢ " : "§c➤ ") + target.getName().getString() + " §7" + (int)dist + "m"), true);
             }
          } else {
-            Vec3 wantDir = p.getLookAngle().normalize();
+            wantDir = p.getLookAngle().normalize();
             if (s.ticks % 10 == 0) {
                com.cooptest.neoforge.PlayerActions.message(p, Component.literal("§7➤ searching… aim at something"), true);
             }
          }
 
          sendLock(p, s, target != null ? target.getId() : -1, (float)c.spearMissileSpeed, (float)c.spearMissileTurn, true);
+         if (!clientIsSteering(s)) serverSteer(p, s, wantDir, c.spearMissileSpeed, c.spearMissileTurn);
          w.sendParticles(nukeArmed ? ParticleTypes.FLAME : ParticleTypes.FIREWORK, p.getX(), p.getY() + 0.9, p.getZ(), 2, 0.1, 0.1, 0.1, 0.01);
          if (s.ticks % 2 == 0) {
             w.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX(), p.getY() + 0.9, p.getZ(), 1, 0.05, 0.05, 0.05, 0.005);
@@ -486,6 +538,16 @@ public final class SpearStrikeHandler {
       p.connection.send(new ClientboundSetEntityMotionPacket(p));
    }
 
+   private static boolean clientIsSteering(State state) {
+      return System.currentTimeMillis() - state.clientSteerAckMs < 500;
+   }
+
+   private static void serverSteer(ServerPlayer player, State state, Vec3 want, double minSpeed, double turn) {
+      double speed = Math.max(state.motion.length(), minSpeed);
+      Vec3 current = state.motion.lengthSqr() > 1.0E-6 ? state.motion.normalize() : want;
+      setClientVelocity(player, current.scale(1 - turn).add(want.scale(turn)).normalize().scale(speed));
+   }
+
    private record NukeStage(ServerLevel world, Vec3 pos, int atTick, float power, boolean core, ServerPlayer owner) {
    }
 
@@ -514,6 +576,21 @@ public final class SpearStrikeHandler {
       }
    }
 
+   public record SpearAckPayload(boolean steering) implements CustomPacketPayload {
+      public static final Type<SpearAckPayload> ID = new Type<>(Identifier.fromNamespaceAndPath("cooptest", "spear_ack"));
+      public static final StreamCodec<FriendlyByteBuf, SpearAckPayload> CODEC = StreamCodec.ofMember(
+         (packet, buffer) -> buffer.writeBoolean(packet.steering()), buffer -> new SpearAckPayload(buffer.readBoolean()));
+      public Type<? extends CustomPacketPayload> type() { return ID; }
+   }
+
+   public record SpearPosePayload(int entityId, boolean flying) implements CustomPacketPayload {
+      public static final Type<SpearPosePayload> ID = new Type<>(Identifier.fromNamespaceAndPath("cooptest", "spear_pose"));
+      public static final StreamCodec<FriendlyByteBuf, SpearPosePayload> CODEC = StreamCodec.ofMember(
+         (packet, buffer) -> { buffer.writeVarInt(packet.entityId()); buffer.writeBoolean(packet.flying()); },
+         buffer -> new SpearPosePayload(buffer.readVarInt(), buffer.readBoolean()));
+      public Type<? extends CustomPacketPayload> type() { return ID; }
+   }
+
    private static final class State {
       boolean holding;
       boolean testThrown;
@@ -526,5 +603,8 @@ public final class SpearStrikeHandler {
       int sentLock = -2;
       int chain;
       boolean missileSpent;
+      long lastRodePlayerMs;
+      long clientSteerAckMs;
+      boolean poseSent;
    }
 }

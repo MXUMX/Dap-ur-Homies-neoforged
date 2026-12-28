@@ -116,6 +116,13 @@ neoForge {
             programArguments.addAll('--username', 'AuditGuest', '--quickPlayMultiplayer', '127.0.0.1:25579')
             systemProperty 'coopmoves.networkAudit', 'guest'
         }
+        networkThird {
+            client()
+            gameDirectory = layout.buildDirectory.dir("run-${minecraftTarget}/network-third").get().asFile
+            loadedMods = [mods.coopmoves, mods.coopmoves_tests]
+            programArguments.addAll('--username', 'AuditThird', '--quickPlayMultiplayer', '127.0.0.1:25579')
+            systemProperty 'coopmoves.networkAudit', 'guest'
+        }
     }
 }
 
@@ -242,7 +249,7 @@ tasks.register('verifyRelease', JavaExec) {
     classpath = files(layout.buildDirectory.dir('release-harness')) + sourceSets.main.compileClasspath
     mainClass = 'com.cooptest.verification.ReleaseHarness'
     args tasks.named('jar').get().archiveFile.get().asFile.absolutePath, minecraftTarget, target.pal,
-            layout.buildDirectory.file('reports/release-audit.json').get().asFile.absolutePath
+            layout.buildDirectory.file('reports/release-audit.json').get().asFile.absolutePath, project.version.toString()
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
 }
 

@@ -160,6 +160,8 @@ public class FallCatchHandler {
       world.sendParticles(ParticleTypes.WAX_ON, x, y, z, 6, 0.2, 0.2, 0.2, 0.02);
       caught.setDeltaMovement(0.0, 0.0, 0.0);
       com.cooptest.platform.EntityActions.motionSync(caught, true);
+      PoseNetworking.poseStates.put(catcher.getUUID(), PoseState.NONE);
+      PoseNetworking.broadcastPoseChange(catcher.level().getServer(), catcher.getUUID(), PoseState.NONE);
       FallCatchHandler.CatchAnimPayload payload = new FallCatchHandler.CatchAnimPayload(catcher.getUUID(), caught.getUUID());
 
       for (ServerPlayer nearby : PlayerLookup.tracking(catcher)) {
@@ -168,8 +170,6 @@ public class FallCatchHandler {
 
       ServerPlayNetworking.send(catcher, payload);
       ServerPlayNetworking.send(caught, payload);
-      PoseNetworking.poseStates.put(catcher.getUUID(), PoseState.NONE);
-      PoseNetworking.broadcastPoseChange(catcher.level().getServer(), catcher.getUUID(), PoseState.NONE);
       com.cooptest.neoforge.PlayerActions.message(caught, Component.literal("§a§l✓ " + catcher.getName().getString() + " caught you!"), true);
       com.cooptest.neoforge.PlayerActions.message(catcher, Component.literal("§a§l✓ PERFECT CATCH! " + caught.getName().getString()), true);
    }

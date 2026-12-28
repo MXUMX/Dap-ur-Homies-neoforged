@@ -47,8 +47,10 @@ public class MahitoTrollHandler {
                }
 
                if (data.trollStarted && elapsed >= 6000L) {
-                  executeDeath(victim);
+                  // Death cleanup can remove this player's curse entry synchronously.
                   iter.remove();
+                  executeDeath(victim);
+                  continue;
                }
 
                if (data.trollStarted) {
@@ -84,6 +86,7 @@ public class MahitoTrollHandler {
 
    private static void startTroll(ServerPlayer victim, ServerPlayer troller) {
       ServerLevel world = victim.level();
+      PoseNetworking.broadcastAnimState(victim, com.cooptest.client.CoopAnimationHandler.AnimState.MAHITO.ordinal());
       victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 255, false, false));
       victim.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 100, 1, false, false));
       victim.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 100, 128, false, false));

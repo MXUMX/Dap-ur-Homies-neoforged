@@ -1,0 +1,11 @@
+// Fast development-only spear fixtures; packaged validation is a separate gate.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def directory = project.layout.buildDirectory.dir('spear-focused').get().asFile
+    def run = project.neoForge.runs.gameTestServer
+    run.gameDirectory = directory
+    run.programArgument '--tests'
+    run.programArgument 'coopmoves_tests:spear_*'
+    run.programArgument '--report'
+    run.programArgument new File(directory, 'results.xml').absolutePath
+}

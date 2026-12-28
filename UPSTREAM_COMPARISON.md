@@ -6,7 +6,363 @@ legacy preconfirmation/release cases. The final guard restores them while keepin
 charges out of dap matching (`audit/dap-item-baselines.json`). This is a local correction, not a
 new upstream publication. Historical checkpoint counts below are unchanged.
 
-Latest recheck: 2026-12-03. The live Modrinth catalog retains all pinned release hashes and
+Latest recheck: 2026-12-28 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
+has the same 20 version IDs, file identities/hashes, loader/Minecraft tags, release types and
+publication dates as the retained December 27 catalog. The structured comparison reports zero
+added, changed or removed records in those fields, and zero releases newer than the pins.
+The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261228.json`
+and `modrinth-20261228-comparison.json`. Hash-object key ordering is compared structurally, not
+as serialized JSON text. Binaries were not downloaded again for this metadata-only refresh.
+The browser-visible [CurseForge files index](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies/files/all)
+shows 13 results with the known November 6 releases, but its current crawler copy is four days
+old. The December 11 direct fetch returned HTTP 403; no new direct fetch was made in this
+refresh. This is not an independent fresh full CurseForge catalog check.
+The inspected official StrongSlapHandler variants also use UUID-global neck status and JOIN
+resends. The actual different-world leak was reproduced against our published 26.2 binaries,
+not by running the official 1.21.x binaries. The local ownership correction is tracked separately.
+
+## Air-Control Follow-Up
+
+Both retained official GrabInputHandler variants send only nonzero airborne movement input;
+their GrabMechanic retains that last input and applies .025 steering acceleration each tick.
+A native preceding-port NeoForge 26.2 workflow reproduces continued acceleration after A is
+released, before throw cleanup. The local client now sends one final neutral packet and
+resets its sending flag; only GrabInputHandler changes in the shipped JARs. All six targets
+pass four-direction native steering/release and a separate unchanged elytra/Space workflow,
+including one native boost, paired glide and supported landing/control recovery. Fresh 403
+server cases pass per target. Creative and input/range/camera/recovery fixtures, same-JAR
+controls and two unresolved Fabric 26.3 first-run misses with passing unchanged retries are
+recorded in FULL_PORT_PROGRESS.md. This is not an original-1.21.x runtime or full balance claim.
+
+## Modern Spear Follow-Up
+
+Modern Fabric's active held-spear/trident gate, configurable item-ID tokens and `spearAnyItem`
+are now in both port input and server eligibility. New-install aim/turn/speed/hit-radius
+defaults match that source; saved explicit tuning is preserved. The active client now sends
+steering acknowledgements, and the server falls back to its existing steering when no recent
+acknowledgement is available. Networked flying flags feed player-render snapshots, including
+the version-specific 26.3 renderer. Two new payloads raise the NeoForge protocol to 6.
+All six targets pass native ordinary/missile grab/throw/steer/impact/recovery and 415 installed-
+server cases/178 codecs. The local spent-missile guard prevents the legacy branch from falling
+through into an ordinary strike after impact. Retained native extra-attempt and byte-identical
+development negatives distinguish that fix from audit-only target-identity/aim/launch/late-state
+corrections. Creative/input/NPC fixtures, unattributed misses and uncertified modes, including
+passive no-input ride history, are explicit in the
+[spear checkpoint](FULL_PORT_PROGRESS.md#core-modern-spear-checkpoint). This is retained-source
+comparison and local runtime proof, not an official 1.21.x runtime or full-feature claim.
+
+## Sike Follow-Up
+
+Retained modern Fabric HighFiveClientHandler tracks the right-click edge only while the
+hand is already raised and resets it otherwise. Its Sike stun also retires with unconditional
+false-freeze and animation-zero packets. Native preceding-port negatives reproduce accidental
+handshake arming from pre-held use, then a victim thaw during the longer G/NOYA follow-up.
+A false-freeze-only guard is insufficient because the animation-zero receiver also clears
+HighFive client freeze state. The local correction tracks the actual use edge and guards
+both old retirement packets by active follow-up ownership; completion/cancellation explicitly
+retires the victim animation. No original prompt/damage/animation/slow clocks or assets change.
+
+All six targets pass normal follow-up, unanswered timeout, active mutual fake-out and a
+fresh-use handshake arm/disarm control, with 419 installed-server cases/178 codecs per target.
+Both-client snapshots, actual input sends, sustained input freeze, damage/launch and recovery
+are retained with exact JAR/PAL installs and the three negatives. Only the three documented
+high-five/Sike modules change; nested-class disassembly remains equivalent. Survival/food/
+terrain/input fixtures and remaining scope are in the
+[Sike checkpoint](FULL_PORT_PROGRESS.md#core-sike-follow-up-checkpoint). These are retained-
+source comparisons and local runtime checks, not official 1.21.x runtime reproductions.
+
+## Black Flash Follow-Up
+
+Both retained official CoopAnimationHandler variants stop the 34-tick Black Flash clip and
+clear its animation state without explicitly stopping their first-person mode. A native
+preceding-port NeoForge 26.2 run completes the earned perfect-dap entry and all four re-dap
+links, grants the expected rewards, then leaves both clients' first-person mode active after
+their PAL tracks and freeze have ended. This is a local runtime reproduction; original
+official 1.21.x runtimes and their older animation-library behavior were not run.
+
+The local correction adds the existing FirstPersonAnimationTest.stop call only to the local
+player's normal Black Flash expiry branch. No animation length, freeze, charge, re-dap window,
+probability, reward or stats behavior changes. The paired test selects the rare roll with
+test-only `blackFlashChance: 1.0`, not always-on/debug execution or granted Todo/rewards.
+Both retained modern BlackFlashClient source and this port use timed re-dap windows with
+spark cues, not a separate generic G/H QTE HUD. The keybind list now makes that distinction.
+Exact-JAR controls, paired progression/recovery and remaining scope are tracked in the
+[Black Flash checkpoint](FULL_PORT_PROGRESS.md#core-black-flash-checkpoint).
+
+Source-wide searches in both retained official variants and this port find no active caller
+for the leftover solo test helpers and no registered `/testblackflash`. They are not a
+separate active solo mode promised by this port. The registered operator `/blackflashdap`
+always-on control exists, but the earned-chain fixture explicitly does not use it.
+
+All six targets pass native earned four-link chains and unanswered-window expiry, actual
+reward/stat-file writes and paired recovery. The source correction is limited to the local
+Black Flash expiry branch; changed enum debug metadata has identical disassembly. Preceding
+headless evidence is retained as inherited, not substituted with a claim of fresh server runs.
+
+## Mahito Follow-Up
+
+Both retained official JARs contain the exact same `mahito.ogg` bytes as the preceding port:
+an MP3/ID3 stream despite its Ogg extension. Both native clients fail its Vorbis decode.
+The local correction converts that existing asset to actual Ogg Vorbis, retaining its content,
+44.1kHz stereo layout and approximately 4.284-second duration; no replacement music is fetched
+or generated. A separate `true_friendship.ogg` asset still has MP3 encoding and remains core
+friendship-pact work, not a sound already certified by this correction.
+
+Native preceding-port Mahito also reproduces synchronous death cleanup removing the curse
+entry before the tick iterator removes it, crashing with ConcurrentModificationException.
+Removing the entry before lethal damage fixes the ordinary death callback. The old facing-dap
+reset additionally clears the still-active curse animation before death. Giving Mahito the
+existing server animation ownership cancels the old dap timeline; its custom receiver avoids
+restarting an animation already supplied by the normal animation packet. Original two/six-
+second clocks and damage are unchanged. Retained failure/control lineage and the normal/milk
+workflows are detailed in the [Mahito checkpoint](FULL_PORT_PROGRESS.md#core-mahito-checkpoint).
+This compares retained official assets/source with local runtime evidence; original official
+1.21.x runtimes were not run.
+
+## Human-Shield Combat Follow-Up
+
+Both retained official GrabMechanic handlers forward a shield-mode carrier's incoming damage
+to its living shield player and cancel the carrier hit. Modern Fabric calls hurtServer
+directly; the NeoForge-derived port uses the native hurt wrapper. Actual native server requests
+and health changes now verify that forwarding for a triggered zombie attack and world-ticked
+arrow on all six unchanged local candidates. Paired shield PAL/first-person state, natural
+LMB exit, ordinary carrier damage after exit and R-drop/control recovery pass too. No new
+gameplay correction or catalog refresh is implied. Prepared Survival/NPC/projectile and
+test-only OS-storage fixtures, source-adapter detail and inherited 403-case server evidence
+are documented in FULL_PORT_PROGRESS.md. Official 1.21.x runtimes, shield chains/death,
+other loadouts and broader lifecycle/input certification remain unverified.
+
+## Sit-Assist Follow-Up
+
+Both retained official SitHandler variants use the original half-block offset, F hold/release
+assist and 3880-5170ms lift without an explicit fall-distance reset. The preceding Fabric
+26.2 port JAR reproduces real accumulated FALL damage after the final lift. Local sitting
+entry/maintenance, owned lift teleports and command stand-up now clear that scripted fall
+debt, without immunity, health restores or changed clocks/reach/assets. All six candidates
+pass native Survival normal/range assist, paired PAL/first-person/input recovery and command
+re-entry/toggle, plus 403 installed-server cases. The four added server cases cover seeded
+debt boundaries and ordinary standing damage; timed lift completion is socket-client evidence.
+Test observer ordering and a separate pre-audit loader timeout are documented in
+FULL_PORT_PROGRESS.md. Official 1.21.x runtimes were not run, no new catalog fetch is implied,
+and pickup lifecycle/cue ownership and broader parity remain separate checks.
+
+## Heaven Follow-Up
+
+Retained official NeoForge HeavenCrater infers feet from impact Y minus 1.4, while the natural
+charged-dap call uses feet plus 0.5. The debug command uses plus 1.4. The preceding port JAR's
+natural input reproduces return inside an intact no-grief floor and both players' later fall
+deaths; two direct helper regressions isolate the mismatched anchor and retain command/airborne
+controls. The local helper now uses actual participant feet with the existing surface/depth
+rules. Both retained official overlays leave DONE active. NeoForge additionally restores master
+volume to one; modern Fabric lacks that receiver despite its server sending the packet. The
+port now retires DONE and restores its owned original sound settings, including zero, through
+the normal completion and existing restore callback. No phase timings/assets/packet formats
+change. All six candidates pass natural charge/readiness/Heaven flight/return, full overlay and
+volume/control recovery in unarmored Survival, with normal/muted settings and no-grief terrain,
+plus 399 installed-server cases. Granted Speed and fixture approach/observer corrections are
+documented separately in FULL_PORT_PROGRESS.md. Destructive crater, natural disable gating,
+cancellation and broader parity remain unverified. Official 1.21.x runtimes were not run; this
+does not change the last live catalog-recheck date above.
+
+## Huddle Follow-Up
+
+The reachable ordinary tier-3 DapComboChain now also passes complete G-first/H-first rapid
+chains and unanswered timeout on all six local targets. Both retained official client sources
+give armed flair priority over shared QTE, and both original charged-dap receivers route flair
+before the chain. Native preceding-port and client-only-correction negatives independently
+demonstrate both input losses. The local correction gives the active prompt client/server
+priority and suppresses duplicate flair input. Stage/rapid counts, damage, clocks and assets
+stay unchanged. Six direct server cases cover routing and configuration within 395 installed
+cases per target. At the user's request, new configs now enable the chain like modern official
+Fabric; explicit existing false values remain intact. The old official NeoForge default is
+false. This is retained-source comparison and local runtime proof, not a new catalog fetch
+or official 1.21.x runtime test; exact fixture scope and separate late-input/startup diagnostics
+are in FULL_PORT_PROGRESS.md. Other combo/Heaven/legendary paths remain separate.
+
+Additional retained modern Fabric source differences are now being reconciled locally:
+`HuddleYawPayload`, member-to-member damage protection, live-member pruning and continuation
+after a founder leaves. The 26.2 camera checkpoint and thirteen seeded membership cases are
+documented in `FULL_PORT_PROGRESS.md`; they do not certify every target or real disconnect
+playthroughs. Modern group-scaled huddle rewards have not yet replaced the older fixed rewards.
+
+The same initializer comparison finds `FireComboClientHandler.register()` in official modern
+Fabric but missing from the former port. A two-client negative confirms the absent follow-up
+input; the call is now restored locally. This is distinct from the dormant legacy `J` Divine
+Flame handler and unbound dap-hold loop. Core gameplay validation now takes priority over
+expanding optional-mode certification.
+
+The subsequent natural fire-charge probe found a separate 26.x adaptation gap: accepted walking
+does not appear in server impulse velocity. The local charge/tier helper now uses vanilla
+`ServerPlayer.getKnownMovement()`, including its passenger delegation. Four old-JAR negatives
+and both 26.2 loaders' natural walking/tier-5/G-follow-up workflows are retained locally in
+`dist/3.1.1-port.2/fire-moving-progress.json`. This does not claim a new upstream release or a
+runtime defect in official 1.21.x; only this port's former installed binary was reproduced.
+
+Core ordinary high-five/repeat/timed-combo input now passes on both 26.2 loaders without
+changing production high-five code. A separate sustained-hug probe reproduces local watchdog
+release after roughly five seconds while the actual server session and PAL loop remain active.
+The retained modern official source also has the watchdog with no periodic session refresh;
+only our installable 26.x runtime was reproduced. The local fix refreshes both existing
+partner-specific session packets during normal healing pulses, preserving the watchdog,
+regeneration and effect cadence. Exact scope and negative evidence are in FULL_PORT_PROGRESS.md.
+
+The core grab follow-up found two further local visual corrections: shield return now resets
+the passenger's former shield animation, and accepted throws acknowledge GRAB_THROWING rather
+than immediately clearing the thrower's predicted playback. Network throw playback now starts
+the existing six-tick timer and retirement clears retained PAL/first-person state. The retained
+official GrabMechanic has the same missing shield reset and immediate throw-NONE patterns;
+native failures were reproduced on this port only, not official 1.21.x runtimes. All six current
+profiles pass the natural twenty-phase grab/throw/medium-push workflow and 348 installed server
+tests. Exact evidence and limits are in FULL_PORT_PROGRESS.md. This is not full feature parity.
+
+Control inventory also confirms that both inspected official initializers register ReadyPushHandler,
+not the older PushInteractionHandler gameplay listener. The active push route requires R readiness
+then Shift/right-click. The old no-R route is not a missing newly enabled mode in this port.
+
+High-five follow-up finds the same 26.x accepted-movement adaptation needed by fire charge:
+the former port records zero speed during actual fast walking. Local speed history now uses
+`getKnownMovement()`; three old-JAR regressions and native explosive-tier contact reproduce the
+difference. This does not claim a runtime defect in official 1.21.x. Retained official Fabric
+and NeoForge source also routes dedicated high-five playback through the sending animation
+helper. A local passive native trace independently demonstrates an ordinary-animation echo
+overwriting the authoritative fast clip. Dedicated playback is now receive-only. All six
+current candidates pass native ordinary/mixed/sprint/explosive contacts, repeat/timed combo,
+both PAL tracks and control recovery, plus 351 installed-server cases. Earlier uninstrumented
+misses remain unclassified. Exact scope, fixture adjustments and local evidence are documented
+in FULL_PORT_PROGRESS.md; official 1.21.x runtimes and full feature parity are not certified.
+
+Ready-five comparison retains the same detached-thread cues and early handled-H return in
+both inspected official variants. A local native R-cancel probe receives delayed impact/motion
+after both clients exit; twelve isolated direct cases yield eleven old-JAR failures and a
+passing normal completion control. The local correction owns the cues by their current pair
+and retires both participants on cancellation while retaining the normal timings. A separate
+native probe exposes the unacknowledged ordinary raised-hand prediction; handled ready-five H
+now uses the existing ordinary-hand cleanup/acknowledgement. All six candidates pass grounded,
+airborne, repeat and early-cancellation controls plus 365 installed-server cases. Retained
+sources support the inherited patterns, not a claim that official 1.21.x runtimes were tested.
+This follow-up does not constitute a new live upstream catalog check; exact scope and fixture
+limitations are recorded in FULL_PORT_PROGRESS.md.
+
+Fall-dap comparison finds the same endpoint-only radius-three/0.5-to-3-block contact band in
+both retained official variants. Two seeded two-tick regressions reproduce vertical/diagonal
+crossing misses on the preceding 26.2 port JAR; six endpoint/range/ascent/history controls pass.
+The local fix sweeps descent through that unchanged band. No charge/damage/effect/expiry timings,
+movement getter, packets or assets change. All six candidates pass native G/walk/fall hit and
+miss controls, Survival victim damage/drops/statuses, actual 25-second expiry and both-client
+PAL/control recovery, plus 389 installed-server cases. The attacker is Creative, not a
+Survival fall-damage check. Native positives hit inside the endpoint band; added crossing
+behavior is established separately by the server fixtures. Official 1.21.x runtimes were not
+run, and the earlier sparse native miss is not attributed to an exact skipped tick. Audit-only
+helmet-mitigation/owner-effect assumptions and unchanged-JAR controls are documented in
+FULL_PORT_PROGRESS.md. This retained-source comparison is not a new live release-catalog check.
+
+Kick comparison finds the same missing first-person reset on normal/drop animation expiry
+and the single-player dropkick branch setting `hitAny=false` in retained official sources.
+Local native probes reproduce both failures on the preceding 26.2 port. The fix restores
+first-person mode on expiry and preserves the actual hit acknowledgement while retaining the
+special single-player explosion effects. All six candidates pass normal/short/full native
+keyboard kicks and 365 installed-server cases; damage and charge timings remain unchanged.
+The probe rebinds K because full vanilla T dispatch also opens chat. Receiver re-registration
+and SDL keycode mistakes in the test harness are documented separately. This is retained-source
+comparison and local runtime evidence, not an official-runtime or new live-catalog check.
+
+The core-control reachability check also distinguishes the legacy DapHoldHandler from the
+active face-to-face held-G loop. Both retained official variants and this port only call
+`startDapHold` from their own otherwise uncalled `tryDetect`; no external starter caller was
+found in those complete decompiled source inventories. Their `fireDapComboKey` is named
+`key.coopmoves.unused_combo`, is UNKNOWN/unbound and is not registered in Controls. The same
+inactive binding supplies the legacy hold keepalive. G release can request joining an existing
+group, but cannot create one. Restoring this legacy mode as playable would add an entry/control
+flow rather than repair a missing active upstream registration. It is not certified playable
+here; the independently active face-to-face G loop must not be conflated with it.
+
+Retained official FallCatchHandler sources send the catch payload before the readiness-reset
+pose, and their animation handler does not retire CATCHING. Native preceding-port probes
+separate these issues: damage is prevented, but the later pose clears catch playback; an
+order-only correction restores playback and exposes persistent CATCHING/first-person mode.
+The local correction resets readiness first and completes the existing 1.375-second catch
+clip at the next whole tick. All six candidates pass actual R/native falling and unready
+controls, both-client catcher PAL and first-person/state recovery, plus 365 installed-server
+cases. Range, damage rules, assets and packet layouts remain unchanged. Exact local evidence
+and the untested variants are recorded in FULL_PORT_PROGRESS.md, not treated as official
+runtime verification or a fresh catalog check.
+
+MarioJumpHandler in both retained official variants preserves horizontal components from the
+older impulse getter. On the preceding local 26.x binary, two actual W/Space bounces complete
+but observers measure approximately 0.14868 accepted horizontal motion replaced by zero.
+The local port now uses getKnownMovement() for those components, retaining the 0.68 vertical
+launch and original cooldown/role durations. All six candidates pass two natural bounces,
+two out-of-range input controls, both-client role playback and recovery, plus 365 server cases.
+The original official runtimes were not reproduced. A separate instrumented END/START-tick
+input control is a fixture finding, not a production geometry change or proof of the earlier
+untraced timeout's cause. Exact local scope is recorded in FULL_PORT_PROGRESS.md.
+
+The retained modern Fabric ClapHandler rejects requests through KickHandler.isBusy; the older
+official NeoForge variant and this port lacked that broader guard. A registered-receiver
+negative on the preceding installable port JAR passes idle clap but replaces GRAB_READY with
+CLAP. The local source now retains the hand-spin exclusion and adds the modern busy guard.
+All six candidates pass actual V timing tiers, synchronized effects, native animal reaction,
+grounded Todo self/target and two-target swaps, both-client recovery and 367 server cases.
+Only ClapHandler changes in each release archive; payloads and animation ordinals stay stable.
+The Todo effect is granted for these focused tests, not earned. Fixture-only unload/NoAI/aim
+diagnostics and remaining playthrough limits are recorded in FULL_PORT_PROGRESS.md.
+
+The retained official variants also send stop-spin before the helicopter dive request and
+reset ordinary throw visuals during ground-pound landing/timeout. Local native probes reproduce
+premature rider detachment and landing 66 followed by pose/animation NONE in the same tick.
+The port now delegates the helicopter handoff to the existing keep-rider server path and
+protects dive/landing ownership without removing normal throw landing effects. Spin physics,
+impact coefficients, resources and packet layouts remain unchanged.
+
+Both retained official PoseNetworking sources relay ready-animation updates without checking
+whether grab readiness has ended. A controlled local probe delays an actually emitted ready-idle
+update until after a native mount and observes the wrong remote animation. The local relay now
+checks the current pose for these two ready frames, outside the existing huddle correction
+branch. Valid-ready and unrelated visual relays remain controls. The first untraced Fabric
+26.1.2 grab-animation mismatch is not independently attributed by this later reproduction.
+All six candidates pass glide, normal pound and helicopter/mega flows plus 374 server cases;
+the original official runtimes and Survival participant damage were not certified here.
+
+The subsequent local Survival baseline reproduces lethal rider damage from the shared mega
+impact on NeoForge 26.2. Both retained official GroundPoundHandler sources likewise include
+the rider in direct area damage and use an unrestricted entity explosion. The user explicitly
+chose rider protection for this port. GroundPoundHandler now passes the existing pending-rider
+UUID through detachment, excludes only that rider from the direct hit and uses a vanilla
+entity-based explosion calculator with rider-only damage/knockback exclusions. Ordinary
+nearby damage and later unrelated rider damage remain controls. This is an approved local
+behavior change, not a claim about an official runtime fix or an official Survival playthrough.
+
+A later NeoForge 26.1.2 native run also records fall damage to both participants before impact,
+despite the inherited per-tick fallDistance reset. The local handler now rejects FALL damage
+only for an active diver or their actually mounted, matching pending shared-dive rider.
+Detached riders and finished dives retain ordinary falling, and unrelated damage is not
+suppressed. Registered-listener regressions reproduce both missing guards independently of
+the timing-dependent native run; an unchanged-binary native trace control also passes.
+All six current artifacts pass three native Survival flows and 381 installed-server cases per
+build, plus 176 codecs and both startup profiles. The prepared no-grief arena uses unarmored
+participants, not every Survival loadout or default terrain-destructive setting. Impact strength,
+terrain configuration, spin physics, assets, packet layouts and animation ordinals are unchanged.
+
+The December 4 two-client cancellation probe exposed a missed modern-variant correction.
+After a player leaves, official Fabric 1.21.11 3.1.0 fails the session when
+`s.players.size() < 2`; official native NeoForge 1.21.1 3.1.1 only tests `isEmpty()`.
+Our former source followed the latter. On a strong-only candidate with unchanged published
+huddle bytecode, the remaining player fills the actual bar and crashes `successHuddle` at
+`live.get(1)`. A normal completion/reward control passed on the identical artifact.
+The local source now uses the modern minimum-two guard. This is an upstream fix port, not
+a new official release or evidence that the official 1.21.x game was run here.
+
+Both inspected upstream variants also create uncancelled non-daemon huddle effect timers.
+A local guard-only Fabric 26.3 run passed its gameplay assertions but failed the native client
+shutdown watchdog with those timer threads alive. Local huddle timers are now one-shot,
+daemon-backed and explicitly cancelled after dispatch; delays and server-thread callbacks
+remain unchanged. This additional local fix is not an upstream change. Retained negatives,
+controls and decompiled-source hashes stay local under `dist/3.1.1-port.1/` pending publication
+permission. Focused validation is tracked in FULL_PORT_PROGRESS.md; full parity remains open.
+
+## Earlier Catalog Checks
+
+Earlier recheck: 2026-12-03. The live Modrinth catalog retains all pinned release hashes and
 returns no newer publication (`audit/upstream-recheck-20261203-ordinary.json`). The CurseForge
 main/recent-file page also lists the November 6 NeoForge 3.1.1 and Fabric 3.1.0 releases;
 the structured observation is `audit/upstream-curseforge-observation-20261203.json`, not a

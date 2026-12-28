@@ -29,6 +29,13 @@ Runtime dependencies, filenames and publication steps are in [CURSEFORGE_UPLOAD.
 
 ## Verification And Limits
 
+**Post-publication warning:** the original Port 1 binaries do not contain the local
+strong-slap world-ownership or huddle corrections. Validation reproduced status leaking across
+host world changes and a two-player singleton huddle cancellation crash; Fabric 26.3 also
+failed the native shutdown watchdog with huddle timer threads alive. Avoid huddles in this
+beta and retain these warnings in upload changelogs. The live GitHub release notes contain
+the current warnings; the originally uploaded source/manifest/assets remain historical.
+
 The final handoff manifest records the exact JAR hashes and current verification scope.
 Seven registered item-boundary cases compare the retained legacy and candidate JARs, exposing four over-broad-guard regressions while retaining fish-charge exclusions.
 The earlier six-target **321-test / 132-network-phase** checkpoint is immutable in `audit/slap-input-current-matrix.json` and predates the final item-boundary correction.

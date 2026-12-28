@@ -37,12 +37,12 @@ public class QTEManager {
          context.server().execute(() -> {
             if (context.server().getPlayerList().getPlayer(player.getUUID()) != player) return;
             var cfg = CoopMovesConfig.get();
-            // Preserve routing priority without coupling independent abilities to dap startup.
+            // Active combo prompts take priority over flair; independent abilities do not require daps.
             if (cfg.enableDap && PerfectDapComboHandler.onButtonPress(player, button)) return;
+            if (cfg.enableDap && cfg.enableDapCombo && DapComboChain.onButtonPress(player, button)) return;
             if (cfg.enableDap && DapFlair.onButtonPress(player, button)) return;
             if (cfg.enableSlap && StrongSlapHandler.onButtonPress(player, button)) return;
             if (cfg.enableHighFive && HuddleHandler.onButtonPress(player, button)) return;
-            if (cfg.enableDap && cfg.enableDapCombo && DapComboChain.onButtonPress(player, button)) return;
             onButtonPress(player, button);
          });
       });

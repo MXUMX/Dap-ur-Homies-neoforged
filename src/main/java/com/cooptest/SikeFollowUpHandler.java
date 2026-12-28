@@ -69,6 +69,16 @@ public class SikeFollowUpHandler {
       ServerPlayNetworking.send(siker, new SikeFollowUpHandler.SikeWindowPayload(true, 1000, 0));
    }
 
+   public static boolean ownsFreeze(UUID playerId) {
+      for (NoyaSession session : sessions.values()) {
+         if (!session.cancelled && (session.sikerId.equals(playerId) || session.victimId.equals(playerId))) return true;
+      }
+      for (NoyaSession session : animSessions.values()) {
+         if (!session.cancelled && (session.sikerId.equals(playerId) || session.victimId.equals(playerId))) return true;
+      }
+      return false;
+   }
+
    private static void onSikePress(ServerPlayer player) {
       UUID sid = player.getUUID();
       UUID vid = pendingQTE.get(sid);
@@ -261,6 +271,7 @@ public class SikeFollowUpHandler {
                   ServerPlayer victim = server.getPlayerList().getPlayer(victimUUID);
                   if (victim != null) {
                      freezePlayer(victim, false);
+                     PoseNetworking.broadcastAnimState(victim, 0);
                   }
 
                   if (siker != null) {
@@ -374,6 +385,7 @@ public class SikeFollowUpHandler {
 
          if (victim != null) {
             freezePlayer(victim, false);
+            PoseNetworking.broadcastAnimState(victim, 0);
             ServerPlayNetworking.send(victim, new SikeFollowUpHandler.NoyaFlickerPayload(s.victimId, false, 0L));
          }
       }

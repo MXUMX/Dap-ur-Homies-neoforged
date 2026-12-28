@@ -2,6 +2,7 @@ package com.cooptest.gametest;
 
 import com.cooptest.ChargedDapHandler;
 import com.cooptest.CoopMovesConfig;
+import com.cooptest.GrabMechanic;
 import com.cooptest.PoseNetworking;
 import com.cooptest.PoseState;
 import com.cooptest.client.CoopAnimationHandler.AnimState;
@@ -16,7 +17,8 @@ import static com.cooptest.gametest.CoopMovesGameTests.check;
 
 final class PosePacketTests {
     static final List<String> CASES = List.of("actor_pose", "actor_progress", "actor_throw", "actor_animation",
-        "pose_ordinals", "animation_ordinals", "progress_values", "roundtrip", "gates", "disabled", "stale_sender");
+        "pose_ordinals", "animation_ordinals", "progress_values", "roundtrip", "gates", "disabled", "stale_sender",
+        "ready_visual_allowed", "ready_visual_mounted", "ready_visual_dropped");
 
     static void run(GameTestHelper helper, String feature) {
         var cfg = CoopMovesConfig.get();
@@ -25,6 +27,23 @@ final class PosePacketTests {
             var a = actors.first;
             UUID id = a.getUUID(), other = actors.second.getUUID();
             switch (feature) {
+                case "ready_visual_allowed", "ready_visual_mounted", "ready_visual_dropped" -> {
+                    PoseNetworking.poseStates.put(id, PoseState.GRAB_READY);
+                    boolean allowed = feature.equals("ready_visual_allowed");
+                    if (!allowed) {
+                        check(helper, GrabMechanic.tryGrab(a, actors.second), "Could not create native grab for late-ready regression");
+                        if (feature.equals("ready_visual_dropped")) check(helper, GrabMechanic.tryDrop(a), "Could not drop native grabbed player");
+                    }
+                    for (var state : List.of(AnimState.GRAB_READY, AnimState.GRAB_READY_IDLE))
+                        GameTestPlatform.receive(a, new PoseNetworking.AnimStateSyncPayload(id, state.ordinal()));
+                    long received = TestPackets.received(other, PoseNetworking.AnimStateSyncPayload.class).stream()
+                        .filter(packet -> packet.playerId().equals(id) && (packet.animStateOrdinal() == AnimState.GRAB_READY.ordinal()
+                            || packet.animStateOrdinal() == AnimState.GRAB_READY_IDLE.ordinal())).count();
+                    check(helper, received == (allowed ? 2 : 0), "Late ready visual was relayed after authoritative grab readiness ended: " + received);
+                    GameTestPlatform.receive(a, new PoseNetworking.AnimStateSyncPayload(id, AnimState.SHIELD.ordinal()));
+                    check(helper, TestPackets.received(other, PoseNetworking.AnimStateSyncPayload.class).getLast().animStateOrdinal() == AnimState.SHIELD.ordinal(),
+                        "Ready guard suppressed an unrelated existing visual relay");
+                }
                 case "actor_pose" -> {
                     PoseNetworking.poseStates.put(other, PoseState.GRAB_READY);
                     GameTestPlatform.receive(a, new PoseNetworking.PoseSyncPayload(other, PoseState.PUSH_ACTION.ordinal()));

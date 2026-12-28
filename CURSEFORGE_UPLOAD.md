@@ -2,6 +2,20 @@
 
 Project: [Dap ur Homies (unofficially neoforged)](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies-unofficially-neoforged), ID `1597240`.
 
+**Known-issue gate:** the six prepared Port 1 files are the original published beta, not the
+subsequent local lifecycle-fix candidate. A native probe reproduced old strong-slap neck/deafness
+status being re-applied after the host changes worlds. Keep the warning from the
+[beta release notes](https://github.com/MXUMX/Dap-ur-Homies-neoforged/releases/tag/26x-3.1.1-port.1-beta)
+in any upload changelog; do not advertise that these files contain the world-switch fix or
+promote them to Release while its replacement is still being validated.
+
+**Huddle warning:** subsequent two-client validation found a server crash when one player
+leaves a two-player huddle and the remaining player fills its bar. The reproduced candidate
+shares the uploaded beta's unchanged huddle code. Fabric 26.3 also hit the native shutdown
+watchdog with uncancelled huddle effect timers. Local minimum-two and finite-timer fixes are
+under validation and are not in the six Port 1 files. Add these warnings to any beta changelog;
+do not advertise the local fixes as uploaded or remove known-issue gates prematurely.
+
 ## Files
 
 Upload six normal mod JARs as separate main files, not as sources, development JARs or additional files.

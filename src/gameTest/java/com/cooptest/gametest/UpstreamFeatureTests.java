@@ -132,6 +132,19 @@ final class UpstreamFeatureTests {
                     ReadyFiveHandler.cleanup(a.getUUID());
                     check(helper, !state(ReadyFiveHandler.class, "handRaised").containsKey(a.getUUID()), "Ready-five arm state leaked");
                 }
+                case "readyhug_keepalive" -> {
+                    TestPackets.watch(a.getUUID()); TestPackets.watch(b.getUUID());
+                    try {
+                        invoke(ReadyHugHandler.class, "applyEffects", new Class<?>[]{ServerPlayer.class, ServerPlayer.class}, a, b);
+                        for (var player : List.of(a, b)) {
+                            var signals = TestPackets.received(player.getUUID(), ReadyHugHandler.HugSessionPayload.class);
+                            check(helper, signals.size() == 1 && signals.getFirst().active()
+                                    && signals.getFirst().partner().equals(player == a ? b.getUUID() : a.getUUID()),
+                                "Ongoing hug effects did not refresh the correct partner's client watchdog");
+                            check(helper, player.hasEffect(MobEffects.REGENERATION), "Hug refresh lost the regeneration reward");
+                        }
+                    } finally { TestPackets.forget(a.getUUID()); TestPackets.forget(b.getUUID()); }
+                }
                 case "readyhug_cleanup" -> {
                     invoke(ReadyHugHandler.class, "start", new Class<?>[]{MinecraftServer.class, ServerPlayer.class, ServerPlayer.class}, server, a, b);
                     check(helper, ReadyHugHandler.isInSession(a.getUUID()) && ReadyHugHandler.isInSession(b.getUUID()), "Hug did not pair both players");

@@ -116,7 +116,8 @@ public class MarioJumpHandler {
       System.out.println("[MARIO JUMP] Target: " + target.getName().getString() + " (UUID: " + target.getUUID() + ")");
       System.out.println("[MARIO JUMP] Broadcasting MARIO_JUMP (ordinal 30) to jumper");
       System.out.println("[MARIO JUMP] Broadcasting POP (ordinal 31) to target");
-      Vec3 velocity = jumper.getDeltaMovement();
+      // Client-driven movement is separate from server impulses in 26.x.
+      Vec3 velocity = jumper.getKnownMovement();
       jumper.setDeltaMovement(velocity.x, 0.68, velocity.z);
       com.cooptest.platform.EntityActions.motionSync(jumper, true);
       PoseNetworking.broadcastAnimState(jumper, 30);

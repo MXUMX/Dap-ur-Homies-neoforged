@@ -17,7 +17,30 @@ public final class CoopMovesGameTests {
         var functions = new java.util.LinkedHashMap<String, Consumer<GameTestHelper>>();
         functions.put("grab_dismount", CoopMovesGameTests::grabDismount);
         functions.put("packet_codecs", CoopMovesGameTests::packetCodecs);
+        functions.put("clap_idle", helper -> ClapTests.run(helper, false));
+        functions.put("clap_busy_ready", helper -> ClapTests.run(helper, true));
+        for (String name : PoundLandingTests.CASES) functions.put("pound_landing_" + name, helper -> PoundLandingTests.run(helper, name));
+        for (String name : PoundRiderDamageTests.CASES) functions.put("pound_rider_damage_" + name, helper -> PoundRiderDamageTests.run(helper, name));
+        for (String name : FallDapSweepTests.CASES) functions.put("fall_dap_sweep_" + name, helper -> FallDapSweepTests.run(helper, name));
+        for (String name : DapComboRoutingTests.CASES) functions.put("dap_combo_routing_" + name, helper -> DapComboRoutingTests.run(helper, name));
+        for (String name : HeavenReturnTests.CASES) functions.put("heaven_return_" + name, helper -> HeavenReturnTests.run(helper, name));
+        for (String name : SitFallDistanceTests.CASES) functions.put("sit_fall_" + name, helper -> SitFallDistanceTests.run(helper, name));
+        for (String name : SpearTests.CASES) functions.put("spear_" + name, helper -> SpearTests.run(helper, name));
+        for (String name : SikeFollowUpTests.CASES) functions.put("sike_followup_" + name, helper -> SikeFollowUpTests.run(helper, name));
+        for (String name : MahitoTests.CASES) functions.put("mahito_core_" + name, helper -> MahitoTests.run(helper, name));
         functions.put("no_grief", TerrainProtectionTests::run);
+        for (String name : DapMotionTests.CASES) {
+            functions.put("dap_motion_" + name, helper -> DapMotionTests.run(helper, name));
+        }
+        for (String name : HighFiveMotionTests.CASES) {
+            functions.put("highfive_motion_" + name, helper -> HighFiveMotionTests.run(helper, name));
+        }
+        for (String name : ReadyFiveTests.CASES) {
+            functions.put("readyfive_" + name, helper -> ReadyFiveTests.run(helper, name));
+        }
+        for (String name : HuddleMembershipTests.CASES) {
+            functions.put("huddle_membership_" + name, helper -> HuddleMembershipTests.run(helper, name));
+        }
         for (String name : SlapInputTests.CASES) {
             functions.put("slap_input_" + name, helper -> SlapInputTests.run(helper, name));
         }
@@ -78,7 +101,7 @@ public final class CoopMovesGameTests {
         for (String name : SlapBuryTests.CASES) {
             functions.put("slap_bury_" + name, helper -> SlapBuryTests.run(helper, name));
         }
-        for (String name : new String[]{"blackflash_roll", "readyfive_arm", "readyhug_cleanup", "handspin_cleanup",
+        for (String name : new String[]{"blackflash_roll", "readyfive_arm", "readyhug_cleanup", "readyhug_keepalive", "handspin_cleanup",
                 "bros_cleanup", "flair_barrier", "hype_streak", "pact_cleanup", "mahito_crafting", "todo_slide",
                 "pass_cleanup", "pact_config", "spin_yeet_cleanup"}) {
             functions.put(name, helper -> UpstreamFeatureTests.run(helper, name));
@@ -93,7 +116,33 @@ public final class CoopMovesGameTests {
                 "disabled_mahito", "highfive_cleanup"}) {
             functions.put(name, helper -> audit(helper, name));
         }
+        functions.put("shield_return_visuals", helper -> grabVisuals(helper, false));
+        functions.put("throw_visuals", helper -> grabVisuals(helper, true));
         return functions;
+    }
+
+    private static void grabVisuals(GameTestHelper helper, boolean throwing) {
+        try (var actors = new TestPlayers(helper, "grab-visual")) {
+            var a = actors.first; var b = actors.second;
+            grab(helper, a, b);
+            if (throwing) {
+                TestPackets.watch(a.getUUID());
+                check(helper, GrabMechanic.tryThrow(a, 1), "Actual throw did not start");
+                check(helper, TestPackets.received(a.getUUID(), PoseNetworking.AnimStateSyncPayload.class).stream()
+                    .anyMatch(packet -> packet.playerId().equals(a.getUUID())
+                        && packet.animStateOrdinal() == com.cooptest.client.CoopAnimationHandler.AnimState.GRAB_THROWING.ordinal()),
+                    "Accepted throw clears the thrower's animation instead of acknowledging throw playback");
+            } else {
+                check(helper, GrabMechanic.toggleShieldMode(a), "Shield entry failed");
+                GrabMechanic.shieldSwapCooldown.remove(a.getUUID());
+                TestPackets.watch(b.getUUID());
+                check(helper, GrabMechanic.toggleShieldMode(a) && b.getVehicle() == a, "Shield exit did not remount holder");
+                check(helper, TestPackets.received(b.getUUID(), PoseNetworking.AnimStateSyncPayload.class).stream()
+                    .anyMatch(packet -> packet.playerId().equals(b.getUUID()) && packet.animStateOrdinal() == 0),
+                    "Shield return does not send the passenger's animation reset");
+            }
+            helper.succeed();
+        }
     }
 
     public static void verifyPackagedOrigins(boolean client) {
@@ -326,7 +375,10 @@ public final class CoopMovesGameTests {
                 stateMap(HuddleHandler.class, "sessions").put(key, session);
                 for (UUID id : ids) stateMap(HuddleHandler.class, "playerSession").put(id, key);
                 PlayerCleanupHandler.cleanup(a);
-                for (UUID id : ids) check(helper, !HuddleHandler.isInHuddle(id), "Huddle member leaked");
+                check(helper, !HuddleHandler.isInHuddle(a.getUUID()) && HuddleHandler.isInHuddle(b.getUUID())
+                        && HuddleHandler.isInHuddle(c.getUUID()), "Founder departure did not preserve two survivors");
+                PlayerCleanupHandler.cleanup(b);
+                for (UUID id : ids) check(helper, !HuddleHandler.isInHuddle(id), "Singleton huddle member leaked");
             } else if (feature.equals("daphold_cleanup")) {
                 stateMap(DapHoldHandler.class, "activePairs").put(a.getUUID(), b.getUUID());
                 stateMap(DapHoldHandler.class, "groupJoiners").put(a.getUUID(),

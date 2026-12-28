@@ -1,15 +1,141 @@
 # Full Port Verification Matrix
 
-Updated 2026-12-04. This replaces neither the historical baseline audit nor hands-on testing.
+Updated 2026-12-28 UTC. This replaces neither the historical baseline audit nor hands-on testing.
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
-The final handoff adds seven registered held-item boundary cases, expanding the suite to 328.
+**Base feature completion is still open, not just edge-case certification.** Legendary
+outcomes, Bros abilities and the earned Todo movement/attack loop still need
+normal-use completion and verification. Vanilla spear use-item coverage and the default T/chat conflict remain
+normal-input gaps too. Modern spear and Sike flows pass within the fixture scopes below.
+Other inventory-only modes below must not be treated as completed gameplay.
+
+The latest Black Flash checkpoint passes two native workflows on all six packaged JARs:
+earned perfect-dap entry through G, all four re-dap links/rewards/stat writes, and unanswered
+first-window expiry. The original 34-tick clip ended without clearing first-person mode;
+the one-branch local cleanup fixes that native preceding-JAR failure. Both clients observe
+ordered bursts/windows, per-link PAL/frozen-input samples and natural animation/first-person/
+freeze/silence/input recovery. Prepared Survival actors, health/food/terrain and deterministic
+test-only roll selection are explicit. No rewards, stats or action clocks are seeded.
+Existing 425-case/178-codec/disabled/eight-QTE server evidence is inherited from the preceding
+Mahito checkpoint with unchanged server logic, not described as fresh headless runs for
+these JARs. Physical/acoustic/pixel checks, full leaderboard/reload and earned Todo slide/kick
+are not certified. Strict local evidence: `dist/3.1.1-port.2/black-flash-core-matrix.json`.
+
+The preceding Mahito checkpoint passes native potion/G curse transfer, full-duration PAL/marker
+sampling, named native sound decoding, lethal magic damage, death cleanup and actual instance-
+replacing respawn on all six packaged JARs. Milk-before-dap removal keeps both players healthy
+and uncursed beyond the kill deadline. Three native negatives isolate the death-iterator crash,
+MP3-disguised-as-Ogg decoder failure and premature facing-dap animation reset. Every target
+passes 425 installed-server cases/178 codecs, disabled startup and eight separate QTE cases.
+Survival/food/terrain/respawn/input fixtures and all audit corrections are explicit, including
+later test-only random Black Flash exclusion with unchanged production probabilities/default
+dap clocks. This is not acoustic, physical-input, shift-crafting or every-tier certification.
+Strict local evidence: `dist/3.1.1-port.2/mahito-core-matrix.json`. Friendship-pact audio still
+has a separate mislabeled MP3 asset and remains core work.
+
+The preceding Sike checkpoint passes four native workflows on all six then-new packaged JARs: normal G
+follow-up, unanswered timeout, mutual fake-out and fresh-use handshake arm/disarm control.
+Pre-held use no longer accidentally arms handshake after H, and old stun/animation retirement
+cannot clear a newer follow-up freeze. Paired PAL/prompt/flicker, sustained frozen input,
+native damage/launch, health/landing and control recovery pass with unarmored Survival actors.
+Every exact target also passes 419 server cases/178 codecs, disabled startup and eight separate
+QTE cases. Food/terrain/programmatic-input fixtures and the three retained negatives are
+explicit in FULL_PORT_PROGRESS.md. This is not a new paired-handshake, lifecycle, physical
+input or pixel/audio certification. Strict local evidence: `dist/3.1.1-port.2/sike-core-matrix.json`.
+
+The preceding modern-spear checkpoint passes on all six then-new packaged JARs, with fresh 415-case/
+178-codec/disabled/eight-independent-QTE server suites. Native grab/charge/throw, held trident,
+paired flying/render snapshots, acknowledged steering, speed-scaled ordinary/missile primary
+damage and release/landing/control recovery pass. Spent missiles no longer fall through into
+ordinary strikes. Creative actors, level launch/guided camera, 100-health helmeted NPC and
+programmatic input are explicit fixtures. The detailed checkpoint retains failed controls,
+audit corrections, unattributed misses and limits, including an uncertified passive ride-
+history source concern. Strict local evidence: `dist/3.1.1-port.2/spear-core-matrix.json`.
+
+The preceding focused air-control checkpoint passes on all six then-new packaged JARs, with fresh
+403-case/176-codec/disabled/independent-QTE server suites. Native R/interaction/full mouse
+charge/throw leads into four-direction bound steering, one final neutral packet and measured
+zero added steering acceleration before landing. Elytra/Space keeps its original native
+impulse, one-shot/repeat control and supported landing/PAL/first-person/input recovery.
+Only GrabInputHandler changes in shipped archives; elytra gameplay is unchanged. Non-flying
+Creative/input/terrain/camera fixtures and revised audit input/range/recovery contracts are
+explicit in FULL_PORT_PROGRESS.md. First Fabric 26.3 slap-server and pre-boost flight-observation
+misses remain unattributed despite unchanged passing retries. Strict local evidence:
+`dist/3.1.1-port.2/air-controls-core-matrix.json`.
+
+The preceding focused human-shield combat checkpoint passes on all six unchanged sit-checkpoint
+JARs: native R/partner interaction/LMB entry, paired shield PAL/first-person playback through
+a triggered native zombie hit and real moving-arrow collision, four-damage carrier-to-shield
+redirection, LMB exit, unprotected carrier-hit control and R-drop/input recovery. Survival
+health is checked separately on both clients. Prepared NPC/projectile fixtures and the existing
+test-only local storage query are explicit, not combat-AI/physical-input certification. Local
+`dist/3.1.1-port.2/shield-combat-core-matrix.json` inherits the identical-artifact 403-case server
+checkpoint; it does not claim a new server-suite run or new production fix.
+
+The preceding focused sit-assist checkpoint passes 403 installed-server cases and normal/range
+native two-client Survival workflows on all six builds. `/sit`, registered F hold/release,
+paired sit/reach/pickup/stand-up PAL, role-specific freezes/first-person state, default-clock
+lift completion, command re-entry/toggle and original-height/full-health recovery pass.
+Scripted fall debt is cleared at owned position boundaries, without immunity or health
+restores; ordinary standing fall debt/damage remains a server control. Strict local evidence:
+`dist/3.1.1-port.2/sit-core-matrix.json`. Physical F/offhand dispatch, interruption/lifecycle
+and acoustic/pixel inspection remain open. The observer-order and loader-startup negatives
+are retained separately from the preceding-JAR native fall-damage reproduction.
+
+The preceding focused Heaven checkpoint passes 399 installed-server cases and two native
+two-client Survival workflows on all six builds. Actual moving G charge, normal Heaven
+readiness/speed gates, ascent/paired PAL, safe return, temporary-flight removal, full overlay
+retirement and original nonzero/muted sound settings pass. Both players remain at 20 health
+through the twenty-second recovery check. Granted Speed and prepared no-grief terrain are
+fixtures; destructive terrain, cancellation and broader certification remain open. Strict
+local evidence: `dist/3.1.1-port.2/heaven-core-matrix.json`.
+
+The preceding focused dap-combo checkpoint passes 395 installed-server cases and three native
+two-client workflows on all six builds: complete G-first and H-first chains, three rapid
+presses, finale/recovery, and unanswered timeout. Client and server flair priority no longer
+consume the active combo's G prompt. New configs enable chains, as requested; explicit
+existing false values are retained. Strict local evidence: `dist/3.1.1-port.2/dap-combo-core-matrix.json`.
+Creative prepared actors, selected button RNG and simulated keys are not full gameplay certification.
+
+The preceding focused fall-dap/squash checkpoint passes 389 installed-server cases and native hit/miss
+two-client workflows on all six local development builds. It adds swept descent contact detection;
+eight two-tick fixtures distinguish missed crossings from endpoint/range/ascent/history controls.
+Natural G charge, fall readiness, victim damage/drops/effects, full 25-second squash expiry and
+both-client PAL/first-person/input recovery pass. The attacker is non-flying Creative and the
+victim Survival; this is not Survival-attacker fall-damage certification. Exact local evidence:
+`dist/3.1.1-port.2/fall-dap-core-matrix.json`. The preceding Survival spin/pound checkpoint's
+381 cases and three eight-phase workflows retain their original artifacts and scope. Neither
+replaces the older complete 132-phase runtime checkpoint or certifies every other ability.
+
+The six artifacts recorded at the earlier Survival spin/pound checkpoint also pass fresh
+natural moving-fire and sustained-hug workflows,
+including both-client animation/control recovery and the audit's corrected long-R control.
+The local `dist/3.1.1-port.2/core-fire-hug-matrix.json` closes the older reports' four missing
+live targets; it is not a new complete runtime/lifecycle or Survival damage/healing matrix.
+
+The published beta handoff added seven registered held-item boundary cases, expanding its suite to 328.
 The candidate introduced overly broad empty-hand checks; comparison with the retained legacy
 JAR proves four regressions. The correction restores preconfirmation/non-fish swaps while
 retaining fish-only exclusions. See `audit/dap-item-baselines.json`, `audit/dap-item-handoff.json`
 and `RELEASE_NOTES_26X.md` for the final artifact scope. Earlier 321/132 and 300/132 reports
 below are frozen checkpoints, not results regenerated against the new source.
+
+Post-publication checks now complete the full rendered-client/132-phase matrix on all six
+unchanged published beta JARs. A separate actual server-stop/different-save/reconnect probe
+then reproduced strong-slap neck/deafness leakage on both published 26.2 loaders. The local
+server-owned-status correction passes all six installed server suites and world-switch probes,
+plus all six full-duration same-server reconnect/cure controls and a fresh six-target complete
+rendered-client/132-phase matrix. The local frozen `world-switch-complete-matrix.json` records
+those strong-only binaries. A later two-client huddle probe reproduced a singleton cancellation
+server crash and then a Fabric native-shutdown timer failure. The modern upstream minimum-two
+guard and finite daemon effect timers now pass cancellation, normal completion/reward,
+client recovery and clean process exits on all six local candidates. Their fresh installed-server
+328-test/175-codec, disabled and independent-QTE suites also pass on all six targets. The local
+frozen `huddle-two-player-matrix.json` records these exact artifacts, not full group validation.
+The preceding full matrix does not certify these changed huddle binaries. An intermittent
+NeoForge 26.1.2 hand-spin failure remains unclassified despite passing unchanged-binary controls.
+See FULL_PORT_PROGRESS.md; these local fixes are not in the uploaded beta or frozen manifest.
 
 The additional handshake/slap-bury systems from the official Fabric 1.21.11 variant are now
 integrated. Its active Black Flash chrome/grade shader calculations and parameters match our
@@ -37,7 +163,7 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 
 ## Evidence Levels
 
-- Server: the current 320 mod cases plus one built-in case run in native Minecraft GameTestServers
+- Server: the latest sit-assist checkpoint's 402 mod cases plus one built-in case run in native Minecraft GameTestServers
   on both loaders and all three versions. Watched charged-dap/generic-pose/shared-QTE/ordinary-timeline
   and flair-window/clean-tier/facing-perfect/non-facing-perfect fixtures capture outbound custom packets; ordinary/clean/facing cases also capture vanilla sound
   packets. Other fixture connections discard transport. Fixture players are not socket clients.
@@ -49,8 +175,9 @@ control is retained without a cause/fix claim. See `audit/aerial-slap-epoch-veri
 - Inventory: static source/resource inventory, compilation and PAL parsing only.
 
 All interaction code is shared across the six loader/version profiles. Native API/render
-adapters are versioned and loader-specific. Both loaders now run the expanded 321-test headless
-development suite with exact enabled XML case sets. The preceding packaged checkpoint also
+adapters are versioned and loader-specific. Both loaders ran the earlier expanded 321-test headless
+development suite with exact enabled XML case sets; the latest sit-assist checkpoint runs 403 packaged cases.
+The preceding packaged checkpoint also
 passes disabled server profiles with exact XML case sets,
 using installable mod/PAL jars and no loose main or Maven PAL classes. The disabled protocol
 check is separate from the full suite: it runs one codec/Sit/charge-rejection case with 15 feature gates off.
@@ -90,52 +217,52 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 
 | Feature | Exercised Evidence | Still To Exercise |
 | --- | --- | --- |
-| Grab ready / player mounting | Server forced-mount regression; network mount on both clients | Physical key input, exact distance boundaries |
+| Grab ready / player mounting | Earlier all-six twenty-phase checkpoint: actual bound R/native partner interaction, real passenger/carry links and carrier PAL/first-person state, with no mount seeding (`dist/3.1.1-port.2/grab-push-input-matrix.json`). Latest spin/pound flows repeat native mounting on all six and add a late-ready visual relay guard after holding/drop; a controlled real-message negative and 374 server cases per build cover the correction | Physical key/crosshair acquisition, exact distance/item boundaries and third observers; the first untraced Fabric grab-animation mismatch remains unclassified |
 | Manual dismount | Network vanilla shift-input packet; both clients clear passenger links, maps and poses | Third observer, lag and packet loss |
-| Drop / escape | Server and actual C2S/S2C network checks for both participants | Cross-feature overlap |
-| Charged throw | Server detach, velocity, tracking, disabled switch and invalid-power bounds | Charge HUD, trajectory, full flight/landing |
-| Air steering / elytra boost | Inventory | Real airborne input, boost limits and landing |
+| Drop / escape | All six current candidates: real registered R drop and bound-Shift escape clear both clients' passenger links, maps, poses, PAL/first-person state and restore movement before natural re-entry | Arbitrary cross-feature overlap, lag and packet loss |
+| Charged throw | All six current candidates: default-clock full right-mouse-poll charge/relay, real release, both-client throw PAL, actual flight and natural landing/control recovery. Accepted throw acknowledgement and network timer/trigger/first-person retirement fixed; new actual-payload regression passes within 348 installed tests. Existing velocity/configuration/power-bound fixtures retained | Physical mouse/HUD pixel inspection, survival hunger/damage, alternate powers/aims, steering, elytra, hazards and interruption/lifecycle variants |
+| Air steering / elytra boost | All six: native R/interaction/full charged throw, actual W/A/S/D payloads and measured .025 steering acceleration, final neutral send and four zero-added-acceleration samples before throw retirement; actual elytra/Space glide start then original impulse, paired glide/repeat-Space proof, one request/boost, supported own-actor landing/PAL/first-person/input and server-map recovery. Only missing neutral-send behavior is changed; same-JAR controls resolve test input/range/recovery fixture problems. Fresh 403-case suites and local `air-controls-core-matrix.json`; two first-run Fabric 26.3 misses retained/unattributed despite passing unchanged retries | Survival damage/balance, diagonal steering, exact boost-window boundary, physical input, pixel/audio, third observers and lifecycle/overlaps |
 | Carrying slowdown | Login/cleanup modifier tests | Movement-speed balance |
-| Human shield | Server entry/cooldown/return; network stand mount and return | Damage redirection, chained shields, projectiles |
-| Helicopter spin / pickup | Inventory | Full pickup, orbit and launch |
-| Ground pound / mega pound | PAL dive/land resources; actual no-grief impact | Airborne trigger, landing, damage and mega branch |
-| Push / ready push | Inventory and lifecycle wiring | Impulse, contact, cooldown and immunity |
-| Fall catch | Inventory | Falling contact, fall-damage prevention and recovery |
-| Mario jump | Inventory | Bounce, cooldown and partner reaction |
+| Human shield | Earlier native entry/return/throw checkpoint fixes stale passenger PAL/first-person state. New all-six unarmored Survival workflow verifies native R/interaction/LMB shield, paired hold_shield/shield PAL through actual four-damage zombie-attack and world-ticked arrow redirection (carrier20/shield16 then20/12), local health transport, natural-cooldown exit, ordinary unprotected carrier hit (16/12), R drop/maps/mount/stand/PAL/first-person/input recovery. No new production change; exact preceding sit JARs and their 403-case server evidence retained in `shield-combat-core-matrix.json`. Prepared no-AI mob with triggered native attack, directed arrow/weapon stacks and test-only local-space query are fixtures | Other damage types/armor/source direction, chained shields, shield death/lifecycle, automatic combat AI, physical input and acoustic/pixel inspection |
+| Thrown-player spin / helicopter pickup | All six: creative checkpoint followed by fresh unarmored Survival R/native interaction/default mouse-charge throw, bound Shift glide with measured falling-speed cap, release/landing recovery, native pickup and upward launch with both clients observing the passenger link; rider remains mounted through the shared dive. Ordinary spin release retains real vanilla fall damage; SpinHandler physics unchanged | Other Survival loadouts/balance, lateral approaches, repeated entry, rider escape, water/fire/elytra combinations, other interruptions, physical input and acoustic/pixel output |
+| Ground pound / mega pound | All six: actual Shift normal dive and helicopter-release mega dive, native nearby-animal damage/impulse and no-grief floor check, both-client dive/landing PAL (at least four landing ticks), ground/pose/first-person/input recovery. Survival follow-up adds user-approved rider-only direct/blast/impulse protection and active-diver/mounted-rider FALL guard; immediate impact health 20/20, no seeded immunity/absorption, later unrelated damage and detached/finished fall controls. All six final arena runs finish normal/mega at 20/20; earlier detached-rider native fall loss remains separate. Strict local `spin-survival-core-matrix.json`: 381 server cases/176 codecs per build | Other Survival loadouts/balance, default terrain-destructive configuration, water/fire/elytra combinations, misses, repeated entry, lifecycle/ability overlaps and physical/acoustic/pixel validation |
+| Push / ready push | All six current candidates: actual R/Shift/right-mouse-poll default arming, native partner interaction, medium boost with actual flight/landing, both-client PAL, server launch/immunity record, Shift disarm and final R/PAL/first-person/movement recovery. No launch motion or action clocks seeded | Low/high/carried boosts, ceiling cap, repeat/cooldown/immunity boundaries, damage and interruptions; old non-ready handler is dormant upstream and here |
+| Fall catch | All six: actual R readiness, W walk off a ledge, native fall/damage hook, health stays 20 versus 11 in unready control; both-client catcher PAL, at least four playback ticks, first-person/state recovery and no miss cooldown. Fixed reset/playback packet order and missing completion; 365 server cases/176 codecs per target | Other heights/range misses, repeated entry, lifecycle/ability overlaps, physical input and acoustic/pixel output |
+| Mario jump | All six: vanilla W/Space head bounce, two entries without clearing cooldown, actual rise/landing, jumper/partner PAL roles and recovery; two out-of-range inputs produce no requests or launches. Fixed loss of accepted horizontal momentum; 365 server cases/176 codecs per target | Other directions, sprint, throws/mounts/ability overlaps, fall-damage balance, physical input, lifecycle and acoustic/pixel output |
 | Charged dap tiers | 22 input/matching cases; ordinary tier 0-2 delayed impact-sound/reset completion, cleanup and re-entry checks; shared positioning validity/identity/re-entry/timeout cases. Socket clients exercise bound G, unrelated results, pending cleanup/rejection, tier-1 PAL/first-person/movement recovery, and seeded ordinary-entry interruption preserving a replacement visual past the old reset | Default charge-window timing, complete tier 0/2 visual branches and higher-tier effects, exact audio/knockback/damage, broader interruption, physical input and real third observers |
 | Clean mid-tier dap | 17 server cases: native sound/shake/freeze completion, positioning/fallback controls, cleanup/reentry/handoffs, invalid participants and preservation of newer freezes/flair. Two clients complete actual bound-G clean entry with controlled clocks, verify PAL playback and native movement/first-person recovery, then cancel a seeded clean entry and retain replacement visuals beyond the old deadline | Default charge/release timing, all particles/audio/damage/knockback, actual lifecycle travel, physical keys and real shield-mechanic interruption |
 | Facing perfect dap | All six packaged profiles: 21 server cases, including real-time impact/completion, facing gate, target-distance clamp, coincident actors, cleanup/reentry/handoffs, invalid participants, new mounts/animations/freezes and charge rejection. Socket phases 63-72 observe bound-G entry, both PAL roles, native impact timestamp, rejected charge reentry and movement/first-person recovery, then seeded cancellation/replacement retained past 4083ms | Default charge/release timing and Black Flash rolls, actual lifecycle travel/reconnect, every aura/overlay frame, full auditory balance, physical keys and real shield ability interruption |
 | Ready pose / charge boundary | All six packaged profiles: 13 server cases cover push-ready handoff/completion, original grab/catch-ready rejection, active-push exclusion, rejected item/cooldown preserving armed readiness, late poses, stale sender instances, arming cleanup and preservation of immunity/jump/cooldown history. Socket phases 73-82 verify bound-G push-ready handoff, actual PAL/first-person recovery, late-pose rejection and bound R/G grab-ready rejection/recovery | Default push-arm hold/input, full push-launch physics, catch execution, high-five readiness overlaps, actual reconnect/travel and physical key input |
 | Non-facing perfect dap | All six packaged targets: 14 core cases (11 packaged-baseline failures plus three controls), five timing/release/turn boundary cases within 267 tests, and socket phases 83-92. Bound G, native impact, both PAL/first-person tracks, recovery and seeded interruption/replacement retention checked. Configuration-mutating QTE tests now use separate native environment batches after a traced interference reproduction | Default charge/release clocks and Black Flash rolls, airborne/underwater/shockwave physics, delayed positioning, real lifecycle travel, third observers and physical input; the first untraced re-entry failure is not directly attributed |
 | Legendary / old extender | Inventory; no-grief explosion source fixes; newer extender freeze survives retirement of a clean sequence and normal extender completion is a control. No direct calls to the old private extender starter found in either inspected official source inventory | Full legendary entry/transition, damage and interruption; extender is not advertised as a reachable new QTE feature |
-| Dap combo chain | Inventory | Complete multistage success and timeout |
+| Dap combo chain | All six: actual stationary held-G full charge and staggered releases on default clocks enter ordinary tier-3 chain; G-first/H-first button RNG controls, actual bound G/H single/three-press prompts, both-client extend/rapid/finale PAL, movement/first-person locks and full recovery; unanswered timeout. Native negative sends flair instead of QTE, client-only correction exposes server flair consumption, and two registered-router negatives isolate that server priority. New-config default enabled by user choice; explicit existing false preserved. Strict local `dap-combo-core-matrix.json`: 395 server cases/176 codecs per build. Input preflight requires 20 steady charged ticks; a separate traced 877ms-late simulated release is not a reason to widen gameplay windows | Survival balance, wrong/one-sided inputs, actual repeat/lifecycle/overlap and physical/acoustic/pixel output. Initial untraced entry miss and early-loader startup timeout remain unclassified. This does not certify the separate otherwise uncalled PerfectDapComboHandler entry |
 | Normal-facing / looping dap | All six packaged targets: fourteen core cases (ten failures/four controls against the prior JAR), plus nine boundaries within 267 tests. A single coincident-player failure was reproduced separately and fixed. Full socket flows observe real vanilla mutual confirmation, held-G loop/ending playback, PAL/first-person/movement recovery and interrupted partner cleanup preserving replacement visuals | Raw physical input, default charge timing, long pact/sealing playthroughs, real reconnect/travel, third observers, optional add-ons and broader concurrency |
-| Dap hold / group dap | Server interrupted three-player cleanup | Completed group move and join timing |
-| Fire dap / J combo | Released fire no longer builds while waiting; no-grief fire/explosion guards | Full fire-tier entry/combo, freeze recovery and sound |
-| Heaven dap / crater | Inventory; existing crater no-grief guards inspected | Full crater, whiteout/audio restoration and cancellation |
+| Dap hold / group dap | Seeded interrupted three-player cleanup; source reachability check finds no external starter caller and an unregistered UNKNOWN hold binding, matching both inspected official builds | Legacy mode is dormant, not an active port-only omission; restoring a normal entry/control flow would be an extension. Native group completion remains unverified |
+| Fire dap / G follow-up | Missing modern client registration and accepted-movement fixes retain their older 26.2 negatives/345-case checkpoint. All six current Survival-checkpoint artifacts now pass actual walking/held-G charge on default clocks, natural tier-5 release, timed G follow-up, both PAL roles and first-person/movement recovery with zero actor tracking losses. Strict local `dist/3.1.1-port.2/core-fire-hug-matrix.json` verifies unchanged 381-case/176-codec producers. Terrain-only movement sampling is deferred to the existing grounded preflight, not removed from gameplay checks | Survival damage/knockback balance, cancellation/timeout/overlap, mounted fire/Heaven, general mid-animation tracking replay, acoustic output and physical keys; earlier untraced misses remain unattributed |
+| Heaven dap / crater | All six: native held-G/W buildup, actual five-second max-fire readiness and original speed gate, natural tier-5 Heaven entry, paired Y500 PAL/first-person/temporary Survival flight, original 11.5-second return, complete white-overlay phase sequence, original nonzero/muted master and music restoration and native movement recovery after twenty seconds, health 20/20. Granted Speed-8 ends at distance ten before settled walking contact; prepared no-grief runway, no action clocks/flight/session state seeded. Old-JAR native return inside floor causes later fall deaths; DONE remains active and volume becomes one. Actual-feet return anchor, retiring DONE and owned volume restoration correct them. Two old-JAR helper failures/two controls within 399 cases/176 codecs per build; strict local `heaven-core-matrix.json` | Default destructive crater and third-party damage/push, earned speed, creative-flight preferences, repeat/lifecycle/cancellation/overlap, natural disable-flag behavior and physical/acoustic/pixel output. Carved-floor fixture proves anchor arithmetic only; native tests use no-grief. The current natural entry's enableHeavenDap gating needs checking separately from command registration |
 | Fusion / unfuse | Server window/pair cleanup; network client control delivery | Complete transformation/defuse; legacy entry is dormant upstream |
 | Meteor strike | Server grant/cleanup; actual no-grief impact | Targeting/countdown, default destructive impact and audio |
-| High five / normal / fast variants | Server hand-raise and cleanup | Actual paired contact, tier and timing |
-| Ready five | Server readiness gate and arm cleanup | Full contact move |
+| High five / normal / fast variants | All six current candidates: actual bound-H ordinary tier 0, mixed tier 1, paired sprint tier 2 and explosive tier 3 contacts, repeat ordinary entry, timed two-player H combo, both PAL clips and first-person/movement recovery with zero tracking losses. Accepted locomotion replaces impulse speed; three native-tick movement regressions fail on the old JAR. Passive trace reproduces a dedicated S2C animation echo overwriting fast PAL; receive-only playback fixes it and native callbacks are guarded against echoes. Each exact candidate passes 351 installed-server tests and 176 codecs. Frozen local matrix: `dist/3.1.1-port.2/highfive-motion-matrix.json` | Passing, ready-five, fake-outs, one-sided/missed combo, interruption/lifecycle, acoustic output and physical keys. Earlier uninstrumented sprint/combo misses remain unclassified; later traces/passes alone do not attribute them. Prepared creative arena; explosive fixture uses vanilla Speed amplifier 8 |
+| Ready five | All six current candidates: actual R/H grounded contact and vanilla-jump airborne contact, impact callback, natural-cooldown repeat, both PAL clips, ready/final first-person and movement recovery. Early R cancellation at 100-199ms produces no later impact/movement or raised-hand lock. Pair-owned server cues replace detached threads; consumed H clears ordinary hand ownership. Fourteen direct pairing/config/handoff cases, with eleven old-JAR failures and a passing completion control among the original twelve. Each target passes 365 installed-server tests, 176 codecs and both startup profiles. Exact local matrix: `dist/3.1.1-port.2/readyfive-matrix.json` | Physical key dispatch, exact audiovisual output/air-arc balance, real lifecycle/observer and other ability overlaps. One measured out-of-window native attempt expires and retries without clock/state resets; an earlier uninstrumented repeat miss remains unclassified |
 | High-five pass | Disabled switch, scheduled work and both players' slow cleanup | Full passing contact and camera interruption |
 | High-five/dap combo | All declared client receivers installed | Full timed combo and cancellation |
 | Directional handshake | Eight server cases: arming/expiry, all four combinations, input gates, clashes, watchdog, cleanup, reentry and invalid ordinal; packaged PAL/HUD scene; two-client bound-key/streak/cancellation flow | Banked follow-ups/perfect timing, physical input, third observers and repeated live interruption |
 | Hype streak | Server stack and speed caps | Consecutive real high fives |
-| Ready hug / healing / QTE hug | Server pair cleanup; repaired PAL name | Full healing/timing and first-person views |
-| Huddle / free look | Server group/stand cleanup; seeded existing-session QTE receives both players' input and FAIL cleanup through the shared receiver; native geometry compiles | Full entry, three-client completed sequence, HUD and free look |
-| Kick / drop kick | Inventory | Hit selection, damage, cooldown and camera |
+| Ready hug / healing | Earlier natural R/Shift watchdog desync is corrected by server healing pulses refreshing both existing client signals. All six current Survival-checkpoint artifacts pass native R/Shift entry, 6500ms paired PAL/regeneration-effect loop, Shift return to grab-ready and final R exit with first-person/movement recovery. Partner-specific refresh regression remains within 381 server cases/176 codecs and both startup profiles. Local `dist/3.1.1-port.2/core-fire-hug-matrix.json` also proves an audit-only R-release/Shift overlap with a controlled negative and the same corrected 240ms-R positive; default runs wait for actual R release. Grounded preflight still validates unlocked input before gameplay | Survival health restoration/damage, held-Shift/early cancellation, death/disconnect, watchdog fallback, stale packet overlap, repeated entry, physical keys and acoustic output; original untraced miss remains unattributed and no separate active QTE-hug entry is claimed |
+| Huddle / free look | Server group/stand cleanup; seeded shared QTE/FAIL cleanup. Same-artifact Fabric 26.3 control/negative prove a singleton cancellation crash; a guard-only run exposes uncancelled timers at shutdown. Modern upstream minimum-two guard and one-shot timer fixes pass actual two-client entry/fill, cancellation, completion/break/two-level reward, client recovery, settled timers and clean native exits on all six exact candidate JARs. Fresh installed-server suites also pass; local raw evidence stays separate | New complete 132-phase/runtime/lifecycle matrix, three-to-ten players, free look, observers and physical Shift/tap/break input |
+| Kick / drop kick | All six: native keyboard normal/short/full charge, 2/10 damage, knockback, both-client PAL, first-person/cooldown recovery; fixed stuck first-person state and single-player false miss | Default T/chat conflict (tests rebind K); misses, obstacles, armor, interruptions and acoustic/pixel feedback |
 | Slap / strong slap | All six packaged targets pass 300 tests, retaining sixteen strong core cases (twelve old-JAR failures/four controls) and seventeen delayed/status boundaries. Server completion, interrupted fire/hit/reset, reentry, role exclusion, expiry/cure and loaded-connection resistance cooldown are exercised. Socket phases 108-120 complete actual /slap arming, bound G charge/release, all six green windows, native PAL charge/hit and first-person/role-movement recovery, neck/pitch/muted categories, real resistance damage and native golden-apple use restoring sound settings/look control. This workflow seeds no charge/QTE/charge-loop/hit clocks. Existing dap absorption is retained and included in damage accounting. Actual menu disconnect clears local effects/restores volumes; a separate packaged 15-phase run earns status, reconnects the guest, preserves the original full three-minute expiry and cures a seeded second status through native enchanted-apple use. A synthetic old-connection callback preserves the actual rejoined effect | Completed food consumption, acoustic output, physical input, remaining ordinary-slap variants, other lifecycle/observer/overlap paths, unresolved intermittent QTE input failure and optional add-ons |
 | Ordinary slap follow-up | Preceding full packaged checkpoint: 26 core/seven boundary cases within 300 tests, plus phases 121-132. Owned delayed impacts/look release and front completion preserve newer interactions and recover PAL/first-person state. The changed held-fish input builds pass 321 development tests on all six targets, including 21 receiver/configuration cases with old-JAR fifteen-failure/six-control evidence. All six installable mods pass focused actual held-COD input with daps disabled at startup; both 26.2 loaders pass all four raw fish with daps enabled. Fourteen focused socket probes verify native inventory closure/camera/entity/flash and PAL/first-person/charge recovery. No native probe seeds the charge clock. Fish-only charges cannot pair into daps or build fire/Heaven readiness | Fresh complete six-target packaged/reconnect matrix for the changed input JARs, other fish native input on 26.1.2/26.3, broader configuration/ability overlaps, real lifecycle travel, exact effects/audio, airborne physics and observers |
 | Aerial slap burial | Eight server cases: support blocks, drift/suffocation, jump gate, successful/canceled/creative mining, timeout, cleanup, invalid targets and disable; client push-out suppression/recovery; two-client aerial slap/jump/mining rescue | Full physical input, dimensions/respawn/reconnect, rapid repeated slaps and look-lock overlap |
-| Sike / follow-up | Inventory | Complete fake-out and follow-up timing |
-| Spear strike | Inventory; no-grief interaction/fire guards inspected | Steering, collision, impact and return |
-| Clap / synchronized clap / Todo swap | Inventory; Todo slide server/GPU tests | Actual targeted swap and synchronized clap |
-| Fall dap / squash | Inventory | Damage, drops and recovery |
-| Sit / assisted stand-up | Native server command toggle, original-height restoration and maintenance; receiver checked with daps disabled | Full assisted stand-up sequence and client freeze recovery |
-| Mahito | Server enabled/disabled transfer; real crafting-menu result/take quantities | Drinking, shift-crafting, curse death and removal |
-| Black Flash | Server chance/zone boundaries; GPU animation registry, lightning and post effects | Complete timed paired/solo/redap chains |
+| Sike / follow-up | All six: actual H with pre-held use, natural G prompt/follow-up, NOYA/flicker, more than 1700ms frozen-input observations across old stun retirement, native damage/launch and paired animation/first-person/health/landing/input recovery; unanswered timeout and active mutual fake-out. Fresh-use-after-H handshake arm/disarm remains reachable. Three native negatives isolate accidental handshake arming, false-freeze retirement and animation reset; four server ownership/ordinary-control/cancellation cases within 419 cases/178 codecs per exact target | Unarmored Survival/food/terrain/programmatic-input fixtures are explicit. Physical input, every follow-up frame, exact audiovisual effects, late prompts, repeat/lifecycle/overlap and complete paired-handshake follow-ups are not certified |
+| Spear strike | All six: modern held-spear/trident/item-token and any-item rules, preserved saved tuning, actual grab/charge/throw, normal/missile flight, paired flying/render snapshots, client steering/server acknowledgement, native primary damage, spent-missile guard and release/landing/control recovery; 415 installed-server cases/178 codecs | Creative/input/camera/NPC fixtures are explicit; Survival balance, fire/nuke, jump-only missile entry, physical item-use dispatch, passive ride-history retention, chains and broader lifecycle/observer checks are not certified |
+| Clap / synchronized clap / Todo swap | All six: actual bound V normal/medium/strong tiers, native delayed effects, synchronized two-player claps, live animal fear/movement, ray-selected grounded player swap and RMB two-target player/stand swap; both-client PAL/first-person recovery. Ported modern upstream busy guard, with an old-JAR failing grab-readiness control; 367 installed-server cases/176 codecs per target | Todo is granted as a prerequisite, not earned in this workflow; airborne slide/kick, target misses/obstructions, lifecycle combinations, physical input and acoustic/pixel output remain separate checks |
+| Fall dap / squash | All six: actual held-G charge and W ledge walk-off, natural 20-block/750ms fall readiness, both PAL tracks, Survival victim's native 10-base-damage result including helmet mitigation, exact main/offhand/helmet drops, original status amplifiers and full 25-second expiry, attacker/victim state/first-person/input recovery; out-of-range miss restores normal charge before release. Creative non-flying attacker, prepared terrain/inventory. Eight two-tick cases prove the swept descent correction while preserving endpoint/circular range/ascent and retired-history controls; old JAR fails vertical/diagonal crossings only. Strict local `fall-dap-core-matrix.json`: 389 server cases/176 codecs per build. Natural positive runs hit within the original endpoint band; added crossing behavior is proven separately by the seeded regressions | Survival-attacker fall damage, other heights/loadouts, jump balance, repeated entry/lifecycle/overlap, physical input and acoustic/pixel output |
+| Sit / assisted stand-up | All six: native `/sit` and registered F hold/release, actual paired sit/reach/pickup/stand-up PAL with four observed ticks per phase, role-specific first-person/input freeze, unchanged lift/reset timing, 20/20 health and original-height recovery, command re-entry/toggle. Range control preserves sitting and clears helper reach without pickup. Preceding Fabric JAR reproduces accumulated lift FALL damage; owned fall-distance resets correct it. Four seeded-debt/ordinary-damage server cases within 403 cases/176 codecs per build; strict local `sit-core-matrix.json`. Prepared unarmored Survival actors, native command packets/raw-key shim, no post-setup action clocks/states/motion seeded | Physical F/offhand-swap dispatch, pickup interruption/lifecycle and detached-cue ownership, acoustic/pixel output and third observers |
+| Mahito | All six: completed native potion use to effect/bottle, real carried-slot and paired G transfer, original two/six-second curse clocks, continuous victim PAL/marker until actual death, both native sound decoders, magic death/reentrant cleanup, vanilla instance-replacing respawn and paired health/input recovery. Native milk use to bucket removes the effect before G and prevents curse/death beyond 6500ms. Three production corrections have retained native failures; six server boundaries within 425 cases/178 codecs per exact build. Earlier real crafting-menu result/take quantities remain historical evidence | Prepared unarmored Survival/food/terrain/respawn/input fixtures; later test-only random Black Flash exclusion is explicit. Physical/crosshair input, acoustic/pixel output, every dap tier, shift-crafting and broader observer/lifecycle/overlap checks are not certified |
+| Black Flash | All six: native perfect G dap with test-only roll chance 1.0, three actual G re-dap presses, ordered four-link bursts/windows, paired PAL/first-person/frozen-input samples, earned rewards/stat writes and natural recovery; unanswered first window expires after one hit. Preceding JAR reproduces stuck first-person mode after empty PAL/no freeze; normal local 34-tick expiry now stops that mode. Existing server chance/zone and GPU registry/lightning/post evidence remains historical | Physical/acoustic/pixel checks, operator always-on control, desynchronized/missed later windows, broader observers/lifecycle/overlap and earned Todo slide/kick remain separate. Both retained official variants' solo test helpers have no active registered entry; no separate active solo mode is promised |
 | Todo slide / kick | Server step-height/fluid walking/cleanup; GPU aura/afterimages and cancellation | Actual moving partner swap, collision/kick and reward loop |
-| Black Flash rewards / stats | Inventory | Reward thresholds, persistence and reconnect |
+| Black Flash rewards / stats | All six native paired workflows: actual per-link grants heal prepared 12-health Survival actors to 20, grant 8 absorption and stack Todo/Strength/Regeneration by the original 1200 ticks; server count deltas four for full chain and one for timeout. Exact final live UUID/name/count totals match the saved stats file, including runs loading existing totals | Stacking cap, pre-existing higher/infinite effects, full leaderboard command/UI, restart/reconnect persistence and earned Todo attack loop are not certified |
 | Hand spin | Network C2S arming, sustained two-client orbit beyond watchdog/start/release and vanilla movement-lock recovery; GPU concurrent observer tracks/expiry | Strength/monke/damage branches, third observer and four real participants |
 | Spin Yeet | Network start, role-specific roll and release; server launched-state cleanup/no-grief | Full-speed throw/impact, all targets and lifecycle transitions |
 | Bros | Network arming/pair/end and vanilla movement-lock recovery; server pair cleanup and no-grief rush | Cooperative movement and all shield/ability branches |
@@ -161,7 +288,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Animation resources | PAL parses 153 files / 155 named animations; referenced IDs resolve | Every animation/camera/clothing combination not visually checked |
 | Impact VFX | GPU flat silhouettes, chrome, grade, chroma, radial blur, lightning and aura | Armor/held-item tint, third-party shaderpacks and first-person coverage incomplete |
 | Geometry / mixins | Immutable vertex capture/replay, transforms/attributes; 25 available configured targets; wide/slim inherited clothing transforms checked | Optional MCA target absent; member existence is not complete behavioral proof; clothing checks are not every animation/armor combination |
-| Sound / subtitles | Referenced shipped paths/subtitles resolve; actual modern clean-dap/follow recordings restored with checksum evidence | No comprehensive auditory playthrough; `dap.hit` still uses a documented alias |
+| Sound / subtitles | Referenced shipped paths/subtitles resolve; actual modern clean-dap/follow recordings restored with checksum evidence; Mahito's original mislabeled MP3 converted to Vorbis and decoded by both native clients on all six targets | No comprehensive auditory playthrough; `dap.hit` still uses a documented alias; separate `true_friendship.ogg` remains MP3-encoded and needs the normal pact/audio pass |
 | Configuration | Disabled protocol profiles on both loaders/all versions, with 15 registration gates off; charge start/release explicitly rejected even when daps were disabled at startup; runtime pending-pair disable tested. Shared QTE startup/dispatch is independent of dap enablement | Other feature combinations, full QTE ability sequences and configuration values remain open; `enableDapFusion` remains a dormant upstream setting |
 | Fabric client commands | All three versions execute shake/impact-frame toggles and reset with the native Fabric command source and feedback | Settings-screen mouse/keyboard navigation not fully exercised |
 | No-grief | Actual ground-pound, meteor, thrown fire/wall/trail, Bros rush and Spin Yeet terrain tests | Not a general-purpose claim-protection integration; other mods can mutate terrain |

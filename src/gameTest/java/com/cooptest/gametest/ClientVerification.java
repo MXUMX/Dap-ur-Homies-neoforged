@@ -347,7 +347,7 @@ public final class ClientVerification {
                 for (var part : java.util.List.of(model.rightSleeve, model.leftSleeve, model.rightPants,
                         model.leftPants, model.jacket, model.hat)) poses.put(part, part.storePose());
                 com.cooptest.platform.RenderData.set(state, PlayerPoseSnapshot.KEY, new PlayerPoseSnapshot(id, false, false,
-                    false, false, false, 0, scenario == 0 ? PoseState.GRABBED : PoseState.NONE,
+                    false, false, false, 0, false, scenario == 0 ? PoseState.GRABBED : PoseState.NONE,
                     scenario == 1, true, scenario == 2, 0, -1, -1, -1, 0, 0,
                     com.cooptest.client.CoopAnimationHandler.AnimState.NONE));
                 model.setupAnim(state);
