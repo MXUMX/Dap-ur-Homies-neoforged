@@ -2,6 +2,7 @@ package com.cooptest;
 
 import com.cooptest.platform.PayloadTypeRegistry;
 import com.cooptest.platform.ServerPlayNetworking;
+import com.cooptest.platform.ServerLivingEntityEvents;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -25,6 +26,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.level.EntityBasedExplosionDamageCalculator;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -52,6 +56,12 @@ public class GroundPoundHandler {
 
    public static void register() {
       registerPayloads();
+      ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+         if (!(entity instanceof ServerPlayer player) || !source.is(DamageTypes.FALL)) return true;
+         if (diving.contains(player.getUUID())) return false;
+         return !(player.getVehicle() instanceof ServerPlayer spinner && diving.contains(spinner.getUUID())
+            && player.getUUID().equals(SpinHandler.pendingGroundPoundRider.get(spinner.getUUID())));
+      });
       ServerPlayNetworking.registerGlobalReceiver(
          GroundPoundHandler.GroundPoundStartPayload.ID,
          (payload, context) -> {
@@ -130,7 +140,7 @@ public class GroundPoundHandler {
                      SpinHandler.detachRiderByIds(player.level().getServer(), id, riderId);
                   }
 
-                  executeImpact(player, heightFallen);
+                  executeImpact(player, heightFallen, riderId);
                   broadcastDiveSync(server, id, false);
                } else {
                   Vec3 vel = player.getDeltaMovement();
@@ -144,6 +154,10 @@ public class GroundPoundHandler {
    }
 
    private static void executeImpact(ServerPlayer player, double heightFallen) {
+      executeImpact(player, heightFallen, null);
+   }
+
+   private static void executeImpact(ServerPlayer player, double heightFallen, UUID riderId) {
       ServerLevel world = player.level();
       Vec3 pos = player.position();
       UUID id = player.getUUID();
@@ -160,7 +174,7 @@ public class GroundPoundHandler {
       double upwardPop = (0.3 + scaledPower * 0.5) * (isMega ? 1.8 : 1.0);
       AABB aoeBox = player.getBoundingBox().inflate(aoeRadius);
 
-      for (Entity entity : world.getEntities(player, aoeBox, e -> e instanceof LivingEntity && !e.isRemoved())) {
+      for (Entity entity : world.getEntities(player, aoeBox, e -> e instanceof LivingEntity && !e.isRemoved() && !e.getUUID().equals(riderId))) {
          double dx = entity.getX() - pos.x;
          double dz = entity.getZ() - pos.z;
          double dist = Math.sqrt(dx * dx + dz * dz);
@@ -180,7 +194,7 @@ public class GroundPoundHandler {
       }
 
       float explosionPower = isMega ? 6.0F : 3.5F;
-      world.explode(player, pos.x, pos.y, pos.z, explosionPower, false,
+      world.explode(player, null, riderId == null ? null : new RiderSafeExplosionCalculator(player, riderId), pos.x, pos.y, pos.z, explosionPower, false,
          CoopMovesConfig.get().noGriefMode ? ExplosionInteraction.NONE : ExplosionInteraction.TNT);
       int rings = (int)(scaledPower * 3.0) + 1;
 
@@ -224,6 +238,8 @@ public class GroundPoundHandler {
          world.playSound(null, pos.x, pos.y, pos.z, ModSounds.EXPLOSION_IMPACT, SoundSource.PLAYERS, 1.0F, 0.8F);
       }
 
+      PoseNetworking.poseStates.put(id, PoseState.NONE);
+      PoseNetworking.broadcastPoseChange(world.getServer(), id, PoseState.NONE);
       PoseNetworking.broadcastAnimState(player, 66);
       landStunEnd.put(player.getUUID(), System.currentTimeMillis() + 500L);
       player.setDeltaMovement(0.0, 0.0, 0.0);
@@ -269,6 +285,10 @@ public class GroundPoundHandler {
       return diving.contains(id);
    }
 
+   public static boolean isLanding(UUID id) {
+      return landStunEnd.containsKey(id);
+   }
+
    public static void markMegaPound(UUID id) {
       megaPound.add(id);
    }
@@ -279,6 +299,25 @@ public class GroundPoundHandler {
       landStunEnd.remove(id);
       megaPound.remove(id);
       SpinHandler.pendingGroundPoundRider.remove(id);
+   }
+
+   private static final class RiderSafeExplosionCalculator extends EntityBasedExplosionDamageCalculator {
+      private final UUID riderId;
+
+      private RiderSafeExplosionCalculator(ServerPlayer spinner, UUID riderId) {
+         super(spinner);
+         this.riderId = riderId;
+      }
+
+      @Override
+      public boolean shouldDamageEntity(Explosion explosion, Entity entity) {
+         return !entity.getUUID().equals(riderId) && super.shouldDamageEntity(explosion, entity);
+      }
+
+      @Override
+      public float getKnockbackMultiplier(Entity entity) {
+         return entity.getUUID().equals(riderId) ? 0.0F : super.getKnockbackMultiplier(entity);
+      }
    }
 
    public record GroundPoundStartPayload() implements CustomPacketPayload {

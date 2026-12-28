@@ -17,7 +17,9 @@ public class MahitoClientHandler {
          if (context.client().level != null) {
             for (Player player : context.client().level.players()) {
                if (player.getUUID().equals(playerId)) {
-                  CoopAnimationHandler.playMahitoAnimation(player);
+                  if (CoopAnimationHandler.getAnimState(playerId) != CoopAnimationHandler.AnimState.MAHITO) {
+                     CoopAnimationHandler.playMahitoAnimation(player);
+                  }
                   break;
                }
             }

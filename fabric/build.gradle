@@ -150,3 +150,11 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['-Xmaxerrs', '1000']
 }
 jar { from(new File(root, 'LICENSE')) { rename { 'LICENSE_coopmoves' } } }
+
+tasks.register('verifyRelease', Exec) {
+    dependsOn tasks.named('jar')
+    workingDir root
+    commandLine 'node', new File(root, 'scripts/audit-fabric-release.mjs').absolutePath,
+            target, project.version.toString(), tasks.named('jar').get().archiveFile.get().asFile.absolutePath
+}
+tasks.named('check') { dependsOn tasks.named('verifyRelease') }

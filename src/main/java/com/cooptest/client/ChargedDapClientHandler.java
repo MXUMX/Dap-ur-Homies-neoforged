@@ -336,7 +336,7 @@ public class ChargedDapClientHandler {
                         wasKeyPressed = chargedDapKey.isDown();
                      } else if (HuddleClientHandler.blocksG()) {
                         wasKeyPressed = chargedDapKey.isDown();
-                     } else if (DapFlairClientHandler.isArmed()) {
+                     } else if (DapFlairClientHandler.isArmed() && !QTEClientHandler.isActive()) {
                         wasKeyPressed = chargedDapKey.isDown();
                      } else if (!FireComboClientHandler.isArmed() && !isLocalPlayerFireDapFrozen()) {
                         if (SikeFollowUpClientHandler.isArmed()) {

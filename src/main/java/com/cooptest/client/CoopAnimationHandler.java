@@ -200,6 +200,8 @@ public class CoopAnimationHandler {
    private static final int POP_DURATION_TICKS = 8;
    private static final int KICK_DURATION_TICKS = 20;
    private static final int DROP_KICK_DURATION_TICKS = 35;
+   // The catch clip is 1.375s; finish on the first whole tick after it ends.
+   private static final int CATCH_DURATION_TICKS = 28;
    private static final int HIGHFIVE_SIKE_DURATION_TICKS = 29;
    private static final int GROUND_POUND_LAND_DURATION_TICKS = 10;
    private static final int SLAP_DURATION_TICKS = 19;
@@ -574,7 +576,6 @@ public class CoopAnimationHandler {
                               case FIRE_DAP_CHARGE_IDLE:
                               case PUSH_IDLE:
                               case PUSHING:
-                              case CATCHING:
                               case MAHITO:
                               case HIGHFIVE_HIT_COMBO:
                               case DAP_CHARGE_FALL_START:
@@ -673,8 +674,10 @@ public class CoopAnimationHandler {
                                           animStates.put(playerId, CoopAnimationHandler.AnimState.GRAB_HOLDING);
                                        }
                                     } else {
+                                       controller.stopTriggeredAnimation();
                                        controller.stop();
                                        if (isLocalPlayer) {
+                                          FirstPersonAnimationTest.stop();
                                           syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                        } else {
                                           animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
@@ -891,10 +894,24 @@ public class CoopAnimationHandler {
                                     chargeStartTime.remove(playerId);
                                  }
                                  break;
+                              case CATCHING:
+                                 if (startTime != null && currentTime - startTime >= CATCH_DURATION_TICKS) {
+                                    controller.stop();
+                                    if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
+                                       syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
+                                    } else {
+                                       animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
+                                    }
+
+                                    chargeStartTime.remove(playerId);
+                                 }
+                                 break;
                               case KICK:
                                  if (startTime != null && currentTime - startTime >= 20L) {
                                     controller.stop();
                                     if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
                                        syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                     } else {
                                        animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
@@ -907,6 +924,7 @@ public class CoopAnimationHandler {
                                  if (startTime != null && currentTime - startTime >= 35L) {
                                     controller.stop();
                                     if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
                                        syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                     } else {
                                        animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
@@ -1219,6 +1237,7 @@ public class CoopAnimationHandler {
                                  if (startTime != null && currentTime - startTime >= 34L) {
                                     controller.stop();
                                     if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
                                        syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                     } else {
                                        animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
@@ -1438,6 +1457,7 @@ public class CoopAnimationHandler {
                   controller.triggerAnimation(CATCH_ANIM);
                   syncAnimState(playerId, CoopAnimationHandler.AnimState.CATCHING);
                   Minecraft client = Minecraft.getInstance();
+                  if (client.level != null) chargeStartTime.put(playerId, client.level.getGameTime());
                   if (client.player != null && client.player.getUUID().equals(playerId)) {
                      FirstPersonAnimationTest.showBothHands();
                   }
@@ -1465,6 +1485,7 @@ public class CoopAnimationHandler {
       }
    }
 
+   // Dedicated server high-five callbacks must not echo their fallback animation back.
    public static void playHighFiveStart(Player player) {
       if (initialized) {
          if (player instanceof AbstractClientPlayer clientPlayer) {
@@ -1474,7 +1495,7 @@ public class CoopAnimationHandler {
                PlayerAnimationController controller = getController(clientPlayer);
                if (controller != null) {
                   controller.triggerAnimation(HIGHFIVE_START_ANIM);
-                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_START);
+                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_START, false);
                   Minecraft client = Minecraft.getInstance();
                   if (client.player != null && client.player.getUUID().equals(playerId)) {
                      FirstPersonAnimationTest.playHighFiveStart();
@@ -1495,7 +1516,7 @@ public class CoopAnimationHandler {
                PlayerAnimationController controller = getController(clientPlayer);
                if (controller != null) {
                   controller.triggerAnimation(HIGHFIVE_END_ANIM);
-                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_END);
+                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_END, false);
                   chargeStartTime.put(playerId, Minecraft.getInstance().level.getGameTime());
                }
             } catch (Exception var4) {
@@ -1513,7 +1534,7 @@ public class CoopAnimationHandler {
                   PlayerAnimationController controller = getController(clientPlayer);
                   if (controller != null) {
                      controller.triggerAnimation(HIGHFIVE_HIT_ANIM);
-                     syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_HIT);
+                     syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_HIT, false);
                      chargeStartTime.put(playerId, Minecraft.getInstance().level.getGameTime());
                      Minecraft client = Minecraft.getInstance();
                      if (client.player != null && client.player.getUUID().equals(playerId)) {
@@ -2575,6 +2596,8 @@ public class CoopAnimationHandler {
                   if (client.level != null) {
                      long worldTime = client.level.getGameTime();
                      switch (state) {
+                        case GRAB_THROWING:
+                        case CATCHING:
                         case DAP_HIT:
                         case FIRE_DAP_HIT:
                         case HIGHFIVE_END:
@@ -2631,7 +2654,6 @@ public class CoopAnimationHandler {
                         case PUSH_START:
                         case PUSH_IDLE:
                         case PUSHING:
-                        case CATCHING:
                         case MAHITO:
                         case HIGHFIVE_START:
                         case HIGHFIVE_HIT_COMBO:
@@ -2933,7 +2955,7 @@ public class CoopAnimationHandler {
                PlayerAnimationController controller = getController(clientPlayer);
                if (controller != null) {
                   controller.triggerAnimation(HIGHFIVE_SIKE_ANIM);
-                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_SIKE);
+                  syncAnimState(playerId, CoopAnimationHandler.AnimState.HIGHFIVE_SIKE, false);
                   chargeStartTime.put(playerId, Minecraft.getInstance().level.getGameTime());
                   Minecraft client = Minecraft.getInstance();
                   if (client.player != null && client.player.getUUID().equals(playerId)) {

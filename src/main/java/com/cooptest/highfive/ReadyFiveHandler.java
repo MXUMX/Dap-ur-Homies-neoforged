@@ -2,13 +2,17 @@ package com.cooptest.highfive;
 
 import com.cooptest.PoseNetworking;
 import com.cooptest.PoseState;
+import com.cooptest.CoopMovesConfig;
+import com.cooptest.client.CoopAnimationHandler.AnimState;
 import com.cooptest.platform.PayloadTypeRegistry;
 import com.cooptest.platform.PlayerLookup;
 import com.cooptest.platform.ServerPlayNetworking;
 import com.cooptest.platform.ServerTickEvents;
+import com.cooptest.platform.ServerLifecycleEvents;
 import com.cooptest.spin.HandSpinHandler;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -47,8 +51,8 @@ public class ReadyFiveHandler {
    public static final long SHAKE_MS = 120L;
    public static final int ANIM_JUMP_HIGH = 127;
    private static final int ANIM_NONE = 0;
-   private static final Map<UUID, Long> handRaised = new HashMap<>();
-   private static final Map<UUID, Long> active = new HashMap<>();
+   private static final Map<UUID, Arm> handRaised = new HashMap<>();
+   private static final Map<UUID, Session> active = new HashMap<>();
    private static final Map<UUID, Long> cooldowns = new HashMap<>();
    private static final List<ReadyFiveHandler.PendingRepos> pendingRepos = new ArrayList<>();
 
@@ -57,6 +61,7 @@ public class ReadyFiveHandler {
    }
 
    public static boolean onHandRaise(ServerPlayer player) {
+      if (!CoopMovesConfig.get().enableHighFive) return false;
       UUID id = player.getUUID();
       if (active.containsKey(id)) {
          return true;
@@ -77,26 +82,33 @@ public class ReadyFiveHandler {
          return true;
       }
 
-      handRaised.put(id, now);
+      handRaised.put(id, new Arm(player, player.level(), now));
       return true;
    }
 
    public static void register() {
       ServerTickEvents.END_SERVER_TICK.register(server -> {
+         tickSessions(server);
          drainPendingRepos();
-         expireStale();
+         expireStale(server);
          tryPair(server);
+      });
+      ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+         for (Session session : new HashSet<>(active.values())) if (session.server == server) detach(session);
+         handRaised.entrySet().removeIf(entry -> entry.getValue().world.getServer() == server);
+         cooldowns.clear();
       });
    }
 
-   private static void expireStale() {
+   private static void expireStale(MinecraftServer server) {
       long now = System.currentTimeMillis();
-      handRaised.entrySet().removeIf(e -> now - e.getValue() > 400L);
+      handRaised.entrySet().removeIf(e -> e.getValue().world.getServer() == server
+         && (!CoopMovesConfig.get().enableHighFive || now - e.getValue().time > PAIR_WINDOW_MS || !valid(e.getValue().player, e.getValue().world, server)));
       cooldowns.entrySet().removeIf(e -> now >= e.getValue());
-      active.entrySet().removeIf(e -> now - e.getValue() > 1667L);
    }
 
    private static void tryPair(MinecraftServer server) {
+      if (!CoopMovesConfig.get().enableHighFive) return;
       if (handRaised.size() >= 2) {
          long now = System.currentTimeMillis();
          List<UUID> ids = new ArrayList<>(handRaised.keySet());
@@ -109,9 +121,12 @@ public class ReadyFiveHandler {
                   ServerPlayer p1 = server.getPlayerList().getPlayer(a);
                   ServerPlayer p2 = server.getPlayerList().getPlayer(b);
                   if (p1 != null && p2 != null && p1.level() == p2.level()) {
-                     Long t1 = handRaised.get(a);
-                     Long t2 = handRaised.get(b);
-                     if (t1 != null && t2 != null && Math.abs(t1 - t2) <= 400L) {
+                     Arm t1 = handRaised.get(a);
+                     Arm t2 = handRaised.get(b);
+                     if (t1 != null && t2 != null && t1.player == p1 && t2.player == p2
+                           && valid(p1, t1.world, server) && valid(p2, t2.world, server)
+                           && now - t1.time <= PAIR_WINDOW_MS && now - t2.time <= PAIR_WINDOW_MS
+                           && Math.abs(t1.time - t2.time) <= PAIR_WINDOW_MS) {
                         Vec3 r1 = reachPoint(p1);
                         Vec3 r2 = reachPoint(p2);
                         double reachDist = Math.hypot(r1.x - r2.x, r1.z - r2.z);
@@ -142,41 +157,58 @@ public class ReadyFiveHandler {
       UUID idb = b.getUUID();
       MinecraftServer server = a.level().getServer();
       if (server != null) {
-         boolean air = !a.onGround() && !b.onGround();
-         active.put(ida, now);
-         active.put(idb, now);
+         Session session = new Session(a, b);
+         active.put(ida, session);
+         active.put(idb, session);
          PoseNetworking.broadcastAnimState(a, 127);
          PoseNetworking.broadcastAnimState(b, 127);
-         scheduleYawLerp(a, b, 4);
-         scheduleYawLerp(b, a, 4);
-         if (air) {
+         if (session.air) {
             equalizeArcs(a, b);
          }
+      }
+   }
 
-         schedule(server, 170L, () -> {
-            Vec3[] deltas = computeMeetDeltas(a, b, air);
+   private static void tickSessions(MinecraftServer server) {
+      for (Session session : new HashSet<>(active.values())) {
+         if (session.server != server) continue;
+         if (!session.current()) { cancel(session); continue; }
+         long elapsed = (System.nanoTime() - session.startedAt) / 1_000_000;
+         int yawStep = (int)Math.min(YAW_LERP_TICKS, elapsed / 50);
+         if (yawStep > session.yawStep) {
+            session.yawStep = yawStep;
+            lerpYaw(session.a, session.startYawA, session.targetYawA, yawStep);
+            lerpYaw(session.b, session.startYawB, session.targetYawB, yawStep);
+         }
+         if (!session.slid && elapsed >= SLIDE_START_MS) {
+            session.slid = true;
+            Vec3[] deltas = computeMeetDeltas(session.a, session.b, session.air);
             if (deltas != null) {
-               pendingRepos.add(new ReadyFiveHandler.PendingRepos(a, deltas[0], 5));
-               pendingRepos.add(new ReadyFiveHandler.PendingRepos(b, deltas[1], 5));
+               pendingRepos.add(new PendingRepos(session, session.a, deltas[0], SLIDE_TICKS));
+               pendingRepos.add(new PendingRepos(session, session.b, deltas[1], SLIDE_TICKS));
             }
-         });
-         schedule(server, 420L, () -> impact(a, b, air));
-         schedule(server, 500L, () -> {
-            Vec3 dir = horizontalBetween(a, b);
+         }
+         if (!session.impacted && elapsed >= IMPACT_MS) {
+            session.impacted = true;
+            impact(session.a, session.b, session.air);
+         }
+         if (!session.current()) { cancel(session); continue; }
+         if (!session.pushed && elapsed >= PUSH_BACK_MS) {
+            session.pushed = true;
+            Vec3 dir = horizontalBetween(session.a, session.b);
             if (dir != null) {
-               pendingRepos.add(new ReadyFiveHandler.PendingRepos(a, dir.scale(-0.5), 4));
-               pendingRepos.add(new ReadyFiveHandler.PendingRepos(b, dir.scale(0.5), 4));
+               pendingRepos.add(new PendingRepos(session, session.a, dir.scale(-PUSH_BACK), PUSH_BACK_TICKS));
+               pendingRepos.add(new PendingRepos(session, session.b, dir.scale(PUSH_BACK), PUSH_BACK_TICKS));
             }
-         });
-         schedule(server, 667L, () -> {
-            restore(a);
-            restore(b);
+         }
+         if (!session.finished && elapsed >= ANIM_END_MS) {
+            session.finished = true;
             long end = System.currentTimeMillis();
-            active.remove(ida);
-            active.remove(idb);
-            cooldowns.put(ida, end + 300L);
-            cooldowns.put(idb, end + 300L);
-         });
+            cooldowns.put(session.a.getUUID(), end + COOLDOWN_MS);
+            cooldowns.put(session.b.getUUID(), end + COOLDOWN_MS);
+            restore(session, session.a);
+            restore(session, session.b);
+         }
+         if (session.finished && pendingRepos.stream().noneMatch(r -> r.session == session)) detach(session);
       }
    }
 
@@ -232,13 +264,14 @@ public class ReadyFiveHandler {
       }
    }
 
-   private static void restore(ServerPlayer p) {
-      if (p != null) {
-         MinecraftServer server = p.level().getServer();
-         if (server != null) {
+   private static void restore(Session session, ServerPlayer p) {
+      Session owner = active.get(p.getUUID());
+      if (present(p, session.world, session.server) && (owner == null || owner == session)) {
+         if (PoseNetworking.poseStates.getOrDefault(p.getUUID(), PoseState.NONE) == PoseState.GRAB_READY && session.ownsAnimation(p)) {
             PoseNetworking.broadcastAnimState(p, 0);
-            PoseNetworking.poseStates.put(p.getUUID(), PoseState.GRAB_READY);
-            PoseNetworking.broadcastPoseChange(server, p.getUUID(), PoseState.GRAB_READY);
+            PoseState pose = p.isPassenger() || p.isVehicle() ? PoseState.NONE : PoseState.GRAB_READY;
+            PoseNetworking.poseStates.put(p.getUUID(), pose);
+            PoseNetworking.broadcastPoseChange(session.server, p.getUUID(), pose);
          }
       }
    }
@@ -261,43 +294,34 @@ public class ReadyFiveHandler {
       return len < 1.0E-4 ? null : new Vec3(dx / len, 0.0, dz / len);
    }
 
-   private static void scheduleYawLerp(ServerPlayer player, ServerPlayer target, int ticks) {
-      MinecraftServer server = player.level().getServer();
-      if (server != null) {
-         Vec3 toTarget = target.position().subtract(player.position());
-         float targetYaw = (float)Math.toDegrees(Math.atan2(-toTarget.x, toTarget.z));
-         float startYaw = player.getYRot();
-         new Thread(() -> {
-            for (int i = 1; i <= ticks; i++) {
-               float t = (float)i / ticks;
-               float newYaw = startYaw + Mth.wrapDegrees(targetYaw - startYaw) * t;
-
-               try {
-                  Thread.sleep(50L);
-               } catch (InterruptedException ignored) {
-                  return;
-               }
-
-               server.execute(() -> {
-                  player.setYRot(newYaw);
-                  player.setYHeadRot(newYaw);
-                  player.setYBodyRot(newYaw);
-               });
-            }
-         }).start();
-      }
+   private static void lerpYaw(ServerPlayer player, float start, float target, int step) {
+      float yaw = start + Mth.wrapDegrees(target - start) * ((float)step / YAW_LERP_TICKS);
+      player.setYRot(yaw);
+      player.setYHeadRot(yaw);
+      player.setYBodyRot(yaw);
    }
 
-   private static void schedule(MinecraftServer server, long delayMs, Runnable work) {
-      new Thread(() -> {
-         try {
-            Thread.sleep(delayMs);
-         } catch (InterruptedException ignored) {
-            return;
-         }
+   private static boolean present(ServerPlayer player, ServerLevel world, MinecraftServer server) {
+      return player.level() == world && server.getPlayerList().getPlayer(player.getUUID()) == player
+         && player.isAlive() && !player.isRemoved() && !player.isSpectator();
+   }
 
-         server.execute(work);
-      }).start();
+   private static boolean valid(ServerPlayer player, ServerLevel world, MinecraftServer server) {
+      return present(player, world, server) && !player.isPassenger() && !player.isVehicle()
+         && PoseNetworking.poseStates.getOrDefault(player.getUUID(), PoseState.NONE) == PoseState.GRAB_READY;
+   }
+
+   private static void detach(Session session) {
+      active.remove(session.a.getUUID(), session);
+      active.remove(session.b.getUUID(), session);
+      pendingRepos.removeIf(r -> r.session == session);
+   }
+
+   private static void cancel(Session session) {
+      if (active.get(session.a.getUUID()) != session && active.get(session.b.getUUID()) != session) return;
+      detach(session);
+      restore(session, session.a);
+      restore(session, session.b);
    }
 
    private static void drainPendingRepos() {
@@ -305,7 +329,7 @@ public class ReadyFiveHandler {
 
       while (it.hasNext()) {
          ReadyFiveHandler.PendingRepos r = it.next();
-         if (r.player != null && !r.player.isRemoved() && r.remainingTicks > 0) {
+         if (r.session.current() && r.remainingTicks > 0) {
             Vec3 step = r.remainingDelta.scale(1.0 / r.remainingTicks);
             Vec3 pos = r.player.position();
             com.cooptest.neoforge.PlayerActions.teleport(r.player, pos.x + step.x, pos.y, pos.z + step.z);
@@ -321,25 +345,60 @@ public class ReadyFiveHandler {
    }
 
    public static boolean isActive(UUID id) {
-      return active.containsKey(id);
+      Session session = active.get(id);
+      return session != null && !session.finished;
    }
 
    public static void cleanup(UUID id) {
       handRaised.remove(id);
-      active.remove(id);
+      Session session = active.get(id);
+      if (session != null) cancel(session);
       cooldowns.remove(id);
-      pendingRepos.removeIf(r -> r.player != null && r.player.getUUID().equals(id));
    }
 
    private static final class PendingRepos {
+      final Session session;
       final ServerPlayer player;
       Vec3 remainingDelta;
       int remainingTicks;
 
-      PendingRepos(ServerPlayer player, Vec3 delta, int ticks) {
+      PendingRepos(Session session, ServerPlayer player, Vec3 delta, int ticks) {
+         this.session = session;
          this.player = player;
          this.remainingDelta = delta;
          this.remainingTicks = Math.max(1, ticks);
+      }
+   }
+
+   private record Arm(ServerPlayer player, ServerLevel world, long time) {}
+
+   private static final class Session {
+      final ServerPlayer a, b;
+      final ServerLevel world;
+      final MinecraftServer server;
+      final long startedAt = System.nanoTime();
+      final boolean air;
+      final float startYawA, startYawB, targetYawA, targetYawB;
+      int yawStep;
+      boolean slid, impacted, pushed, finished;
+
+      Session(ServerPlayer a, ServerPlayer b) {
+         this.a = a; this.b = b; world = a.level(); server = world.getServer();
+         air = !a.onGround() && !b.onGround();
+         startYawA = a.getYRot(); startYawB = b.getYRot();
+         Vec3 difference = b.position().subtract(a.position());
+         targetYawA = (float)Math.toDegrees(Math.atan2(-difference.x, difference.z));
+         Vec3 reverse = a.position().subtract(b.position());
+         targetYawB = (float)Math.toDegrees(Math.atan2(-reverse.x, reverse.z));
+      }
+      boolean current() {
+         return CoopMovesConfig.get().enableHighFive && active.get(a.getUUID()) == this && active.get(b.getUUID()) == this
+            && valid(a, world, server) && valid(b, world, server) && ownsAnimation(a) && ownsAnimation(b);
+      }
+      boolean ownsAnimation(ServerPlayer player) {
+         int animation = PoseNetworking.serverAnimation(player.getUUID());
+         return animation == ANIM_NONE || animation == ANIM_JUMP_HIGH
+            || finished && (animation == AnimState.GRAB_READY.ordinal() || animation == AnimState.GRAB_READY_IDLE.ordinal());
       }
    }
 

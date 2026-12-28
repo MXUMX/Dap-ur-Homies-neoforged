@@ -123,6 +123,10 @@ public class PoseNetworking {
                   ServerPlayNetworking.send(sender, new PoseNetworking.AnimStateSyncPayload(id, own));
                }
             } else {
+               // A late ready-loop frame must not replace an authoritative holding or released pose.
+               if ((animState == CoopAnimationHandler.AnimState.GRAB_READY.ordinal()
+                     || animState == CoopAnimationHandler.AnimState.GRAB_READY_IDLE.ordinal())
+                     && poseStates.getOrDefault(id, PoseState.NONE) != PoseState.GRAB_READY) return;
                for (ServerPlayer player : context.server().getPlayerList().getPlayers()) {
                   if (!player.getUUID().equals(id)) {
                      ServerPlayNetworking.send(player, new PoseNetworking.AnimStateSyncPayload(id, animState));
@@ -295,7 +299,7 @@ public class PoseNetworking {
       }
    }
 
-   static int serverAnimation(UUID playerId) {
+   public static int serverAnimation(UUID playerId) {
       return serverAnim.getOrDefault(playerId, CoopAnimationHandler.AnimState.NONE.ordinal());
    }
 

@@ -122,6 +122,13 @@ final class StrongSlapRejoinNetworkAudit {
                 System.out.println("[Strong Rejoin Audit] Original 180000ms status expired without reseeding clocks");
                 // This second status is a separate item-cure fixture, not another earned six-stage slap.
                 neck().put(b, System.currentTimeMillis() + 180000);
+                try {
+                    var owner = StrongSlapHandler.class.getDeclaredField("neckServers"); owner.setAccessible(true);
+                    @SuppressWarnings("unchecked") var servers = (Map<UUID, MinecraftServer>)owner.get(null);
+                    servers.put(b, server);
+                } catch (NoSuchFieldException ignored) {
+                    // Retained pre-ownership artifacts remain valid negative/control producers.
+                } catch (IllegalAccessException e) { throw new IllegalStateException(e); }
                 ServerPlayNetworking.send(victim, new StrongSlapHandler.NeckBrokenPayload(b, 180000));
                 NetworkVerification.expect(server, 123, "strong_rejoin_reapplied");
             }

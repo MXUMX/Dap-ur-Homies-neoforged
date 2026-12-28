@@ -320,6 +320,9 @@ public class ReadyHugHandler {
    }
 
    private static void applyEffects(ServerPlayer a, ServerPlayer b) {
+      // Keep the client's watchdog alive while the server still owns this hug.
+      ServerPlayNetworking.send(a, new ReadyHugHandler.HugSessionPayload(true, b.getUUID()));
+      ServerPlayNetworking.send(b, new ReadyHugHandler.HugSessionPayload(true, a.getUUID()));
       a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 1, false, false));
       b.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 1, false, false));
       Vec3 pos = a.position().add(b.position()).scale(0.5).add(0.0, 1.2, 0.0);

@@ -47,7 +47,7 @@ public class HeavenCrater {
    public static Vec3 start(ServerLevel world, Vec3 handPos, ServerPlayer p1, ServerPlayer p2, boolean carve) {
       int x = Mth.floor(handPos.x);
       int z = Mth.floor(handPos.z);
-      int feetY = Mth.floor(handPos.y - 1.4);
+      int feetY = Mth.floor(Math.min(p1.getY(), p2.getY()));
       int surfaceY = world.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z);
       int groundY = Math.min(feetY, surfaceY);
       HeavenCrater.Settings cfg = new HeavenCrater.Settings(CoopMovesConfig.get(), carve);

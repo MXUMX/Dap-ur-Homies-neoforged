@@ -4,6 +4,7 @@ import com.cooptest.platform.PayloadTypeRegistry;
 import com.cooptest.platform.ServerPlayConnectionEvents;
 import com.cooptest.platform.ServerPlayNetworking;
 import com.cooptest.platform.ServerTickEvents;
+import com.cooptest.platform.ServerLifecycleEvents;
 import com.cooptest.platform.UseItemCallback;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -59,6 +60,7 @@ public class StrongSlapHandler {
    private static final Map<UUID, StrongSlapHandler.SlapSession> sessions = new HashMap<>();
    private static final Map<UUID, UUID> victimToAtk = new HashMap<>();
    private static final Map<UUID, Long> neckBroken = new HashMap<>();
+   private static final Map<UUID, MinecraftServer> neckServers = new HashMap<>();
    private static final Map<UUID, Long> lastTortureMs = new HashMap<>();
    private static final Map<UUID, Long> lastResistDamageMs = new HashMap<>();
    private static final Random TORTURE_RNG = new Random();
@@ -77,7 +79,7 @@ public class StrongSlapHandler {
       ServerPlayNetworking.registerGlobalReceiver(StrongSlapHandler.NeckResistPayload.ID, (payload, ctx) -> {
          ServerPlayer victim = ctx.player();
          UUID id = victim.getUUID();
-         if (ctx.server().getPlayerList().getPlayer(id) == victim && neckBroken.containsKey(id)) {
+         if (ctx.server().getPlayerList().getPlayer(id) == victim && neckServers.get(id) == ctx.server() && neckBroken.containsKey(id)) {
             long now = System.currentTimeMillis();
             if (now - lastResistDamageMs.getOrDefault(id, 0L) >= 600L) {
                lastResistDamageMs.put(id, now);
@@ -86,15 +88,19 @@ public class StrongSlapHandler {
          }
       });
       ServerTickEvents.END_SERVER_TICK.register(StrongSlapHandler::tick);
+      ServerLifecycleEvents.SERVER_STOPPING.register(StrongSlapHandler::clearServerState);
       ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
          UUID id = handler.getPlayer().getUUID();
          Long expiry = neckBroken.get(id);
-         if (expiry != null) {
+         if (expiry != null && neckServers.get(id) == server) {
             long remaining = expiry - System.currentTimeMillis();
             if (remaining > 0L) {
                ServerPlayNetworking.send(handler.getPlayer(), new StrongSlapHandler.NeckBrokenPayload(id, remaining));
             } else {
                neckBroken.remove(id);
+               neckServers.remove(id);
+               lastTortureMs.remove(id);
+               lastResistDamageMs.remove(id);
             }
          }
       });
@@ -105,7 +111,7 @@ public class StrongSlapHandler {
 
          ItemStack stack = player.getItemInHand(hand);
          boolean isGoldenApple = stack.is(Items.GOLDEN_APPLE) || stack.is(Items.ENCHANTED_GOLDEN_APPLE);
-         if (isGoldenApple && neckBroken.containsKey(player.getUUID())) {
+         if (isGoldenApple && neckServers.get(player.getUUID()) == world.getServer() && neckBroken.containsKey(player.getUUID())) {
             cureNeckBroken((ServerPlayer)player);
          }
 
@@ -232,6 +238,7 @@ public class StrongSlapHandler {
 
       for (Entry<UUID, Long> entry : neckBroken.entrySet()) {
          UUID id = entry.getKey();
+         if (neckServers.get(id) != server) continue;
          if (now >= entry.getValue()) {
             cured.add(id);
          } else {
@@ -255,6 +262,7 @@ public class StrongSlapHandler {
 
       cured.forEach(idx -> {
          neckBroken.remove(idx);
+         neckServers.remove(idx);
          lastTortureMs.remove(idx);
          lastResistDamageMs.remove(idx);
          ServerPlayer p = server.getPlayerList().getPlayer(idx);
@@ -363,6 +371,7 @@ public class StrongSlapHandler {
       victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0, false, false));
       ServerPlayNetworking.send(victim, new SlapHandler.ScreenClosePayload(session.victimId));
       neckBroken.put(session.victimId, System.currentTimeMillis() + NECK_BROKEN_MS);
+      neckServers.put(session.victimId, session.server);
       sendLookLock(victim, false);
       session.victimLookReleased = true;
       ServerPlayNetworking.send(victim, new StrongSlapHandler.NeckBrokenPayload(session.victimId, NECK_BROKEN_MS));
@@ -397,12 +406,28 @@ public class StrongSlapHandler {
 
    private static void cureNeckBroken(ServerPlayer player) {
       UUID id = player.getUUID();
+      if (neckServers.get(id) != player.level().getServer()) return;
       neckBroken.remove(id);
+      neckServers.remove(id);
       lastTortureMs.remove(id);
       lastResistDamageMs.remove(id);
       sendFreeze(player, false);
       sendLookLock(player, false);
       ServerPlayNetworking.send(player, new StrongSlapHandler.NeckBrokenPayload(id, 0L));
+   }
+
+   private static void clearServerState(MinecraftServer server) {
+      for (SlapSession session : new ArrayList<>(sessions.values())) {
+         if (session.server == server) cancelSession(server, session, null);
+      }
+      for (UUID id : new ArrayList<>(neckServers.keySet())) {
+         if (neckServers.get(id) == server) {
+            neckServers.remove(id);
+            neckBroken.remove(id);
+            lastTortureMs.remove(id);
+            lastResistDamageMs.remove(id);
+         }
+      }
    }
 
    public static void onPlayerLeave(UUID id) {

@@ -257,7 +257,8 @@ public class KickHandler {
          }
       }
 
-      if (isDropKick && playerHits.size() == 1) {
+      boolean singlePlayerDropKick = isDropKick && playerHits.size() == 1;
+      if (singlePlayerDropKick) {
          ServerPlayer other = playerHits.get(0);
          Vec3 mid = player.position().add(other.position()).scale(0.5).add(0.0, 1.0, 0.0);
          world.sendParticles(ParticleTypes.EXPLOSION, mid.x, mid.y, mid.z, 2, 0.3, 0.3, 0.3, 0.0);
@@ -275,10 +276,9 @@ public class KickHandler {
 
          world.playSound(null, mid.x, mid.y, mid.z, (SoundEvent)SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2F, 0.8F);
          world.playSound(null, mid.x, mid.y, mid.z, ModSounds.EXPLOSION_IMPACT, SoundSource.PLAYERS, 1.0F, 0.7F);
-         hitAny = false;
       }
 
-      if (hitAny && isDropKick) {
+      if (hitAny && isDropKick && !singlePlayerDropKick) {
          world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 1.0F, 1.0F);
          world.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.EXPLOSION_IMPACT, SoundSource.PLAYERS, 0.9F, 0.9F);
       } else if (!hitAny) {

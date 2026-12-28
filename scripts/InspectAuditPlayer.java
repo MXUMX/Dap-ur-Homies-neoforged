@@ -11,6 +11,7 @@ class InspectAuditPlayer {
         var result = new LinkedHashMap<String, Object>();
         result.put("health", tag.getFloatOr("Health", Float.NaN));
         result.put("absorption", tag.getFloatOr("AbsorptionAmount", Float.NaN));
+        result.put("entityInvulnerable", tag.getBooleanOr("Invulnerable", false));
         result.put("gameType", tag.getIntOr("playerGameType", -1));
         result.put("foodLevel", tag.getIntOr("foodLevel", -1));
         for (var key : new String[]{"active_effects", "abilities"}) result.put(key, String.valueOf(tag.get(key)));

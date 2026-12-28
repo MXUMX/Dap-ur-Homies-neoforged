@@ -23,9 +23,9 @@ public class PlayerEntityRendererMixin {
     @Inject(method = "setupRotations(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V", at = @At("TAIL"))
     private void rotateGrabbedPlayer(AvatarRenderState state, PoseStack matrices, float bodyRot, float scale, CallbackInfo ci) {
         var snapshot = com.cooptest.platform.RenderData.get(state, PlayerPoseSnapshot.KEY);
-        if (snapshot == null || snapshot.pose() != PoseState.GRABBED) return;
+        if (snapshot == null || snapshot.pose() != PoseState.GRABBED && !snapshot.spearFlying()) return;
         var animation = snapshot.animation();
-        if (animation == CoopAnimationHandler.AnimState.SPIN || animation == CoopAnimationHandler.AnimState.GROUND_POUND_DIVE) return;
+        if (!snapshot.spearFlying() && (animation == CoopAnimationHandler.AnimState.SPIN || animation == CoopAnimationHandler.AnimState.GROUND_POUND_DIVE)) return;
         matrices.mulPose(Axis.YP.rotationDegrees(bodyRot - snapshot.holderYaw()));
         matrices.translate(0, .9, 0);
         matrices.mulPose(Axis.XP.rotationDegrees(90));

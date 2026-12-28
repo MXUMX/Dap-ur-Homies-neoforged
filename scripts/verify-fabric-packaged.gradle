@@ -13,6 +13,11 @@ gradle.projectsEvaluated {
             def digest = { file -> java.security.MessageDigest.getInstance('SHA-512').digest(file.bytes).encodeHex().toString() }
             if (!pal.isFile() || digest(pal) != release.sha512) throw new GradleException('PAL distribution checksum mismatch; run node scripts/cache-audit-pal.mjs from the source root')
             def artifact = project.tasks.getByName('jar').archiveFile.get().asFile
+            if (project.findProperty('packaged_world_switch_only') == 'true' && project.findProperty('world_switch_baseline') == 'true') {
+                def retained = new groovy.json.JsonSlurper().parse(project.file('../audit/dap-item-handoff.json')).matrix["fabric-${target}"]
+                artifact = project.file('../' + retained.artifact.storedPath)
+                if (digest(artifact) != retained.sha512) throw new GradleException('Incorrect published world-switch baseline archive')
+            }
             if (project.findProperty('packaged_slap_input_only') == 'true' && project.findProperty('slap_input_baseline') == 'true') {
                 def pinned = new groovy.json.JsonSlurper().parse(project.file('../audit/ordinary-slap-current-matrix.json')).matrix["fabric-${target}"]
                 artifact = project.file('../' + pinned.retainedArtifact.storedPath)
@@ -32,8 +37,54 @@ gradle.projectsEvaluated {
                 def world = new File(base, 'client/saves/New World')
                 if (!new File(world, 'level.dat').isFile()) throw new GradleException('Packaged Fabric fixture world is missing')
                 project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/AuditWorld')) }
+                if (options.worldSwitch) project.sync { spec -> spec.from(world); spec.into(new File(directory, 'saves/world-switch-next')) }
             }
             new File(directory, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:4\nsimulationDistance:5\n'
+            if (project.findProperty('packaged_huddle_group') == 'true') new File(directory, 'options.txt').append('maxFps:60\n')
+            if (project.findProperty('packaged_readyfive_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_kick_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_fallcatch_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_falldap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_dapcombo_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+            }
+            if (project.findProperty('packaged_heaven_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+                def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+            }
+            if (project.findProperty('packaged_sit_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_shield_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_spear_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+            }
+            if (project.findProperty('packaged_sike_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+            if (project.findProperty('packaged_blackflash_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                def config = new File(directory, 'config/coopmoves_blackflash_config.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([blackFlashChance: 1.0])
+            }
+            if (project.findProperty('packaged_mahito_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                def config = new File(directory, 'config/coopmoves_blackflash_config.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([blackFlashChance: 0.0])
+            }
+            if (project.findProperty('packaged_air_input') == 'true') {
+                def view = (project.findProperty('air_view_distance') ?: (project.findProperty('air_input_mode') == 'elytra' ? '16' : '4')).toInteger()
+                if (view < 2 || view > 32) throw new GradleException('Invalid air scene view distance')
+                new File(directory, 'options.txt').append("maxFps:60\nenableVsync:false\nrenderDistance:${view}\n")
+            }
+            if (project.findProperty('packaged_mario_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_clap_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_spin_pound') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\n')
+            if (project.findProperty('packaged_spin_pound') == 'true') {
+                def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+            }
             if (options.slapInput) {
                 def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                 config.text = groovy.json.JsonOutput.toJson([enableDap: project.findProperty('slap_input_dap') != 'false', enableSlap: true])
@@ -49,6 +100,85 @@ gradle.projectsEvaluated {
             def command = [run.javaLauncher.get().executablePath.asFile.absolutePath]
             command.addAll(run.allJvmArgs)
             command.addAll(run.jvmArgumentProviders.collectMany { it.asArguments() })
+            if (project.findProperty('packaged_clap_input') == 'true') command.add('-Dcoopmoves.clapInputAudit=true')
+            if (project.findProperty('packaged_spin_pound') == 'true') {
+                command.add('-Dcoopmoves.spinPoundInputAudit=true')
+                command.add("-Dcoopmoves.spinPoundMode=${project.findProperty('spin_pound_mode') ?: 'glide'}")
+                if (project.findProperty('spin_pound_grab_delay')) command.add("-Dcoopmoves.spinPoundGrabDelay=${project.findProperty('spin_pound_grab_delay')}")
+                if (project.findProperty('spin_pound_delay_ready') == 'true') command.add('-Dcoopmoves.spinPoundDelayReady=true')
+                if (project.findProperty('spin_pound_survival') == 'true') command.add('-Dcoopmoves.spinPoundSurvival=true')
+            }
+            if (project.findProperty('packaged_mario_input') == 'true') command.add('-Dcoopmoves.marioInputAudit=true')
+            if (project.findProperty('mario_miss') == 'true') command.add('-Dcoopmoves.marioMiss=true')
+            if (project.findProperty('mario_end_input') == 'true') command.add('-Dcoopmoves.marioEndInput=true')
+            if (project.findProperty('packaged_fallcatch_input') == 'true') command.add('-Dcoopmoves.fallCatchInputAudit=true')
+            if (project.findProperty('packaged_falldap_input') == 'true') command.add('-Dcoopmoves.fallDapInputAudit=true')
+            if (project.findProperty('falldap_miss') == 'true') command.add('-Dcoopmoves.fallDapMiss=true')
+            if (project.findProperty('packaged_dapcombo_input') == 'true') command.add('-Dcoopmoves.dapComboInputAudit=true')
+            if (project.findProperty('dapcombo_timeout') == 'true') command.add('-Dcoopmoves.dapComboTimeout=true')
+            if (project.findProperty('dapcombo_seed')) command.add("-Dcoopmoves.dapComboSeed=${project.findProperty('dapcombo_seed')}")
+            if (project.findProperty('packaged_heaven_input') == 'true') command.add('-Dcoopmoves.heavenInputAudit=true')
+            if (project.findProperty('heaven_muted') == 'true') command.add('-Dcoopmoves.heavenMuted=true')
+            if (project.findProperty('packaged_sit_input') == 'true') command.add('-Dcoopmoves.sitInputAudit=true')
+            if (project.findProperty('sit_out_of_range') == 'true') command.add('-Dcoopmoves.sitOutOfRange=true')
+            if (project.findProperty('packaged_shield_input') == 'true') command.add('-Dcoopmoves.shieldInputAudit=true')
+            if (project.findProperty('shield_local_storage') == 'true') command.add('-Dcoopmoves.auditLocalStorageProbe=true')
+            if (project.findProperty('packaged_spear_input') == 'true') {
+                command.addAll(['-Dcoopmoves.spearInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+                if (project.findProperty('spear_missile') == 'true') command.add('-Dcoopmoves.spearMissileAudit=true')
+            }
+            if (project.findProperty('packaged_sike_input') == 'true') command.addAll(['-Dcoopmoves.sikeInputAudit=true',
+                '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.sikeInputMode=${project.findProperty('sike_input_mode') ?: 'followup'}"])
+            if (project.findProperty('packaged_mahito_input') == 'true') {
+                command.addAll(['-Dcoopmoves.mahitoInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+                if (project.findProperty('mahito_milk') == 'true') command.add('-Dcoopmoves.mahitoMilkAudit=true')
+            }
+            if (project.findProperty('packaged_blackflash_input') == 'true') {
+                command.addAll(['-Dcoopmoves.blackFlashInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+                if (project.findProperty('blackflash_timeout') == 'true') command.add('-Dcoopmoves.blackFlashTimeout=true')
+            }
+            if (project.findProperty('packaged_air_input') == 'true') {
+                command.addAll(['-Dcoopmoves.airInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.airInputMode=${project.findProperty('air_input_mode') ?: 'steering'}"])
+                if (project.findProperty('air_end_tick_jump') == 'true') command.add('-Dcoopmoves.airEndTickJump=true')
+                if (project.findProperty('air_tracking_trace') == 'true') command.add('-Dcoopmoves.airTrackingTrace=true')
+                command.add("-Dcoopmoves.airViewDistance=${project.findProperty('air_view_distance') ?: (project.findProperty('air_input_mode') == 'elytra' ? '16' : '4')}")
+            }
+            if (project.findProperty('fallcatch_miss') == 'true') command.add('-Dcoopmoves.fallCatchMiss=true')
+            if (project.findProperty('packaged_kick_input') == 'true') command.add('-Dcoopmoves.kickInputAudit=true')
+            if (project.findProperty('kick_variant')) command.add("-Dcoopmoves.kickVariant=${project.findProperty('kick_variant')}")
+            if (project.findProperty('kick_chat_probe') == 'true') command.add('-Dcoopmoves.kickChatProbe=true')
+            if (project.findProperty('packaged_grab_input') == 'true') command.add('-Dcoopmoves.grabInputAudit=true')
+            if (project.findProperty('grab_input_push') == 'true') command.add('-Dcoopmoves.grabPushFollowup=true')
+            if (project.findProperty('packaged_readyhug_input') == 'true') {
+                command.add('-Dcoopmoves.readyHugInputAudit=true')
+                if (project.findProperty('readyhug_r_hold')) command.add("-Dcoopmoves.readyHugRHoldMs=${project.findProperty('readyhug_r_hold')}")
+            }
+            if (project.findProperty('packaged_readyfive_input') == 'true') command.add('-Dcoopmoves.readyFiveInputAudit=true')
+            if (project.findProperty('readyfive_air') == 'true') command.add('-Dcoopmoves.readyFiveAir=true')
+            if (project.findProperty('readyfive_cancel') == 'true') command.add('-Dcoopmoves.readyFiveCancel=true')
+            if (project.findProperty('packaged_highfive_input') == 'true') command.add('-Dcoopmoves.highFiveInputAudit=true')
+            if (project.findProperty('highfive_variant')) command.add("-Dcoopmoves.highFiveVariant=${project.findProperty('highfive_variant')}")
+            if (project.findProperty('packaged_fire_input') == 'true') {
+                command.add('-Dcoopmoves.fireDapInputAudit=true')
+                if (project.findProperty('fire_input_rebind') == 'true') command.add('-Dcoopmoves.fireDapRebind=true')
+                if (project.findProperty('fire_input_trace') == 'true') command.add('-Dcoopmoves.fireDapTrace=true')
+                if (project.findProperty('fire_input_entry') == 'charge') command.add('-Dcoopmoves.fireDapMovingCharge=true')
+            }
+            if (project.findProperty('packaged_huddle_group') == 'true') {
+                command.add('-Dcoopmoves.huddleGroupAudit=true')
+                command.add("-Dcoopmoves.huddleGroupCancel=${options.groupMode ?: project.findProperty('huddle_group_cancel') ?: 'none'}")
+                if (project.findProperty('huddle_group_trace') == 'true') command.add('-Dcoopmoves.huddleGroupTrace=true')
+                if (project.findProperty('huddle_group_capture') == 'true') command.add('-Dcoopmoves.huddleGroupCapture=true')
+                if (project.findProperty('huddle_group_yaw') == 'true') command.add('-Dcoopmoves.huddleGroupYaw=true')
+            }
+            if (project.findProperty('packaged_huddle_probe') == 'true') {
+                command.add('-Dcoopmoves.huddleProbe=true')
+                command.add("-Dcoopmoves.huddleProbeCancel=${project.findProperty('huddle_probe_cancel') ?: 'true'}")
+            }
+            if (options.worldSwitch) {
+                command.add('-Dcoopmoves.strongWorldSwitchAudit=true')
+                command.add("-Dcoopmoves.worldSwitchControl=${new File(base, 'world-switch-control.txt').absolutePath}")
+            }
             if (options.rejoin) command.add('-Dcoopmoves.strongRejoinOnlyAudit=true')
             if (options.slapInput) {
                 command.add("-Dcoopmoves.ordinarySlapHeldFishAudit=${project.findProperty('slap_input_fish') ?: 'cod'}")
@@ -65,6 +195,10 @@ gradle.projectsEvaluated {
                 "-Dcoopmoves.expectedPal=${release.filename}", '-cp', classpath, run.mainClass.get()])
             command.addAll(run.args ?: [])
             command.addAll(run.argumentProviders.collectMany { it.asArguments() })
+            if (options.username) {
+                if (!command.contains('--username')) throw new GradleException('Missing native username argument')
+                for (int i = 0; i < command.size() - 1; i++) if (command[i] == '--username') command[i + 1] = options.username
+            }
             def log = new File(base, "${directoryName}.log")
             logger.lifecycle("Launching packaged Fabric ${target} ${name}; log ${log}")
             [process: new ProcessBuilder(command.collect { it.toString() }).directory(directory)
@@ -85,6 +219,469 @@ gradle.projectsEvaluated {
                 }
             }
             try {
+                if (project.findProperty('packaged_grab_input') == 'true') {
+                    def label = project.findProperty('grab_input_label') ?: 'GrabInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid grab input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Grab Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Grab input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Grab Input] PASS:', '[Grab Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Grab Input] COMPLETE on guest'])
+                    if (project.findProperty('grab_input_push') == 'true' && !host.log.text.contains('[Grab Push] PASS:')) throw new GradleException('Push follow-up did not finish')
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: (1..(project.findProperty('grab_input_push') == 'true' ? 20 : 13)).toList(),
+                        pushFollowup: project.findProperty('grab_input_push') == 'true', boundReadiness: true, nativePartnerInteraction: true,
+                        rawMousePollShim: true, clocksSeeded: false, mountsSeeded: false, throwMotionSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_readyhug_input') == 'true') {
+                    def label = project.findProperty('readyhug_input_label') ?: 'ReadyHugInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid hug input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Ready Hug Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Hug input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Ready Hug Input] PASS:', '[Ready Hug Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Ready Hug Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: [1, 2, 3, 4, 5], boundReadiness: true, rawCrouchPollShim: true,
+                        readinessRHoldMs: (project.findProperty('readyhug_r_hold') ?: '120').toInteger(), clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_spin_pound') == 'true') {
+                    def mode = project.findProperty('spin_pound_mode') ?: 'glide'
+                    if (!(mode in ['glide', 'pound', 'helicopter'])) throw new GradleException('Invalid spin/pound mode')
+                    def label = project.findProperty('spin_pound_label') ?: "SpinPound-${mode}"
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid spin/pound label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Spin Pound] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Spin/pound host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ["[Spin Pound] PASS: mode=${mode}", '[Spin Pound] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Spin Pound] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        mode: mode, phases: (1..8).toList(), boundRShift: true, nativeInteraction: true, rawMousePollShim: true,
+                        fixedThrowAim: true, noGriefFixture: true, survivalFixture: project.findProperty('spin_pound_survival') == 'true', grabDelayTicks: (project.findProperty('spin_pound_grab_delay') ?: '1').toInteger(), delayedReadyRelay: project.findProperty('spin_pound_delay_ready') == 'true', motionSeeded: false, clocksSeeded: false, mountsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_clap_input') == 'true') {
+                    def label = project.findProperty('clap_input_label') ?: 'ClapCore'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid clap label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Clap Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Clap host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Clap Input] PASS:', '[Clap Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Clap Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..17).toList(), boundV: true, startTickInput: true, todoEffectFixture: true, rawMousePollShim: true, fixedAimFixture: true,
+                        clocksSeeded: false, targetsSeeded: false, swapPositionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_mario_input') == 'true') {
+                    def label = project.findProperty('mario_input_label') ?: 'MarioInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid Mario label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Mario Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Mario host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Mario Input] PASS:', '[Mario Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Mario Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
+                        vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_blackflash_input') == 'true') {
+                    def timeout = project.findProperty('blackflash_timeout') == 'true'
+                    def label = timeout ? 'BlackFlash-timeout' : 'BlackFlash-chain'
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Black Flash Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Black Flash host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Black Flash Input] PASS:', '[Black Flash Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Black Flash Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: [1, 2], timeout: timeout, survival: true, nativeG: true, clocksSeeded: false,
+                        rewardsSeeded: false, statsSeeded: false, blackFlashChance: 1.0]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_mahito_input') == 'true') {
+                    def milk = project.findProperty('mahito_milk') == 'true'
+                    def label = milk ? 'Mahito-milk' : 'Mahito-normal'
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Mahito Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Mahito host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Mahito Input] PASS:', '[Mahito Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Mahito Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: milk ? [1, 2, 20, 21, 22, 3, 4, 6] : (1..6).toList(), milk: milk, survival: true,
+                        nativeConsumables: true, nativeG: true, clocksSeeded: false, curseStateSeeded: false, nativeRespawn: !milk, continuousCurse: !milk]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_sike_input') == 'true') {
+                    def mode = project.findProperty('sike_input_mode') ?: 'followup'
+                    if (!(mode in ['followup', 'timeout', 'mutual', 'handshake-control'])) throw new GradleException('Invalid Sike mode')
+                    def label = "Sike-${mode}"
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Sike Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Sike host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Sike Input] PASS:', '[Sike Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Sike Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..4).toList(), mode: mode, survival: true, nativeHRmbG: true, clocksSeeded: false, actionStateSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_spear_input') == 'true') {
+                    def label = project.findProperty('spear_input_label') ?: 'SpearInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid spear label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Spear Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Spear host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Spear Input] PASS:', '[Spear Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Spear Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..7).toList(), missile: project.findProperty('spear_missile') == 'true', creativeNonFlying: true,
+                        nativeGrabThrowAndItemInput: true, worldManagedTarget: true, launchPitch: 0, clocksSeeded: false, spearStateSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_air_input') == 'true') {
+                    def label = project.findProperty('air_input_label') ?: 'AirInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid air label')
+                    def mode = project.findProperty('air_input_mode') ?: 'steering'
+                    if (!(mode in ['steering', 'elytra'])) throw new GradleException('Invalid air mode')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Air Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Air host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Air Input] PASS:', '[Air Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Air Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..7).toList(), mode: mode, creativeNonFlying: true, nativeGrabThrowAndKeys: true,
+                        clocksSeeded: false, motionOrThrowStateSeeded: false, localStorageProbe: true,
+                        startTickJump: project.findProperty('air_end_tick_jump') != 'true',
+                        viewDistance: (project.findProperty('air_view_distance') ?: (mode == 'elytra' ? '16' : '4')).toInteger()]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_shield_input') == 'true') {
+                    def label = project.findProperty('shield_input_label') ?: 'ShieldInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid shield label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Shield Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Shield host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Shield Input] PASS:', '[Shield Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Shield Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..8).toList(), survival: true, nativeGrabAndLmb: true, nativeMobAttack: true,
+                        worldTickedArrow: true, clocksSeeded: false, grabOrShieldStateSeeded: false,
+                        localStorageProbe: project.findProperty('shield_local_storage') == 'true']) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_sit_input') == 'true') {
+                    def label = project.findProperty('sit_input_label') ?: 'SitInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid sit label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Sit Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Sit host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Sit Input] PASS:', '[Sit Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Sit Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..7).toList(), survival: true, outOfRange: project.findProperty('sit_out_of_range') == 'true',
+                        nativeSitCommands: true, registeredFPoll: true, clocksSeeded: false, sitOrPickupStateSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_heaven_input') == 'true') {
+                    def label = project.findProperty('heaven_input_label') ?: 'HeavenInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid Heaven label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Heaven Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Heaven host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Heaven Input] PASS:', '[Heaven Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Heaven Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..4).toList(), survival: true, speedAmplifier: 8, speedEndsAtDistance: 10, noGriefMode: true,
+                        initialMasterVolume: project.findProperty('heaven_muted') == 'true' ? 0.0 : 0.375,
+                        contactStopDistance: 2.7, contactSpeedLimit: 0.03,
+                        nativeGAndForward: true, clocksSeeded: false, flightOrHeavenStateSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_dapcombo_input') == 'true') {
+                    def label = project.findProperty('dapcombo_input_label') ?: 'DapComboInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid dap-combo label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Dap Combo] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Dap-combo host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Dap Combo] PASS:', '[Dap Combo] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Dap Combo] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..3).toList(), timeout: project.findProperty('dapcombo_timeout') == 'true', startupComboDefault: true,
+                        noGriefMode: true, nativeGAndH: true, buttonSeed: project.findProperty('dapcombo_seed'), clocksSeeded: false, comboStateSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_falldap_input') == 'true') {
+                    def label = project.findProperty('falldap_input_label') ?: 'FallDapInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid fall-dap label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Fall Dap] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fall-dap host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 3, ['[Fall Dap] PASS:', '[Fall Dap] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Fall Dap] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: (1..5).toList(), miss: project.findProperty('falldap_miss') == 'true', nativeGAndForward: true,
+                        creativeAttacker: true, survivalVictim: true, clocksSeeded: false, fallMotionSeeded: false, squashStateSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_fallcatch_input') == 'true') {
+                    def label = project.findProperty('fallcatch_input_label') ?: 'FallCatchInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid fall-catch label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Fall Catch Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fall-catch host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Fall Catch Input] PASS:', '[Fall Catch Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Fall Catch Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: [1, 2, 3], miss: project.findProperty('fallcatch_miss') == 'true',
+                        boundReadiness: true, vanillaForward: true, fallMotionSeeded: false, damageInjected: false, clocksSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_kick_input') == 'true') {
+                    def label = project.findProperty('kick_input_label') ?: 'KickInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid kick input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Kick Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Kick host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Kick Input] PASS:', '[Kick Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Kick Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, variant: project.findProperty('kick_variant') ?: 'normal',
+                        chatProbe: project.findProperty('kick_chat_probe') == 'true', fullKeyboardDispatch: true,
+                        testRebindK: project.findProperty('kick_chat_probe') != 'true', clocksSeeded: false, sprintSeeded: false, attackMotionSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_readyfive_input') == 'true') {
+                    def label = project.findProperty('readyfive_input_label') ?: 'ReadyFiveInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid ready-five input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Ready Five Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Ready-five host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Ready Five Input] PASS:', '[Ready Five Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Ready Five Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: (1..(project.findProperty('readyfive_cancel') == 'true' ? 4 : 6)).toList(), air: project.findProperty('readyfive_air') == 'true',
+                        cancel: project.findProperty('readyfive_cancel') == 'true',
+                        measuredWindowRetries: true, maxWindowAttempts: 3,
+                        boundReadiness: true, boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false, jumpMotionSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_highfive_input') == 'true') {
+                    def label = project.findProperty('highfive_input_label') ?: 'HighFiveInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid high five input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[High Five Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("High five input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[High Five Input] PASS:', '[High Five Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[High Five Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: project.findProperty('highfive_variant') && project.findProperty('highfive_variant') != 'normal' ? [1, 2] : [1, 2, 3, 4, 5],
+                        variant: project.findProperty('highfive_variant') ?: 'normal', boundHighFiveKey: true, clocksSeeded: false, sessionsSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_fire_input') == 'true') {
+                    def label = project.findProperty('fire_input_label') ?: 'FireDapInput'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid fire input label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Fire Dap Input] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fire input host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Fire Dap Input] PASS:', '[Fire Dap Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Fire Dap Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        clients: 2, phases: [1, 2, 3], realFireEntryApi: project.findProperty('fire_input_entry') != 'charge',
+                        actualMovingCharge: project.findProperty('fire_input_entry') == 'charge', rawKeyPollShim: true,
+                        rebind: project.findProperty('fire_input_rebind') == 'true', trace: project.findProperty('fire_input_trace') == 'true', clocksSeeded: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_huddle_group') == 'true') {
+                    def verifyGroup = { String cancellation, String label ->
+                        if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/) || !['none', 'founder', 'joiner'].contains(cancellation))
+                            throw new GradleException('Invalid huddle group label or mode')
+                        new File(base, "${label}-result.json").delete()
+                        def host = launch('NetworkHost', "${label}-host", [groupMode: cancellation]); children.add(host)
+                        def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                        while (!host.log.text.contains('[Huddle Group] Listening on loopback')) {
+                            if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Huddle group host failed: ${host.log}")
+                            Thread.sleep(500)
+                        }
+                        def guest = launch('NetworkGuest', "${label}-guest", [groupMode: cancellation]); children.add(guest)
+                        def third = launch('NetworkGuest', "${label}-third", [username: 'AuditThird', groupMode: cancellation]); children.add(third)
+                        complete(host, 3, ['[Huddle Group] PASS:', '[Huddle Group] COMPLETE on AuditHost'], guest)
+                        complete(guest, 1, ['[Huddle Group] COMPLETE on AuditGuest'])
+                        complete(third, 1, ['[Huddle Group] COMPLETE on AuditThird'])
+                        new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                            minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                            cancellation: cancellation, clients: 3, phases: (1..7).toList(), nativeBoundGCharge: true,
+                            domainShiftHoldTapBreakInput: true, clocksSeeded: false, membershipsSeeded: false,
+                            trace: project.findProperty('huddle_group_trace') == 'true', renderFpsCap: 60,
+                            capture: project.findProperty('huddle_group_capture') == 'true',
+                            yawAligned: project.findProperty('huddle_group_yaw') == 'true']) + '\n'
+                    }
+                    if (project.findProperty('huddle_group_all') == 'true')
+                        [none: 'HuddleGroupControl', founder: 'HuddleGroupFounder', joiner: 'HuddleGroupJoiner'].each { mode, label -> verifyGroup(mode, label) }
+                    else verifyGroup(project.findProperty('huddle_group_cancel') ?: 'none', project.findProperty('huddle_group_label') ?: 'HuddleGroup')
+                    return
+                }
+                if (project.findProperty('packaged_huddle_probe') == 'true') {
+                    def label = project.findProperty('huddle_label') ?: 'HuddleProbe'
+                    if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid huddle probe label')
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Huddle Probe] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Huddle host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Huddle Probe] PASS:', '[Huddle Probe] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Huddle Probe] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
+                        cancellation: project.findProperty('huddle_probe_cancel') != 'false', domainShiftTapBreakInput: true,
+                        nativeBoundGCharge: true, clocksSeeded: false, phases: [1, 2, 3]]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_world_switch_only') == 'true') {
+                    new File(base, 'world-switch-control.txt').delete()
+                    def host = launch('NetworkHost', 'world-switch-host', [worldSwitch: true]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Network Audit] Listening on loopback')) {
+                        if (!host.process.alive || System.nanoTime() > deadline) throw new GradleException("Fabric world-switch host failed: ${host.log}")
+                        Thread.sleep(500)
+                    }
+                    def guest = launch('NetworkGuest', 'world-switch-guest', [worldSwitch: true]); children.add(guest)
+                    complete(host, 4, ['[Network Audit] COMPLETE on host',
+                        '[World Switch Audit] PASS: naturally earned status did not cross actual server stop, different save and native guest reconnect'], guest)
+                    complete(guest, 1, ['[Network Audit] COMPLETE on guest',
+                        '[World Switch Audit] Guest actually disconnected with first server; state/audio restored'])
+                    new File(base, 'world-switch-result.json').text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifact: artifact.absolutePath, artifactSha512: digest(artifact),
+                        palSha512: digest(pal), developmentMainAndPalRemoved: true, earnedStatus: true,
+                        actualIntegratedServerStop: true, differentSave: true, nativeGuestReconnect: true]) + '\n'
+                    logger.lifecycle("Packaged Fabric strong world-switch checks passed for ${target}")
+                    return
+                }
                 if (project.findProperty('packaged_slap_input_only') == 'true') {
                     def label = project.findProperty('slap_input_label') ?: 'SlapInput'
                     if (!(label ==~ /[a-zA-Z0-9_-]{1,48}/)) throw new GradleException('Invalid slap input probe label')

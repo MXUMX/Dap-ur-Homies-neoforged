@@ -63,7 +63,7 @@ gradle.projectsEvaluated {
                     def markers = ['[Fabric Server Audit] Dedicated-server origins and classpath verified',
                         "[Fabric Server Audit] Shared test functions registered: ${modCases.size()}",
                         "All ${independent ? qteCases.size() : disabled ? 1 : requiredTests} required tests passed", "enableDap=${!disabled && !independent}"]
-                    if (!independent) markers.add('Packet codecs verified: 175')
+                    if (!independent) markers.add('Packet codecs verified: 178')
                     if (independent) markers.addAll(qteCases.collect {
                         "[QTE Routing Audit] ${it.substring('coopmoves_tests:qte_routing_'.length())} passed; enableDap=false"
                     })
@@ -92,7 +92,7 @@ gradle.projectsEvaluated {
             new File(base, 'result.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
                 minecraft: target, loader: 'fabric', artifact: artifact.absolutePath, artifactSha512: digest(artifact),
                 palSha512: digest(pal), enabledRequiredTests: requiredTests, modTests: modCases.size(), builtInTests: 1,
-                codecRoundTrips: 175, disabledGates: gates.size(), disabledRequiredTests: 1,
+                codecRoundTrips: 178, disabledGates: gates.size(), disabledRequiredTests: 1,
                 qteIndependentRequiredTests: qteCases.size(), qteIndependentConfig: [enableDap: false, enableHighFive: true, enableSlap: true],
                 dedicatedServer: true, developmentMainAndPalRemoved: true, exactXmlCaseSetsVerified: true
             ])) + '\n'

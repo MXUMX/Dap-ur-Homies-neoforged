@@ -15,6 +15,7 @@ import com.cooptest.client.DapHoldClientHandler;
 import com.cooptest.client.DapRunClientHandler;
 import com.cooptest.client.DuoPoseClientHandler;
 import com.cooptest.client.FallDapClientHandler;
+import com.cooptest.client.FireComboClientHandler;
 import com.cooptest.client.FusionClientHandler;
 import com.cooptest.client.GrabClientEffects;
 import com.cooptest.client.GrabClientNetworking;
@@ -70,6 +71,7 @@ public class TestCoopClient implements ClientModInitializer {
       ReadyFiveClientHandler.register();
       ReadyHugClientHandler.register();
       ChargedDapClientHandler.register();
+      FireComboClientHandler.register();
       PushClientHandler.register();
       ReadyPushClientHandler.register();
       CatchClientHandler.register();

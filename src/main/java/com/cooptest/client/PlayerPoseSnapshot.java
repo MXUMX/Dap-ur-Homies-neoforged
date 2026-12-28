@@ -5,7 +5,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextKey;
 
 public record PlayerPoseSnapshot(UUID id, boolean swinging, boolean usingItem, boolean onGround,
-                                 boolean passenger, boolean playerVehicle, float holderYaw,
+                                 boolean passenger, boolean playerVehicle, float holderYaw, boolean spearFlying,
                                  com.cooptest.PoseState pose, boolean thrown, boolean localFirstPerson,
                                  boolean handRaised, float throwCharge, float pushProgress,
                                  float catcherProgress, float caughtProgress, float dapCharge, float fireLevel,
@@ -19,7 +19,9 @@ public record PlayerPoseSnapshot(UUID id, boolean swinging, boolean usingItem, b
         var client = net.minecraft.client.Minecraft.getInstance();
         float holderYaw = player.getYRot();
         var pose = com.cooptest.PoseNetworking.poseStates.getOrDefault(id, com.cooptest.PoseState.NONE);
-        if (pose == com.cooptest.PoseState.GRABBED) {
+        boolean spearFlying = SpearStrikeClientHandler.isFlying(player.getId())
+                || client.player == player && SpearStrikeClientHandler.isSteering();
+        if (!spearFlying && pose == com.cooptest.PoseState.GRABBED) {
             if (player.getVehicle() instanceof net.minecraft.world.entity.player.Player holder) {
                 holderYaw = holder.getYRot();
                 LOCKED_YAW.put(id, holderYaw);
@@ -27,7 +29,7 @@ public record PlayerPoseSnapshot(UUID id, boolean swinging, boolean usingItem, b
         } else LOCKED_YAW.remove(id);
         return new PlayerPoseSnapshot(id, com.cooptest.platform.EntityActions.swinging(player), player.isUsingItem(), player.onGround(),
                 player.isPassenger(), player.getVehicle() instanceof net.minecraft.world.entity.player.Player,
-                holderYaw, pose,
+                holderYaw, spearFlying, pose,
                 com.cooptest.GrabMechanic.isPlayerThrown(id), client.player == player && client.options.getCameraType().isFirstPerson(),
                 com.cooptest.HighFiveHandler.hasHandRaised(id), com.cooptest.GrabInputHandler.getThrowChargeProgress(),
                 PushClientHandler.getPushAnimProgress(id), CatchClientHandler.getCatcherAnimProgress(id),

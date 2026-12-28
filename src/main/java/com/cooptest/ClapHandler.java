@@ -64,7 +64,7 @@ public class ClapHandler {
 
    private static void onClapRequest(ServerPlayer player) {
       if (!GrabMechanic.isHolding(player)) {
-         if (!HandSpinHandler.isInSession(player.getUUID())) {
+         if (!HandSpinHandler.isInSession(player.getUUID()) && !KickHandler.isBusy(player)) {
             UUID id = player.getUUID();
             long now = System.currentTimeMillis();
             Long last = lastPressTime.get(id);

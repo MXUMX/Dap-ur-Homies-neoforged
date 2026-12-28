@@ -158,7 +158,7 @@ public class GrabMechanic {
       PoseNetworking.poseStates.put(holder.getUUID(), PoseState.NONE);
       if (holder.level().getServer() != null) {
          PoseNetworking.broadcastPoseChange(holder.level().getServer(), holder.getUUID(), PoseState.NONE);
-         PoseNetworking.broadcastAnimState(holder, 0);
+         PoseNetworking.broadcastAnimState(holder, com.cooptest.client.CoopAnimationHandler.AnimState.GRAB_THROWING.ordinal());
          GrabNetworking.broadcastGrabState(holder.level().getServer(), holder.getUUID(), held.getUUID(), false);
          ClientboundSetPassengersPacket packet = new ClientboundSetPassengersPacket(holder);
 
@@ -294,12 +294,15 @@ public class GrabMechanic {
                   boolean inWater = player.isInWater();
                   boolean closeToGround = isCloseToGround(player);
                   boolean isFalling = player.getDeltaMovement().y < -0.1;
-                  if (onGround || inWater || closeToGround && isFalling) {
-                     PoseNetworking.poseStates.put(playerId, PoseState.NONE);
-                     PoseNetworking.broadcastPoseChange(server, playerId, PoseState.NONE);
-                     ServerPlayer landedPlayer = server.getPlayerList().getPlayer(playerId);
-                     if (landedPlayer != null && !SpinHandler.isSpinning(playerId)) {
-                        PoseNetworking.broadcastAnimState(landedPlayer, 0);
+                  if ((onGround || inWater || closeToGround && isFalling) && !GroundPoundHandler.isDiving(playerId)) {
+                     // Preserve the pound-owned landing pose while retaining normal throw landing effects.
+                     if (!GroundPoundHandler.isLanding(playerId)) {
+                        PoseNetworking.poseStates.put(playerId, PoseState.NONE);
+                        PoseNetworking.broadcastPoseChange(server, playerId, PoseState.NONE);
+                        ServerPlayer landedPlayer = server.getPlayerList().getPlayer(playerId);
+                        if (landedPlayer != null && !SpinHandler.isSpinning(playerId)) {
+                           PoseNetworking.broadcastAnimState(landedPlayer, 0);
+                        }
                      }
 
                      airMovementInput.remove(playerId);
@@ -313,7 +316,7 @@ public class GrabMechanic {
                }
 
                int maxTicks = SpinHandler.isSpinning(playerId) ? 1200 : 100;
-               if (data.ticksFlying > maxTicks) {
+               if (data.ticksFlying > maxTicks && !GroundPoundHandler.isDiving(playerId) && !GroundPoundHandler.isLanding(playerId)) {
                   PoseNetworking.poseStates.put(playerId, PoseState.NONE);
                   PoseNetworking.broadcastPoseChange(server, playerId, PoseState.NONE);
                   if (!SpinHandler.isSpinning(playerId)) {
@@ -901,6 +904,7 @@ public class GrabMechanic {
 
          PoseNetworking.poseStates.put(heldId, PoseState.GRABBED);
          PoseNetworking.broadcastPoseChange(held.level().getServer(), heldId, PoseState.GRABBED);
+         PoseNetworking.broadcastAnimState(held, 0);
          PoseNetworking.broadcastAnimState(holder, 3);
          holder.removeEffect(MobEffects.SLOWNESS);
          ClientboundSetPassengersPacket holderPacket = new ClientboundSetPassengersPacket(holder);

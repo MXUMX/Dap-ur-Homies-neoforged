@@ -107,7 +107,8 @@ public class HighFiveClientHandler {
             if (armToggle && !wasArmTogglePressed) {
                ClientPlayNetworking.send(new com.cooptest.highfive.HighFiveShakeHandler.ShakeArmTogglePayload());
             }
-            wasArmTogglePressed = armToggle;
+            // A pre-held use button selects Sike; handshake needs a fresh use press.
+            wasArmTogglePressed = client.options.keyUse.isDown();
             if (handshake || com.cooptest.highfive.client.HighFiveShakeClientHandler.isLocalPlayerArmed()) {
                wasKeyPressed = highFiveKey.isDown();
             } else if (com.cooptest.bros.client.BrosClientHandler.blocksHighFive()

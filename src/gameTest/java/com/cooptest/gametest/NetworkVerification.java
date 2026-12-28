@@ -40,6 +40,7 @@ public final class NetworkVerification {
 
     public static void init() {
         register();
+        StrongSlapWorldSwitchAudit.init();
         ClientTickEvents.END_CLIENT_TICK.register(NetworkVerification::clientTick);
         if (HOST) ServerTickEvents.END_SERVER_TICK.register(NetworkVerification::serverTick);
     }
@@ -48,6 +49,11 @@ public final class NetworkVerification {
         PayloadTypeRegistry.playS2C().register(Request.TYPE, Request.CODEC);
         PayloadTypeRegistry.playC2S().register(Reply.TYPE, Reply.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(Request.TYPE, (packet, context) -> {
+            if (StrongSlapWorldSwitchAudit.isState(packet.action())) {
+                pending = packet;
+                pendingTicks = 0;
+                return;
+            }
             if (OrdinarySlapNetworkAudit.isState(packet.action()) || StrongSlapRejoinNetworkAudit.isState(packet.action()) || StrongSlapWorkflowNetworkAudit.isState(packet.action()) || StrongSlapInputNetworkAudit.isState(packet.action()) || NormalFacingNetworkAudit.isState(packet.action()) || PerfectDapNetworkAudit.isState(packet.action()) || ReadyChargeNetworkAudit.isState(packet.action()) || FacingDapNetworkAudit.isState(packet.action()) || CleanDapNetworkAudit.isState(packet.action()) || FlairNetworkAudit.isState(packet.action()) || OrdinaryDapNetworkAudit.isState(packet.action()) || QteNetworkAudit.isState(packet.action()) || PosePacketNetworkAudit.isState(packet.action()) || ChargedDapNetworkAudit.isState(packet.action()) || Set.of("mounted", "released", "shielded", "spinning", "spun_down", "bros", "bros_ended",
                     "handspin", "handspin_ended", "handshake_armed", "handshake", "handshake_move", "handshake_ended",
                     "buried", "bury_ended", "bury_rescued").contains(packet.action())) {
@@ -57,7 +63,10 @@ public final class NetworkVerification {
         });
         ServerPlayNetworking.registerGlobalReceiver(Reply.TYPE, (packet, context) -> {
             ServerPlayer player = context.player();
-            if (!packet.success()) throw new AssertionError("Client " + player.getName().getString() + ": " + packet.detail());
+            if (!packet.success()) {
+                if (packet.detail().startsWith("handspin")) System.out.println("[Hand Spin Audit] Failure server gates: " + HandSpinAudit.serverDetail(context.server()));
+                throw new AssertionError("Client " + player.getName().getString() + ": " + packet.detail());
+            }
             if (packet.step() == 0) {
                 ready.add(player.getUUID());
                 System.out.println("[Network Audit] Ready: " + player.getName().getString());
@@ -73,6 +82,7 @@ public final class NetworkVerification {
         client.options.pauseOnLostFocus = false;
         if (++clientTicks > 6000) throw new AssertionError("Network audit timed out; step=" + step + ", pending=" + pending);
         StrongSlapRejoinNetworkAudit.clientTick(client);
+        StrongSlapWorldSwitchAudit.clientTick(client);
         if (client.player == null || client.level == null) return;
         QteNetworkAudit.clientTick();
         StrongSlapInputNetworkAudit.clientTick();
@@ -97,6 +107,7 @@ public final class NetworkVerification {
         if (!command && pending == null) return;
         if (command) commandTicks++; else { pendingTicks++; commandTicks = 0; }
         var request = command ? commands.getFirst() : pending;
+        HandSpinAudit.client(client, request.action());
         if (!command) FlairNetworkAudit.clientTick(request.action());
         var holder = client.level.getPlayerByUUID(request.holder());
         var rider = client.level.getPlayerByUUID(request.rider());
@@ -104,6 +115,10 @@ public final class NetworkVerification {
             System.out.println("[Network Audit] COMPLETE on " + (HOST ? "host" : "guest"));
             client.stop();
             commands.removeFirst();
+            return;
+        }
+        if (StrongSlapWorldSwitchAudit.command(client, request.action())) {
+            commands.removeFirst(); commandTicks = 0;
             return;
         }
         if (OrdinarySlapNetworkAudit.command(client, request.action()) || StrongSlapRejoinNetworkAudit.command(client, request.action()) || StrongSlapWorkflowNetworkAudit.command(client, request.action()) || StrongSlapInputNetworkAudit.command(request.action()) || NormalFacingNetworkAudit.command(client, request.action(), request.holder(), request.rider()) || PerfectDapNetworkAudit.command(client, request.action()) || ReadyChargeNetworkAudit.command(client, request.action()) || FacingDapNetworkAudit.command(request.action()) || FlairNetworkAudit.command(request.action()) || QteNetworkAudit.command(client, request.action()) || PosePacketNetworkAudit.command(client, request.action(), request.holder(), request.rider())
@@ -189,7 +204,8 @@ public final class NetworkVerification {
                 : request.action().equals("handspin") ? 80 : request.action().equals("handshake") ? 14 : 5;
         if (holder != null && rider != null && pendingTicks >= minimumTicks) {
             boolean maps = GrabClientState.isHolding(request.holder()) && GrabClientState.isBeingHeld(request.rider());
-            matched = OrdinarySlapNetworkAudit.isState(request.action()) ? OrdinarySlapNetworkAudit.matches(client, request.action(), request.holder(), request.rider())
+            matched = StrongSlapWorldSwitchAudit.isState(request.action()) ? StrongSlapWorldSwitchAudit.matches(client, request.action())
+                : OrdinarySlapNetworkAudit.isState(request.action()) ? OrdinarySlapNetworkAudit.matches(client, request.action(), request.holder(), request.rider())
                 : StrongSlapRejoinNetworkAudit.isState(request.action()) ? StrongSlapRejoinNetworkAudit.matches(client, request.action(), request.holder(), request.rider())
                 : StrongSlapWorkflowNetworkAudit.isState(request.action()) ? StrongSlapWorkflowNetworkAudit.matches(client, request.action(), request.holder(), request.rider())
                 : StrongSlapInputNetworkAudit.isState(request.action()) ? StrongSlapInputNetworkAudit.matches(client, request.action(), request.holder(), request.rider())
@@ -282,6 +298,8 @@ public final class NetworkVerification {
             if (OrdinarySlapNetworkAudit.isState(request.action())) detail += "; " + OrdinarySlapNetworkAudit.detail(client, request.holder(), request.rider());
             if (StrongSlapWorkflowNetworkAudit.isState(request.action())) detail += "; " + StrongSlapWorkflowNetworkAudit.detail(client, request.holder(), request.rider());
             if (StrongSlapRejoinNetworkAudit.isState(request.action())) detail += "; " + StrongSlapRejoinNetworkAudit.detail(client);
+            if (StrongSlapWorldSwitchAudit.isState(request.action())) detail += "; " + StrongSlapWorldSwitchAudit.detail(client);
+            if (request.action().equals("handspin") || request.action().equals("handspin_ended")) detail += "; " + HandSpinAudit.clientDetail(client);
             ClientPlayNetworking.send(new Reply(request.step(), matched, detail));
             if (!matched) throw new AssertionError(detail);
             pending = null;
@@ -290,6 +308,8 @@ public final class NetworkVerification {
 
     private static void serverTick(MinecraftServer server) {
         StrongQteTimingAudit.serverTick();
+        HandSpinAudit.server(server, step);
+        if (StrongSlapWorldSwitchAudit.serverTick(server)) return;
         StrongSlapRejoinNetworkAudit.serverTick(server);
         if (!listening || server.getPlayerList().getPlayerCount() < 2) return;
         CleanDapNetworkAudit.tick(step, holderId, riderId);
@@ -311,6 +331,10 @@ public final class NetworkVerification {
         }
         if (delay-- > 0) return;
         if (step == -1) {
+            if (StrongSlapWorldSwitchAudit.enabled()) {
+                StrongSlapWorkflowNetworkAudit.begin(server, holderId, riderId);
+                return;
+            }
             if (OrdinarySlapNetworkAudit.enabled()) OrdinarySlapNetworkAudit.begin(server, holderId, riderId);
             else if (Boolean.getBoolean("coopmoves.flairOnlyAudit")) FlairNetworkAudit.begin(server, holderId, riderId);
             else if (StrongSlapRejoinNetworkAudit.enabled() || Boolean.getBoolean("coopmoves.strongWorkflowOnlyAudit")) StrongSlapWorkflowNetworkAudit.begin(server, holderId, riderId);
@@ -391,6 +415,7 @@ public final class NetworkVerification {
                     // The server keeps the pair through the end animation after releasing camera control.
                     return;
                 }
+                if (Boolean.getBoolean("coopmoves.handSpinOnlyAudit")) { finish(server); return; }
                 prepare(server);
                 for (var id : new UUID[]{holderId, riderId}) {
                     var player = server.getPlayerList().getPlayer(id);
@@ -515,6 +540,8 @@ public final class NetworkVerification {
         step = phase;
         acknowledged.clear();
     }
+
+    static boolean acknowledgedByBoth() { return acknowledged.size() == 2; }
 
     static void command(MinecraftServer server, UUID player, String action) {
         ServerPlayNetworking.send(server.getPlayerList().getPlayer(player), new Request(step, action, holderId, riderId));

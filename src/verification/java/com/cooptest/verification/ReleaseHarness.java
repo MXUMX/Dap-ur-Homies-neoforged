@@ -17,8 +17,11 @@ import org.objectweb.asm.tree.MethodInsnNode;
 
 public final class ReleaseHarness {
     public static void main(String[] args) throws Exception {
+        require(args.length == 5, "Expected artifact, Minecraft, PAL, report and exact mod version");
         Path artifact = Path.of(args[0]);
         String target = args[1], pal = args[2];
+        String expectedVersion = args[4];
+        require(expectedVersion.endsWith("+mc" + target), "Expected version does not match the Minecraft target");
         var checks = new ArrayList<String>();
         try (var jar = new JarFile(artifact.toFile())) {
             var names = jar.stream().map(entry -> entry.getName()).toList();
@@ -27,7 +30,7 @@ public final class ReleaseHarness {
             require(names.stream().noneMatch(name -> name.endsWith(".MP3") || name.startsWith("assets/") && name.contains(" ")), "Invalid asset path in release");
             checks.add("No Fabric loader/API adapter classes, test mod or invalid asset paths");
             String metadata = read(jar, "META-INF/neoforge.mods.toml");
-            require(metadata.contains("version = \"3.1.1-port.1+mc" + target + "\""), "Wrong mod version");
+            require(metadata.contains("version = \"" + expectedVersion + "\""), "Wrong mod version");
             require(metadata.contains("versionRange = \"[" + target + "]\""), "Wrong Minecraft dependency");
             require(metadata.contains("versionRange = \"[" + pal + "]\""), "Wrong PAL dependency");
             require(!metadata.contains("${"), "Unexpanded metadata property");
@@ -67,7 +70,7 @@ public final class ReleaseHarness {
         Path report = Path.of(args[3]);
         Files.createDirectories(report.getParent());
         Files.writeString(report, new GsonBuilder().setPrettyPrinting().create().toJson(Map.of(
-                "artifact", artifact.toString(), "minecraft", target, "pal", pal, "sha512", hash,
+                "artifact", artifact.toString(), "minecraft", target, "pal", pal, "sha512", hash, "version", expectedVersion,
                 "checks", checks, "fullGameplayParityCertified", false)) + "\n");
         System.out.println("Release packaging checks passed: " + checks.size() + "; SHA-512 " + hash);
     }
