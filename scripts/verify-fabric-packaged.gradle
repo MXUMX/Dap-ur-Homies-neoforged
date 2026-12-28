@@ -63,6 +63,11 @@ gradle.projectsEvaluated {
                 config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
             }
             if (project.findProperty('packaged_sike_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+            if (project.findProperty('packaged_blackflash_input') == 'true') {
+                new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                def config = new File(directory, 'config/coopmoves_blackflash_config.json'); config.parentFile.mkdirs()
+                config.text = groovy.json.JsonOutput.toJson([blackFlashChance: 1.0])
+            }
             if (project.findProperty('packaged_mahito_input') == 'true') {
                 new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
                 def config = new File(directory, 'config/coopmoves_blackflash_config.json'); config.parentFile.mkdirs()
@@ -127,6 +132,10 @@ gradle.projectsEvaluated {
             if (project.findProperty('packaged_mahito_input') == 'true') {
                 command.addAll(['-Dcoopmoves.mahitoInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
                 if (project.findProperty('mahito_milk') == 'true') command.add('-Dcoopmoves.mahitoMilkAudit=true')
+            }
+            if (project.findProperty('packaged_blackflash_input') == 'true') {
+                command.addAll(['-Dcoopmoves.blackFlashInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+                if (project.findProperty('blackflash_timeout') == 'true') command.add('-Dcoopmoves.blackFlashTimeout=true')
             }
             if (project.findProperty('packaged_air_input') == 'true') {
                 command.addAll(['-Dcoopmoves.airInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.airInputMode=${project.findProperty('air_input_mode') ?: 'steering'}"])
@@ -307,6 +316,25 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_blackflash_input') == 'true') {
+                    def timeout = project.findProperty('blackflash_timeout') == 'true'
+                    def label = timeout ? 'BlackFlash-timeout' : 'BlackFlash-chain'
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Black Flash Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Black Flash host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Black Flash Input] PASS:', '[Black Flash Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Black Flash Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
+                        phases: [1, 2], timeout: timeout, survival: true, nativeG: true, clocksSeeded: false,
+                        rewardsSeeded: false, statsSeeded: false, blackFlashChance: 1.0]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_mahito_input') == 'true') {

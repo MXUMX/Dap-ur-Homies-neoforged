@@ -4,13 +4,25 @@ Updated 2026-12-28 UTC. This replaces neither the historical baseline audit nor 
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
-**Base feature completion is still open, not just edge-case certification.** Legendary/Black
-Flash sequences/rewards, Bros abilities and the earned Todo movement/attack loop still need
+**Base feature completion is still open, not just edge-case certification.** Legendary
+outcomes, Bros abilities and the earned Todo movement/attack loop still need
 normal-use completion and verification. Vanilla spear use-item coverage and the default T/chat conflict remain
 normal-input gaps too. Modern spear and Sike flows pass within the fixture scopes below.
 Other inventory-only modes below must not be treated as completed gameplay.
 
-The latest Mahito checkpoint passes native potion/G curse transfer, full-duration PAL/marker
+The latest Black Flash checkpoint passes two native workflows on all six packaged JARs:
+earned perfect-dap entry through G, all four re-dap links/rewards/stat writes, and unanswered
+first-window expiry. The original 34-tick clip ended without clearing first-person mode;
+the one-branch local cleanup fixes that native preceding-JAR failure. Both clients observe
+ordered bursts/windows, per-link PAL/frozen-input samples and natural animation/first-person/
+freeze/silence/input recovery. Prepared Survival actors, health/food/terrain and deterministic
+test-only roll selection are explicit. No rewards, stats or action clocks are seeded.
+Existing 425-case/178-codec/disabled/eight-QTE server evidence is inherited from the preceding
+Mahito checkpoint with unchanged server logic, not described as fresh headless runs for
+these JARs. Physical/acoustic/pixel checks, full leaderboard/reload and earned Todo slide/kick
+are not certified. Strict local evidence: `dist/3.1.1-port.2/black-flash-core-matrix.json`.
+
+The preceding Mahito checkpoint passes native potion/G curse transfer, full-duration PAL/marker
 sampling, named native sound decoding, lethal magic damage, death cleanup and actual instance-
 replacing respawn on all six packaged JARs. Milk-before-dap removal keeps both players healthy
 and uncursed beyond the kill deadline. Three native negatives isolate the death-iterator crash,
@@ -248,9 +260,9 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Fall dap / squash | All six: actual held-G charge and W ledge walk-off, natural 20-block/750ms fall readiness, both PAL tracks, Survival victim's native 10-base-damage result including helmet mitigation, exact main/offhand/helmet drops, original status amplifiers and full 25-second expiry, attacker/victim state/first-person/input recovery; out-of-range miss restores normal charge before release. Creative non-flying attacker, prepared terrain/inventory. Eight two-tick cases prove the swept descent correction while preserving endpoint/circular range/ascent and retired-history controls; old JAR fails vertical/diagonal crossings only. Strict local `fall-dap-core-matrix.json`: 389 server cases/176 codecs per build. Natural positive runs hit within the original endpoint band; added crossing behavior is proven separately by the seeded regressions | Survival-attacker fall damage, other heights/loadouts, jump balance, repeated entry/lifecycle/overlap, physical input and acoustic/pixel output |
 | Sit / assisted stand-up | All six: native `/sit` and registered F hold/release, actual paired sit/reach/pickup/stand-up PAL with four observed ticks per phase, role-specific first-person/input freeze, unchanged lift/reset timing, 20/20 health and original-height recovery, command re-entry/toggle. Range control preserves sitting and clears helper reach without pickup. Preceding Fabric JAR reproduces accumulated lift FALL damage; owned fall-distance resets correct it. Four seeded-debt/ordinary-damage server cases within 403 cases/176 codecs per build; strict local `sit-core-matrix.json`. Prepared unarmored Survival actors, native command packets/raw-key shim, no post-setup action clocks/states/motion seeded | Physical F/offhand-swap dispatch, pickup interruption/lifecycle and detached-cue ownership, acoustic/pixel output and third observers |
 | Mahito | All six: completed native potion use to effect/bottle, real carried-slot and paired G transfer, original two/six-second curse clocks, continuous victim PAL/marker until actual death, both native sound decoders, magic death/reentrant cleanup, vanilla instance-replacing respawn and paired health/input recovery. Native milk use to bucket removes the effect before G and prevents curse/death beyond 6500ms. Three production corrections have retained native failures; six server boundaries within 425 cases/178 codecs per exact build. Earlier real crafting-menu result/take quantities remain historical evidence | Prepared unarmored Survival/food/terrain/respawn/input fixtures; later test-only random Black Flash exclusion is explicit. Physical/crosshair input, acoustic/pixel output, every dap tier, shift-crafting and broader observer/lifecycle/overlap checks are not certified |
-| Black Flash | Server chance/zone boundaries; GPU animation registry, lightning and post effects | Complete timed paired/solo/redap chains |
+| Black Flash | All six: native perfect G dap with test-only roll chance 1.0, three actual G re-dap presses, ordered four-link bursts/windows, paired PAL/first-person/frozen-input samples, earned rewards/stat writes and natural recovery; unanswered first window expires after one hit. Preceding JAR reproduces stuck first-person mode after empty PAL/no freeze; normal local 34-tick expiry now stops that mode. Existing server chance/zone and GPU registry/lightning/post evidence remains historical | Physical/acoustic/pixel checks, operator always-on control, desynchronized/missed later windows, broader observers/lifecycle/overlap and earned Todo slide/kick remain separate. Both retained official variants' solo test helpers have no active registered entry; no separate active solo mode is promised |
 | Todo slide / kick | Server step-height/fluid walking/cleanup; GPU aura/afterimages and cancellation | Actual moving partner swap, collision/kick and reward loop |
-| Black Flash rewards / stats | Inventory | Reward thresholds, persistence and reconnect |
+| Black Flash rewards / stats | All six native paired workflows: actual per-link grants heal prepared 12-health Survival actors to 20, grant 8 absorption and stack Todo/Strength/Regeneration by the original 1200 ticks; server count deltas four for full chain and one for timeout. Exact final live UUID/name/count totals match the saved stats file, including runs loading existing totals | Stacking cap, pre-existing higher/infinite effects, full leaderboard command/UI, restart/reconnect persistence and earned Todo attack loop are not certified |
 | Hand spin | Network C2S arming, sustained two-client orbit beyond watchdog/start/release and vanilla movement-lock recovery; GPU concurrent observer tracks/expiry | Strength/monke/damage branches, third observer and four real participants |
 | Spin Yeet | Network start, role-specific roll and release; server launched-state cleanup/no-grief | Full-speed throw/impact, all targets and lifecycle transitions |
 | Bros | Network arming/pair/end and vanilla movement-lock recovery; server pair cleanup and no-grief rush | Cooperative movement and all shield/ability branches |

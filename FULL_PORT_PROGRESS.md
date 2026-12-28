@@ -17,12 +17,14 @@ fixture below. Modern spear behavior now passes normal/missile flows on all six 
 Creative input/camera fixture below. Sike entry/follow-up, timeout, mutual fake-out and a fresh-
 use handshake input control now pass all six in Survival too. Native Mahito potion/curse/
 death/respawn and milk-before-dap removal now pass all six in Survival as well.
+Earned paired Black Flash, all four re-dap links/rewards/stat writes, unanswered-window expiry
+and normal first-person/input recovery now pass all six too.
 The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
-Normal-use work still includes legendary/Black Flash sequences and rewards,
+Normal-use work still includes legendary outcomes,
 Bros cooperative movement/abilities and the earned Todo movement/attack loop.
 Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
@@ -34,6 +36,58 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Black Flash Checkpoint
+
+The next normal-use pass enters Black Flash through actual paired G charge/release, not a
+direct execution helper, reward grant or always-on command. A test-only configuration sets
+the ordinary perfect-dap roll chance to 1.0 so the rare branch is reproducible. The default
+250/500/85ms dap timings, original 250ms impact, 130ms re-dap opening delay and 600/500/400ms
+follow-up windows are unchanged. Three bound/raw-poll G pulses reach the real re-dap sender
+and complete the four-link chain with ordered native burst kinds 0, 3, 4 and 5.
+
+The preceding NeoForge 26.2 Mahito-checkpoint JAR completes all four links and rewards, but
+both clients then time out with empty PAL tracks and no freeze while first-person mode stays
+active. The retained negative pins that exact JAR, both logs, configs and test source. Black
+Flash's local 34-tick animation expiry now calls the existing first-person stop helper before
+clearing its animation state. Both retained upstream source variants also lack that explicit
+stop, but their original runtimes/older animation-library behavior were not run; this is not
+an original-1.21.x runtime bug claim. Only this local expiry branch changes gameplay code.
+
+Both inspected official variants and this port also retain unused `testSolo`, `testPair`,
+`testRoll` and `executeSolo` helpers, with no registered `/testblackflash` or active gameplay
+caller. They are not an unfinished active solo mode to invent for parity. The registered
+operator `/blackflashdap` always-on route remains a separate unexercised control; this fixture
+specifically rejects it and requires the counted ordinary perfect-dap roll.
+
+The completed-chain workflow observes paired Black Flash PAL, first-person mode and blocked
+movement samples for every link, then natural animation/first-person/freeze/silence/window/
+input recovery. An unanswered first re-dap window separately expires with one earned hit.
+Prepared unarmored Survival actors begin at 12 health, food 16/zero saturation and no effects.
+Real rewards heal them to 20, grant 8 absorption and stack Todo/Strength/Regeneration by the
+original 1200 ticks per hit; native server stat deltas are four for the completed chain and
+one for timeout. Final live UUID/name/count totals are compared exactly with the saved stats
+file, including runs that load existing stats. This proves writes, not restart/reconnect
+persistence or complete leaderboard UI. The keybind list corrects the follow-up cue wording:
+these are timed spark windows, not a generic G/H QTE HUD.
+
+Both native workflows pass on all six exact targets: NeoForge and Fabric 26.1.2, 26.2 and
+26.3. Strict local `dist/3.1.1-port.2/black-flash-core-matrix.json` pins all twelve two-client
+workflows, JAR/PAL installs, configurations, ordered burst/window/input records, per-link
+reward values, exact live/saved stat totals and paired recovery observations. Production
+archive differences from the Mahito checkpoint are limited to CoopAnimationHandler and its
+AnimState debug metadata; the enum disassembly is unchanged. The preceding 425-case/178-codec/
+disabled/eight-QTE headless profiles are inherited with unchanged server logic, not relabelled
+as fresh runs of these newer client-fix JARs.
+
+Prepared terrain/loadout/health/food, guaranteed random-roll test configuration and programmatic
+bound-G/raw-poll shims are fixtures. No action clocks, rewards, stats or Todo effects are
+seeded after setup. Physical keyboard, acoustic/pixel certification, earned Todo slide/kick,
+operator always-on control, reward stacking cap, leaderboard reload/reconnect and lifecycle/overlap
+remain separate checks. Other features' older native evidence is not relabelled as fresh.
+The published beta and full-goal status are unchanged. Use either packaged loader task with
+`-Ppackaged_blackflash_input=true`, adding `-Pblackflash_timeout=true` for timeout. The strict
+local collector is `node scripts/collect-black-flash-progress.mjs --all` with Java 25.
 
 ### Core Mahito Checkpoint
 

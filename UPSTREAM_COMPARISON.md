@@ -71,6 +71,34 @@ terrain/input fixtures and remaining scope are in the
 [Sike checkpoint](FULL_PORT_PROGRESS.md#core-sike-follow-up-checkpoint). These are retained-
 source comparisons and local runtime checks, not official 1.21.x runtime reproductions.
 
+## Black Flash Follow-Up
+
+Both retained official CoopAnimationHandler variants stop the 34-tick Black Flash clip and
+clear its animation state without explicitly stopping their first-person mode. A native
+preceding-port NeoForge 26.2 run completes the earned perfect-dap entry and all four re-dap
+links, grants the expected rewards, then leaves both clients' first-person mode active after
+their PAL tracks and freeze have ended. This is a local runtime reproduction; original
+official 1.21.x runtimes and their older animation-library behavior were not run.
+
+The local correction adds the existing FirstPersonAnimationTest.stop call only to the local
+player's normal Black Flash expiry branch. No animation length, freeze, charge, re-dap window,
+probability, reward or stats behavior changes. The paired test selects the rare roll with
+test-only `blackFlashChance: 1.0`, not always-on/debug execution or granted Todo/rewards.
+Both retained modern BlackFlashClient source and this port use timed re-dap windows with
+spark cues, not a separate generic G/H QTE HUD. The keybind list now makes that distinction.
+Exact-JAR controls, paired progression/recovery and remaining scope are tracked in the
+[Black Flash checkpoint](FULL_PORT_PROGRESS.md#core-black-flash-checkpoint).
+
+Source-wide searches in both retained official variants and this port find no active caller
+for the leftover solo test helpers and no registered `/testblackflash`. They are not a
+separate active solo mode promised by this port. The registered operator `/blackflashdap`
+always-on control exists, but the earned-chain fixture explicitly does not use it.
+
+All six targets pass native earned four-link chains and unanswered-window expiry, actual
+reward/stat-file writes and paired recovery. The source correction is limited to the local
+Black Flash expiry branch; changed enum debug metadata has identical disassembly. Preceding
+headless evidence is retained as inherited, not substituted with a claim of fresh server runs.
+
 ## Mahito Follow-Up
 
 Both retained official JARs contain the exact same `mahito.ogg` bytes as the preceding port:

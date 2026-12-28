@@ -44,7 +44,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Clap with `V`, with an empty main hand while not in a conflicting interaction; pressing again within 600 ms selects the medium clap, or within 200 ms selects the strong clap, which frightens nearby animals. Nearby players clapping together can trigger synchronized effects. `V` is not the human-shield toggle
 *   Todo effect: while the effect is active, aim at an entity and press `V` to swap places with it. To swap two other entities instead, hold right-click with an empty main hand, aim at the first entity and press `V`, then aim at the second and press `V` again
 *   High-five/dap clash: tap physical `Space` during the clash; newly pressing physical `G`, `H`, `R`, or either `Shift` cancels it
-*   Black Flash re-dap: press `G` when prompted; use left-click / Attack during its slide attack
+*   Black Flash chain: a synchronized perfect `G` dap can randomly trigger Black Flash; press `G` again during each follow-up spark window to chain up to four hits. These are timed re-dap windows, not the generic `G` / `H` QTE prompt. Each landed hit grants the Todo effect used by the `V` swap; use left-click / Attack during its slide attack
 *   Meteor strike: press physical `G` when the ability is granted and ready; no separate registered meteor key
 *   Slap / fish slap: hold and release `G` while targeting another player; holding a supported raw fish selects fish slap
 *   Strong slap: toggle arming with `/slap`, then charge/release `G` behind another player and follow the QTE prompts
