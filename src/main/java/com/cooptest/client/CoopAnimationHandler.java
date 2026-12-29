@@ -1225,6 +1225,7 @@ public class CoopAnimationHandler {
                                  if (startTime != null && currentTime - startTime >= 10L) {
                                     controller.stop();
                                     if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
                                        syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                     } else {
                                        animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);
@@ -2646,6 +2647,8 @@ public class CoopAnimationHandler {
                         case DAP_RUN:
                         case JUMP_HIGH:
                         case MID_DAP_HIT:
+                        case BROS_END:
+                        case BROS_END_MIRROR:
                         case BLACK_FLASH_DAP:
                         case HUDDLE_BREAK:
                            chargeStartTime.put(playerId, worldTime);
@@ -2722,10 +2725,8 @@ public class CoopAnimationHandler {
                         case MONKE_IDLE:
                         case BROS_START:
                         case BROS_IDLE:
-                        case BROS_END:
                         case BROS_START_MIRROR:
                         case BROS_IDLE_MIRROR:
-                        case BROS_END_MIRROR:
                         case TODO_POSE:
                      }
                   }

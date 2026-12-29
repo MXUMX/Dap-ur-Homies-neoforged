@@ -6,15 +6,15 @@ legacy preconfirmation/release cases. The final guard restores them while keepin
 charges out of dap matching (`audit/dap-item-baselines.json`). This is a local correction, not a
 new upstream publication. Historical checkpoint counts below are unchanged.
 
-Latest recheck: 2026-12-28 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
+Latest recheck: 2026-12-29 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
 has the same 20 version IDs, file identities/hashes, loader/Minecraft tags, release types and
-publication dates as the retained December 27 catalog. The structured comparison reports zero
+publication dates as the retained December 28 catalog. The structured comparison reports zero
 added, changed or removed records in those fields, and zero releases newer than the pins.
-The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261228.json`
-and `modrinth-20261228-comparison.json`. Hash-object key ordering is compared structurally, not
+The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261229.json`
+and `modrinth-20261229-comparison.json`. Hash-object key ordering is compared structurally, not
 as serialized JSON text. Binaries were not downloaded again for this metadata-only refresh.
 The browser-visible [CurseForge files index](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies/files/all)
-shows 13 results with the known November 6 releases, but its current crawler copy is four days
+shows 13 results with the known November 6 releases, but its current crawler copy is five days
 old. The December 11 direct fetch returned HTTP 403; no new direct fetch was made in this
 refresh. This is not an independent fresh full CurseForge catalog check.
 The inspected official StrongSlapHandler variants also use UUID-global neck status and JOIN
@@ -70,6 +70,29 @@ high-five/Sike modules change; nested-class disassembly remains equivalent. Surv
 terrain/input fixtures and remaining scope are in the
 [Sike checkpoint](FULL_PORT_PROGRESS.md#core-sike-follow-up-checkpoint). These are retained-
 source comparisons and local runtime checks, not official 1.21.x runtime reproductions.
+
+## Bros Follow-Up
+
+Modern retained official Fabric initializes animation clocks for Bros end ordinals 131/134;
+the official NeoForge-derived port lacked both entries. The preceding port completes native
+G/H arming, shared movement and four normal abilities, but host Shift exit leaves both clients'
+first-person mode active after their end clips stop. Adding only the missing first-person
+stop call is insufficient because the existing ten-tick expiry never starts. Both states
+now enter the ordinary timed-animation group, matching modern Fabric's clock initialization,
+and their original expiry explicitly stops local first-person mode. Both inspected upstream
+variants lack that explicit stop; original 1.21.x runtimes/older library behavior were not run.
+
+The native test preserves original movement, ability costs, health sharing and cooldowns.
+Its phase-gate/Pulse-overlap and stationary NoAI actor negatives are explicit fixture
+corrections, not gameplay fixes. Keybind wording also corrects an earlier unsupported promise:
+both inspected Bros handlers use shared W/A/S/D/sprint/mouse input and automatic stepping,
+not a dedicated jump control. Normal gameplay evidence and remaining shatter/reform scope are
+in the [Bros checkpoint](FULL_PORT_PROGRESS.md#core-bros-checkpoint).
+
+All six packaged targets pass the full normal workflow, with both actors finishing at
+18.54 health and both end roles retiring after ten or eleven observed game ticks. Archive
+differences are limited to CoopAnimationHandler and enum debug metadata, with unchanged
+nested disassembly. Older headless results remain inherited, not claimed as fresh.
 
 ## Black Flash Follow-Up
 
