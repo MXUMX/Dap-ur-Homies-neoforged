@@ -23,12 +23,14 @@ Bros natural arming, cooperative movement, all four normal abilities, basic shie
 and timed exit recovery now also pass all six within the fixture scope below.
 The earned Black Flash -> throw -> airborne V swap -> Todo slide/kick/reward/recovery flow
 now also passes all six without directly granting its prerequisite effect.
+Bros projectile-exhaustion shatter, early partial-strength rejoin, real 45-second apart
+regeneration, full-strength reformation and resumed Rush now also pass all six.
 The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
-Normal-use work still includes legendary outcomes and Bros shield shatter/reformation.
+Normal-use work still includes legendary outcomes, pact/bully/rally flows and other inventory-only modes.
 Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
@@ -39,6 +41,56 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Bros Shield Reformation Checkpoint
+
+The next ordinary Bros pass enters through both players' registered G/H controls with
+unarmored Survival actors at 20 health. Twenty ownerless moving arrows are real world-managed
+projectiles, not direct shield drains. The dome intercepts/discards all twenty and exhausts
+its original 40 shield. Native shatter ends pair ownership, saves zero-strength memory and
+applies the original 18-point magic penalty separately to each player, leaving both at two
+health. Both clients observe their end roles, natural ten/eleven-tick retirement, supported
+positions and recovered first-person/movement input. No player state is reset after setup.
+
+The actual shatter pushes the players apart. They walk back together using bound forward
+input and programmatic camera aim, then hold G/H again. Read-only observers capture the
+real saved fraction/timestamp and each native remembered lookup; no memory method is invoked
+by the test to seed or accelerate regeneration. The early rejoin restores approximately
+2.616-2.843 shield, matching elapsed time divided by the original 45 seconds and the weaker
+participant's fraction. It does not refill the shield. Native Shift exit remembers that
+partial strength, and both clients recover again before the apart wait.
+
+The server waits an actual 45050-45100ms after the real partial exit timestamp. The next
+normal G/H rejoin restores 40 shield, with the expired memory removed by the game's own
+lookup. Both players tap G, resume native Rush for six blocks and pay its original six
+shield points, leaving 34. Final Shift exit clears pair/PAL/first-person/input ownership.
+Both finish at four health: ordinary Bros healing during the two reentries raises health
+from two to three to four. The test neither heals them artificially nor suppresses the
+intentional shatter penalty to force a full-health endpoint.
+
+NeoForge and Fabric 26.1.2, 26.2 and 26.3 all pass. Strict local
+`dist/3.1.1-port.2/bros-shield-core-matrix.json` pins all installed JAR/PAL/config/log hashes,
+the twenty distinct arrow IDs, accepted native penalty requests, actual fractions/timestamps,
+all three starts and ends, real wait duration, resumed Rush and ordered paired observations.
+The collector is `node scripts/collect-bros-shield-progress.mjs --all`. All six production
+JARs are byte-identical to the preceding Todo checkpoint; no active gameplay changes are
+needed for this path. The existing 425-case/178-codec/disabled/eight-QTE headless profiles
+remain inherited, not relabelled as fresh complete server-suite runs.
+
+An additional NeoForge 26.2 control reruns the original eleven-phase Bros workflow with the
+new shield mode disabled. It again completes native movement/Rush/Pulse/recharge/Bunker/
+combat/Shift recovery at 18.54 health per player. Its exact producer, installs and logs are
+retained in the new report without overwriting the older frozen Bros matrix. Reproduction
+of that collector control also needs `-Ppackaged_bros_input=true` on NeoForge 26.2.
+
+Both retained official source variants use the same 18-point shatter penalty and 45-second
+apart regeneration. Prepared food/flat terrain/no-grief, ownerless projectile volley and
+programmatic controls/camera aim are explicit fixtures, not physical OS dispatch, combat AI
+or acoustic/pixel certification. Bro-on-bro shatter, other damage/loadouts/terrain and wider
+lifecycle/observer/overlap remain separate checks. Use either loader's packaged task with
+`-Ppackaged_bros_shield=true`; focused Fabric runs use its own wrapper and `-x runGameTest`.
+This closes the tested normal exhaustion/reformation route, not every Bros damage route or
+the whole-mod goal. The published beta remains unchanged.
 
 ### Core Earned Todo Checkpoint
 

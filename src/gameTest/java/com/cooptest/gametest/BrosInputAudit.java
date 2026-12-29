@@ -87,6 +87,7 @@ public final class BrosInputAudit {
     }
     private static void release(Minecraft client) { keys(client,false,false,false,false,false,false,false,false); releaseAt = 0; }
     public static void sent(CustomPacketPayload payload) {
+        if (BrosShieldInputAudit.enabled()) { BrosShieldInputAudit.sent(payload); return; }
         if (!enabled()) return;
         if (payload instanceof BrosPayloads.Arm arm) { armSends++; record("Arm", Map.of("armed",arm.armed(),"phase",pending)); }
         else if (payload instanceof BrosPayloads.Ability ability) {
@@ -103,6 +104,7 @@ public final class BrosInputAudit {
     }
     public static <T extends CustomPacketPayload> ClientPlayNetworking.PlayPayloadHandler<T> observeReceiver(
             CustomPacketPayload.Type<T> type, ClientPlayNetworking.PlayPayloadHandler<T> delegate) {
+        if (BrosShieldInputAudit.enabled()) return BrosShieldInputAudit.observeReceiver(type,delegate);
         if (!enabled() || !type.equals(BrosPayloads.State.ID) && !type.equals(PoseNetworking.AnimStateSyncPayload.ID)) return delegate;
         return (packet,context) -> {
             delegate.receive(packet,context);
@@ -126,11 +128,13 @@ public final class BrosInputAudit {
         };
     }
     public static void damage(LivingEntity entity, DamageSource source, float amount, Boolean result) {
+        if (BrosShieldInputAudit.enabled()) { BrosShieldInputAudit.damage(entity,source,amount,result); return; }
         if (!enabled() || !(entity instanceof ServerPlayer) && entity != target) return;
         record(result==null ? "Damage before" : "Damage after",Map.of("phase",phase,"entity",entity.getName().getString(),
             "amount",amount,"health",entity.getHealth(),"source",source.getMsgId(),"accepted",result==null ? "pending" : result.toString()));
     }
     public static void init() {
+        if (BrosShieldInputAudit.enabled()) { BrosShieldInputAudit.init(); return; }
         PayloadTypeRegistry.playS2C().register(Request.TYPE,Request.CODEC);
         PayloadTypeRegistry.playC2S().register(Reply.TYPE,Reply.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(Request.TYPE,(packet,context)->context.client().execute(()->{
