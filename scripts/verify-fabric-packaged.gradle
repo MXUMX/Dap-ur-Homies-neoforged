@@ -70,7 +70,7 @@ gradle.projectsEvaluated {
                 def flash = new File(directory, 'config/coopmoves_blackflash_config.json')
                 flash.text = groovy.json.JsonOutput.toJson([blackFlashChance: 1.0])
             }
-            if (project.findProperty('packaged_bros_input') == 'true') {
+            if (project.findProperty('packaged_bros_input') == 'true' || project.findProperty('packaged_bros_shield') == 'true') {
                 new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
                 def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                 config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
@@ -150,6 +150,7 @@ gradle.projectsEvaluated {
                 if (project.findProperty('blackflash_timeout') == 'true') command.add('-Dcoopmoves.blackFlashTimeout=true')
             }
             if (project.findProperty('packaged_bros_input') == 'true') command.addAll(['-Dcoopmoves.brosInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+            if (project.findProperty('packaged_bros_shield') == 'true') command.addAll(['-Dcoopmoves.brosInputAudit=true', '-Dcoopmoves.brosShieldInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
             if (project.findProperty('packaged_todo_input') == 'true') command.addAll(['-Dcoopmoves.todoInputAudit=true', '-Dcoopmoves.blackFlashInputAudit=true', '-Dcoopmoves.blackFlashTimeout=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
             if (project.findProperty('packaged_air_input') == 'true') {
                 command.addAll(['-Dcoopmoves.airInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.airInputMode=${project.findProperty('air_input_mode') ?: 'steering'}"])
@@ -350,22 +351,25 @@ gradle.projectsEvaluated {
                         nativePickedAttack: true, clocksSeeded: false, rewardEffectsSeeded: false, slideStateSeeded: false]) + '\n'
                     return
                 }
-                if (project.findProperty('packaged_bros_input') == 'true') {
-                    def label = 'Bros-core'
+                if (project.findProperty('packaged_bros_input') == 'true' || project.findProperty('packaged_bros_shield') == 'true') {
+                    def shield = project.findProperty('packaged_bros_shield') == 'true'
+                    def label = shield ? 'Bros-shield' : 'Bros-core'
+                    def prefix = shield ? '[Bros Shield Input]' : '[Bros Input]'
                     new File(base, "${label}-result.json").delete()
                     def host = launch('NetworkHost', "${label}-host"); children.add(host)
                     def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
-                    while (!host.log.text.contains('[Bros Input] Listening on loopback')) {
+                    while (!host.log.text.contains("${prefix} Listening on loopback")) {
                         if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Bros host did not listen: ${host.log}")
                         Thread.sleep(100)
                     }
                     def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
-                    complete(host, 2, ['[Bros Input] PASS:', '[Bros Input] COMPLETE on host'], guest)
-                    complete(guest, 1, ['[Bros Input] COMPLETE on guest'])
+                    complete(host, 2, ["${prefix} PASS:", "${prefix} COMPLETE on host"], guest)
+                    complete(guest, 1, ["${prefix} COMPLETE on guest"])
                     new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal), clients: 2,
-                        phases: (1..11).toList(), survival: true, nativeKeys: true, nativeMouseCallback: true, clocksSeeded: false,
-                        abilityStateSeeded: false, shieldSeeded: false, nativeCombat: true, noGriefMode: true]) + '\n'
+                        phases: (1..(shield ? 9 : 11)).toList(), survival: true, nativeKeys: true, nativeMouseCallback: !shield, clocksSeeded: false,
+                        abilityStateSeeded: false, shieldSeeded: false, nativeCombat: true, noGriefMode: true,
+                        nativeProjectiles: shield, realApartWait: shield, memorySeeded: false, healthSeededAfterSetup: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_blackflash_input') == 'true') {

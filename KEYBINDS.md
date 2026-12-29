@@ -55,6 +55,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Black hood: right-click another player while holding the hood to equip it; its original equipper or an operator can `Shift` + right-click the hooded player to remove it
 *   Cuffed-player interactions: `Shift` + right-click with an empty hand to carry a cuffed player; `Shift` + right-click an entity or block to drop them; right-click the cuffed player with food or a potion to administer it. Cuffing itself is command-controlled, not a dedicated key
 *   Bros mode: both players hold `G` + `H` near each other to enter, then release both before using abilities; press `Shift` to leave
+*   Bros shield break / reformation: depleting the shield automatically separates the pair and deals 18 damage to each player. Walk back together and use `G` + `H` to reform; an early rejoin keeps only the recovered shield strength, which regenerates over 45 seconds outside Bros mode. No separate key
 *   Bros Rush: both players tap `G`
 *   Bros Pulse: both players tap `H`
 *   Bros shield recharge: both players hold `G`

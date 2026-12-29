@@ -230,8 +230,8 @@ Mahito now completes native potion use, G curse transfer, full-duration animatio
 death cleanup and vanilla respawn on all six targets; milk-before-dap removal passes too.
 This fixes the normal death crash, early animation reset and incorrectly encoded sound,
 with 425 installed-server cases per target. The [Mahito checkpoint](FULL_PORT_PROGRESS.md#core-mahito-checkpoint)
-records fixtures, exact-JAR evidence and limits. Legendary outcomes, Bros shield shatter/reformation,
-friendship-pact audio and other inventory-only modes still need normal-use work;
+records fixtures, exact-JAR evidence and limits. Legendary outcomes, friendship-pact audio
+and other inventory-only modes still need normal-use work;
 vanilla spear-use coverage and the default T/chat conflict remain open too.
 
 The earned paired Black Flash chain now passes on all six targets, including all four links,
@@ -247,6 +247,14 @@ and Shift exit now pass on all six targets. Both end roles start their original 
 clock and restore first-person/input state; the clock initialization matches modern Fabric.
 The [Bros checkpoint](FULL_PORT_PROGRESS.md#core-bros-checkpoint) records the native damage,
 health costs, exact artifacts, fixture corrections and remaining shatter/reformation scope.
+
+Bros projectile-exhaustion shatter and timed reformation now also pass on all six targets.
+Native arrows exhaust the shield; both players take the intended 18 damage, recover input,
+walk back, rejoin with partial strength, wait the real 45-second regeneration interval, and
+reform at full strength before resuming Rush. The
+[shield reformation checkpoint](FULL_PORT_PROGRESS.md#core-bros-shield-reformation-checkpoint)
+records actual memory fractions, paired recovery and unchanged production JARs. Other damage
+routes and broader certification remain separate; this is not whole-mod completion.
 
 Todo now passes the full earned Black Flash -> native pickup/charged throw -> airborne V
 swap -> moving slide -> picked-target kick -> paired rewards/recovery loop on all six targets.
