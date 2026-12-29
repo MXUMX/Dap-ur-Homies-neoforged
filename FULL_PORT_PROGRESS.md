@@ -1,6 +1,6 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-28 UTC. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-29 UTC. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
@@ -19,13 +19,15 @@ use handshake input control now pass all six in Survival too. Native Mahito poti
 death/respawn and milk-before-dap removal now pass all six in Survival as well.
 Earned paired Black Flash, all four re-dap links/rewards/stat writes, unanswered-window expiry
 and normal first-person/input recovery now pass all six too.
+Bros natural arming, cooperative movement, all four normal abilities, basic shield combat
+and timed exit recovery now also pass all six within the fixture scope below.
 The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
 Normal-use work still includes legendary outcomes,
-Bros cooperative movement/abilities and the earned Todo movement/attack loop.
+Bros shield shatter/reformation and the earned Todo movement/attack loop.
 Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
@@ -36,6 +38,70 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Bros Checkpoint
+
+The next base-mode pass uses real held G/H arming, releases both after pairing, and exercises
+shared W/A/S/D movement, sprint and the native MouseHandler turn callback. Both clients see
+base/mirrored start and idle PAL tracks and the ordinary input lock while the pair moves.
+The prepared Survival scene retains the default walk/sprint/smoothing/turn values. A native
+movement run travels more than ten blocks with a peak near .222 blocks/tick and approximately
+30 degrees of shared turn; no pair coordinates or movement/ability clocks are seeded.
+
+Actual G and H taps separately trigger Rush and Pulse against different world-managed,
+100-health helmeted zombies. Passive damage records require accepted 18- and 10-point native
+requests, retaining the actual armor-mitigated health rather than claiming raw health loss.
+Shield costs are the original 6 and 8 points. An early fixture spawned the Pulse target before
+Rush finished, so it was hit by Rush first and the later Pulse met vanilla hurt immunity.
+That retained negative is not Pulse damage proof. The corrected fixture waits for natural
+Rush completion before spawning the fresh Pulse target, without changing gameplay timing.
+
+Both hold G to recharge the resulting 26/40 shield. All 28 native filling ticks add .5 shield
+and cost .05 health per participant, ending at 40 shield and approximately 18.6 health each.
+The fixture waits out the original Pulse/Bunker cooldown; ordinary Bros healing restores
+both actors to 20 before Bunker. Held H then enables the real Bunker HUD/state, .06 shield
+drain per tick and mob-shove condition. A triggered native four-point zombie attack consumes
+3.68 shield and applies .16 health to each bro. After releasing H and waiting out vanilla
+hurt immunity, the normal-mode control consumes 1.4 shield and applies 1.3 health to each.
+A world-ticked incoming arrow is then intercepted/discarded for another two shield points
+without health loss. Both clients observe their own native health, not only server values.
+
+Another retained fixture negative used NoAI mobs for a positional shove assertion and waited
+until Bunker drained itself. The corrected passive actors keep native movement physics but
+have autonomous goals removed, so they do not introduce unrequested attacks. No mod physics
+or ability values change. An initial nine-versus-ten-tick Bunker observation gate was also
+corrected by waiting for the actual native state. The arrow starts at chest height; the
+earlier unexecuted low trajectory was a fixture error, not a reproduced projectile bug.
+
+The preceding Black Flash-checkpoint JAR completes the normal abilities/combat, then leaves
+both clients in first-person animation mode after host Shift exits the pair and both end
+clips stop. A stop-only correction still fails because this NeoForge-derived port never
+started either end state's animation clock. Retained modern official Fabric already starts
+both clocks; official NeoForge omits them. Both port end states now enter the existing timed
+animation group, and their original ten-tick expiry stops local first-person mode before
+clearing animation state. Native observers read the production clock without modifying it
+and require retirement after at least ten ticks; the first corrected run observes eleven.
+Both roles finish with empty PAL/logical animation state, no pair ownership, supported
+positions, normal input and unchanged 18.54 health. No early visual cut or artificial healing
+is used to satisfy recovery. The original failure and stop-only intermediate are retained.
+
+The complete workflow passes on NeoForge and Fabric 26.1.2, 26.2 and 26.3. Strict local
+`dist/3.1.1-port.2/bros-core-matrix.json` pins exact JAR/PAL installs, configs, ordered paired
+observations, real input/ability/damage records, all 28 recharge ticks and native end clocks.
+Both actors finish at 18.54 health on every target; the observed local end duration is ten
+or eleven game ticks. Archive changes from the preceding Black Flash checkpoint are limited
+to CoopAnimationHandler and enum debug metadata, with unchanged nested disassembly. The
+425-case/178-codec/disabled/eight-QTE headless profiles remain inherited from the preceding
+server-logic checkpoint, not claimed as fresh runs of these client-fix JARs.
+
+Prepared unarmored Survival/loadout/food/terrain, no-grief configuration, goal-free combat
+actors, triggered native attacks and programmatic bound-key/mouse-accumulator input are
+explicit fixtures. This is not physical OS input, autonomous AI combat or acoustic/pixel
+certification. Shield shatter/reformation and its 45-second memory, other terrain/steps,
+bro-on-bro shatter, third observers and broader lifecycle/overlap remain separate checks.
+The published beta and full-goal status are unchanged. Use either packaged loader task with
+`-Ppackaged_bros_input=true`; the strict local collector is
+`node scripts/collect-bros-progress.mjs --all` with Java 25.
 
 ### Core Black Flash Checkpoint
 
@@ -2148,7 +2214,7 @@ Neither method is a complete physical-input/third-observer/audio playthrough.
 ## Remaining Work
 
 [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md) lists every feature group's exercised
-paths and remaining branches. Complete charged/Heaven/fire/redap/group sequences, Bros abilities,
+paths and remaining branches. Complete charged/Heaven/fire/redap/group sequences, Bros shield shatter/reformation,
 hand-spin strength/monke branches, hood/cuff workflows, full lifecycle travel/respawn/reconnect,
 physical keybindings, third observers, sound and optional Punchy/MCA/EMF/shaderpacks still need
 broader playthroughs. The dormant upstream `enableDapFusion` setting is not advertised as a

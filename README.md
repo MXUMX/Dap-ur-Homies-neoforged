@@ -229,7 +229,7 @@ Mahito now completes native potion use, G curse transfer, full-duration animatio
 death cleanup and vanilla respawn on all six targets; milk-before-dap removal passes too.
 This fixes the normal death crash, early animation reset and incorrectly encoded sound,
 with 425 installed-server cases per target. The [Mahito checkpoint](FULL_PORT_PROGRESS.md#core-mahito-checkpoint)
-records fixtures, exact-JAR evidence and limits. Legendary outcomes, Bros/Todo,
+records fixtures, exact-JAR evidence and limits. Legendary outcomes, earned Todo,
 friendship-pact audio and other inventory-only modes still need normal-use work;
 vanilla spear-use coverage and the default T/chat conflict remain open too.
 
@@ -239,6 +239,12 @@ Normal Black Flash expiry now clears the first-person mode it previously left ac
 The [Black Flash checkpoint](FULL_PORT_PROGRESS.md#core-black-flash-checkpoint) records the
 deterministic-roll/Survival/input fixtures, retained failure and inherited headless evidence.
 This does not certify the earned Todo slide/kick or complete the remaining base-feature work.
+
+Bros normal entry, cooperative movement, Rush, Pulse, recharge, Bunker, basic shield combat
+and Shift exit now pass on all six targets. Both end roles start their original ten-tick
+clock and restore first-person/input state; the clock initialization matches modern Fabric.
+The [Bros checkpoint](FULL_PORT_PROGRESS.md#core-bros-checkpoint) records the native damage,
+health costs, exact artifacts, fixture corrections and remaining shatter/reformation scope.
 
 # Current Port Features
 

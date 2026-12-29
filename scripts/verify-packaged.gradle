@@ -95,6 +95,11 @@ gradle.projectsEvaluated {
                     config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
                 }
                 if (project.findProperty('packaged_sike_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                if (project.findProperty('packaged_bros_input') == 'true') {
+                    new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                    def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                    config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+                }
                 if (project.findProperty('packaged_blackflash_input') == 'true') {
                     new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
                     def config = new File(directory, 'config/coopmoves_blackflash_config.json'); config.parentFile.mkdirs()
@@ -176,6 +181,7 @@ gradle.projectsEvaluated {
                     jvm.addAll(['-Dcoopmoves.blackFlashInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
                     if (project.findProperty('blackflash_timeout') == 'true') jvm.add('-Dcoopmoves.blackFlashTimeout=true')
                 }
+                if (project.findProperty('packaged_bros_input') == 'true') jvm.addAll(['-Dcoopmoves.brosInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
                 if (project.findProperty('packaged_air_input') == 'true') {
                     jvm.addAll(['-Dcoopmoves.airInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true', "-Dcoopmoves.airInputMode=${project.findProperty('air_input_mode') ?: 'steering'}"])
                     if (project.findProperty('air_end_tick_jump') == 'true') jvm.add('-Dcoopmoves.airEndTickJump=true')
@@ -368,6 +374,24 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_bros_input') == 'true') {
+                    def label = 'Bros-core'
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Bros Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Bros host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Bros Input] PASS:', '[Bros Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Bros Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: (1..11).toList(), survival: true, nativeKeys: true, nativeMouseCallback: true,
+                        clocksSeeded: false, abilityStateSeeded: false, shieldSeeded: false, nativeCombat: true, noGriefMode: true]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_blackflash_input') == 'true') {
