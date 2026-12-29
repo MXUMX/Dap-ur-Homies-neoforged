@@ -14,9 +14,11 @@ abstract class AuditSpearDamageMixin {
     @Inject(method = "hurtServer", at = @At("HEAD"))
     private void before(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> ci) {
         SpearInputAudit.hurtBoundary((LivingEntity)(Object)this, level, source, amount, null);
+        com.cooptest.gametest.BrosInputAudit.damage((LivingEntity)(Object)this, source, amount, null);
     }
     @Inject(method = "hurtServer", at = @At("RETURN"))
     private void after(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> ci) {
         SpearInputAudit.hurtBoundary((LivingEntity)(Object)this, level, source, amount, ci.getReturnValue());
+        com.cooptest.gametest.BrosInputAudit.damage((LivingEntity)(Object)this, source, amount, ci.getReturnValue());
     }
 }

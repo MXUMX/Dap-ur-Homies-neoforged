@@ -1,16 +1,28 @@
 # Full Port Verification Matrix
 
-Updated 2026-12-28 UTC. This replaces neither the historical baseline audit nor hands-on testing.
+Updated 2026-12-29 UTC. This replaces neither the historical baseline audit nor hands-on testing.
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
 **Base feature completion is still open, not just edge-case certification.** Legendary
-outcomes, Bros abilities and the earned Todo movement/attack loop still need
+outcomes, Bros shield shatter/reformation and the earned Todo movement/attack loop still need
 normal-use completion and verification. Vanilla spear use-item coverage and the default T/chat conflict remain
 normal-input gaps too. Modern spear and Sike flows pass within the fixture scopes below.
 Other inventory-only modes below must not be treated as completed gameplay.
 
-The latest Black Flash checkpoint passes two native workflows on all six packaged JARs:
+The latest Bros checkpoint passes natural G/H entry, shared four-direction movement/sprint/
+native mouse turning, actual Rush/Pulse damage, shield recharge/health costs, Bunker drain/
+shove/mitigation, ordinary mob damage sharing, world-ticked arrow interception and Shift exit
+on all six packaged JARs. Both end roles now start their original ten-tick clock, matching
+modern official Fabric, and clear first-person state on expiry. The stop-only intermediate
+failure is retained. Both clients finish at 18.54 health with native movement recovery; all
+28 recharge ticks and ten/eleven-tick end observations are retained. Prepared Survival,
+no-grief, goal-free physics-enabled NPC and synthetic key/mouse-accumulator inputs are fixtures.
+Existing 425-case/178-codec/disabled/eight-QTE headless evidence remains inherited, not relabelled
+as fresh. Shield shatter/reformation, its longer memory, physical/AI/acoustic/pixel checks and
+broader lifecycle/overlap remain open. Strict local evidence: `dist/3.1.1-port.2/bros-core-matrix.json`.
+
+The preceding Black Flash checkpoint passes two native workflows on all six then-new packaged JARs:
 earned perfect-dap entry through G, all four re-dap links/rewards/stat writes, and unanswered
 first-window expiry. The original 34-tick clip ended without clearing first-person mode;
 the one-branch local cleanup fixes that native preceding-JAR failure. Both clients observe
@@ -265,7 +277,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Black Flash rewards / stats | All six native paired workflows: actual per-link grants heal prepared 12-health Survival actors to 20, grant 8 absorption and stack Todo/Strength/Regeneration by the original 1200 ticks; server count deltas four for full chain and one for timeout. Exact final live UUID/name/count totals match the saved stats file, including runs loading existing totals | Stacking cap, pre-existing higher/infinite effects, full leaderboard command/UI, restart/reconnect persistence and earned Todo attack loop are not certified |
 | Hand spin | Network C2S arming, sustained two-client orbit beyond watchdog/start/release and vanilla movement-lock recovery; GPU concurrent observer tracks/expiry | Strength/monke/damage branches, third observer and four real participants |
 | Spin Yeet | Network start, role-specific roll and release; server launched-state cleanup/no-grief | Full-speed throw/impact, all targets and lifecycle transitions |
-| Bros | Network arming/pair/end and vanilla movement-lock recovery; server pair cleanup and no-grief rush | Cooperative movement and all shield/ability branches |
+| Bros | All six: native G/H arming, paired base/mirrored start/idle/end PAL, W/A/S/D/sprint and native mouse-turn callback, tap Rush/Pulse with separate world-managed NPCs and accepted 18/10 damage requests, shield costs 6/8, all 28 original recharge ticks at .5 shield/.05 health per bro, held-H Bunker drain/shove and .16 shared native mob damage, unbunkered 1.3 damage per bro, native arrow interception for two shield points and host Shift exit with both clocks/first-person/input recovery. Both finish at 18.54 health. Existing server cleanup/no-grief cases remain historical; the missing clock initialization matches modern official Fabric and retains the original ten-tick expiry | Explicit unarmored Survival/no-grief/input/NPC fixtures and retained test corrections. Shield shatter/reformation, 45-second memory, bro-on-bro shatter, other terrain/steps, physical/AI/acoustic/pixel output and broader lifecycle/observer/overlap checks remain open; no dedicated Bros jump input is promised |
 | Flair | 23 server cases: tier 1-5 success/shake, clean/perfect/run buff values, input burn rules, cleanup/reentry/handoff and invalid participants. Two socket clients observe native prompt clocks, cancellation/replacement and perfect buffs | Full move entry, absorption caps, hidden speed effects, leg-boost expiry, blast damage/knockback, exact particles/audio/shake pixels, raw key input, disabled buff/blast switches and broader lifecycle playthroughs |
 | Dap run | Real openDapRun reward helper tested through flair windows; actual run movement remains inventory | Full running/contact entry, movement and leg effects, expiry and interruption |
 | Bully / duo pose | Inventory | Full interactions and branch outcomes |
