@@ -157,7 +157,8 @@ for exact artifact-specific evidence and remaining checks.
 Clap timing tiers, synchronized claps, animal reaction and grounded Todo swaps now pass on all
 six development builds. Clapping also respects active grab/catch readiness on the server,
 matching the modern official busy guard. See the [clap checkpoint](FULL_PORT_PROGRESS.md#core-clap-and-todo-checkpoint)
-for the granted-effect fixture and other limits; this does not certify the earned Todo/airborne attack loop.
+for the granted-effect fixture and other limits; the separate earned Todo checkpoint below
+now covers the normal airborne slide/attack loop.
 
 Thrown-player spin, normal ground pound and helicopter-to-mega-pound flows now pass on all six
 development builds. The rider stays aboard through the shared dive, throw cleanup no longer
@@ -229,7 +230,7 @@ Mahito now completes native potion use, G curse transfer, full-duration animatio
 death cleanup and vanilla respawn on all six targets; milk-before-dap removal passes too.
 This fixes the normal death crash, early animation reset and incorrectly encoded sound,
 with 425 installed-server cases per target. The [Mahito checkpoint](FULL_PORT_PROGRESS.md#core-mahito-checkpoint)
-records fixtures, exact-JAR evidence and limits. Legendary outcomes, earned Todo,
+records fixtures, exact-JAR evidence and limits. Legendary outcomes, Bros shield shatter/reformation,
 friendship-pact audio and other inventory-only modes still need normal-use work;
 vanilla spear-use coverage and the default T/chat conflict remain open too.
 
@@ -238,13 +239,23 @@ real rewards/saved-stat writes, unanswered-window expiry and first-person/input 
 Normal Black Flash expiry now clears the first-person mode it previously left active.
 The [Black Flash checkpoint](FULL_PORT_PROGRESS.md#core-black-flash-checkpoint) records the
 deterministic-roll/Survival/input fixtures, retained failure and inherited headless evidence.
-This does not certify the earned Todo slide/kick or complete the remaining base-feature work.
+That checkpoint alone does not certify Todo or complete the remaining base-feature work;
+the later earned Todo checkpoint covers its normal slide/kick flow separately.
 
 Bros normal entry, cooperative movement, Rush, Pulse, recharge, Bunker, basic shield combat
 and Shift exit now pass on all six targets. Both end roles start their original ten-tick
 clock and restore first-person/input state; the clock initialization matches modern Fabric.
 The [Bros checkpoint](FULL_PORT_PROGRESS.md#core-bros-checkpoint) records the native damage,
 health costs, exact artifacts, fixture corrections and remaining shatter/reformation scope.
+
+Todo now passes the full earned Black Flash -> native pickup/charged throw -> airborne V
+swap -> moving slide -> picked-target kick -> paired rewards/recovery loop on all six targets.
+No player state, effect or action clock is seeded after earning. The
+[earned Todo checkpoint](FULL_PORT_PROGRESS.md#core-earned-todo-checkpoint) records native
+damage, both clients' recovery, exact artifact comparisons and explicit fixtures/limits.
+One pre-entry Fabric 26.1.2 timeout remains unattributed despite an unchanged passing retry.
+No active production logic changes in this validation pass, and the published beta and
+whole-mod completion status remain unchanged.
 
 # Current Port Features
 

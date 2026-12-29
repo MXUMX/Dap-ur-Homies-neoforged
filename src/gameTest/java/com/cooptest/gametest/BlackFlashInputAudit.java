@@ -54,6 +54,7 @@ public final class BlackFlashInputAudit {
     private static int phase, ticks, pending, clientTicks, pendingTicks, matchingTicks, windows, presses, chargeStarts, chargeReleases, entries, silencePackets;
     private static boolean listening, sentReady, pulsed, gDown;
     private static long releaseAt, redapAt, entryAt;
+    private static boolean handedOff;
 
     public static boolean enabled() { return Boolean.getBoolean("coopmoves.blackFlashInputAudit"); }
     private static void record(String kind, Object value) { System.out.println("[Black Flash Input] " + kind + ": " + new Gson().toJson(value)); }
@@ -96,7 +97,7 @@ public final class BlackFlashInputAudit {
         if (!counted || BlackFlashDap.isAlwaysOn()) throw new AssertionError("Black Flash fixture bypassed earned perfect-dap entry");
     }
     public static void rewarded(ServerPlayer player) {
-        if (!enabled()) return;
+        if (!enabled() || handedOff) return;
         int count = grants.merge(player.getUUID(), 1, Integer::sum);
         var todo = player.getEffect(ModEffects.TODO); var strength = player.getEffect(MobEffects.STRENGTH);
         var regen = player.getEffect(MobEffects.REGENERATION); var absorption = player.getEffect(MobEffects.ABSORPTION);
@@ -111,6 +112,7 @@ public final class BlackFlashInputAudit {
             throw new AssertionError("Earned Black Flash reward differs");
     }
     public static void init() {
+        if (TodoInputAudit.enabled()) TodoInputAudit.init();
         PayloadTypeRegistry.playS2C().register(Request.TYPE, Request.CODEC);
         PayloadTypeRegistry.playC2S().register(Reply.TYPE, Reply.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(Request.TYPE, (packet, context) -> context.client().execute(() -> {
@@ -197,6 +199,7 @@ public final class BlackFlashInputAudit {
         }
     }
     private static void server(MinecraftServer server) {
+        if (handedOff) return;
         if (++ticks > 2400) throw new AssertionError("Black Flash server timed out at " + phase);
         var a = server.getPlayerList().getPlayerByName("AuditHost"); var b = server.getPlayerList().getPlayerByName("AuditGuest");
         if (a == null || b == null || !ready.containsAll(List.of(a.getUUID(), b.getUUID()))) return;
@@ -204,7 +207,10 @@ public final class BlackFlashInputAudit {
             var config = CoopMovesConfig.get();
             if (BlackFlashDap.isAlwaysOn() || BlackFlashConfig.get().blackFlashChance != 1 || config.dapChargeWindowMs != 250
                     || config.dapReleaseWindowMs != 500 || config.dapPerfectWindowMs != 85) throw new AssertionError("Unexpected Black Flash fixture configuration");
-            for (int x = -8; x <= 16; x++) for (int z = -8; z <= 8; z++) a.level().setBlock(new BlockPos(x, 80, z), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+            for (int x = TodoInputAudit.enabled() ? -16 : -8; x <= (TodoInputAudit.enabled() ? 128 : 16); x++) for (int z = TodoInputAudit.enabled() ? -16 : -8; z <= (TodoInputAudit.enabled() ? 16 : 8); z++) {
+                a.level().setBlock(new BlockPos(x, 80, z), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+                if (TodoInputAudit.enabled()) for (int y=81;y<=100;y++) a.level().setBlock(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState(),3);
+            }
             for (var player : List.of(a, b)) {
                 PlayerCleanupHandler.cleanup(player); player.setGameMode(GameType.SURVIVAL); com.cooptest.platform.EntityActions.invulnerable(player, false);
                 player.removeAllEffects(); player.setAbsorptionAmount(0); player.setHealth(12);
@@ -231,7 +237,8 @@ public final class BlackFlashInputAudit {
                         "hostStatsDelta", stat(a) - baseline.get(a.getUUID()), "guestStatsDelta", stat(b) - baseline.get(b.getUUID()),
                         "stats", Map.of(a.getUUID().toString(), Map.of("name", "AuditHost", "daps", stat(a)), b.getUUID().toString(), Map.of("name", "AuditGuest", "daps", stat(b))),
                         "elapsed", System.currentTimeMillis() - entryAt));
-                    expect(server, 3);
+                    if (TodoInputAudit.enabled()) { handedOff=true; TodoInputAudit.begin(server); }
+                    else expect(server, 3);
                 }
                 default -> throw new AssertionError(phase);
             }
