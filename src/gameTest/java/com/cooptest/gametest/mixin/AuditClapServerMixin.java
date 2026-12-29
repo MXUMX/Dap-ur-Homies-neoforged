@@ -16,5 +16,8 @@ abstract class AuditClapServerMixin {
     @Inject(method = "playEffects", at = @At("RETURN"))
     private static void effect(@Coerce Object handle, CallbackInfo callback) { ClapInputAudit.effectPlayed(handle); }
     @Inject(method = "getAimedEntity", at = @At("RETURN"))
-    private static void aimed(ServerPlayer player, double range, CallbackInfoReturnable<Entity> callback) { ClapInputAudit.aimed(player, callback.getReturnValue()); }
+    private static void aimed(ServerPlayer player, double range, CallbackInfoReturnable<Entity> callback) {
+        ClapInputAudit.aimed(player, callback.getReturnValue());
+        com.cooptest.gametest.TodoInputAudit.aimed(player, callback.getReturnValue());
+    }
 }

@@ -21,11 +21,13 @@ abstract class AuditDapInputMixin {
         if (value == null) value = com.cooptest.gametest.MahitoInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.BlackFlashInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.BrosInputAudit.rawKeyOverride(key);
+        if (value == null) value = com.cooptest.gametest.TodoInputAudit.rawKeyOverride(key);
         if (value != null) callback.setReturnValue(value);
     }
     @Inject(method = "mouseDown", at = @At("HEAD"), cancellable = true)
     private static void grabMouseInput(int button, CallbackInfoReturnable<Boolean> callback) {
         Boolean value = com.cooptest.gametest.GrabInputAudit.rawMouseOverride(button);
+        if (value == null) value = com.cooptest.gametest.TodoInputAudit.mouseOverride(button);
         if (value == null) value = com.cooptest.gametest.SpinPoundInputAudit.mouseOverride(button);
         if (value == null) value = com.cooptest.gametest.ClapInputAudit.rawMouseOverride(button);
         if (value == null) value = com.cooptest.gametest.ShieldInputAudit.mouseOverride(button);

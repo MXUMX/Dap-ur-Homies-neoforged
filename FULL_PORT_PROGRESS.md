@@ -21,13 +21,14 @@ Earned paired Black Flash, all four re-dap links/rewards/stat writes, unanswered
 and normal first-person/input recovery now pass all six too.
 Bros natural arming, cooperative movement, all four normal abilities, basic shield combat
 and timed exit recovery now also pass all six within the fixture scope below.
+The earned Black Flash -> throw -> airborne V swap -> Todo slide/kick/reward/recovery flow
+now also passes all six without directly granting its prerequisite effect.
 The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
-Normal-use work still includes legendary outcomes,
-Bros shield shatter/reformation and the earned Todo movement/attack loop.
+Normal-use work still includes legendary outcomes and Bros shield shatter/reformation.
 Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
@@ -38,6 +39,55 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Earned Todo Checkpoint
+
+This pass starts with the real paired G perfect-dap entry, using the existing test-only
+Black Flash chance of 1.0 while retaining the original charge/release/impact windows.
+One hit earns Todo/Strength/Regeneration and eight absorption on both Survival players;
+the unanswered re-dap window and original animation then retire normally. Both dap counts
+increase by one. No player position, velocity, health, effect, statistic, action clock or
+slide ownership is seeded after this earned handoff.
+
+The host enters native R readiness, the guest uses the native entity-interaction API to
+mount, and held right-click reaches full charge before release throws the guest. The host
+aims at the actual airborne partner and presses the registered V binding after the throw
+clip ends. The real server ray selects that still-thrown player, and the normal swap starts
+the original six-second slide, .5 step bonus, aura/afterimages and FOV change. Both clients
+observe Todo PAL and cleared grab ownership; only the host enters local first-person slide
+mode. Mouse aim steers the slide without writing player motion or slide state.
+
+A world-managed 100-health iron-helmeted zombie is placed ahead of the slide, with native
+physics active and autonomous goals removed. The host waits for the actual client entity
+pick within three blocks, then uses the native gameMode attack API. Exactly one kick starts
+against that target with the original partner UUID, removes slide/step/aura state, and sends
+the original 1750ms camera interval. Its delayed native player-damage request is 30 after at
+least the original 330ms, reducing armored health to 70.96. The target's later one-point
+vanilla landing damage is retained separately, not counted as a second kick. Both players
+receive their second real reward, and both finish supported at 20 health/eight absorption
+with empty PAL, no first-person/frozen-input/slide ownership, restored camera and working
+movement input. Dap statistics remain the earned one-hit totals, matching upstream's kick path.
+
+NeoForge and Fabric 26.1.2, 26.2 and 26.3 all pass. Strict local evidence is
+`dist/3.1.1-port.2/todo-core-matrix.json`; `node scripts/collect-todo-progress.mjs --all`
+checks ordered paired observations, rewards/stats, native sends/ray/pick/damage, exact installed
+JAR/PAL/config hashes and retained source. Four JARs are byte-identical to the Bros checkpoint.
+The other two (Fabric 26.1.2/26.3) differ only by removal of the stale, unreferenced
+`ChargedDapHandler$ScheduledPerfectDapEffect.class`; every other entry matches, and retained
+jdeps reports show no incoming reference. No active production logic changes in this pass.
+Existing 425-case/178-codec/disabled/eight-QTE evidence is inherited, not relabelled as a fresh
+complete six-target server suite. Fabric 26.2 additionally reran its 425 development-server tests.
+
+The first Fabric 26.1.2 attempt never entered Black Flash despite both charge/release sends.
+Its exact JAR/configs/logs/test source are retained in `todo-initial-entry-negative.json`;
+the unchanged audit and production JAR pass on retry. The initial miss remains unattributed,
+not claimed fixed or silently classified as fixture timing. Prepared food/terrain/no-grief,
+rare-roll selection, goal-free NPC and programmatic bound/mouse/native-interaction inputs
+are explicit fixtures, not physical OS input or acoustic/pixel certification. Actual fluid/
+step traversal, fire immunity, miss/expiry variants and broader lifecycle/observer/overlap
+remain separate checks. Run either loader's packaged task with `-Ppackaged_todo_input=true`;
+the focused Fabric reruns use `-x runGameTest` and retain existing server evidence.
+The published beta and whole-mod goal remain unchanged.
 
 ### Core Bros Checkpoint
 
