@@ -25,12 +25,14 @@ The earned Black Flash -> throw -> airborne V swap -> Todo slide/kick/reward/rec
 now also passes all six without directly granting its prerequisite effect.
 Bros projectile-exhaustion shatter, early partial-strength rejoin, real 45-second apart
 regeneration, full-strength reformation and resumed Rush now also pass all six.
+Earned post-dap Duo Pose entry, sustained idle, synchronized and one-sided release, and
+healthy paired animation/input recovery now also pass all six.
 The remaining queue includes legendary outcomes and default-input gaps. Existing test inventories
 must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
-Normal-use work still includes remaining legendary/pact outcomes, bully/rally flows and other inventory-only modes.
+Normal-use work still includes remaining legendary/pact outcomes, rally flows and other inventory-only modes.
 Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
@@ -41,6 +43,61 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+The legacy Bully mode is also inactive in both inspected official versions. Their
+`BullyDapHandler.register()` registers an empty server-tick callback; a full source-tree
+search finds no caller of `tryBullyDap`, `tickPrimedVisual`, `tickFallSessions` or
+`tickActiveDaps`. This corrects the earlier combined "Bully / duo pose" inventory entry:
+the active post-dap Duo Pose is a separate feature, not evidence that Bully has an entry.
+No new Bully controls or behavior are added to make an inactive upstream mode reachable.
+
+### Core Duo Pose Checkpoint
+
+All six targets now pass two ordinary earned Duo Pose workflows. Upstream references are
+`DuoPoseHandler.onDapEnded`, `onFHold`, `startDuoPose`, `tickSession` and `endDuoPose` in both
+retained official NeoForge 1.21.1 and Fabric 1.21.11 sources. Both use the same three-second
+earned window, 200ms mutual F hold, five-block range, 1125ms entry, 500ms release grace and
+1625ms ending. The port preserves these clocks and both ending branches.
+
+Actual registered G charge/release earns the window; no window/session starter is called by
+the driver. Both clients hold F through normal polling and `HuddleFHoldPayload`, enter
+`duo_pose`, reach `duo_pose_idle`, sustain it for at least thirty client ticks, and observe
+`duo_pose_end`. Both synchronized release and one-player release use the native server
+branch; the latter waits beyond the original 500ms grace while the partner still holds F.
+Both clients verify movement locks during playback and normal input after ending. Native
+session/index cleanup, empty PAL, stopped first-person mode, cleared freezes, supported
+landing and 20/20 health pass in both workflows on every target.
+
+Fixtures are prepared unarmored Survival actors, food/terrain, empty inventories and
+no-grief configuration. G uses its registered binding; F uses an explicitly programmatic
+raw-key shim, not OS key events or vanilla offhand-swap dispatch. After setup, no player
+position/motion/health, pose, earned window or action clock is seeded. Passive observers
+read native windows, holds, stage transitions and ending state; they do not run gameplay
+starters. This is not acoustic/pixel, physical-input, third-observer or lifecycle/overlap
+certification.
+
+The first two NeoForge 26.3 attempts select facing-perfect instead of the intended clean
+entry and never earn this window; those untraced misses remain unclassified. The driver
+then coordinates its second simulated release after observing the first native server
+receipt, without changing gameplay timing. The earlier four passing NeoForge 26.1.2/26.2
+flows are frozen and not repeated. A first Fabric 26.3 one-sided attempt also never pairs;
+it lacks a complete receipt trace and remains unclassified. A separate traced run proves
+its own second release arrives 504ms after the first, beyond the unchanged 500ms pairing
+deadline: native pending/charge state correctly clears without entering Duo. This does
+not directly attribute the earlier untraced failure. The final driver adds a five-second
+client warm-up and at least 1.5 seconds of stable native client ticks before releasing G.
+The final Fabric 26.3 one-sided run observes 72 steady ticks on each client and a native
+91ms release gap, then completes the earned pose and release normally.
+
+No production code or asset changes are needed for this checkpoint. Every production JAR
+matches its preceding legendary-checkpoint artifact byte-for-byte. The final shared audit
+also compiles on NeoForge; no new full headless suite is claimed. The existing 425-case,
+178-codec, disabled-startup and eight-QTE server evidence remains inherited. Strict local
+`dist/3.1.1-port.2/duo-core-matrix.json` retains all six target results, twelve workflows,
+installed artifacts/PAL/configs/logs, four negative controls, frozen initial passing inputs,
+upstream handler sources and the lineage to preceding evidence. Replay the collector with
+`node scripts/collect-duo-progress.mjs --all`. The base-feature queue and whole-port goal
+remain open; the published beta is unchanged.
 
 ### Core Legendary Checkpoint
 
