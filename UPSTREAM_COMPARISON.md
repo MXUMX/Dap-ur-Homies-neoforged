@@ -6,15 +6,15 @@ legacy preconfirmation/release cases. The final guard restores them while keepin
 charges out of dap matching (`audit/dap-item-baselines.json`). This is a local correction, not a
 new upstream publication. Historical checkpoint counts below are unchanged.
 
-Latest recheck: 2026-12-29 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
+Latest recheck: 2026-12-30 UTC. A fresh live [Modrinth API response](https://api.modrinth.com/v2/project/dap-ur-homies/version)
 has the same 20 version IDs, file identities/hashes, loader/Minecraft tags, release types and
-publication dates as the retained December 28 catalog. The structured comparison reports zero
+publication dates as the retained December 29 catalog. The structured comparison reports zero
 added, changed or removed records in those fields, and zero releases newer than the pins.
-The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261229.json`
-and `modrinth-20261229-comparison.json`. Hash-object key ordering is compared structurally, not
+The raw response/comparison are retained locally as `.audit-cache/upstream/modrinth-20261230.json`
+and `modrinth-20261230-comparison.json`. Hash-object key ordering is compared structurally, not
 as serialized JSON text. Binaries were not downloaded again for this metadata-only refresh.
 The browser-visible [CurseForge files index](https://www.curseforge.com/minecraft/mc-mods/dap-ur-homies/files/all)
-shows 13 results with the known November 6 releases, but its current crawler copy is five days
+shows 13 results with the known November 6 releases, but its current crawler copy is six days
 old. The December 11 direct fetch returned HTTP 403; no new direct fetch was made in this
 refresh. This is not an independent fresh full CurseForge catalog check.
 The inspected official StrongSlapHandler variants also use UUID-global neck status and JOIN
