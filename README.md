@@ -267,6 +267,13 @@ whole-mod completion status remain unchanged.
 
 # Current Port Features
 
+Ordinary charged legendary entry and its intentional paired-death outcome now pass on all
+six development builds, including actual vanilla respawn. A missing first-person cleanup at
+the existing34-tick dap-hit expiry is corrected. The
+[legendary checkpoint](FULL_PORT_PROGRESS.md#core-legendary-checkpoint) records the preceding
+failure, granted-Speed/no-grief/input fixtures and remaining branches. This does not make
+legendary deaths nonlethal or certify every legendary variation.
+
 The normal pact seal/confirmation/manual-betrayal flow now passes on all six development
 builds, including saved record deltas and paired animation/input recovery. The existing
 friendship cue is corrected from mislabeled MP3 to Ogg Vorbis and decodes natively on both

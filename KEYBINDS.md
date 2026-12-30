@@ -11,6 +11,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Face-to-face / normal dap: use `G` while facing your partner; both hold `G` during the handshake loop and release to end it
 *   Fire dap: hold `G` while moving to build fire charge, then release near your partner; press `G` again during the fire-combo follow-up prompt. Natural moving charge and the follow-up pass on all six development builds; mounted and other variants still need playthrough verification. The old `J` shortcut is not used
 *   Heaven dap: keep moving with `G` held for another five seconds at maximum fire until Heaven-ready; both partners must be ready and meet the high-speed requirement, then release `G` in contact. No separate key. Natural entry, flight/cutscene, safe return and sound/control recovery pass on all six development builds with granted Speed and no-grief terrain
+*   Legendary dap: high charge with at least 25 blocks/second of combined recent speed selects legendary tier on release. The ordinary charged-pair outcome deliberately kills both players, including with offhand totems; this is separate from satisfying Heaven's conditions. No separate key
 *   Dap flair and sike follow-up: press `G` during the corresponding on-screen follow-up window
 *   High five with `H`, with an empty main hand
 *   High five combo: both players press `H` again during the combo window
