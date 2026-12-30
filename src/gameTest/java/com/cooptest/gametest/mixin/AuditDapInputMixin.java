@@ -23,6 +23,7 @@ abstract class AuditDapInputMixin {
         if (value == null) value = com.cooptest.gametest.BrosInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.PactInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.LegendaryInputAudit.rawKeyOverride(key);
+        if (value == null) value = com.cooptest.gametest.DuoPoseInputAudit.rawKeyOverride(key);
         if (value == null) value = com.cooptest.gametest.TodoInputAudit.rawKeyOverride(key);
         if (value != null) callback.setReturnValue(value);
     }
