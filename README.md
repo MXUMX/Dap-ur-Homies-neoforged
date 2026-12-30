@@ -267,6 +267,15 @@ whole-mod completion status remain unchanged.
 
 # Current Port Features
 
+Earned post-dap Duo Pose now passes native G/F entry, sustained idle, synchronized and
+one-sided release, original ending timing and healthy paired animation/input recovery on
+all six development builds. No production change is needed. The
+[Duo checkpoint](FULL_PORT_PROGRESS.md#core-duo-pose-checkpoint) records exact unchanged
+artifacts, fixtures, retained setup misses and limits. Legacy Bully code is inactive in
+both inspected official versions, not a missing active port mode. Other normal feature
+checks remain open in [the parity checklist](FEATURE_VERIFICATION.md); this is not completion
+of the base feature set or the full port, and the published beta remains unchanged.
+
 Ordinary charged legendary entry and its intentional paired-death outcome now pass on all
 six development builds, including actual vanilla respawn. A missing first-person cleanup at
 the existing34-tick dap-hit expiry is corrected. The

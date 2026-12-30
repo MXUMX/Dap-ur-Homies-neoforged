@@ -25,6 +25,7 @@ abstract class AuditFireInputSendMixin {
         com.cooptest.gametest.BrosInputAudit.sent(payload);
         com.cooptest.gametest.PactInputAudit.sent(payload);
         com.cooptest.gametest.LegendaryInputAudit.sent(payload);
+        com.cooptest.gametest.DuoPoseInputAudit.sent(payload);
         com.cooptest.gametest.TodoInputAudit.sent(payload);
         if (payload instanceof com.cooptest.MarioJumpHandler.MarioJumpRequestPayload) com.cooptest.gametest.MarioInputAudit.recordSend();
         if (payload instanceof ChargedDapHandler.FireDapJPressPayload) FireDapInputAudit.recordSend();

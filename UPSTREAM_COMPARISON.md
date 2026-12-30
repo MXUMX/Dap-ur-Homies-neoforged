@@ -529,7 +529,7 @@ relative to our older source. Their source and assets have now been imported and
 | High-five / ready interactions | Ready-five/hug/push flows, high-five passing and streaks, combined high-five/dap moves, updated positioning and camera locks. |
 | Hand spin / spin yeet | Paired spin sessions, movement synchronization, input, camera/roll, release and impact packets; distinct from the older helicopter spin. |
 | Bros | Paired movement, abilities, shielding, physics, render synchronization, and cleanup. |
-| Dap extensions | Flair, running/positioning, bully interactions, duo poses, hearts, new rewards, and follow-up paths. |
+| Dap extensions | Flair, running/positioning, duo poses, hearts, new rewards, and follow-up paths; legacy bully code is present but inactive in both inspected official variants. |
 | Strong slap / sike follow-up / spear | Additional action handlers, commands, payloads, client effects, and animations. |
 | Huddle rework | Updated group state machine, HUD, free look, geometry effects, and rally beacon; all are now in the active full-source port. |
 | Pact / rally / flair barrier | Handshake records and pact persistence, group revival, barrier mechanics. |
@@ -540,6 +540,13 @@ relative to our older source. Their source and assets have now been imported and
 Some defects from the earlier audit are also present in the inspected release assets, including
 the `hug_starts`/`hug_start` mismatch and absent `ground_pound_dive`/`ground_pound_land` definitions.
 Replacing assets wholesale therefore would not fix them automatically.
+
+The legacy Bully source inventory is not an active gameplay promise. Both retained official
+Fabric 1.21.11 and NeoForge 1.21.1 `BullyDapHandler.register()` methods install an empty tick
+callback. Searches across each complete decompiled source tree find only declarations of
+`tryBullyDap`, `tickPrimedVisual`, `tickFallSessions` and `tickActiveDaps`, with no caller.
+The port preserves that inactive state. The active earned post-dap Duo Pose has its own
+registered F-hold/window/session flow and must be verified separately.
 
 ## Migration And Version Status
 
