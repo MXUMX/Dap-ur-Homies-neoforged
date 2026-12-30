@@ -230,7 +230,7 @@ Mahito now completes native potion use, G curse transfer, full-duration animatio
 death cleanup and vanilla respawn on all six targets; milk-before-dap removal passes too.
 This fixes the normal death crash, early animation reset and incorrectly encoded sound,
 with 425 installed-server cases per target. The [Mahito checkpoint](FULL_PORT_PROGRESS.md#core-mahito-checkpoint)
-records fixtures, exact-JAR evidence and limits. Legendary outcomes, friendship-pact audio
+records fixtures, exact-JAR evidence and limits. Legendary outcomes
 and other inventory-only modes still need normal-use work;
 vanilla spear-use coverage and the default T/chat conflict remain open too.
 
@@ -266,6 +266,13 @@ No active production logic changes in this validation pass, and the published be
 whole-mod completion status remain unchanged.
 
 # Current Port Features
+
+The normal pact seal/confirmation/manual-betrayal flow now passes on all six development
+builds, including saved record deltas and paired animation/input recovery. The existing
+friendship cue is corrected from mislabeled MP3 to Ogg Vorbis and decodes natively on both
+clients. The [pact checkpoint](FULL_PORT_PROGRESS.md#core-pact-checkpoint) records the failure,
+exact audio-only archive change and remaining kept/death/reload/reputation checks. This is
+not a new stable-release or whole-mod completion claim.
 
 This source includes the official 3.1.1 systems below. Some paths and optional integrations
 still need validation; see [the current progress report](FULL_PORT_PROGRESS.md),

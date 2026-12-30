@@ -18,7 +18,7 @@ The six registered mod bindings are `G`, `H`, `R`, `T`, `V`, and `M`, under **Da
 *   Ready high five: both players enter grab-ready with `R`, then press `H` close together; jumping selects the airborne variant
 *   Sike / fake-out high five: hold right-click before pressing `H`, outside grab-ready mode; press `G` during the follow-up prompt
 *   Directional handshake: raise your hand with `H`, then right-click to toggle handshake-ready; use `W/A/S/D` during the handshake and `F` to end it
-*   Friendship pact: both hold `G` during the face-to-face handshake loop to seal it; `/handshake` shows your record, and `/handshake <player> broken` reports a betrayal
+*   Friendship pact: both fully charge `G` and right-click each other, then keep holding `G` through the face-to-face handshake loop until the pact seals. Repeat the handshake to confirm an existing pact, then release `G`. `/handshake` shows your active pact, `/handshake <player>` shows the record, and `/handshake <player> broken` declares a betrayal
 *   Hug: both players enter grab-ready with `R`, face each other nearby, and hold `Shift` for about one second without right-click; release and press `Shift` again to cancel once the hug is established
 *   QTE interactions, including dap chains and fusion: press the displayed `G` / `H` prompt; the old list's separate "QTE hug" is not a separately wired input flow in this snapshot
 *   Post-dap duo pose: both players hold `F` within the short window after a dap/combo; release `F` to finish
