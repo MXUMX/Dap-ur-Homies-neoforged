@@ -1,6 +1,6 @@
 # Full 3.1.1 Port Progress
 
-Updated 2026-12-29 UTC. Versioned 26.x source handoff; full feature certification remains open.
+Updated 2026-12-30 UTC. Versioned 26.x source handoff; full feature certification remains open.
 
 ## Current Priority: Core Gameplay
 
@@ -30,7 +30,7 @@ must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
-Normal-use work still includes legendary outcomes, pact/bully/rally flows and other inventory-only modes.
+Normal-use work still includes legendary outcomes, remaining pact outcomes, bully/rally flows and other inventory-only modes.
 Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
@@ -41,6 +41,49 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Pact Checkpoint
+
+All six packaged targets now pass actual held-G full charge, native mutual gameMode
+interaction, normal face-dap hit/loop/hold and the original two-second pact seal. The first
+partner's click is observed separately before the second confirms entry. No charge age,
+hold/seal clock, pact state, bond counter or player state is seeded after the prepared
+Survival/food/terrain setup. Native loop holds continue through the seal; release follows
+the original ending/recovery clocks. Both clients observe messages, PAL, first-person and
+input state, then use native `/handshake` and target-record commands.
+
+A second real charged mutual handshake confirms the existing pact. Prompt release preserves
+that confirmed pact without resealing it. The host's native betrayal command removes it and
+increments the saved broken counter once; a repeated declaration is rejected without another
+increment. Exact deltas are two handshakes, one seal, one confirmation and one broken pact,
+with kept/dissolved unchanged. The actual saved JSON matches the native counters, including
+the NeoForge 26.2 run's previously saved baseline. Both players finish at 20 health with no
+remaining handshake/sealing/pact ownership, empty PAL and recovered first-person/input state.
+
+The preceding JAR seals the pact but both native SoundBufferLibrary decoders reject
+`true_friendship.ogg` as corrupt. The existing local asset is MP3 with embedded cover art,
+not Vorbis. Its audio stream is now encoded as Ogg Vorbis quality8, retaining 44.1kHz stereo
+and the exact reported 17.554286-second duration, without trimming, gain or replacement
+content. The local converter used for Mahito supplies libvorbis; the system FFmpeg lacks it.
+An accidentally launched unchanged retry reproduced the same failure before conversion.
+The first native failure and original asset are retained. Both clients on every corrected
+target now decode the named friendship resource during sealing and confirmation.
+
+Strict local `dist/3.1.1-port.2/pact-core-matrix.json` pins JAR/PAL/config/log/source hashes,
+ordered paired observations, native input/command events, counter deltas, saved records and
+the retained format conversion. Each corrected archive differs from the preceding Bros
+shield checkpoint only in `assets/testcoop/sounds/true_friendship.ogg`; no active Java logic
+or pact tuning changes. Prior 425-case/178-codec/disabled/eight-QTE server evidence remains
+inherited, not relabelled as fresh complete server-suite runs. The shared asset also serves
+huddle/rally, but their complete flows are not newly certified by this pact check.
+
+Use `-Ppackaged_pact_input=true` with either loader's packaged task, using Fabric's own
+wrapper and `-x runGameTest` for the focused client workflow, then collect with
+`JAVA_HOME=<Java25> node scripts/collect-pact-progress.mjs --all`. Prepared no-grief Survival,
+native interaction/command APIs and programmatic bound input are fixtures, not physical OS
+dispatch or acoustic/pixel certification. The default 30-minute kept outcome, automatic
+partner-kill betrayal, active-pact reload/reconnect and individual reputation attribution
+remain separate checks. The whole-mod goal and published beta status remain unchanged.
 
 ### Core Bros Shield Reformation Checkpoint
 

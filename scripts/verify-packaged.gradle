@@ -95,6 +95,11 @@ gradle.projectsEvaluated {
                     config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
                 }
                 if (project.findProperty('packaged_sike_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                if (project.findProperty('packaged_pact_input') == 'true') {
+                    new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
+                    def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
+                    config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
+                }
                 if (project.findProperty('packaged_todo_input') == 'true') {
                     new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
                     def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
@@ -189,6 +194,7 @@ gradle.projectsEvaluated {
                     if (project.findProperty('blackflash_timeout') == 'true') jvm.add('-Dcoopmoves.blackFlashTimeout=true')
                 }
                 if (project.findProperty('packaged_bros_input') == 'true') jvm.addAll(['-Dcoopmoves.brosInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+                if (project.findProperty('packaged_pact_input') == 'true') jvm.addAll(['-Dcoopmoves.pactInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
                 if (project.findProperty('packaged_bros_shield') == 'true') jvm.addAll(['-Dcoopmoves.brosInputAudit=true', '-Dcoopmoves.brosShieldInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
                 if (project.findProperty('packaged_todo_input') == 'true') jvm.addAll(['-Dcoopmoves.todoInputAudit=true', '-Dcoopmoves.blackFlashInputAudit=true', '-Dcoopmoves.blackFlashTimeout=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
                 if (project.findProperty('packaged_air_input') == 'true') {
@@ -383,6 +389,24 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
                         palSha512: sha, clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_pact_input') == 'true') {
+                    def label = 'Pact-core'
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', [directory: "${label}Host"]); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Pact Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Pact host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', [directory: "${label}Guest"]); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Pact Input] PASS:', '[Pact Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Pact Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'neoforge', artifactSha512: java.security.MessageDigest.getInstance('SHA-512').digest(artifact.bytes).encodeHex().toString(),
+                        palSha512: sha, clients: 2, phases: (1..14).toList(), survival: true, nativeG: true, nativeInteractions: true,
+                        nativeCommands: true, clocksSeeded: false, countersSeeded: false, pactStateSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_todo_input') == 'true') {

@@ -1,16 +1,26 @@
 # Full Port Verification Matrix
 
-Updated 2026-12-29 UTC. This replaces neither the historical baseline audit nor hands-on testing.
+Updated 2026-12-30 UTC. This replaces neither the historical baseline audit nor hands-on testing.
 The full official 3.1.1 source/assets are active. A feature appearing below is not automatically
 certified: the evidence column states exactly which behavior was exercised.
 
 **Base feature completion is still open, not just edge-case certification.** Legendary
-outcomes, pact/bully/rally flows and other inventory-only modes still need
+outcomes, remaining pact outcomes, bully/rally flows and other inventory-only modes still need
 normal-use completion and verification. Vanilla spear use-item coverage and the default T/chat conflict remain
 normal-input gaps too. Modern spear and Sike flows pass within the fixture scopes below.
 Other inventory-only modes below must not be treated as completed gameplay.
 
-The latest Bros shield checkpoint passes projectile exhaustion/shatter, actual 18-point
+The latest pact checkpoint passes native G/mutual-interaction entry, original hold/seal and
+release clocks, paired messages/PAL/first-person/input recovery, real command-based status,
+confirmation and manual betrayal, rejected repeated declaration and exact saved bond deltas
+on all six targets. The existing mislabelled MP3 friendship asset is converted to Vorbis;
+both native decoders now load it during seal/confirmation. Only that audio entry changes in
+each production JAR; previous server profiles are inherited. No clock, pact state or counter
+is seeded. The default 30-minute kept outcome, partner-kill betrayal, reload/reconnect and
+individual reputation attribution remain open. Fixtures/limits and retained native failure
+are in FULL_PORT_PROGRESS.md; strict local `dist/3.1.1-port.2/pact-core-matrix.json`.
+
+The preceding Bros shield checkpoint passes projectile exhaustion/shatter, actual 18-point
 magic damage to each Survival player, native push/walking return, early partial-strength
 rejoin, real 45-second apart regeneration, full-strength reformation, resumed six-block Rush
 and final paired PAL/first-person/input recovery on all six builds. Both players naturally
@@ -69,7 +79,7 @@ Survival/food/terrain/respawn/input fixtures and all audit corrections are expli
 later test-only random Black Flash exclusion with unchanged production probabilities/default
 dap clocks. This is not acoustic, physical-input, shift-crafting or every-tier certification.
 Strict local evidence: `dist/3.1.1-port.2/mahito-core-matrix.json`. Friendship-pact audio still
-has a separate mislabeled MP3 asset and remains core work.
+had a separate mislabeled MP3 asset, now corrected and natively decoded in the later pact checkpoint.
 
 The preceding Sike checkpoint passes four native workflows on all six then-new packaged JARs: normal G
 follow-up, unanswered timeout, mutual fake-out and fresh-use handshake arm/disarm control.
@@ -306,7 +316,7 @@ and key-pulse behavior, but the cause remains unconfirmed and is not claimed fix
 | Flair | 23 server cases: tier 1-5 success/shake, clean/perfect/run buff values, input burn rules, cleanup/reentry/handoff and invalid participants. Two socket clients observe native prompt clocks, cancellation/replacement and perfect buffs | Full move entry, absorption caps, hidden speed effects, leg-boost expiry, blast damage/knockback, exact particles/audio/shake pixels, raw key input, disabled buff/blast switches and broader lifecycle playthroughs |
 | Dap run | Real openDapRun reward helper tested through flair windows; actual run movement remains inventory | Full running/contact entry, movement and leg effects, expiry and interruption |
 | Bully / duo pose | Inventory | Full interactions and branch outcomes |
-| Pact | Server count, sealing cleanup and configured hold duration | Complete seal, confirmation/betrayal, persistence and reconnect |
+| Pact | All six: actual held-G full charge and native mutual interaction, normal face-dap hit/loop and original two-second seal, paired seal/confirmation messages and PAL, native release/recovery, second handshake confirmation, native status/record/manual-betrayal commands, rejected repeated declaration and exact saved deltas (+2 handshakes/+1 seal/+1 confirmation/+1 broken). Both recover at20 health without seeded clocks/state/counters. Native decoder failure of existing MP3-disguised-as-Ogg retained; format-only Vorbis correction preserves44.1k stereo/17.554286s and loads on both clients. Only this shared audio entry changes; strict `pact-core-matrix.json` | Prepared Survival/no-grief/terrain/programmatic-input fixtures. Default30-minute kept outcome, automatic partner-kill betrayal, active-pact persistence/reconnect and individual reputation attribution remain separate; no acoustic/pixel certification or fresh full headless suite claimed |
 | Rally revival | Inventory | Death/revival and interrupted rally |
 | Flair barrier | Server enable switch and radius | Real damage sources and expiry |
 | Black hood / cuffs | Inventory and modern hood item model | Equipment enforcement, feeding/carrying/restrictions and admin commands |
