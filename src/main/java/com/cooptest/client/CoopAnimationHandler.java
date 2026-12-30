@@ -701,6 +701,7 @@ public class CoopAnimationHandler {
                                  if (startTime != null && currentTime - startTime >= 34L) {
                                     controller.stop();
                                     if (isLocalPlayer) {
+                                       FirstPersonAnimationTest.stop();
                                        syncAnimState(playerId, CoopAnimationHandler.AnimState.NONE);
                                     } else {
                                        animStates.put(playerId, CoopAnimationHandler.AnimState.NONE);

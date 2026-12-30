@@ -63,7 +63,7 @@ gradle.projectsEvaluated {
                 config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
             }
             if (project.findProperty('packaged_sike_input') == 'true') new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
-            if (project.findProperty('packaged_pact_input') == 'true') {
+            if (project.findProperty('packaged_pact_input') == 'true' || project.findProperty('packaged_legendary_input') == 'true') {
                 new File(directory, 'options.txt').append('maxFps:60\nenableVsync:false\nrenderDistance:8\n')
                 def config = new File(directory, 'config/coopmoves.json'); config.parentFile.mkdirs()
                 config.text = groovy.json.JsonOutput.toJson([noGriefMode: true])
@@ -156,6 +156,7 @@ gradle.projectsEvaluated {
             }
             if (project.findProperty('packaged_bros_input') == 'true') command.addAll(['-Dcoopmoves.brosInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
             if (project.findProperty('packaged_pact_input') == 'true') command.addAll(['-Dcoopmoves.pactInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
+            if (project.findProperty('packaged_legendary_input') == 'true') command.addAll(['-Dcoopmoves.legendaryInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
             if (project.findProperty('packaged_bros_shield') == 'true') command.addAll(['-Dcoopmoves.brosInputAudit=true', '-Dcoopmoves.brosShieldInputAudit=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
             if (project.findProperty('packaged_todo_input') == 'true') command.addAll(['-Dcoopmoves.todoInputAudit=true', '-Dcoopmoves.blackFlashInputAudit=true', '-Dcoopmoves.blackFlashTimeout=true', '-Dcoopmoves.auditLocalStorageProbe=true'])
             if (project.findProperty('packaged_air_input') == 'true') {
@@ -337,6 +338,24 @@ gradle.projectsEvaluated {
                         minecraft: target, loader: 'fabric', artifactSha512: digest(artifact), palSha512: digest(pal),
                         clients: 2, phases: [1, 2, 3, 4, 5], miss: project.findProperty('mario_miss') == 'true',
                         vanillaForwardAndJump: true, startTickInput: project.findProperty('mario_end_input') != 'true', clocksSeeded: false, bounceMotionSeeded: false, repeatCooldownReset: false]) + '\n'
+                    return
+                }
+                if (project.findProperty('packaged_legendary_input') == 'true') {
+                    def label = 'Legendary-core'
+                    new File(base, "${label}-result.json").delete()
+                    def host = launch('NetworkHost', "${label}-host"); children.add(host)
+                    def deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2)
+                    while (!host.log.text.contains('[Legendary Input] Listening on loopback')) {
+                        if (!host.process.isAlive() || System.nanoTime() > deadline) throw new GradleException("Legendary host did not listen: ${host.log}")
+                        Thread.sleep(100)
+                    }
+                    def guest = launch('NetworkGuest', "${label}-guest"); children.add(guest)
+                    complete(host, 2, ['[Packaged Audit] Origins verified', '[Legendary Input] PASS:', '[Legendary Input] COMPLETE on host'], guest)
+                    complete(guest, 1, ['[Packaged Audit] Origins verified', '[Legendary Input] COMPLETE on guest'])
+                    new File(base, "${label}-result.json").text = groovy.json.JsonOutput.toJson([
+                        minecraft: target, loader: 'fabric', artifactSha512: digest(artifact),
+                        palSha512: digest(pal), clients: 2, phases: (1..6).toList(), survival: true, nativeG: true, nativeMovement: true,
+                        nativeRespawn: true, clocksSeeded: false, speedHistorySeeded: false, motionSeeded: false]) + '\n'
                     return
                 }
                 if (project.findProperty('packaged_pact_input') == 'true') {

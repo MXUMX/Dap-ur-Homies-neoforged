@@ -30,7 +30,7 @@ must not be described as completed
 playthroughs. The published `port.1` beta remains unchanged.
 
 **The base feature set is not complete yet, even excluding edge cases and optional add-ons.**
-Normal-use work still includes legendary outcomes, remaining pact outcomes, bully/rally flows and other inventory-only modes.
+Normal-use work still includes remaining legendary/pact outcomes, bully/rally flows and other inventory-only modes.
 Remaining inventory-only modes in FEATURE_VERIFICATION.md
 also are not certified normal playthroughs. Some have implementation and partial tests;
 that is not a claim that their complete gameplay works. Modern Fabric's held-spear/item
@@ -41,6 +41,52 @@ Finishing and checking these core paths takes priority over
 optional MCA/Punchy/EMF/shader integrations or unusual overlaps. The unreachable legacy group
 dap starter is also absent in both inspected official builds; it is not an unimplemented
 active upstream mode to silently promise in the port.
+
+### Core Legendary Checkpoint
+
+All six targets now pass ordinary charged tier4 entry, its intended fatal outcome and real
+vanilla death/respawn recovery. Both retained official sources require average charge >=.8
+and recent combined speed >=25 blocks/second before selecting tier4, unless both fire values
+select tier5 first. Their ordinary both-charging, non-Heaven branch deliberately explodes,
+removes held totems and kills both players. This pass preserves that behavior rather than
+turning the intentional deaths into a survival outcome.
+
+The prepared unarmored Survival actors have offhand totems and a granted SpeedX effect.
+Actual W/sprint movement while holding G builds recent speed history. They stop and turn
+toward each other, then release G within native reach and release windows. There is no
+injected velocity, history sample, charge age, readiness, health or death state after setup.
+Native entry records full charge, roughly16.8 blocks/second per player, zero fire, both
+charging and no Heaven readiness. Five corrected runs have perfect release timing and the
+Fabric26.1.2 run is non-perfect; both ordinary outcomes correctly kill the pair.
+
+The preceding pact-checkpoint JAR completes entry/deaths and actual instance-replacing
+respawn, but both clients then retain first-person animation mode with empty PAL tracks and
+normal health. The retained negative pins that JAR, both logs, config and fixture source.
+Ordinary DAP_HIT's existing34-tick expiry now stops local first-person mode before retiring
+its animation state. No duration, server decision, death handling or respawn behavior is
+changed. All six corrected runs recover empty PAL, first-person/freeze/charge/input state,
+supported positions and20 health through vanilla respawn. Server reference-identity checks
+prove both player instances were replaced; entity IDs are reused and are not that proof.
+
+Strict local `dist/3.1.1-port.2/legendary-core-matrix.json` records exact installs, ordered
+paired observations, real speed/charge entry, native deaths/respawn and the preceding failure.
+Archive differences are restricted to CoopAnimationHandler and its nested debug metadata;
+nested disassembly is unchanged. The inherited425-case/178-codec/disabled/eight-QTE server
+profiles are not relabelled as fresh complete suites for these client-fix JARs. Run either
+loader's packaged task with `-Ppackaged_legendary_input=true`, using Fabric's own wrapper and
+`-x runGameTest` for the focused workflow, then collect with Java25 and
+`node scripts/collect-legendary-progress.mjs --all`.
+
+The existing fourteen-phase native pact workflow also passes again on the corrected
+NeoForge26.2 JAR with legendary mode disabled. The new report retains that producer, both
+logs and pass data without overwriting the frozen earlier pact matrix. Reproducing this
+collector also requires that `-Ppackaged_pact_input=true` regression run on NeoForge26.2.
+
+Granted Speed, flat no-grief terrain, food/loadout and programmatic bound controls/camera aim
+are explicit fixtures, not a claim that ordinary potion-free sprinting reaches this threshold
+or physical OS/acoustic/pixel certification. Other legendary/Heaven branches, destructive
+terrain, interruption/observer/overlap and the whole-mod goal remain open. The published beta
+is unchanged; this is an additional verified core path, not full legendary certification.
 
 ### Core Pact Checkpoint
 
